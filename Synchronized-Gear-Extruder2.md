@@ -354,4 +354,13 @@ mv sim_plot.png printer_data/config
 ### Interpreting Flowguard Telemetry
 To be completed
 
-
+<p align="center"><img src="Synchronized-Gear-Extruder/Encoder_Meter.png" width="250" alt="XXX"></p>
+<p align="center"><img src="Synchronized-Gear-Extruder/Switch_Based_Sensor_Compressed.png" width="250" alt="XXX"></p>
+<p align="center"><img src="Synchronized-Gear-Extruder/Sync_Feedback_Meter.png" width="250" alt="XXX"></p>
+<p align="center"><img src="Synchronized-Gear-Extruder/Tuning_Flowguard.png" width="250" alt="XXX"></p>
+<p align="center"><img src="Synchronized-Gear-Extruder/Type-CO_Simulation.png" width="250" alt="XXX"></p>
+<p align="center"><img src="Synchronized-Gear-Extruder/Type-D_Simulation_Tangle.png" width="250" alt="XXX"></p>
+<p align="center"><img src="Synchronized-Gear-Extruder/Type-D_Simulation.png" width="250" alt="XXX"></p>
+<p align="center"><img src="Synchronized-Gear-Extruder/Type-P_All_Sensors.png" width="250" alt="XXX"></p>
+<p align="center"><img src="Synchronized-Gear-Extruder/Type-P_Simulation_Tangle.png" width="250" alt="XXX"></p>
+<p align="center"><img src="Synchronized-Gear-Extruder/Type-P_Simulation.png" width="250" alt="XXX"></p>
