@@ -10,22 +10,22 @@
 - [FlowGuard Clog/Tangle detection](#)
   - [Enable/Disable FlowGuard](#enable--disable-flowguard)
   - [FlowGuard Max Relief & Max Motion](#flowguard-max-relief--motion)
-  - [FlowGuard debugging](#sync-feedback-debugging)
   - [FlowGuard with Encoder ](#)
+  - [FlowGuard debugging](#sync-feedback-debugging)
   - [FlowGuard in Mainsail/Fluidd](#sync-feedback-debugging)
   - [Interpreting Telemetry](#intepreting-flowguard-telementry)
 - [How-to: Enabling telemetry logs](#)
 
 <br>
 
-Happy Hare allows for syncing gear motor with the extruder stepper during printing. This added functionality enhances the filament pulling torque, potentially alleviating friction and under extrusion-related problems.**It is crucial, however, to maintain precise rotational distances for both the primary extruder stepper and the gear stepper** A mismatch in filament transfer speeds between these components could lead to undue stress and make synchronized printing worse and unsynced. It can leave to filament grinding or printing artifacts.
+Happy Hare allows for syncing gear motor with the extruder stepper during printing. This added functionality enhances the filament pulling torque, potentially alleviating friction and under extrusion-related problems. **It is crucial, however, to maintain precise rotational distances for both the primary extruder stepper and the gear stepper** A mismatch in filament transfer speeds between these components could lead to undue stress and make synchronized printing worse and unsynced. It can leave to filament grinding or printing artifacts.
 
 You really have three choices:
 1) Print without synchronizing to the extruder - this is only possible on type-A MMU's where the MMU can release it's grip on the filament
 2) Carefully calibrate the rotational distance of the MMU gear stepper and print without feedback
 3) Approximate the rotational distance and use a sync-feedback "buffer" sensor to automate the synchronization for you
 
-If choosing option 3 then Happy Hare has a lot more features which include autotuning rotation distance and FlowGuard - a clog and tangle detection system.
+If choosing option 3 then Happy Hare has a lot more features which include Autotuning the rotation distance and FlowGuard - a clog and tangle detection system.
 
 <br>
 
@@ -87,6 +87,7 @@ Many MMU projects already incorporate **Type-D** dual-switch sync-feedback senso
 ### Analog/Proportional type (P)
 Proportional sync-feedback sensors incorporating linear Hall Effect sensors (or similar) provide analog positional data, allowing Happy Hare to continuously adjust and fine tune gear stepper **R**otational **D**istance (**RD**) and if fitted with a compression spring-maintain positive compression on the filament to further unburden / unload the Bowden and extruder. Unlike micro-switch based sensors, proportional sensors require an Analog-to-Digital (ADC) capable GPIO pin used for thermistors rather than the more ubiquitous end-stop port. Please verify you have a spare GPIO of the correct type as they won’t work otherwise. Happy Hare normalises and represents data from proportional sensors using a scale of `0-1` with `0` indicating full tension, and `1` full compression.
 
+<p align="center"><img src="Synchronized-Gear-Extruder/Type-P_All_Sensors.png" width="100" alt="P-Type Sync-Feedback Buffer"></p>
 
 
 Flowguard intelligently monitors filament tension, compression, and positional data, coordinating stepper synchronisation actions, including enhanced detection of extruder clogs and MMU tangles. All Flowguard options are configured and managed in the same way, regardless of the type of sync-feedback sensor fitted.
