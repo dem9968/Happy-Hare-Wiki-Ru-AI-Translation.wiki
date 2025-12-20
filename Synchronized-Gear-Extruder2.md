@@ -1,3 +1,4 @@
+<p align="right"><img src="Synchronized-Gear-Extruder/Type-P_All_Sensors.png" width="250" alt="P-Type Sync-Feedback Buffer"></p>
 #### Page Sections:
 - [Synchronized Gear and Extruder](#---synchronized-gear-and-extruder)
 - [Sync Feedback Buffer types](#)
@@ -16,7 +17,7 @@
   - [Interpreting Telemetry](#intepreting-flowguard-telementry)
 - [How-to: Enabling telemetry logs](#)
 
-<br>
+<br clear="all">
 
 Happy Hare allows for syncing gear motor with the extruder stepper during printing. This added functionality enhances the filament pulling torque, potentially alleviating friction and under extrusion-related problems. **It is crucial, however, to maintain precise rotational distances for both the primary extruder stepper and the gear stepper** A mismatch in filament transfer speeds between these components could lead to undue stress and make synchronized printing worse and unsynced. It can leave to filament grinding or printing artifacts.
 
