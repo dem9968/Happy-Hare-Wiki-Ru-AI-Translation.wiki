@@ -1,5 +1,6 @@
 #### Page Sections:
 <img src="Synchronized-Gear-Extruder/Type-P_All_Sensors.png" align="right" width="250" alt="P-Type Sync-Feedback Buffer">
+
 - [Synchronized Gear and Extruder](#---synchronized-gear-and-extruder)
 - [Sync Feedback Buffer types](#)
   - [Switch based types](#)
