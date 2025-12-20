@@ -85,10 +85,11 @@ The [Belay](https://github.com/Annex-Engineering/Belay) project by Annex Enginee
 
 Many MMU projects already incorporate **Type-D** dual-switch sync-feedback sensors options. For example: [QuattroSync](https://github.com/Batalhoti/QuattroSync) from QuattroBox, [TurtleNeck](https://github.com/ArmoredTurtle/TurtleNeck) from BoxTurtle, and [EMUSync](https://github.com/DW-Tas/EMU/tree/main/STL/Tension-compression-sensor) from EMU – Expandable Multi-material Unit projects. All of these sensor options currently rely on micro-switch mechanisms. However for the ultimate Gucci experience, fine resolution and precise, dynamic control — **Proportional Feedback Sensors are the way to go** if you don't already have a feedback sensor fitted.
 
+<p align="center"><img src="Synchronized-Gear-Extruder/Switch_Based_Sensor_Compressed.png" width="250" alt="Switch-Type Sync-Feedback Buffer Compressed"></p>
+
 ### Analog/Proportional type (P)
 Proportional sync-feedback sensors incorporating linear Hall Effect sensors (or similar) provide analog positional data, allowing Happy Hare to continuously adjust and fine tune gear stepper **R**otational **D**istance (**RD**) and if fitted with a compression spring-maintain positive compression on the filament to further unburden / unload the Bowden and extruder. Unlike micro-switch based sensors, proportional sensors require an Analog-to-Digital (ADC) capable GPIO pin used for thermistors rather than the more ubiquitous end-stop port. Please verify you have a spare GPIO of the correct type as they won’t work otherwise. Happy Hare normalises and represents data from proportional sensors using a scale of `0-1` with `0` indicating full tension, and `1` full compression.
 
-<p align="center"><img src="Synchronized-Gear-Extruder/Switch_Based_Sensor_Compressed.png" width="250" alt="Switch-Type Sync-Feedback Buffer Compressed"><img src="Synchronized-Gear-Extruder/Type-P_All_Sensors.png" width="250" alt="P-Type Sync-Feedback Buffer"></p>
 
 
 Flowguard intelligently monitors filament tension, compression, and positional data, coordinating stepper synchronisation actions, including enhanced detection of extruder clogs and MMU tangles. All Flowguard options are configured and managed in the same way, regardless of the type of sync-feedback sensor fitted.
