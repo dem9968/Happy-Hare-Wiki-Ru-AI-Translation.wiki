@@ -93,6 +93,7 @@ Extreme tension or compression is indicated in the Mainsail/Fluidd UI with addit
 <details>
 <summary><strong>EXPAND for Micro-switch based Sync-Feedback Sensors...</strong></summary>
 
+<hr>
 Simply specify the single or dual GPIO switch pins in the `[mmu_sensors]` portion of `mmu_hardware.cfg`. If the sensor is not fitted just leave blank (no need to delete or comment out parameter). Use the `MMU_SENSORS` command whilst manually trigging to ensure the correct oriention - **Remember** that filament **tension** will usually occur with the buffer squeezed together. Make sure you have the correct pins defined.
 ```yml
 [mmu_sensors]
@@ -126,6 +127,7 @@ Because proportional sensors allow very precise control without significant vari
 <details>
 <summary><strong>EXPAND for Analog Sync-Feedback Sensors setup instructions...</strong></summary>
 
+<hr>
 In the `[mmu_sensors]` portion of `mmu_hardware.cfg` specify the analog pin connected to the sensor. Leave the other settings as default for now because they will be determined when you will perform the one-time [calibration](#proportional-sync-feedback-sensor-calibration) step later.
 
 Set the ADC GPIO pin the proportional sync-feedback sensor is plugged into. Other settings will be updated and set after its calibrated. 
