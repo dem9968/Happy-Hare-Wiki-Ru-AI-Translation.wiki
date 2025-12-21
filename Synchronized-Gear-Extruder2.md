@@ -330,7 +330,7 @@ TODO
 ### Interpreting Telemetry
 TODO
 
-<p align="center"><img src="Synchronized-Gear-Extruder/Tuning_Flowguard.png" width="400" alt="Diagnosing flowguard triggers"></p>
+<p align="center"><img src="Synchronized-Gear-Extruder/Tuning_Flowguard.png" width="600" alt="Diagnosing flowguard triggers"></p>
 
 <br>
 
