@@ -90,6 +90,7 @@ Extreme tension or compression is indicated in the Mainsail/Fluidd UI with addit
 <p align="center"><img src="Synchronized-Gear-Extruder/Switch_Based_Sensor_Compressed.png" width="250" alt="Switch-Type Sync-Feedback Buffer Compressed"></p>
 
 <hr>
+
 ### H/W Setup instructions
 <details>
 <summary><strong>EXPAND for Micro-switch based Sync-Feedback Sensors...</strong></summary>
@@ -124,6 +125,7 @@ Because proportional sensors allow very precise control without significant vari
 <p align="center"><img src="Synchronized-Gear-Extruder/P_Sensor_Position.png" width="140" alt="Switch-Type Sync-Feedback Buffer Compressed"></p>
 
 <hr>
+
 ### H/W Setup instructions and calibration
 <details>
 <summary><strong>EXPAND for Analog Sync-Feedback Sensors setup instructions...</strong></summary>
