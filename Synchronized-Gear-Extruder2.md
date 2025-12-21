@@ -91,7 +91,7 @@ Extreme tension or compression is indicated in the Mainsail/Fluidd UI with addit
 
 ### Expand this section to view H/W Setup instructions
 <details>
-<summary>### Micro-switch based Sync-Feedback Sensors</summary>
+<summary>Micro-switch based Sync-Feedback Sensors</summary>
 
 Simply specify the single or dual GPIO switch pins in the `[mmu_sensors]` portion of `mmu_hardware.cfg`. If the sensor is not fitted just leave blank (no need to delete or comment out parameter). Use the `MMU_SENSORS` command whilst manually trigging to ensure the correct oriention - **Remember** that filament **tension** will usually occur with the buffer squeezed together. Make sure you have the correct pins defined.
 ```yml
@@ -120,6 +120,19 @@ Proportional sync-feedback sensors incorporate linear Hall Effect sensors (or si
 
 Because proportional sensors allow very precise control without significant variation, the normalised value is also shown in the Mainsail/Fludd UI:
 <p align="center"><img src="Synchronized-Gear-Extruder/P_Sensor_Position.png" width="140" alt="Switch-Type Sync-Feedback Buffer Compressed"></p>
+
+### Expand this section to view H/W Setup instructions
+<details>
+<summary>Analog Sync-Feedback Sensors setup instructions</summary>
+
+In the `[mmu_sensors]` portion of `mmu_hardware.cfg` specify the analog pin connected to the sensor. Leave the other settings as default for now because they will be determined when you will perform the one-time [calibration](#proportional-sync-feedback-sensor-calibration) step later.
+```yml
+[mmu_sensors]
+sync_feedback_analog_pin:                       # The ADC pin where the proportional filament pressure sensor is installed
+sync_feedback_analog_max_compression: 1         # Raw sensor reading at max filament compression (buffer squeezed)
+sync_feedback_analog_max_tension: 0             # Raw sensor reading at max filament tension (buffer expanded)
+sync_feedback_analog_neutral_point: 0.50        # Biasing of neutral point (sensor value 0). Normally close to 0.5
+```
 
 ### Proportional sensor calibration
 
@@ -155,17 +168,7 @@ sync_feedback_analog_max_tension:     0.0064
 sync_feedback_analog_neutral_point:   0.4952
 After updating, don't forget to restart klipper!
 ```
-
-#### H/W Setup
-
-In the `[mmu_sensors]` portion of `mmu_hardware.cfg` specify the analog pin connected to the sensor. Leave the other settings as default for now because they will be determined when you will perform the one-time [calibration](#proportional-sync-feedback-sensor-calibration) step later.
-```yml
-[mmu_sensors]
-sync_feedback_analog_pin:                       # The ADC pin where the proportional filament pressure sensor is installed
-sync_feedback_analog_max_compression: 1         # Raw sensor reading at max filament compression (buffer squeezed)
-sync_feedback_analog_max_tension: 0             # Raw sensor reading at max filament tension (buffer expanded)
-sync_feedback_analog_neutral_point: 0.50        # Biasing of neutral point (sensor value 0). Normally close to 0.5
-```
+</details>
 
 ### Setting Buffer Sensor Dimensions
 The Sync-Feedback "buffer" sensor physical diimensions should be entered for all types in `mmu_parameters.cfg`. It is used in many circumstances to validate movement, optimize autotuning, etc. Most popular designs will be similar to the default but ensure that `maxrange` is set to the total physical movement available in the buffer and `range` to the distance between max-compression and max-tension. For type-P sensors this will be the range over which the ADC value changes:
