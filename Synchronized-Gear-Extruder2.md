@@ -89,9 +89,7 @@ Many MMU projects already incorporate **Type-D** dual-switch sync-feedback senso
 Extreme tension or compression is indicated in the Mainsail/Fluidd UI with additional annotation:
 <p align="center"><img src="Synchronized-Gear-Extruder/Switch_Based_Sensor_Compressed.png" width="250" alt="Switch-Type Sync-Feedback Buffer Compressed"></p>
 
-#### H/W Setup
-
-Expand the following sections to view configuration instructions.
+#### Expand this section to view H/W Setup instructions
 <details>
 <summary>Micro-switch based Sync-Feedback Sensors</summary>
 
@@ -112,7 +110,6 @@ MMU_SENSORS
 sync_feedback_tension_switch: open
 sync_feedback_compression_switch: TRIGGERED
 ```
-<br>
 </details>
 
 For the ultimate Gucci experience, fine resolution and precise, dynamic control — **Proportional Feedback Sensors are the way to go** if you don't already have a feedback sensor fitted.
