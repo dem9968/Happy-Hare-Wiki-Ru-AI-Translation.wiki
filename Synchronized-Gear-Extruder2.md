@@ -89,9 +89,9 @@ Many MMU projects already incorporate **Type-D** dual-switch sync-feedback senso
 Extreme tension or compression is indicated in the Mainsail/Fluidd UI with additional annotation:
 <p align="center"><img src="Synchronized-Gear-Extruder/Switch_Based_Sensor_Compressed.png" width="250" alt="Switch-Type Sync-Feedback Buffer Compressed"></p>
 
-### Expand this section to view H/W Setup instructions
+### H/W Setup instructions
 <details>
-<summary><strong>Micro-switch based Sync-Feedback Sensors</strong></summary>
+<summary><strong>[EXPAND] Micro-switch based Sync-Feedback Sensors</strong></summary>
 
 Simply specify the single or dual GPIO switch pins in the `[mmu_sensors]` portion of `mmu_hardware.cfg`. If the sensor is not fitted just leave blank (no need to delete or comment out parameter). Use the `MMU_SENSORS` command whilst manually trigging to ensure the correct oriention - **Remember** that filament **tension** will usually occur with the buffer squeezed together. Make sure you have the correct pins defined.
 ```yml
@@ -121,9 +121,10 @@ Proportional sync-feedback sensors incorporate linear Hall Effect sensors (or si
 Because proportional sensors allow very precise control without significant variation, the normalised value is also shown in the Mainsail/Fludd UI:
 <p align="center"><img src="Synchronized-Gear-Extruder/P_Sensor_Position.png" width="140" alt="Switch-Type Sync-Feedback Buffer Compressed"></p>
 
-### Expand this section to view H/W Setup instructions
+### H/W Setup instructions and calibration
 <details>
-<summary>Analog Sync-Feedback Sensors setup instructions</summary>
+<summary><strong>[EXPAND] Analog Sync-Feedback Sensors setup instructions</strong></summary>
+<details>
 
 In the `[mmu_sensors]` portion of `mmu_hardware.cfg` specify the analog pin connected to the sensor. Leave the other settings as default for now because they will be determined when you will perform the one-time [calibration](#proportional-sync-feedback-sensor-calibration) step later.
 ```yml
