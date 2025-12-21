@@ -91,7 +91,7 @@ Extreme tension or compression is indicated in the Mainsail/Fluidd UI with addit
 
 ### H/W Setup instructions
 <details>
-<summary><strong>EXPAND for Micro-switch based Sync-Feedback Sensors</strong></summary>
+<summary><strong>EXPAND for Micro-switch based Sync-Feedback Sensors...</strong></summary>
 
 Simply specify the single or dual GPIO switch pins in the `[mmu_sensors]` portion of `mmu_hardware.cfg`. If the sensor is not fitted just leave blank (no need to delete or comment out parameter). Use the `MMU_SENSORS` command whilst manually trigging to ensure the correct oriention - **Remember** that filament **tension** will usually occur with the buffer squeezed together. Make sure you have the correct pins defined.
 ```yml
@@ -122,16 +122,27 @@ Because proportional sensors allow very precise control without significant vari
 <p align="center"><img src="Synchronized-Gear-Extruder/P_Sensor_Position.png" width="140" alt="Switch-Type Sync-Feedback Buffer Compressed"></p>
 
 ### H/W Setup instructions and calibration
-<summary><strong>EXPAND for Analog Sync-Feedback Sensors setup instructions</strong></summary>
 <details>
+<summary><strong>EXPAND for Analog Sync-Feedback Sensors setup instructions...</strong></summary>
 
 In the `[mmu_sensors]` portion of `mmu_hardware.cfg` specify the analog pin connected to the sensor. Leave the other settings as default for now because they will be determined when you will perform the one-time [calibration](#proportional-sync-feedback-sensor-calibration) step later.
+
+Set the ADC GPIO pin the proportional sync-feedback sensor is plugged into. Other settings will be updated and set after its calibrated. 
 ```yml
 [mmu_sensors]
 sync_feedback_analog_pin:                       # The ADC pin where the proportional filament pressure sensor is installed
 sync_feedback_analog_max_compression: 1         # Raw sensor reading at max filament compression (buffer squeezed)
 sync_feedback_analog_max_tension: 0             # Raw sensor reading at max filament tension (buffer expanded)
 sync_feedback_analog_neutral_point: 0.50        # Biasing of neutral point (sensor value 0). Normally close to 0.5
+```
+
+> [!NOTE] 
+> Proportional Feedback sensors must be plugged into an ADC capable GPIO port to function correctly
+
+Once you have set `sync_feedback_analog_pin:` and restarted Klipper / Kalico, you can use the `MMU_QUERY_PSENSOR` command to verify positional data is being received from the sensor. When the sensor is configured correctly and plugged into a ADC GPIO port, `MMU_QUERY_PSENSOR` will return raw and normalised (`0-1` scale) positional sensor values. Check the ***raw value*** changes when you move the sensor shuttle and rerun the command before continuing.    
+```
+$ MMU_QUERY_PSENSOR
+PSENSOR Enabled: True  Value: -0.998  Raw Value: 0.007
 ```
 
 ### Proportional sensor calibration
@@ -186,7 +197,7 @@ sync_feedback_buffer_maxrange:              # Absolute maximum end-to-end travel
 
 ## ![#f03c15](resources/f03c15.png) ![#c5f015](resources/c5f015.png) ![#1589F0](resources/1589F0.png) AutoTune Settings
 
-TODO
+TODO - this is where "two-level" or EKF tuning should be explained (and option to save autotuned value)
 
 ### Speed & Boost Multipliers
 ```yml
@@ -194,6 +205,7 @@ sync_feedback_speed_multiplier: 3       # % "twolevel" gear speed delta to keep 
 sync_feedback_boost_multiplier: 3       # % "twolevel" extra gear speed boost for finding initial neutral position (recommend 3%)
 ```
 
+TODO
 ```yaml
 sync_feedback_extrude_threshold: 5      # Extruder movement (mm) for updates (keep small but set > retract distance)
 ```
@@ -266,7 +278,7 @@ Measure and set the dimensions / movement range (in mm) for the porportional syn
 #   <------maxrange------> 
 #      <----range---->  
 #   |====================|
-#            ^^
+#   ^                    ^
 sync_feedback_buffer_range:                 # Travel in "buffer" between compression/tension or one sensor and end (see above)
 sync_feedback_buffer_maxrange:              # Absolute maximum end-to-end travel (mm) provided by buffer (see above) 
 ```
@@ -291,44 +303,6 @@ Once you have set `sync_feedback_analog_pin:` and restarted Klipper / Kalico, yo
 $ MMU_QUERY_PSENSOR
 PSENSOR Enabled: True  Value: -0.998  Raw Value: 0.007
 ```
-<br>
-
-### Proportional Sync-feedback Sensor Calibration
-
-`MMU_CALIBRATE_PSENSOR` can now be used to automatically determine the full range of sensor motion and required configuration values for `sync_fedback_max_compression`, `sync_feedback_anlog_max_tension` and `sync_feedback_analog_netural_point` for the sensor.
-
-Before running `MMU_CALIBRATE_PSENSOR`, ensure filament is loaded. The calibration routine will advance / retract the gear stepper in 2mm increments in both directions until the extremes are reached and sensor readings stop changing. If repeated calibrations produce significantly different results and recommendations, you may need to override and increase the maximum distanced probed e.g. `MMU_CALIBRATE_PSENSOR MOVE=<distance in mm>` By default, this distance is based on `sync_feedback_buffer_maxrange` defined in `mmu_parameters.cfg` (as above).
-
-Depending on the orientation of the sensor magnet or proportional feedback sensor design, reported values for compression and tension may be reversed or differ from the example shown below. For best fidelity, values returned for the full sensor limits should ideally be as close to 0 and 1 as possible.
-
-```
-> MMU_CALIBRATE_PSENSOR
-Modifying MMU stepper_mmu_gear run current to 30% (0.36A) while calibrating sync_feedback psensor
-Run Current: 0.37A Hold Current: 0.21A
-Finding compression limit stepping up to 14.00mm
-Seeking ... ADC compressed limit: 0.2311
-Seeking ... ADC compressed limit: 0.6419
-Seeking ... ADC compressed limit: 0.9831
-Seeking ... ADC compressed limit: 0.9839
-Backing off compressed limit
-Finding tension limit stepping up to 14.00mm
-Seeking ... ADC tension limit: 0.0623
-Seeking ... ADC tension limit: 0.0078
-Seeking ... ADC tension limit: 0.0065
-Seeking ... ADC tension limit: 0.0064
-Backing off tension limit
-Restoring MMU stepper_mmu_gear run current to 100% (1.20A)
-Run Current: 1.20A Hold Current: 0.22A
-Calibration Results:
-As wired, recommended settings (in mmu_hardware.cfg) are:
-[mmu_sensors]
-sync_feedback_analog_max_compression: 0.9839
-sync_feedback_analog_max_tension:     0.0064
-sync_feedback_analog_neutral_point:   0.4952
-After updating, don't forget to restart klipper!
-```
-<br>
-</details>
 <br>
 
 ## Flowguard Configuration `mmu_parameters.cfg`:
