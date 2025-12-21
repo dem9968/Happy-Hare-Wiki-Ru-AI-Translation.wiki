@@ -213,7 +213,7 @@ sync_feedback_speed_multiplier: 3       # % "twolevel" gear speed delta to keep 
 sync_feedback_boost_multiplier: 3       # % "twolevel" extra gear speed boost for finding initial neutral position (recommend 3%)
 ```
 
-TODO
+TODO - explain extruder monitoring period and distance check
 ```yaml
 sync_feedback_extrude_threshold: 5      # Extruder movement (mm) for updates (keep small but set > retract distance)
 ```
@@ -234,7 +234,7 @@ Flowguard can be enabled for disabled in `mmu_parameters.cfg` with:
 flowguard_enabled: 0        # 0 = Flowguard protection disabled, 1 = Enabled
 ```
 
-Flowguard clog / tangle detection can be dynamically `enabled` | `disabled` using the following arguments.  
+Flowguard clog / tangle detection can also be dynamically `enabled` | `disabled` using the following arguments.  
 Execute `MMU_FLOWGUARD` without arguments to display the current status. 
 
 ```yaml
@@ -277,9 +277,13 @@ TODO - false trips and what to do. Maybe combine with max relief / max motion
 
 ### FlowGuard in Mainsail/Fluidd
 TODO
+<p align="center"><img src="Synchronized-Gear-Extruder/Encoder_Meter.png" width="250" alt="Encoder Clog Meter"></p>
+<p align="center"><img src="Synchronized-Gear-Extruder/Sync_Feedback_Meter.png" width="250" alt="Sync-Feedback FlowGuard Meter"></p>
 
 ### Interpreting Telemetry
 TODO
+
+<p align="center"><img src="Synchronized-Gear-Extruder/Tuning_Flowguard.png" width="250" alt="Diagnosing flowguard triggers"></p>
 
 
 
@@ -449,10 +453,7 @@ mv sim_plot.png printer_data/config
 ### Interpreting Flowguard Telemetry
 To be completed
 
-<p align="center"><img src="Synchronized-Gear-Extruder/Encoder_Meter.png" width="250" alt="XXX"></p>
 <p align="center"><img src="Synchronized-Gear-Extruder/Switch_Based_Sensor_Compressed.png" width="250" alt="XXX"></p>
-<p align="center"><img src="Synchronized-Gear-Extruder/Sync_Feedback_Meter.png" width="250" alt="XXX"></p>
-<p align="center"><img src="Synchronized-Gear-Extruder/Tuning_Flowguard.png" width="250" alt="XXX"></p>
 <p align="center"><img src="Synchronized-Gear-Extruder/Type-CO_Simulation.png" width="250" alt="XXX"></p>
 <p align="center"><img src="Synchronized-Gear-Extruder/Type-D_Simulation_Tangle.png" width="250" alt="XXX"></p>
 <p align="center"><img src="Synchronized-Gear-Extruder/Type-D_Simulation.png" width="250" alt="XXX"></p>
