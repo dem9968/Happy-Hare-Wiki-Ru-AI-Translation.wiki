@@ -89,7 +89,7 @@ Many MMU projects already incorporate **Type-D** dual-switch sync-feedback senso
 Extreme tension or compression is indicated in the Mainsail/Fluidd UI with additional annotation:
 <p align="center"><img src="Synchronized-Gear-Extruder/Switch_Based_Sensor_Compressed.png" width="250" alt="Switch-Type Sync-Feedback Buffer Compressed"></p>
 
-#### Expand this section to view H/W Setup instructions
+#### ![#c5f015](resources/c5f015.png) Expand this section to view H/W Setup instructions
 <details>
 <summary>Micro-switch based Sync-Feedback Sensors</summary>
 
@@ -119,7 +119,7 @@ For the ultimate Gucci experience, fine resolution and precise, dynamic control 
 Proportional sync-feedback sensors incorporate linear Hall Effect sensors (or similar) to provide analog positional data, allowing Happy Hare to continuously adjust and fine tune gear stepper **R**otational **D**istance (**RD**) and if fitted with a compression spring-maintain positive compression on the filament to further unburden / unload the Bowden and extruder. Unlike micro-switch based sensors, proportional sensors require an Analog-to-Digital (ADC) capable GPIO pin (often used for thermistors) rather than the more ubiquitous end-stop port. Please verify you have a spare GPIO of the correct type as they won’t work otherwise. Happy Hare normalises and represents data from proportional sensors using a scale of `-1 to 1` with `-1` indicating full tension, `1` full compression and `0` as the midpoint (neutral). See [Calibration](#proportional-sensor-calibration).
 
 Because proportional sensors allow very precise control without significant variation, the normalised value is also shown in the Mainsail/Fludd UI:
-<p align="center"><img src="Synchronized-Gear-Extruder/P_Sensor_Position.png" width="150" alt="Switch-Type Sync-Feedback Buffer Compressed"></p>
+<p align="center"><img src="Synchronized-Gear-Extruder/P_Sensor_Position.png" width="140" alt="Switch-Type Sync-Feedback Buffer Compressed"></p>
 
 ### Proportional sensor calibration
 
