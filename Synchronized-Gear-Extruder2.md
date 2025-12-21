@@ -203,20 +203,53 @@ sync_feedback_buffer_maxrange:              # Absolute maximum end-to-end travel
 
 <br>
 
-## ![#f03c15](resources/f03c15.png) ![#c5f015](resources/c5f015.png) ![#1589F0](resources/1589F0.png) AutoTune Settings
+## ![#f03c15](resources/f03c15.png) ![#c5f015](resources/c5f015.png) ![#1589F0](resources/1589F0.png) AutoTuner Settings
 
-TODO - this is where "two-level" or EKF tuning should be explained (and option to save autotuned value)
+Autotune is the heart of the sync-feedback system in Happy Hare - it intelligently monitors filament tension, compression, and positional data whenever Happy Hare is configured with a sync feedback sensor and dynamically adjusts the gear stepper's `rotational_distance` or `RD` for different sync-feedback sensors as follows:
+* **CO** and **TO** (**Single-switch sensors: Tension & Compression**): Adjusts and sets `RD` bias on the sensor switch, backing off and oscillating between activated and deactivated states.
+* **D** (**Dual**): Oscillates between both switches in a bang-bang control pattern (This is slightly different to previous Happy Hare sync-feedback sensor logic). 
+* **P** (**Proportional**): Always attempts to maintain a neutral position based on positional data from the sensor.
 
-### Speed & Boost Multipliers
+By constantly measuring the extruder's RD Autotune is able to provide an automatic calibration value but also maintain a reference for features like FlowGuard clog/tangle detection and for flowrate monitoring (flowrate monitoring requires a proportional sensor).
+
+There are two flavors of algorithm depending on your sensor type with slightly different setup::
+- Two-Level
+  - Used by switch based sensors (Type **CO**, **TO**, **D**)
+  - Available for proportional sensor but not recommended
+- EKF (Extended Kalman Filter)
+  - Used by proportional (analog) senosrs (Type **P**)
+
+### Two-Level Mode (type CO, TO, D)
+
+This mode of operation continually switches the speed of the MMU gear stepper by a % greater or lower than the autotuner's estimation of the correct RD. Initially to ensure rapid correction of filament tension and to allow for seeking the correct RD even if the starting value is way off, the algoritm uses `sync_feedback_speed_multiplier + sync_feedback_boost_multiplier` delta.  After the autotuner locks in on a good estimation of RD the clamping ranged is reduced to `sync_feedback_speed_multiplier` to slow the oscillation down. The autotuner will continue to seek for a more accurate RD resulting in a balanced oscillation. If you are interested in the internals, this is demonstrated in the flowing telemeter plot (you can even do this [yourself](#how-to-enabling-telemetry-logs)!.
+
+<p align="center"><img src="Synchronized-Gear-Extruder/Type-CO_Simulation.png" width="800" alt="Autotune with CO Sensor"></p>
+
+#### Speed & Boost Multipliers
 ```yml
 sync_feedback_speed_multiplier: 3       # % "twolevel" gear speed delta to keep filament neutral in buffer (recommend 3%)
 sync_feedback_boost_multiplier: 3       # % "twolevel" extra gear speed boost for finding initial neutral position (recommend 3%)
 ```
 
+> [!NOTE]
+> Unlike earlier Happy Hare **Dual** micro-switch logic, with Flowguard, all three micro switch based sensor types (**TO**, **CO**, and **D**) now operate by continuously oscillating between activated and deactivated states in a bang bang control pattern. Do not be alarmed, this is by design and expected behaviour. It allows for continuous seeking of the correct RD and is fundmental to the "two-level" logic.
+
+### EKF Mode (type P)
+
+This mode of operation is available with analog type-P sensors and is very accurate. The autotuner employes an adaptive Extended Kalman Filter (EKF) to correlate sensor feedback data with extruder demands and motion, allowing it to continuously estimate the effective `rotation_distance` for the gear (follower) stepper. The EKF models how tension, compression, or positional signals evolve in response to extruder movement and uses this information to infer `rotation_distance` and adjustments needed to keep the following gear stepper synchronised—either increasing to catch up or decreasing to avoid overshooting the extruder.
+
+Happy Hare's EKF tuning was developed and tested using two of the more commonly available proportional options: the standalone [FPS board](https://github.com/OpenAMSOrg/filament-buffer) from OpenAMS Project, and [PFS Sensor](https://github.com/kashine6/Proportional-Sync-Feedback-Sensor) with ADC GPIO's fitted with and without pull-up resistors. However it is designed to work with all analog sensors - let us know if it doesn't!
+
+
+## 
+
+
 TODO - explain extruder monitoring period and distance check
 ```yaml
 sync_feedback_extrude_threshold: 5      # Extruder movement (mm) for updates (keep small but set > retract distance)
 ```
+
+<br>
 
 ## ![#f03c15](resources/f03c15.png) ![#c5f015](resources/c5f015.png) ![#1589F0](resources/1589F0.png) FlowGuard Clog/Tangle detection
 
@@ -271,19 +304,63 @@ flowguard_max_motion: 120
 
 ### FlowGuard with Encoder
 TODO - mention briefly and refer to encoder page
+```yml
+# Encoder runout/clog/tangle detection watches for movement over either a static or automatically adjusted distance - if
+# no encoder movement is seen when the extruder moves this distance runout/ clog/tangle event will be generated. Allowing
+# the distance to be adjusted automatically (mode=2) will generally allow for a quicker trigger but use a static length
+# (mode=1, set max_motion) if you get false triggers (see flowguard guide on wiki for more details)
+# Note that this feature cannot disinguish between clog or tangle.
+flowguard_encoder_mode: 2               # 0 = Disable, 1 = Static length clog detection, 2 = Automatic length clog detection
+
+# The encoder_max_motion is the absolute max permitted extruder movement without the encoder seeing movement when using
+# status mode (mode=1). Smaller values are more sensitive but beware of going too small - slack and friction in the
+# bowden may cause gaps in encoder movement.
+# Note that this value is overriden by any calibrated value stored in 'mmu_vars.cfg' if in automatic mode (mode=2).
+flowguard_encoder_max_motion: 20
+```
 
 ### FlowGuard debugging
 TODO - false trips and what to do. Maybe combine with max relief / max motion
 
 ### FlowGuard in Mainsail/Fluidd
 TODO
-<p align="center"><img src="Synchronized-Gear-Extruder/Encoder_Meter.png" width="250" alt="Encoder Clog Meter"></p>
-<p align="center"><img src="Synchronized-Gear-Extruder/Sync_Feedback_Meter.png" width="250" alt="Sync-Feedback FlowGuard Meter"></p>
+<p align="center"><img src="Synchronized-Gear-Extruder/Encoder_Meter.png" width="500" alt="Encoder Clog Meter"></p>
+<p align="center"><img src="Synchronized-Gear-Extruder/Sync_Feedback_Meter.png" width="500" alt="Sync-Feedback FlowGuard Meter"></p>
 
 ### Interpreting Telemetry
 TODO
 
-<p align="center"><img src="Synchronized-Gear-Extruder/Tuning_Flowguard.png" width="250" alt="Diagnosing flowguard triggers"></p>
+<p align="center"><img src="Synchronized-Gear-Extruder/Tuning_Flowguard.png" width="400" alt="Diagnosing flowguard triggers"></p>
+
+<br>
+
+## ![#f03c15](resources/f03c15.png) ![#c5f015](resources/c5f015.png) ![#1589F0](resources/1589F0.png) How-to: Enabling telemetry logs
+
+To help you better understand and tune Flowguard behaviour and settings, enabling this option will log detailed EKF telemetry and model data for each gate used in a print or loaded when not printing to ``sync_<gate>.jsonl`` files stored in ``~/printer_data/logs``. These files are deleted and recreated at the start of each new print job, so be sure to copy or move them elsewhere if you want to retain them for post processing.
+
+```yaml
+# If defined this forces debugging to a telemetry log file "sync_<gate>.jsonl". This is great if trying to tune clog/tangle
+# detection or for getting help on the Happy Hare forum. To plot graph of sync-feedback operation, run:
+#  ~/Happy-Hare/utils/plot_sync_feedback.sh
+#
+sync_feedback_debug_log: 0      # 0 = disable (normal operation), 1 = enable telemetry log (for debugging)
+```
+
+The `~/Happy-Hare/utils/plot_sync_feedback.sh` script is provided to process and analyse Flowguard telemetry files, generating a graphical representation of the results as a png for review. When executed on a desktop system with a graphical (non headless) environment, it will launch an interactive viewer that allows you to zoom in and inspect the data in greater detail. If not, it will simply generate a png file in the local directory where the script was executed.
+
+Example commands to run `plot_sync_feedback.sh` to analyse the telemetry file for gate 5 and copying the png results to the printer config directory so you can view it in Mainsail or Fluidd:
+
+```yaml
+source ~/klippy-env/bin/activate
+~/Happy-Hare/utils/plot_sync_feedback.sh ~/printer_data/logs/sync_5.jsonl 
+Saved plot to sim_plot.png
+mv sim_plot.png printer_data/config
+```
+![alt text](sim_plot_normal_P.png)
+
+> [!WARNING]
+> Do not attempt to execute `plot_sync_feedback.sh` on the rpi during an active print.  This is a CPU intensive process and will likely trigger TTC errors and Klipper to shutdown. If you really want to run, copy the file to your laptop, load Happy Hare on that and run from there.
+
 
 
 
@@ -292,36 +369,10 @@ TODO
 
 ========= REVIEWING vvv ==========
 
+TODO: MOVE TO FLOWGUARD SECTION:
+The algorithm also applies guardrails to help detect conditions such as clogs or MMU tangles when the EKF can no longer maintain synchronisation within a reasonable (sane) `rotation_distance` range, with behaviour depending on the type of sensor installed.  The active Flowguard state can be monitored and visualised via Mainsail and Fluidd Happy Hare dashboard tiles. 
 Flowguard intelligently monitors filament tension, compression, and positional data, coordinating stepper synchronisation actions, including enhanced detection of extruder clogs and MMU tangles. All Flowguard options are configured and managed in the same way, regardless of the type of sync-feedback sensor fitted.
 
-Flowguard employs an adaptive Extended Kalman Filter (EKF) to correlate sensor feedback data with extruder demands and motion, allowing it to continuously estimate the effective `rotation_distance` for the gear (follower) stepper. The EKF models how tension, compression, or positional signals evolve in response to extruder movement and uses this information to infer `rotation_distance` and adjustments needed to keep the following gear stepper synchronised—either increasing to catch up or decreasing to avoid overshooting the extruder. The algorithm also applies guardrails to help detect conditions such as clogs or MMU tangles when the EKF can no longer maintain synchronisation within a reasonable (sane) `rotation_distance` range, with behaviour depending on the type of sensor installed.  The active Flowguard state can be monitored and visualised via Mainsail and Fluidd Happy Hare dashboard tiles. 
-
-Happy Hare Flowguard was developed and tested using two of the more commonly available proportional options: the standalone [FPS board](https://github.com/OpenAMSOrg/filament-buffer) from OpenAMS Project, and [PFS Sensor](https://github.com/kashine6/Proportional-Sync-Feedback-Sensor) with ADC GPIO's fitted with and without pull-up resistors.
-
-> [!NOTE]
-> Unlike earlier Happy Hare **Dual** micro-switch logic, with Flowguard, all three micro switch based sensor types (**TO**, **CO**, and **D**) now operate by continuously oscillating between activated and deactivated states in a bang bang control pattern. Do not be alarmed, this is by design and expected behaviour.
-
-<br>
-
-## Sync-Feedback Sensor Configuration
-Expand the following sections to view configuration instructions.
-<details>
-<summary>Micro-switch based Sync-Feedback Sensors</summary>
-
-## ![#c5f015](resources/c5f015.png) Micro-switch based Sync Feedback Sensors
-Initial configuration for micro-switch based sync-feedback sensors such as [Belay](https://github.com/Annex-Engineering/Belay), [QuattroSync](https://github.com/Batalhoti/QuattroSync), [TurtleNeck](https://github.com/ArmoredTurtle/TurtleNeck), and [EMUSync](https://github.com/DW-Tas/EMU/tree/main/STL/Tension-compression-sensor).
-
-
-Sync-feedback can be disabled even if the hardware has already been configure by changing the `sync_feedback_enable` parameter (during print you can use `MMU_TEST_CONFIG sync_feedback_enable=[0|1]` to dynamically alter its state)
-
-The current state of sync-feedback will be shown in `MMU_STATUS` if active, but you can also get the raw state of the sensor switches with `MMU_SENSORS`
-```
-MMU_SENSORS
-sync_feedback_tension_switch: open
-sync_feedback_compression_switch: TRIGGERED
-```
-<br>
-</details>
 
 <details>
 <summary>Proportional Sync-Feedback Sensors </summary>
@@ -352,7 +403,6 @@ Set the ADC GPIO pin the proportional sync-feedback sensor is plugged into. Othe
 
 ## Flowguard Configuration `mmu_parameters.cfg`:
 
-Flowguard intelligently monitors filament tension, compression, and positional data whenever Happy Hare is configured with a sync feedback sensor. It manages and coordinates stepper synchronisation actions, including enhanced detection of extruder clogs and MMU tangles. All Flowguard options are configured and managed in the same way, regardless of the type of sync-feedback sensor fitted.
  
 <br>
 Dynamically control sync-feedback behaviour as below. Post filament load, Flowguard will automatically attempt to adjust filament tension and centre and / or move the sync-feedback sensor shuttle back from either extreme to prevent issues and triggering clogs / tangles when the print resumes. `MMU_SYNC_FEEDBACK ADJUST_TENSION=1` is also called from the optional `MMU_PURGE` and `BLOBIFIER` macros post purging / blobbing.
@@ -376,17 +426,6 @@ MMU_SYNC_FEEDBACK
 <br><br>
 ## Flowguard Tuning 
 
-[Enable | Disable Flowguard](#enable--disable-flowguard) <br>
-[Speed & Boost Multipliers](#speed--boost-multipliers) <br>
-[Flowguard Max Relief & Motion](#flowguard-max-relief--motion) <br>
-[Sync Feedback Debugging](#sync-feedback-debugging) <br>
-[Interpreting Flowguard Telemetry](#intepreting-flowguard-telementry)
-
-Flowguard dynamically adjusts the ``rotational_distance`` for different sync-feedback sensors as follows:
-
-* **Single-switch sensors** (**Tension & Compression**): Adjusts and sets ``rotational_distance`` bias towards configured sensor, backing off and oscillating between activated and deactivated states.
-* **D** (**Dual**): Oscillates between both switches in a bang-bang control pattern (This is different to previous Happy Hare sync-feedback sensor logic). 
-* **P** (**Proportional**): Attempts to maintain a neutral position based on positional data from the sensor.
 <br><br>
 
 #### Enable | Disable Flowguard
@@ -397,64 +436,14 @@ flowguard_enabled: 0            # 0 = Flowguard protection disabled, 1 = Enabled
 ```
 
 <br>
-#### Flowguard Max Relief & Motion
-
-```yaml
-# The flowguard_max_relief is the amount of relief movement (mm) that Happy Hare will wait until triggering a clog or runout.
-# A smaller value is more sensitive to triggering. Since the relief depends on 'sync_feedback_speed_multiplier' and
-# 'sync_feedback_buffer_range'. It is generally a good starting point if using 5% sync_feedback_speed_multiplier to use
-# about the same distance as sync_feedback_buffer_range. Note that one sided switches (Compression-only and Tension-only)
-# can generally be lower.
-flowguard_max_relief: 8
-
-# The max_motion is the absolute max permitted extruder movement while the sensor is in an extreme state. Consider this
-# added protection on top of the primary max_relief amount. Again a smaller value is more sensitive to triggering.
-flowguard_max_motion: 80
-```
-
-#### Flowguard Clog Detection
-
-```yaml
-# Encoder clog/tangle detection watches for movement over either a static or automatically adjusted distance - if no encoder
-# movement is seen when the extruder moves this distance a clog/tangle event will be run. Allowing the distance to be
-# adjusted automatically will generally allow for a quicker trigger but use a static length if you run into false triggers.
-# Note that this feature cannot distinguish between clog or tangle.
-encoder_clog_detection_mode: 2      # 0 = Disable, 1 = Static length clog detection, 2 = Automatic length clog detection
-```
-<br>
 
 ### Sync Feedback Debugging
 
-To help you better understand and tune Flowguard behaviour and settings, enabling this option will log detailed EKF telemetry and model data for each gate used in a print or loaded when not printing to ``sync_<gate>.jsonl`` files stored in ``~/printer_data/logs``. These files are deleted and recreated at the start of each new print job, so be sure to copy or move them elsewhere if you want to retain them for post processing.
-
-```yaml
-# If defined this forces debugging to a telemetry log file "sync_<gate>.jsonl". This is great if trying to tune clog/tangle
-# detection or for getting help on the Happy Hare forum. To plot graph of sync-feedback operation, run:
-#  ~/Happy-Hare/utils/plot_sync_feedback.sh
-#
-sync_feedback_debug_log: 0      # 0 = disable (normal operation), 1 = enable telemetry log (for debugging)
-```
-
-The ``~/Happy-Hare/utils/plot_sync_feedback.sh`` script is provided to process and analyse Flowguard telemetry files, generating a graphical representation of the results as a png for review. When executed on a desktop system with a graphical (non headless) environment, it will launch an interactive viewer that allows you to zoom in and inspect the data in greater detail. If not, it will simply generate a png file in the local directory where the script was executed.
-
-Example commands to run ``plot_sync_feedback.sh`` to analyse the telemetry file for gate 5 and copying the png results to the printer config directory so you can view it in Mainsail or Fluidd:
-
-```yaml
-source ~/klippy-env/bin/activate
-~/Happy-Hare/utils/plot_sync_feedback.sh ~/printer_data/logs/sync_5.jsonl 
-Saved plot to sim_plot.png
-mv sim_plot.png printer_data/config
-```
-![alt text](sim_plot_normal_P.png)
-
-> [!WARNING]
-> Do not attempt to execute ``plot_sync_feedback.sh`` on the rpi during an active print.  This is a CPU intensive process and will likely trigger TTC errors and Klipper to shutdown. If you really want to run, copy the file to your laptop, load Happy Hare on that and run from there.
 
 ### Interpreting Flowguard Telemetry
 To be completed
 
 <p align="center"><img src="Synchronized-Gear-Extruder/Switch_Based_Sensor_Compressed.png" width="250" alt="XXX"></p>
-<p align="center"><img src="Synchronized-Gear-Extruder/Type-CO_Simulation.png" width="250" alt="XXX"></p>
 <p align="center"><img src="Synchronized-Gear-Extruder/Type-D_Simulation_Tangle.png" width="250" alt="XXX"></p>
 <p align="center"><img src="Synchronized-Gear-Extruder/Type-D_Simulation.png" width="250" alt="XXX"></p>
 <p align="center"><img src="Synchronized-Gear-Extruder/Type-P_All_Sensors.png" width="250" alt="XXX"></p>
