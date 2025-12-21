@@ -7,8 +7,9 @@
     - [H/W Setup](#)
   - [Analog/Proportional type](#)
     - [H/W Setup](#)
-  - [Autotune Settings](#)
-    - [Speed & Boost Multipliers](#speed--boost-multipliers)
+  - [Setting Buffer Sensor Dimensions](#)
+- [Autotune Settings](#)
+  - [Speed & Boost Multipliers](#speed--boost-multipliers)
 - [FlowGuard Clog/Tangle detection](#)
   - [Enable/Disable FlowGuard](#enable--disable-flowguard)
   - [FlowGuard Max Relief & Max Motion](#flowguard-max-relief--motion)
@@ -74,8 +75,8 @@ Note you can still control the gear stepper motor with the `MMU_TEST_MOVE` or `M
 During extended periods of synchronised printing without intervening tool changes, the alignment between the extruder and gear steppers can gradually drift. Even with precise calibration, factors such as under extrusion during purging, printing at high speed near upper flow limits, friction and drag along the filament path, and the inertia of heavy spools can conspire to cause slippage in either the extruder or more commonly—the downstream gear stepper. Over time, this mismatch accumulates and can lead to print artefacts due to missed steps or suboptimal extrusion rates. Although not always apparent on well tuned systems, it is a legitimate and demonstrable issue. Fortunately Happy Hare can actively compensate for this behaviour by maintaining a balanced state through sensor based feedback mechanisms that counteract the buildup of tension or compression within the filament path. This is handled and managed by the Happy Hare Flowguard facility.
 
 Happy Hare currently supports four different types of sync-feedback sensors:
-* **TO** (**Tension Only**): Single switch sensor activated by filament tension (toward the print head)
-* **CO** (**Compression Only**): Single switch sensor activated by filament compression (away from the print head)
+* **TO** (**Tension Only**): Single switch sensor activated by tension in the filament (buffer shortened)
+* **CO** (**Compression Only**): Single switch sensor activated by filament compression (buffer extended)
 * **D**  (**Dual**): Two switch sensor providing independent tension and compression signals and defined neutral band
 * **P**  (**Proportional**): Analog (ADC based) sensor reporting continuous position data, including degrees of tension, compression, neutrality
 
@@ -85,13 +86,64 @@ The [Belay](https://github.com/Annex-Engineering/Belay) project by Annex Enginee
 
 Many MMU projects already incorporate **Type-D** dual-switch sync-feedback sensors options. For example: [QuattroSync](https://github.com/Batalhoti/QuattroSync) from QuattroBox, [TurtleNeck](https://github.com/ArmoredTurtle/TurtleNeck) from BoxTurtle, and [EMUSync](https://github.com/DW-Tas/EMU/tree/main/STL/Tension-compression-sensor) from EMU – Expandable Multi-material Unit projects. All of these sensor options currently rely on micro-switch mechanisms.
 
+Extreme tension or compression is indicated in the Mainsail/Fluidd UI with additional annotation:
+
+#### H/W Setup
+
+**Note** the shuttle direction called out in the comment for the pin to set.  
+Simely specify the single or dual GPIO switch pins in the `[mmu_sensors]` portion of `mmu_hardware.cfg`. If the sensor is not fitted just leave blank (no need to delete or comment out parameter). Use the `MMU_SENSORS` command whilst manually trigging to ensure the correct oriention - **Remember** that filament **tension** will usually occur with the buffer squeezed together!
+```yml
+[mmu_sensors]
+sync_feedback_tension_pin:                  # Micro-switch that triggers when the shuttle is squeezed
+sync_feedback_compression_pin:              # Micro-switch that triggers when the shuttle is expanded
+```
+
 <p align="center"><img src="Synchronized-Gear-Extruder/Switch_Based_Sensor_Compressed.png" width="250" alt="Switch-Type Sync-Feedback Buffer Compressed"></p>
 
-However for the ultimate Gucci experience, fine resolution and precise, dynamic control — **Proportional Feedback Sensors are the way to go** if you don't already have a feedback sensor fitted.
+For the ultimate Gucci experience, fine resolution and precise, dynamic control — **Proportional Feedback Sensors are the way to go** if you don't already have a feedback sensor fitted.
 
 ### Analog/Proportional type (P)
 
-Proportional sync-feedback sensors incorporating linear Hall Effect sensors (or similar) provide analog positional data, allowing Happy Hare to continuously adjust and fine tune gear stepper **R**otational **D**istance (**RD**) and if fitted with a compression spring-maintain positive compression on the filament to further unburden / unload the Bowden and extruder. Unlike micro-switch based sensors, proportional sensors require an Analog-to-Digital (ADC) capable GPIO pin used for thermistors rather than the more ubiquitous end-stop port. Please verify you have a spare GPIO of the correct type as they won’t work otherwise. Happy Hare normalises and represents data from proportional sensors using a scale of `0-1` with `0` indicating full tension, and `1` full compression.
+Proportional sync-feedback sensors incorporate linear Hall Effect sensors (or similar) to provide analog positional data, allowing Happy Hare to continuously adjust and fine tune gear stepper **R**otational **D**istance (**RD**) and if fitted with a compression spring-maintain positive compression on the filament to further unburden / unload the Bowden and extruder. Unlike micro-switch based sensors, proportional sensors require an Analog-to-Digital (ADC) capable GPIO pin (often used for thermistors) rather than the more ubiquitous end-stop port. Please verify you have a spare GPIO of the correct type as they won’t work otherwise. Happy Hare normalises and represents data from proportional sensors using a scale of `-1 to 1` with `-1` indicating full tension, `1` full compression and `0` as the midpoint (neutral). See [Calibration](#proportional-sync-feedback-sensor-calibration).
+
+Because proportional sensors allow very precise control without significant variation, the normalised value is also shown in the Mainsail/Fludd UI:
+<p align="center"><img src="Synchronized-Gear-Extruder/P_Sensor_Position.png" width="250" alt="Switch-Type Sync-Feedback Buffer Compressed"></p>
+
+#### H/W Setup
+
+In the `[mmu_sensors]` portion of `mmu_hardware.cfg` specify the analog pin connected to the sensor. Leave the other settings as default for now because they will be determined when you will perform the one-time [calibration](#proportional-sync-feedback-sensor-calibration) step later.
+```yml
+[mmu_sensors]
+sync_feedback_analog_pin:                       # The ADC pin where the proportional filament pressure sensor is installed
+sync_feedback_analog_max_compression: 1         # Raw sensor reading at max filament compression (buffer squeezed)
+sync_feedback_analog_max_tension: 0             # Raw sensor reading at max filament tension (buffer expanded)
+sync_feedback_analog_neutral_point: 0.50        # Biasing of neutral point (sensor value 0). Normally close to 0.5
+```
+
+### Setting Buffer Sensor Dimensions
+The Sync-Feedback "buffer" sensor physical diimensions should be entered for all types in `mmu_parameters.cfg`. It is used in many circumstances to validate movement, optimize autotuning, etc. Most popular designs will be similar to the default but ensure that `maxrange` is set to the total physical movement available in the buffer and `range` to the distance between max-compression and max-tension. For type-P sensors this will be the range over which the ADC value changes:
+```yml
+# Possible buffer setups, forth option for type where neutral is when both sensors are active:
+#
+#   <------maxrange------>       <------maxrange------>       <------maxrange------>       <------maxrange------>
+#        <--range--->                  <----range----->       <----range----->                       <> range=0
+#   |====================|       |====================|       |====================|       |====================|
+#        ^          ^                  ^                                     ^                       ^^
+#   compression   tension        compression-only                      tension-only
+sync_feedback_buffer_range:                 # Travel in "buffer" between compression/tension or one sensor and end (see above)
+sync_feedback_buffer_maxrange:              # Absolute maximum end-to-end travel (mm) provided by buffer (see above) 
+```
+
+
+
+
+
+
+## ![#c5f015](resources/c5f015.png) AutoTune Settings
+
+============
+
+
 
 Flowguard intelligently monitors filament tension, compression, and positional data, coordinating stepper synchronisation actions, including enhanced detection of extruder clogs and MMU tangles. All Flowguard options are configured and managed in the same way, regardless of the type of sync-feedback sensor fitted.
 
@@ -111,30 +163,6 @@ Expand the following sections to view configuration instructions.
 
 ## ![#c5f015](resources/c5f015.png) Micro-switch based Sync Feedback Sensors
 Initial configuration for micro-switch based sync-feedback sensors such as [Belay](https://github.com/Annex-Engineering/Belay), [QuattroSync](https://github.com/Batalhoti/QuattroSync), [TurtleNeck](https://github.com/ArmoredTurtle/TurtleNeck), and [EMUSync](https://github.com/DW-Tas/EMU/tree/main/STL/Tension-compression-sensor).
-
-### mmu_parameters.cfg:
-Measure and set the dimensions / movement range (in mm) of the sync-feedback sensor in `mmu_parameters.cfg`.    
-
-```yaml
-# Possible buffer setups, forth option for type where neutral is when both sensors are active:
-#
-#   <------maxrange------>       <------maxrange------>       <------maxrange------>       <------maxrange------>
-#        <--range--->                  <----range----->       <----range----->                       <> range=0
-#   |====================|       |====================|       |====================|       |====================|
-#        ^          ^                  ^                                     ^                       ^^
-#   compression   tension        compression-only                      tension-only
-sync_feedback_buffer_range:                 # Travel in "buffer" between compression/tension or one sensor and end (see above)
-sync_feedback_buffer_maxrange:              # Absolute maximum end-to-end travel (mm) provided by buffer (see above) 
-```
-
-### mmu_hardware.cfg config: 
-Set the corresponding end-stop GPIO's using the following pins. For sync-feedback sensors with only one micro-switch (Types `TO` & `CO`), set only one, leaving the other option blank. **Note** the shuttle direction called out in the comment for the pin to set.  
-
-```yaml
-[mmu_sensors]
-sync_feedback_tension_pin:                  # Micro-switch that triggers when the shuttle moves "towards" the print head
-sync_feedback_compression_pin:              # Micro-switch that triggers when the shuttle moves "away" from the print head
-```
 
 
 Sync-feedback can be disabled even if the hardware has already been configure by changing the `sync_feedback_enable` parameter (during print you can use `MMU_TEST_CONFIG sync_feedback_enable=[0|1]` to dynamically alter its state)
