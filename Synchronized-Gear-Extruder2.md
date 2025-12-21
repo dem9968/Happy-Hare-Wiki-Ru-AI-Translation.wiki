@@ -90,10 +90,10 @@ Extreme tension or compression is indicated in the Mainsail/Fluidd UI with addit
 <p align="center"><img src="Synchronized-Gear-Extruder/Switch_Based_Sensor_Compressed.png" width="250" alt="Switch-Type Sync-Feedback Buffer Compressed"></p>
 
 ### H/W Setup instructions
+<hr>
 <details>
 <summary><strong>EXPAND for Micro-switch based Sync-Feedback Sensors...</strong></summary>
 
-<hr>
 Simply specify the single or dual GPIO switch pins in the `[mmu_sensors]` portion of `mmu_hardware.cfg`. If the sensor is not fitted just leave blank (no need to delete or comment out parameter). Use the `MMU_SENSORS` command whilst manually trigging to ensure the correct oriention - **Remember** that filament **tension** will usually occur with the buffer squeezed together. Make sure you have the correct pins defined.
 ```yml
 [mmu_sensors]
@@ -111,8 +111,8 @@ The current state of sync-feedback will be shown in `MMU_STATUS` if active, but 
 sync_feedback_tension_switch: open
 sync_feedback_compression_switch: TRIGGERED
 ```
-<hr>
 </details>
+<hr>
 
 For the ultimate Gucci experience, fine resolution and precise, dynamic control — **Proportional Feedback Sensors are the way to go** if you don't already have a feedback sensor fitted.
 
@@ -124,10 +124,10 @@ Because proportional sensors allow very precise control without significant vari
 <p align="center"><img src="Synchronized-Gear-Extruder/P_Sensor_Position.png" width="140" alt="Switch-Type Sync-Feedback Buffer Compressed"></p>
 
 ### H/W Setup instructions and calibration
+<hr>
 <details>
 <summary><strong>EXPAND for Analog Sync-Feedback Sensors setup instructions...</strong></summary>
 
-<hr>
 In the `[mmu_sensors]` portion of `mmu_hardware.cfg` specify the analog pin connected to the sensor. Leave the other settings as default for now because they will be determined when you will perform the one-time [calibration](#proportional-sync-feedback-sensor-calibration) step later.
 
 Set the ADC GPIO pin the proportional sync-feedback sensor is plugged into. Other settings will be updated and set after its calibrated. 
@@ -182,8 +182,8 @@ sync_feedback_analog_max_tension:     0.0064
 sync_feedback_analog_neutral_point:   0.4952
 After updating, don't forget to restart klipper!
 ```
-<hr>
 </details>
+<hr>
 
 ### Setting Buffer Sensor Dimensions
 The Sync-Feedback "buffer" sensor physical diimensions should be entered for all types in `mmu_parameters.cfg`. It is used in many circumstances to validate movement, optimize autotuning, etc. Most popular designs will be similar to the default but ensure that `maxrange` is set to the total physical movement available in the buffer and `range` to the distance between max-compression and max-tension. For type-P sensors this will be the range over which the ADC value changes:
