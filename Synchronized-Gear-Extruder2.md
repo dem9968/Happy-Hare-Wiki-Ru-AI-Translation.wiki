@@ -3,12 +3,12 @@
 
 - [Synchronized Gear and Extruder](#---synchronized-gear-and-extruder)
 - [Sync Feedback Buffer types](#)
-  - [Switch based types](#)
-    - [H/W Setup](#)
-  - [Analog/Proportional type](#)
-    - [H/W Setup](#)
+  - [Switch based types](#-switch-based-types-tocod)
+    - [H/W Setup](#hw-setup-instructions)
+  - [Analog/Proportional type](#-analogproportional-type-p)
+    - [H/W Setup](#hw-setup-instructions-and-calibration)
   - [Setting Buffer Sensor Dimensions](#)
-- [Autotune Settings](#)
+- [Autotune Settings](#---autotune-settings)
   - [Speed & Boost Multipliers](#speed--boost-multipliers)
 - [FlowGuard Clog/Tangle detection](#)
   - [Enable/Disable FlowGuard](#enable--disable-flowguard)
@@ -106,10 +106,11 @@ Sync-feedback can be disabled even if the hardware has already been configure by
 
 The current state of sync-feedback will be shown in `MMU_STATUS` if active, but you can also get the raw state of the sensor switches with `MMU_SENSORS`
 ```
-MMU_SENSORS
+> MMU_SENSORS
 sync_feedback_tension_switch: open
 sync_feedback_compression_switch: TRIGGERED
 ```
+<hr>
 </details>
 
 For the ultimate Gucci experience, fine resolution and precise, dynamic control — **Proportional Feedback Sensors are the way to go** if you don't already have a feedback sensor fitted.
@@ -141,7 +142,7 @@ sync_feedback_analog_neutral_point: 0.50        # Biasing of neutral point (sens
 
 Once you have set `sync_feedback_analog_pin:` and restarted Klipper / Kalico, you can use the `MMU_QUERY_PSENSOR` command to verify positional data is being received from the sensor. When the sensor is configured correctly and plugged into a ADC GPIO port, `MMU_QUERY_PSENSOR` will return raw and normalised (`0-1` scale) positional sensor values. Check the ***raw value*** changes when you move the sensor shuttle and rerun the command before continuing.    
 ```
-$ MMU_QUERY_PSENSOR
+> MMU_QUERY_PSENSOR
 PSENSOR Enabled: True  Value: -0.998  Raw Value: 0.007
 ```
 
@@ -179,6 +180,7 @@ sync_feedback_analog_max_tension:     0.0064
 sync_feedback_analog_neutral_point:   0.4952
 After updating, don't forget to restart klipper!
 ```
+<hr>
 </details>
 
 ### Setting Buffer Sensor Dimensions
@@ -194,6 +196,8 @@ The Sync-Feedback "buffer" sensor physical diimensions should be entered for all
 sync_feedback_buffer_range:                 # Travel in "buffer" between compression/tension or one sensor and end (see above)
 sync_feedback_buffer_maxrange:              # Absolute maximum end-to-end travel (mm) provided by buffer (see above) 
 ```
+
+<br>
 
 ## ![#f03c15](resources/f03c15.png) ![#c5f015](resources/c5f015.png) ![#1589F0](resources/1589F0.png) AutoTune Settings
 
@@ -221,11 +225,57 @@ With the Sync-Feedback "buffer" sensor, FlowGuard intelligently monitors filamen
 
 
 ### Enable/Disable FlowGuard
+Flowguard can be enabled for disabled in `mmu_parameters.cfg` with:
+```yaml
+flowguard_enabled: 0        # 0 = Flowguard protection disabled, 1 = Enabled
+```
+
+Flowguard clog / tangle detection can be dynamically `enabled` | `disabled` using the following arguments.  
+Execute `MMU_FLOWGUARD` without arguments to display the current status. 
+
+```yaml
+MMU_FLOWGUARD: Enable/disable FlowGuard (clog-tangle detection)
+└ HELP           = [1]   display help & options
+└ ENABLE         = [1|0] enable/disable FlowGuard clog/tangle detection
+
+MMU_FLOWGUARD 
+FlowGuard monitoring feature is enabled (not currently active)
+```
+
+<br>
+Dynamically control sync-feedback behaviour as below. Post filament load, Flowguard will automatically attempt to adjust filament tension and centre and / or move the sync-feedback sensor shuttle back from either extreme to prevent issues and triggering clogs / tangles when the print resumes. `MMU_SYNC_FEEDBACK ADJUST_TENSION=1` is also called from the optional `MMU_PURGE` and `BLOBIFIER` macros post purging / blobbing.
+
+Execute without arguments to display the current status.
+
+<br>
+
 ### FlowGuard Max Relief & Max Motion
+TODO .. advice on setting, reference to debugging
+```yaml
+# The flowguard_max_relief is the amount of relief movement (mm) that Happy Hare will wait until triggering a clog or runout.
+# A smaller value is more sensitive to triggering. Since the relief depends on 'sync_feedback_speed_multiplier' and
+# 'sync_feedback_buffer_range'. It is generally a good starting point if using 5% sync_feedback_speed_multiplier to use
+# about the same distance as sync_feedback_buffer_range. Note that one sided switches (Compression-only and Tension-only)
+# can generally be lower.
+flowguard_max_relief: 8
+
+# The max_motion is the absolute max permitted extruder movement while the sensor is in an extreme state. Consider this
+# added protection on top of the primary max_relief amount. Again a smaller value is more sensitive to triggering.
+# Note that this will have to increase if 'sync_feedback_speed_multiplier' is decreased because of slower recovery.
+flowguard_max_motion: 120
+```
+
 ### FlowGuard with Encoder
+TODO - mention briefly and refer to encoder page
+
 ### FlowGuard debugging
+TODO - false trips and what to do. Maybe combine with max relief / max motion
+
 ### FlowGuard in Mainsail/Fluidd
+TODO
+
 ### Interpreting Telemetry
+TODO
 
 
 
@@ -290,46 +340,12 @@ sync_feedback_buffer_maxrange:              # Absolute maximum end-to-end travel
 
 Set the ADC GPIO pin the proportional sync-feedback sensor is plugged into. Other settings will be updated and set after its calibrated. 
 
-```yaml
-# Proportional sync feedback sensor configuration. Leave empty if not fitted.
-# (if you have a proportional sensor the sync_feedback_tension_pin and sync_feedback_compression_pin would likely be empty)
-sync_feedback_analog_pin:                   # The ADC pin where the proportional filament pressure sensor is installed
-sync_feedback_analog_max_compression:       # Raw sensor reading at max filament compression (buffer squeezed)
-sync_feedback_analog_max_tension:           # Raw sensor reading at max filament tension (buffer expanded)
-sync_feedback_analog_neutral_point:         # Neutral point
-```
-Once you have set `sync_feedback_analog_pin:` and restarted Klipper / Kalico, you can use the `MMU_QUERY_PSENSOR` command to verify positional data is being received from the sensor. When the sensor is configured correctly and plugged into a ADC GPIO port, `MMU_QUERY_PSENSOR` will return raw and normalised (`0-1` scale) positional sensor values. Check the ***raw value*** changes when you move the sensor shuttle and rerun the command before continuing.    
-```
-$ MMU_QUERY_PSENSOR
-PSENSOR Enabled: True  Value: -0.998  Raw Value: 0.007
-```
 <br>
 
 ## Flowguard Configuration `mmu_parameters.cfg`:
 
 Flowguard intelligently monitors filament tension, compression, and positional data whenever Happy Hare is configured with a sync feedback sensor. It manages and coordinates stepper synchronisation actions, including enhanced detection of extruder clogs and MMU tangles. All Flowguard options are configured and managed in the same way, regardless of the type of sync-feedback sensor fitted.
  
-Enable | disble Flowguard
-
-```yaml
-flowguard_enabled: 0            # 0 = Flowguard protection disabled, 1 = Enabled
-```
-<br>
-
-When Flowguard is enabled, ``sync_to_extruder``, ``sync_form_tip`` and ``sync_purge`` options are also automatically enabled to ensure gear stepper ``rotational_distance`` is tuned and kept in sync.
-
-Flowguard clog / tangle detection can be dynamically ``enabled`` | ``disabled`` using the following arguments.  
-Execute ``MMU_FLOWGUARD`` without arguments to display the current status. 
-
-```yaml
-MMU_FLOWGUARD: Enable/disable FlowGuard (clog-tangle detection)
-└ HELP           = [1]   display help & options
-└ ENABLE         = [1|0] enable/disable FlowGuard clog/tangle detection
-
-MMU_FLOWGUARD 
-// FlowGuard monitoring feature is enabled (not currently active)
-```
-
 <br>
 Dynamically control sync-feedback behaviour as below. Post filament load, Flowguard will automatically attempt to adjust filament tension and centre and / or move the sync-feedback sensor shuttle back from either extreme to prevent issues and triggering clogs / tangles when the print resumes. `MMU_SYNC_FEEDBACK ADJUST_TENSION=1` is also called from the optional `MMU_PURGE` and `BLOBIFIER` macros post purging / blobbing.
 
