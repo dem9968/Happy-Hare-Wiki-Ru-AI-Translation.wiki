@@ -91,7 +91,7 @@ Extreme tension or compression is indicated in the Mainsail/Fluidd UI with addit
 
 ### Expand this section to view H/W Setup instructions
 <details>
-<summary>**EXPAND ME**Micro-switch based Sync-Feedback Sensors</summary>
+<summary><h3>Micro-switch based Sync-Feedback Sensors</h3></summary>
 
 Simply specify the single or dual GPIO switch pins in the `[mmu_sensors]` portion of `mmu_hardware.cfg`. If the sensor is not fitted just leave blank (no need to delete or comment out parameter). Use the `MMU_SENSORS` command whilst manually trigging to ensure the correct oriention - **Remember** that filament **tension** will usually occur with the buffer squeezed together. Make sure you have the correct pins defined.
 ```yml
@@ -217,7 +217,10 @@ With the Sync-Feedback "buffer" sensor, FlowGuard intelligently monitors filamen
 
 
 
-========= REVIEW vvv
+
+
+
+========= REVIEWING vvv ==========
 
 Flowguard intelligently monitors filament tension, compression, and positional data, coordinating stepper synchronisation actions, including enhanced detection of extruder clogs and MMU tangles. All Flowguard options are configured and managed in the same way, regardless of the type of sync-feedback sensor fitted.
 
