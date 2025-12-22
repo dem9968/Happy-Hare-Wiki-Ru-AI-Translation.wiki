@@ -426,9 +426,11 @@ mv sim_plot.png printer_data/config
 
 
 <hr>
-TODO's:
-- Complete Flowguard section
-- Add encoder to flowguard umbrella (and cross link existing page)
+THE END
+<hr>
+TODO's:<br>
+ - Complete Flowguard section
+ - Add encoder to flowguard umbrella (and cross link existing page)
 <p>
 <hr>
 
