@@ -217,6 +217,7 @@ For type-P sensors `range` is the distance over which the ADC value changes (and
 #
 sync_feedback_buffer_range:                 # Travel in "buffer" between compression/tension or one sensor and end (see above)
 sync_feedback_buffer_maxrange:              # Absolute maximum end-to-end travel (mm) provided by buffer (see above) 
+```
 
 <br>
 
