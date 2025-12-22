@@ -15,8 +15,8 @@
 - [FlowGuard Clog/Tangle detection](#---flowguard-clogtangle-detection)
   - [Enable/Disable FlowGuard](#enabledisable-flowguard)
   - [FlowGuard Max Relief & Max Motion](#flowguard-max-relief--max-motion)
+    - [FlowGuard debugging](#flowguard-debugging)
   - [FlowGuard with Encoder ](#flowguard-with-encoder)
-  - [FlowGuard debugging](#flowguard-debugging)
   - [FlowGuard in Mainsail/Fluidd](#flowguard-in-mainsailfluidd)
   - [Interpreting Telemetry](#interpreting-telemetry)
 - [How-to: Enabling telemetry logs](#---how-to-enabling-telemetry-logs)
@@ -353,8 +353,10 @@ FlowGuard monitoring feature is enabled (not currently active)
 
 <br>
 
-Dynamically control sync-feedback behaviour as below. Post filament load, Flowguard will automatically attempt to adjust filament tension and centre and / or move the sync-feedback sensor shuttle back from either extreme to prevent issues and triggering clogs / tangles when the print resumes. `MMU_SYNC_FEEDBACK ADJUST_TENSION=1` is also called from the optional `MMU_PURGE` and `BLOBIFIER` macros post purging / blobbing. <br>
+Dynamically control sync-feedback behaviour as below. Post filament load, Flowguard will automatically attempt to adjust filament tension and centre and / or move the sync-feedback sensor shuttle back from either extreme to prevent issues and triggering clogs / tangles when the print resumes. `MMU_SYNC_FEEDBACK ADJUST_TENSION=1` is also called from the optional `MMU_PURGE` and `BLOBIFIER` macros post purging / blobbing.
+<br>
 Execute without arguments to display the current status.
+
 <br>
 
 ### FlowGuard Max Relief & Max Motion
@@ -386,9 +388,13 @@ flowguard_max_motion: 120
 > Then, if you are believe this is a little trigger happy you can increase the offending parameter. Don't forget that you
 > can even do this in-print with the `MMU_TEST_CONFIG` command!
 
+<br>
+
 #### FlowGuard debugging
 
 As explained in the TIP above you can used the error message to tune `max_relief` and `max_motion` and/or you can monitor the respective meter in the Mainsail/Fluidd UI's. However if you really want to optimize for early detection your best best is to temporarily [enable telemetry](#---how-to-enabling-telemetry-logs), then run the `plot_sync_feedback.sh` and [examine](#interpreting-telemetry) exactly how FlowGuard is behaving at various parts of your print.
+
+<br>
 
 ### FlowGuard with Encoder
 
@@ -411,14 +417,22 @@ flowguard_encoder_mode: 2               # 0 = Disable, 1 = Static length clog de
 flowguard_encoder_max_motion: 20
 ```
 
+<br>
 
 ### FlowGuard in Mainsail/Fluidd
 TODO
 <p align="center"><img src="Synchronized-Gear-Extruder/Encoder_Meter.png" width="600" alt="Encoder Clog Meter"></p>
 <p align="center"><img src="Synchronized-Gear-Extruder/Sync_Feedback_Meter.png" width="460" alt="Sync-Feedback FlowGuard Meter"></p>
 
+<br>
+
 ### Interpreting Telemetry
-TODO
+
+<img src="Synchronized-Gear-Extruder/Type-D_Simulation_Tangle.png" width="250" align="right" alt="Tangle with Type-D sensor">
+So you have managed to collect a telemetry plot and want to diagnose/debug a tangle condition.<br>
+This may be towards the end of your log but note that a log is kept for every gate on the MMU<br>
+and every toolchange is appended to it. Locate the area of interest (this is much easier using<br>
+the interactive viewer discussed [here](#interactive-plot-viewer).
 
 <p align="center"><img src="Synchronized-Gear-Extruder/Tuning_Flowguard.png" width="600" alt="Diagnosing flowguard triggers"></p>
 
@@ -451,6 +465,8 @@ mv sim_plot.png printer_data/config
 > [!WARNING]
 > Do not attempt to execute `plot_sync_feedback.sh` on the RPi during an active print.  This is a very CPU intensive process and will likely trigger TTC (Timer Too Close) errors and Klipper / Kalico to shutdown. If you really want to run this while printing, copy the file to your laptop, load Happy Hare on that and run from there.
 
+#### Interactive Plot Viewer
+
 > [!TIP]
 > Tuning is usually an (optional) one-time activity but I find is useful to install Happy Hare on my laptop, and copy the telemetry file from my rpi to the laptop.
 > Ensure matplotlib is installed with:
@@ -458,20 +474,13 @@ mv sim_plot.png printer_data/config
 > pip install matplotlib
 > ```
 > Then when you run `plot_sync_feedback.sh <sync.jsonl file>`, in addition to the saved `png` image you will be presented with an interactive plot viewer with zooming controls for detailed exampination of critical sections of the plot
-> <img src="Synchronized-Gear-Extruder/Matplot_Viewer.png" width="30%" alt="Interactive matplot viewer"></p>
+> <img src="Synchronized-Gear-Extruder/Matplot_Viewer.png" width="40%" alt="Interactive matplot viewer"></p>
 
 
 
 <hr>
 THE END
-<p><br><p>
-TODO's:<br>
- - Complete Flowguard section
- - Add encoder to flowguard umbrella (and cross link existing page)
-<p>
-<hr>
 
 <p>Additional unused/unreferenced images:
 
-<p align="center"><img src="Synchronized-Gear-Extruder/Type-D_Simulation_Tangle.png" width="250" alt="XXX"></p>
 <p align="center"><img src="Synchronized-Gear-Extruder/Type-P_All_Sensors.png" width="250" alt="XXX"></p>
