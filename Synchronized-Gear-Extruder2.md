@@ -478,12 +478,3 @@ mv sim_plot.png printer_data/config
 > ```
 > Then when you run `plot_sync_feedback.sh <sync.jsonl file>`, in addition to the saved `png` image you will be presented with an interactive plot viewer with zooming controls for detailed exampination of critical sections of the plot
 > <img src="Synchronized-Gear-Extruder/Matplot_Viewer.png" width="40%" alt="Interactive matplot viewer"></p>
-
-
-
-<hr>
-THE END
-
-<p>Additional unused/unreferenced images:
-
-<p align="center"><img src="Synchronized-Gear-Extruder/Type-P_All_Sensors.png" width="250" alt="XXX"></p>
