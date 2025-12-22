@@ -247,18 +247,19 @@ delta.  After the autotuner locks in on a good estimation of RD the clamping ran
 `sync_feedback_speed_multiplier`<br>
 to slow the oscillation down. The autotuner will continue to seek for a more accurate RD resulting in a balanced oscillation. If you are interested in the internals, this is demonstrated in the flowing telemeter plot (you can even do this [yourself](#---how-to-enabling-telemetry-logs).
 
-<p align="center"><img src="Synchronized-Gear-Extruder/Type-CO_Simulation.png" width="800" alt="AutoTune with CO Sensor"></p>
+<p align="center"><img src="Synchronized-Gear-Extruder/Type-CO_Simulation.png" width="100%" alt="AutoTune with CO Sensor"></p>
 
 Explanation: Here the heavy blue line is the gear rotation distance and the orange the sensor input of a Type-CO sensor. The initial gear RD is 20, but the extruder is actually 20.5. You can see the wide rapid oscillations until the AutoTuner latches on to the correct extruder RD, then reduces oscillation and centers around the correct value.
 
 #### Speed & Boost Multipliers
+The default values of the speed and boost multipliers are almost certainly good but now you know what adjusting them will do.
 ```yml
 sync_feedback_speed_multiplier: 3       # % "twolevel" gear speed delta to keep filament neutral in buffer (recommend 3%)
 sync_feedback_boost_multiplier: 3       # % "twolevel" extra gear speed boost for finding initial neutral position (recommend 3%)
 ```
 
 > [!NOTE]
-> Unlike earlier Happy Hare **Dual** micro-switch logic, with Flowguard, all three micro switch based sensor types (**TO**, **CO**, and **D**) now operate by continuously oscillating between activated and deactivated states in a bang bang control pattern. Do not be alarmed, this is by design and expected behaviour. It allows for continuous seeking of the correct RD and is fundmental to the "two-level" logic.
+> Unlike earlier Happy Hare **Dual** micro-switch logic, with Flowguard, all three micro switch based sensor types (**TO**, **CO**, and **D**) now operate by continuously oscillating between activated and deactivated states in a bang bang control pattern. Do not be alarmed, this is by design and expected behaviour. It allows for continuous seeking of the correct RD and is fundmental to the "two-level" logic. It in no way effects your print quality!
 
 ### ![#c5f015](resources/c5f015.png) EKF Mode (Type-**P**)
 
@@ -266,6 +267,11 @@ This mode of operation is available with analog type-P sensors and is very accur
 
 Happy Hare's EKF tuning was developed and tested using two of the more commonly available proportional options: the standalone [FPS board](https://github.com/OpenAMSOrg/filament-buffer) from OpenAMS Project, and [PFS Sensor](https://github.com/kashine6/Proportional-Sync-Feedback-Sensor) with ADC GPIO's fitted with and without pull-up resistors. However it is designed to work with all analog sensors - let us know if it doesn't!
 
+If you are interested, a Kalman filter is "an algorithm for estimating and predicting the state of a system in the presence of uncertainty, such as measurement noise or unknown influences of external factors. The Kalman Filter is an essential tool in areas like object tracking". It is extremely applicable to motor synchronization in a 3D-printer context as can be seen by this, rather uneventful plot:
+
+<p align="center"><img src="Synchronized-Gear-Extruder/Type-P_Simulation.png" width="100%" alt="AutoTune with P Sensor"></p>
+
+Explanation:
 
 ## 
 
@@ -474,4 +480,3 @@ To be completed
 <p align="center"><img src="Synchronized-Gear-Extruder/Type-D_Simulation.png" width="250" alt="XXX"></p>
 <p align="center"><img src="Synchronized-Gear-Extruder/Type-P_All_Sensors.png" width="250" alt="XXX"></p>
 <p align="center"><img src="Synchronized-Gear-Extruder/Type-P_Simulation_Tangle.png" width="250" alt="XXX"></p>
-<p align="center"><img src="Synchronized-Gear-Extruder/Type-P_Simulation.png" width="250" alt="XXX"></p>
