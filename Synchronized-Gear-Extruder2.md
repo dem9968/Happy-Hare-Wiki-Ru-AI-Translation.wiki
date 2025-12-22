@@ -202,6 +202,8 @@ After updating, don't forget to restart klipper!
 <hr>
 </details>
 
+<br>
+
 ### Setting Buffer Sensor Dimensions
 The Sync-Feedback "***buffer***" sensor physical dimensions should be entered for all sensor types in `mmu_parameters.cfg`. It is used in many circumstances to validate movement, optimize autotuning, etc. Most popular designs will be similar to the default but ensure that `maxrange` is set to the total physical movement available in the buffer and `range` to the distance between max-compression and max-tension.
 ```yaml
@@ -388,8 +390,6 @@ flowguard_max_motion: 120
 > Then, if you are believe this is a little trigger happy you can increase the offending parameter. Don't forget that you
 > can even do this in-print with the `MMU_TEST_CONFIG` command!
 
-<br>
-
 #### FlowGuard debugging
 
 As explained in the TIP above you can used the error message to tune `max_relief` and `max_motion` and/or you can monitor the respective meter in the Mainsail/Fluidd UI's. However if you really want to optimize for early detection your best best is to temporarily [enable telemetry](#---how-to-enabling-telemetry-logs), then run the `plot_sync_feedback.sh` and [examine](#interpreting-telemetry) exactly how FlowGuard is behaving at various parts of your print.
@@ -420,7 +420,9 @@ flowguard_encoder_max_motion: 20
 <br>
 
 ### FlowGuard in Mainsail/Fluidd
-TODO
+
+Two forms of "FlowGuard Meter" are available in both Mainsail and Fuidd UI's. The first is the Runout/Clog/Tangle meter available when encoder is fitted, the second when a sync-feedback "buffer" is fitted. It is entirely possible to have both!
+
 <p align="center"><img src="Synchronized-Gear-Extruder/Encoder_Meter.png" width="600" alt="Encoder Clog Meter"></p>
 <p align="center"><img src="Synchronized-Gear-Extruder/Sync_Feedback_Meter.png" width="460" alt="Sync-Feedback FlowGuard Meter"></p>
 
@@ -429,9 +431,7 @@ TODO
 ### Interpreting Telemetry
 
 <img src="Synchronized-Gear-Extruder/Type-D_Simulation_Tangle.png" width="30%" align="right" alt="Tangle with Type-D sensor">
-So you have managed to collect a telemetry plot and want to diagnose/debug a tangle condition. This may be towards the end of your log but note that a log is kept for every gate on the MMU and every toolchange is appended to it. Locate the area of interest (this is much easier using the interactive viewer discussed later. You are most liekly interested in the two fine red "ramp" traces. The dashed `_ _ _` line is the increase towards `flowguard_max_motion` and the dash-dotted `_ . _ .` the increase towards `flowguard_max_relief`. Crossing the origin "0" axis is the trigger point indicated by the heavy red vertical bar.
-
-<p>Other lines of interest are the green "dots" that represent AutoTune points, Small "x" on the FlowGuard traces that represent points when flowguard is inactive, thick orange plot represents the normalized sensor input and the blue plot for actuall applied RD changes.
+So you have managed to collect a telemetry plot and want to diagnose/debug a tangle condition. This may be towards the end of your log but note that a log is kept for every gate on the MMU and every toolchange is appended to it. Locate the area of interest (this is much easier using the interactive viewer discussed later. You are most liekly interested in the two fine red "ramp" traces. The dashed `_ _ _` line is the increase towards `flowguard_max_motion` and the dash-dotted `_ . _ .` the increase towards `flowguard_max_relief`. Crossing the origin "0" axis is the trigger point indicated by the heavy red vertical bar. Other lines of interest are the green "dots" that represent AutoTune points, Small "x" on the FlowGuard traces that represent points when flowguard is inactive, thick orange plot represents the normalized sensor input and the blue plot for actuall applied RD changes.
 
 <br clear="all">
 
