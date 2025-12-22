@@ -429,7 +429,7 @@ TODO
 ### Interpreting Telemetry
 
 <img src="Synchronized-Gear-Extruder/Type-D_Simulation_Tangle.png" width="30%" align="right" alt="Tangle with Type-D sensor">
-So you have managed to collect a telemetry plot and want to diagnose/debug a tangle condition. This may be towards the end of your log but note that a log is kept for every gate on the MMU and every toolchange is appended to it. Locate the area of interest (this is much easier using the interactive viewer discussed later.
+So you have managed to collect a telemetry plot and want to diagnose/debug a tangle condition. This may be towards the end of your log but note that a log is kept for every gate on the MMU and every toolchange is appended to it. Locate the area of interest (this is much easier using the interactive viewer discussed later. You are most liekly interested in the two fine red "ramp" traces. The dashed `_ _ _` line is the increase towards `flowguard_max_motion` and the dash-dotted `_ . _ .` the increase towards `flowguard_max_relief`. Crossing the origin "0" axis is the trigger point indicated by the heavy red vertical bar.
 
 <br clear="all">
 
