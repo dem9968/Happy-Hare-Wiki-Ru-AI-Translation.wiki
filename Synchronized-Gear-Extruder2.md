@@ -1,5 +1,5 @@
 #### Page Sections:
-<img src="Synchronized-Gear-Extruder/FilamentStatus.png" align="right" width="30%" alt="Sync Feedback UI Bling">
+<img src="Synchronized-Gear-Extruder/FilamentStatus.png" align="right" width="25%" alt="Sync Feedback UI Bling">
 
 - [Synchronized Gear and Extruder](#---synchronized-gear-and-extruder)
 - [Sync Feedback Buffer types](#)
