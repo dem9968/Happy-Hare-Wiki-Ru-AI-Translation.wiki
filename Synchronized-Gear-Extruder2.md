@@ -26,7 +26,7 @@
 Happy Hare allows for syncing gear motor with the extruder stepper during printing. This added functionality enhances the filament pulling torque, potentially alleviating friction and under extrusion-related problems. **It is crucial, however, to maintain precise rotational distances for both the primary extruder stepper and the gear stepper** A mismatch in filament transfer speeds between these components can lead to undue stress and make synchronized printing worse and unsynced. It can also lead to filament grinding or printing artifacts.
 
 You really have three choices:
-1) Print without synchronizing to the extruder - this is only possible on type-A MMU's where the MMU can't release it's grip on the filament
+1) Print without synchronizing to the extruder - this is only possible on type-A MMU's where the MMU can release it's grip on the filament
 2) Carefully calibrate the rotational distance of the MMU gear stepper and print without feedback
 3) Approximate the rotational distance and use a sync-feedback "*buffer*" sensor to automate the synchronization for you
 
