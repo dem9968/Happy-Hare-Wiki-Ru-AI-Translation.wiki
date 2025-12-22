@@ -1,6 +1,8 @@
 # Happy Hare Wiki
-<img src="Mainsail-Fluidd-Integration/Type-P_All_Sensors.png" align="right" alt='UI' width='30%'>
+<img src="Mainsail-Fluidd-Integration/Type-P_All_Sensors.png" align="right" alt='UI' width='25%'>
 <p align="center"><img src="resources/happy_hare_logo.jpg" alt='Happy Hare' width='30%'></p>
+
+<br clear="all">
 
 #### Page Sections:
 - [How to get help](#---how-to-get-help)
