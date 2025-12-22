@@ -431,7 +431,10 @@ TODO
 <img src="Synchronized-Gear-Extruder/Type-D_Simulation_Tangle.png" width="30%" align="right" alt="Tangle with Type-D sensor">
 So you have managed to collect a telemetry plot and want to diagnose/debug a tangle condition. This may be towards the end of your log but note that a log is kept for every gate on the MMU and every toolchange is appended to it. Locate the area of interest (this is much easier using the interactive viewer discussed later.
 
+<br clear="all">
+
 <p align="center"><img src="Synchronized-Gear-Extruder/Tuning_Flowguard.png" width="600" alt="Diagnosing flowguard triggers"></p>
+
 
 <br>
 
