@@ -1,5 +1,5 @@
 # Happy Hare Wiki
-<p align="center"><img src="resources/happy_hare_logo.jpg" alt='Happy Hare' width='30%'></p>
+<p align="center"><img src="resources/happy_hare_logo.jpg" alt='Happy Hare' width='40%'></p>
 
 #### Page Sections:
 - [How to get help](#---how-to-get-help)
