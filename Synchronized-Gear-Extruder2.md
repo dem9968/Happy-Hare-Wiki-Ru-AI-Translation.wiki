@@ -430,13 +430,14 @@ TODO
 
 <img src="Synchronized-Gear-Extruder/Type-D_Simulation_Tangle.png" width="30%" align="right" alt="Tangle with Type-D sensor">
 So you have managed to collect a telemetry plot and want to diagnose/debug a tangle condition. This may be towards the end of your log but note that a log is kept for every gate on the MMU and every toolchange is appended to it. Locate the area of interest (this is much easier using the interactive viewer discussed later. You are most liekly interested in the two fine red "ramp" traces. The dashed `_ _ _` line is the increase towards `flowguard_max_motion` and the dash-dotted `_ . _ .` the increase towards `flowguard_max_relief`. Crossing the origin "0" axis is the trigger point indicated by the heavy red vertical bar.
+
 <p>Other lines of interest are the green "dots" that represent AutoTune points, Small "x" on the FlowGuard traces that represent points when flowguard is inactive, thick orange plot represents the normalized sensor input and the blue plot for actuall applied RD changes.
-<p>Have fun and feel free to share with the Happy Hare community if you need help debugging!
 
 <br clear="all">
 
 <p align="center"><img src="Synchronized-Gear-Extruder/Tuning_Flowguard.png" width="600" alt="Diagnosing flowguard triggers"></p>
 
+Have fun and feel free to share (plots or jsonl telemetry logs)with the Happy Hare community if you need help debugging!
 
 <br>
 
