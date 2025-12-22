@@ -262,7 +262,7 @@ The autotuner will continue to seek for a more accurate `RD` resulting in a bala
 
 **Explanation:** The heavy blue line shows the gear’s rotation distance, while the orange line represents the Type‑`CO` sensor input. The AutoTuner begins with a gear `RD` value of `20`, but the actual extruder value is closer to `20.5`. This mismatch produces the wide, rapid oscillations visible at the start. As the AutoTuner converges on the correct `RD`, the oscillations shrink and the system stabilizes around the correct value.
 
-Similarly for <a href="Synchronized-Gear-Extruder/Type-D_Simulation.png">Type-D</a></p>
+Similar plot for <a href="Synchronized-Gear-Extruder/Type-D_Simulation.png">Type-D</a> sensor</p>
 
 #### Speed & Boost Multipliers
 The default values of the `speed` and `boost` multipliers are almost certainly good but now you know what adjusting them will do.
@@ -439,14 +439,14 @@ mv sim_plot.png printer_data/config
 
 <hr>
 THE END
-<hr>
+<p><br><p>
 TODO's:<br>
  - Complete Flowguard section
  - Add encoder to flowguard umbrella (and cross link existing page)
 <p>
 <hr>
 
-<p>Additional images:
+<p>Additional unused/unreferenced images:
 
 <p align="center"><img src="Synchronized-Gear-Extruder/Type-D_Simulation_Tangle.png" width="250" alt="XXX"></p>
 <p align="center"><img src="Synchronized-Gear-Extruder/Type-P_All_Sensors.png" width="250" alt="XXX"></p>
