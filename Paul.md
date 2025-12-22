@@ -23,10 +23,6 @@ sync_feedback_tension_switch: open
 sync_feedback_compression_switch: TRIGGERED
 ```
 </details>
-<hr>
-
-For the ultimate Gucci experience, fine resolution and precise, dynamic control — **Proportional Feedback Sensors are the way to go** if you don't already have a feedback sensor fitted.
-
 
 ### H/W Setup instructions
 <details>
