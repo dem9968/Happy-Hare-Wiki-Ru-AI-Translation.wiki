@@ -10,8 +10,7 @@
 
 # <img src="resources/wiki.svg" width="8%" align="center">Documentation and walkthrough MMU setup
 
-<img src="Mainsail-Fluidd-Integration/Type-P_All_Sensors.png" align="right" alt='UI' width='25%'>
-This wiki serves to provide a logical set of instructions and FAQs to help you delve into the wonderful world of MMU (Multi Material Unit) printing controlled by the extensive software suite Happy Hare.  Note that the term "MMU" is fairly common and understood in the community but the Amored rutle folks would call it an AFC (Automated Filament Changer). I prefer MMU and although it is also the name of the Prusa product, it is used generically in this wiki to cover all types of changer.
+This wiki serves to provide a logical set of instructions and FAQs to help you delve into the wonderful world of MMU (Multi Material Unit) printing controlled by the extensive software suite Happy Hare.  Note that the term "MMU" is fairly common and understood in the community but the Amored Turtle folks would call it an AFC (Automated Filament Changer). I prefer MMU and although it is also the name of the Prusa product, it is used generically in this wiki to cover all types of changer.
 
 <br clear="all">
 
@@ -22,6 +21,7 @@ There are a few recurring problems with simple solutions and we've tried our bes
 [Happy Hare Troubleshooting Guide](Troubleshooting-and-Common-Issues)
 
 ### Discord
+<img src="Mainsail-Fluidd-Integration/Type-P_All_Sensors.png" align="right" alt='UI' width='25%'>
 Also you should join the [dedicated Happy Hare discord](https://discord.gg/aABQUjkZPk) where there are dedicated channels for each MMU type as well as some of the main extensions.
 
 ERCF users can speak up on the [Voron ERCF Discord channel](https://discord.com/channels/460117602945990666/909743915475816458). There is a lot going on there, so be patient and persistent. Don't give up and someone will certainly help you.  Similarly Tradrack users can use the [TradRack General Discord](https://discord.com/channels/641407187004030997/1073213131964293180).
