@@ -230,14 +230,14 @@ AutoTune is the heart of the sync-feedback system in Happy Hare - it intelligent
 
 By constantly measuring the extruder's RD AutoTune is able to provide an automatic calibration value but also maintain a reference for features like FlowGuard clog/tangle detection and for flowrate monitoring (flowrate monitoring requires a proportional sensor).
 
-There are two flavors of algorithm depending on your sensor type with slightly different setup::
+There are two flavors of algorithm depending on your sensor type with slightly different setup:
 - Two-Level
-  - Used by switch based sensors (Type **CO**, **TO**, **D**)
+  - Used by switch based sensors (Type-**CO**, **TO**, **D**)
   - Available for proportional sensor but not recommended
 - EKF (Extended Kalman Filter)
-  - Used by proportional (analog) senosrs (Type **P**)
+  - Used by proportional (analog) sensors (Type-**P**)
 
-### Two-Level Mode (type CO, TO, D)
+### Two-Level Mode (Type-**CO**, **TO**, **D**)
 
 This mode of operation continually switches the speed of the MMU gear stepper by a % greater or lower than the autotuner's estimation of the correct RD. Initially to ensure rapid correction of filament tension and to allow for seeking the correct RD even if the starting value is way off, the algoritm uses `sync_feedback_speed_multiplier + sync_feedback_boost_multiplier` delta.  After the autotuner locks in on a good estimation of RD the clamping ranged is reduced to `sync_feedback_speed_multiplier` to slow the oscillation down. The autotuner will continue to seek for a more accurate RD resulting in a balanced oscillation. If you are interested in the internals, this is demonstrated in the flowing telemeter plot (you can even do this [yourself](#how-to-enabling-telemetry-logs)!.
 
@@ -252,7 +252,7 @@ sync_feedback_boost_multiplier: 3       # % "twolevel" extra gear speed boost fo
 > [!NOTE]
 > Unlike earlier Happy Hare **Dual** micro-switch logic, with Flowguard, all three micro switch based sensor types (**TO**, **CO**, and **D**) now operate by continuously oscillating between activated and deactivated states in a bang bang control pattern. Do not be alarmed, this is by design and expected behaviour. It allows for continuous seeking of the correct RD and is fundmental to the "two-level" logic.
 
-### EKF Mode (type P)
+### EKF Mode (Type-**P**)
 
 This mode of operation is available with analog type-P sensors and is very accurate. The autotuner employes an adaptive Extended Kalman Filter (EKF) to correlate sensor feedback data with extruder demands and motion, allowing it to continuously estimate the effective `rotation_distance` for the gear (follower) stepper. The EKF models how tension, compression, or positional signals evolve in response to extruder movement and uses this information to infer `rotation_distance` and adjustments needed to keep the following gear stepper synchronised—either increasing to catch up or decreasing to avoid overshooting the extruder.
 
