@@ -426,15 +426,11 @@ mv sim_plot.png printer_data/config
 
 
 <hr>
+TODO's:
+- Complete Flowguard section
+- Add encoder to flowguard umbrella (and cross link existing page)
 <p>
 <hr>
-========= REVIEWING vvv ==========
-
-
-<p>
-TODO: MOVE TO FLOWGUARD SECTION:
-The algorithm also applies guardrails to help detect conditions such as clogs or MMU tangles when the EKF can no longer maintain synchronisation within a reasonable (sane) `rotation_distance` range, with behaviour depending on the type of sensor installed.  The active Flowguard state can be monitored and visualised via Mainsail and Fluidd Happy Hare dashboard tiles. 
-Flowguard intelligently monitors filament tension, compression, and positional data, coordinating stepper synchronisation actions, including enhanced detection of extruder clogs and MMU tangles. All Flowguard options are configured and managed in the same way, regardless of the type of sync-feedback sensor fitted.
 
 <p>Additional images:
 
