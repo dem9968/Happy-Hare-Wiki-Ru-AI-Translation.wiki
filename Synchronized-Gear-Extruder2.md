@@ -11,6 +11,7 @@
 - [AutoTune Settings](#---autotune-settings)
   - [Two-Level Mode](#two-level-mode-type-co-to-d)
   - [EKF Mode](#ekf-mode-type-p)
+  - [Extruder Movement Threshold](#)
 - [FlowGuard Clog/Tangle detection](#)
   - [Enable/Disable FlowGuard](#enable--disable-flowguard)
   - [FlowGuard Max Relief & Max Motion](#flowguard-max-relief--motion)
