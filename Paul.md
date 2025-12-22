@@ -8,8 +8,8 @@ For Micro-switch based Sync-Feedback Sensors...
 Simply specify the single or dual GPIO switch pins in the `[mmu_sensors]` portion of `mmu_hardware.cfg`. If the sensor is not fitted just leave blank (no need to delete or comment out parameters with Happy Hare). Use the `MMU_SENSORS` command whilst manually trigging to ensure the correct oriention - **Remember** that filament **tension** will usually occur with the buffer squeezed together. Make sure you have the correct pins defined.
 <p>
 blah blah blah
-</details>
 <hr width="90%">
+</details>
 
 ### H/W Setup instructions
 For Micro-switch based Sync-Feedback Sensors...
