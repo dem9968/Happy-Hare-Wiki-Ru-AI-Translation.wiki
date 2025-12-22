@@ -384,7 +384,7 @@ TODO - false trips and what to do. Maybe combine with max relief / max motion
 ### FlowGuard in Mainsail/Fluidd
 TODO
 <p align="center"><img src="Synchronized-Gear-Extruder/Encoder_Meter.png" width="600" alt="Encoder Clog Meter"></p>
-<p align="center"><img src="Synchronized-Gear-Extruder/Sync_Feedback_Meter.png" width="450" alt="Sync-Feedback FlowGuard Meter"></p>
+<p align="center"><img src="Synchronized-Gear-Extruder/Sync_Feedback_Meter.png" width="460" alt="Sync-Feedback FlowGuard Meter"></p>
 
 ### Interpreting Telemetry
 TODO
