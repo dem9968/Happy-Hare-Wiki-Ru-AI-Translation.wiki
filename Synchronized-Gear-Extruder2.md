@@ -390,7 +390,8 @@ source ~/klippy-env/bin/activate
 Saved plot to sim_plot.png
 mv sim_plot.png printer_data/config
 ```
-![alt text](sim_plot_normal_P.png)
+
+<p align="center"><img src="Synchronized-Gear-Extruder/Type-P_Simulation_Tangle.png" width="100%" alt="Type-P Sim with Tangle"></p>
 
 > [!WARNING]
 > Do not attempt to execute `plot_sync_feedback.sh` on the rpi during an active print.  This is a CPU intensive process and will likely trigger TTC errors and Klipper to shutdown. If you really want to run, copy the file to your laptop, load Happy Hare on that and run from there.
@@ -399,41 +400,18 @@ mv sim_plot.png printer_data/config
 
 
 
-
+<p>
 
 ========= REVIEWING vvv ==========
+
+<p>
+
+
 
 TODO: MOVE TO FLOWGUARD SECTION:
 The algorithm also applies guardrails to help detect conditions such as clogs or MMU tangles when the EKF can no longer maintain synchronisation within a reasonable (sane) `rotation_distance` range, with behaviour depending on the type of sensor installed.  The active Flowguard state can be monitored and visualised via Mainsail and Fluidd Happy Hare dashboard tiles. 
 Flowguard intelligently monitors filament tension, compression, and positional data, coordinating stepper synchronisation actions, including enhanced detection of extruder clogs and MMU tangles. All Flowguard options are configured and managed in the same way, regardless of the type of sync-feedback sensor fitted.
 
-
-<details>
-<summary>Proportional Sync-Feedback Sensors </summary>
-
-## ![#1589F0](resources/1589F0.png) Proportional Sync Feedback Sensors
-Initial configuration for proportional sync-feedback sensors incorporating analog (ADC based) sensors that provide continuous position data, including degrees of tension, compression, and neutrality.
-
-### mmu_parameters.cfg:
-
-Measure and set the dimensions / movement range (in mm) for the porportional sync-feedback sensor in `mmu_parameters.cfg`. For Proportional sync-feedback sensors, both of these settings should be the same. 
-```yaml
-#   <------maxrange------> 
-#      <----range---->  
-#   |====================|
-#   ^                    ^
-sync_feedback_buffer_range:                 # Travel in "buffer" between compression/tension or one sensor and end (see above)
-sync_feedback_buffer_maxrange:              # Absolute maximum end-to-end travel (mm) provided by buffer (see above) 
-```
-
-### mmu_hardware.cfg: 
-
-> [!NOTE] 
-> Proportional Feedback sensors must be plugged into an ADC capable GPIO port to function correctly
-
-Set the ADC GPIO pin the proportional sync-feedback sensor is plugged into. Other settings will be updated and set after its calibrated. 
-
-<br>
 
 ## Flowguard Configuration `mmu_parameters.cfg`:
 
@@ -481,4 +459,3 @@ To be completed
 <p align="center"><img src="Synchronized-Gear-Extruder/Type-D_Simulation_Tangle.png" width="250" alt="XXX"></p>
 <p align="center"><img src="Synchronized-Gear-Extruder/Type-D_Simulation.png" width="250" alt="XXX"></p>
 <p align="center"><img src="Synchronized-Gear-Extruder/Type-P_All_Sensors.png" width="250" alt="XXX"></p>
-<p align="center"><img src="Synchronized-Gear-Extruder/Type-P_Simulation_Tangle.png" width="250" alt="XXX"></p>
