@@ -116,8 +116,8 @@ The current state of sync-feedback will be shown in `MMU_STATUS` and `MMU_SYNC_F
 sync_feedback_tension_switch: open
 sync_feedback_compression_switch: TRIGGERED
 ```
+<hr>
 </details>
-<hr width="90%">
 
 For the ultimate Gucci experience, fine resolution and precise, dynamic control — **Proportional Feedback Sensors are the way to go** if you don't already have a feedback sensor fitted.
 
@@ -157,8 +157,8 @@ Once you have set `sync_feedback_analog_pin:` and restarted Klipper / Kalico, yo
 > MMU_QUERY_PSENSOR
 PSENSOR Enabled: True  Value: -0.998  Raw Value: 0.007
 ```
+<hr>
 </details>
-<hr width="90%">
 
 ### Proportional sensor calibration
 This is a necessary one-time operation to determine the ADC limits for your analog sensor and correct settings for `sync_feedback_analog_max_compression`, `sync_feedback_analog_max_tension` and `sync_feedback_analog_neutral_point`
@@ -198,8 +198,8 @@ sync_feedback_analog_max_tension:     0.0064
 sync_feedback_analog_neutral_point:   0.4952
 After updating, don't forget to restart klipper!
 ```
+<hr>
 </details>
-<hr width="90%">
 
 ### Setting Buffer Sensor Dimensions
 The Sync-Feedback "***buffer***" sensor physical dimensions should be entered for all sensor types in `mmu_parameters.cfg`. It is used in many circumstances to validate movement, optimize autotuning, etc. Most popular designs will be similar to the default but ensure that `maxrange` is set to the total physical movement available in the buffer and `range` to the distance between max-compression and max-tension.
