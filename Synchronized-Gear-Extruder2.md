@@ -152,6 +152,7 @@ PSENSOR Enabled: True  Value: -0.998  Raw Value: 0.007
 <hr>
 
 ### Proportional sensor calibration
+This is a necessary one-time operation to determine the ADC limits for your analog sensor and determines the correct settings for `sync_feedback_analog_max_compression`, `sync_feedback_analog_max_tension` and `sync_feedback_analog_neutral_point`
 <hr>
 <details>
 <summary><strong>EXPAND</strong> for P-sensor calibration instructions...</summary>
