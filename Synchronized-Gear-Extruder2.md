@@ -90,9 +90,8 @@ Many MMU projects already incorporate **Type-D** dual-switch sync-feedback senso
 Extreme tension or compression is indicated in the Mainsail/Fluidd UI with additional annotation:
 <p align="center"><img src="Synchronized-Gear-Extruder/Switch_Based_Sensor_Compressed.png" width="250" alt="Switch-Type Sync-Feedback Buffer Compressed"></p>
 
-<hr>
-
 ### H/W Setup instructions
+<hr>
 <details>
 <summary><strong>EXPAND</strong> for Micro-switch based Sync-Feedback Sensors...</summary>
 
@@ -125,9 +124,8 @@ Proportional sync-feedback sensors incorporate linear Hall Effect sensors (or si
 Because proportional sensors allow very precise control without significant variation, the normalised value is also shown in the Mainsail/Fludd UI:
 <p align="center"><img src="Synchronized-Gear-Extruder/P_Sensor_Position.png" width="140" alt="Switch-Type Sync-Feedback Buffer Compressed"></p>
 
-<hr>
-
 ### H/W Setup instructions and calibration
+<hr>
 <details>
 <summary><strong>EXPAND</strong> for Analog Sync-Feedback Sensors setup instructions...</summary>
 
@@ -154,6 +152,7 @@ PSENSOR Enabled: True  Value: -0.998  Raw Value: 0.007
 <hr>
 
 ### Proportional sensor calibration
+<hr>
 <details>
 <summary><strong>EXPAND</strong> for P-sensor calibration instructions...</summary>
 
