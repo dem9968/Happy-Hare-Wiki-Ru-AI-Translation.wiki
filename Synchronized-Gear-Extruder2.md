@@ -315,10 +315,10 @@ FlowGuard is Happy Hare's filament monitoring system. It is capable of detecting
 - Sync-Feedback sensor and Encoder can detect and trigger **Clog**
 - Sync-Feedback sensor and Encoder can detect and trigger **Tangle**
 
-With the Sync-Feedback "buffer" sensor, FlowGuard intelligently monitors filament tension, compression, and positional data, coordinating stepper synchronisation actions, including enhanced detection of extruder clogs and MMU tangles. All Flowguard options are configured and managed in the same way, regardless of the type of sync-feedback sensor fitted.
-
+FlowGuard intelligently monitors filament tension, compression, and positional dataincluding enhanced detection of extruder clogs and MMU tangles. All Flowguard options are configured and managed in the same way, regardless of the type of sync-feedback sensor fitted. The active Flowguard state can be monitored and visualised via Mainsail and Fluidd Happy Hare dashboard tiles. 
 
 ### Enable/Disable FlowGuard
+
 Flowguard can be enabled for disabled in `mmu_parameters.cfg` with:
 ```yaml
 flowguard_enabled: 0        # 0 = Flowguard protection disabled, 1 = Enabled
@@ -344,6 +344,7 @@ Execute without arguments to display the current status.
 <br>
 
 ### FlowGuard Max Relief & Max Motion
+
 TODO .. advice on setting, reference to debugging
 ```yaml
 # The flowguard_max_relief is the amount of relief movement (mm) that Happy Hare will wait until triggering a clog or runout.
@@ -360,6 +361,7 @@ flowguard_max_motion: 120
 ```
 
 ### FlowGuard with Encoder
+
 TODO - mention briefly and refer to encoder page
 ```yml
 # Encoder runout/clog/tangle detection watches for movement over either a static or automatically adjusted distance - if
@@ -434,32 +436,8 @@ TODO: MOVE TO FLOWGUARD SECTION:
 The algorithm also applies guardrails to help detect conditions such as clogs or MMU tangles when the EKF can no longer maintain synchronisation within a reasonable (sane) `rotation_distance` range, with behaviour depending on the type of sensor installed.  The active Flowguard state can be monitored and visualised via Mainsail and Fluidd Happy Hare dashboard tiles. 
 Flowguard intelligently monitors filament tension, compression, and positional data, coordinating stepper synchronisation actions, including enhanced detection of extruder clogs and MMU tangles. All Flowguard options are configured and managed in the same way, regardless of the type of sync-feedback sensor fitted.
 
+<p>Additional images:
 
-## Flowguard Configuration `mmu_parameters.cfg`:
-
- 
-
-<br><br>
-## Flowguard Tuning 
-
-<br><br>
-
-#### Enable | Disable Flowguard
-
-```yaml
-# Encoder detection: This monitors encoder movement and compares to extruder (only available if encoder is fitted)
-flowguard_enabled: 0            # 0 = Flowguard protection disabled, 1 = Enabled
-```
-
-<br>
-
-### Sync Feedback Debugging
-
-
-### Interpreting Flowguard Telemetry
-To be completed
-
-<p align="center"><img src="Synchronized-Gear-Extruder/Switch_Based_Sensor_Compressed.png" width="250" alt="XXX"></p>
 <p align="center"><img src="Synchronized-Gear-Extruder/Type-D_Simulation_Tangle.png" width="250" alt="XXX"></p>
 <p align="center"><img src="Synchronized-Gear-Extruder/Type-D_Simulation.png" width="250" alt="XXX"></p>
 <p align="center"><img src="Synchronized-Gear-Extruder/Type-P_All_Sensors.png" width="250" alt="XXX"></p>
