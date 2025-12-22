@@ -1,8 +1,5 @@
 # Happy Hare Wiki
-<img src="Mainsail-Fluidd-Integration/Type-P_All_Sensors.png" align="right" alt='UI' width='25%'>
 <p align="center"><img src="resources/happy_hare_logo.jpg" alt='Happy Hare' width='30%'></p>
-
-<br clear="all">
 
 #### Page Sections:
 - [How to get help](#---how-to-get-help)
@@ -13,9 +10,10 @@
 
 # <img src="resources/wiki.svg" width="8%" align="center">Documentation and walkthrough MMU setup
 
+<img src="Mainsail-Fluidd-Integration/Type-P_All_Sensors.png" align="right" alt='UI' width='25%'>
 This wiki serves to provide a logical set of instructions and FAQs to help you delve into the wonderful world of MMU (Multi Material Unit) printing controlled by the extensive software suite Happy Hare.  Note that the term "MMU" is fairly common and understood in the community but the Amored rutle folks would call it an AFC (Automated Filament Changer). I prefer MMU and although it is also the name of the Prusa product, it is used generically in this wiki to cover all types of changer.
 
-<br>
+<br clear="all">
 
 ## ![#f03c15](resources/f03c15.png) ![#c5f015](resources/c5f015.png) ![#1589F0](resources/1589F0.png) How to get help
 
