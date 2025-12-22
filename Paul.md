@@ -3,7 +3,7 @@
 ### H/W Setup instructions
 <hr>
 <details>
-<summary><strong>[EXPAND]</strong> for Micro-switch based Sync-Feedback Sensors... <strong>[EXPAND]</strong></summary>
+<summary><strong>[ ⏷ EXPAND ME ⏷]</strong> for Micro-switch based Sync-Feedback Sensors... <strong>[EXPAND]</strong></summary>
 
 Simply specify the single or dual GPIO switch pins in the `[mmu_sensors]` portion of `mmu_hardware.cfg`. If the sensor is not fitted just leave blank (no need to delete or comment out parameters with Happy Hare). Use the `MMU_SENSORS` command whilst manually trigging to ensure the correct oriention - **Remember** that filament **tension** will usually occur with the buffer squeezed together. Make sure you have the correct pins defined.
 ```yml
@@ -26,3 +26,12 @@ sync_feedback_compression_switch: TRIGGERED
 <hr>
 
 For the ultimate Gucci experience, fine resolution and precise, dynamic control — **Proportional Feedback Sensors are the way to go** if you don't already have a feedback sensor fitted.
+
+
+### H/W Setup instructions
+<details>
+<summary><strong>![#f03c15](resources/f03c15.png)</strong> for Micro-switch based Sync-Feedback Sensors... <strong>[EXPAND]</strong></summary>
+
+Simply specify the single or dual GPIO switch pins in the `[mmu_sensors]` portion of `mmu_hardware.cfg`. If the sensor is not fitted just leave blank (no need to delete or comment out parameters with Happy Hare). Use the `MMU_SENSORS` command whilst manually trigging to ensure the correct oriention - **Remember** that filament **tension** will usually occur with the buffer squeezed together. Make sure you have the correct pins defined.
+</details>
+<hr>
