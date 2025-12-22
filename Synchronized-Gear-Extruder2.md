@@ -262,7 +262,7 @@ The autotuner will continue to seek for a more accurate `RD` resulting in a bala
 
 **Explanation:** The heavy blue line shows the gear’s rotation distance, while the orange line represents the Type‑`CO` sensor input. The AutoTuner begins with a gear `RD` value of `20`, but the actual extruder value is closer to `20.5`. This mismatch produces the wide, rapid oscillations visible at the start. As the AutoTuner converges on the correct `RD`, the oscillations shrink and the system stabilizes around the correct value.
 
-<a href="Synchronized-Gear-Extruder/Type-D_Simulation.png"><img src="Synchronized-Gear-Extruder/Type-D_Simulation.png" width="100px"></a>
+<a href="Synchronized-Gear-Extruder/Type-D_Simulation.png"><img src="Synchronized-Gear-Extruder/Type-D_Simulation.png" width="150px"></a>
 Similar plot for <a href="Synchronized-Gear-Extruder/Type-D_Simulation.png">Type-D</a> sensor
 
 #### Speed & Boost Multipliers
