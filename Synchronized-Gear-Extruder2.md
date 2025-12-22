@@ -283,6 +283,29 @@ This setting specified in mm the distance the extruder moves between checks. The
 sync_feedback_extrude_threshold: 5      # Extruder movement (mm) for updates (keep small but set > retract distance)
 ```
 
+### ![#c5f015](resources/c5f015.png) Sync-Feedback Command
+
+Dynamically control sync-feedback behaviour as below. Post filament load, Flowguard will automatically attempt to adjust filament tension and centre and / or move the sync-feedback sensor shuttle back from either extreme to prevent issues and triggering clogs / tangles when the print resumes. `MMU_SYNC_FEEDBACK ADJUST_TENSION=1` is also called from the optional `MMU_PURGE` and `BLOBIFIER` macros post purging / blobbing.
+
+Execute without arguments to display the current status.
+<br><br>
+
+```yaml
+> MMU_SYNC_FEEDBACK HELP=1
+
+MMU_SYNC_FEEDBACK: Controls sync feedback and applies filament tension adjustments
+└ HELP           = [1]   display help & options
+└ ENABLE         = [1|0] enable/disable sync feedback control
+└ ADJUST_TENSION = [1|0] apply correction to neutralize filament tension
+└ AUTOTUNE       = [1|0] allow saving of autotuned rotation distance
+
+> MMU_SYNC_FEEDBACK
+
+Sync feedback feature with type-P (EKF mode) sensor is enabled (not currently active)
+RD: Current:22.87, Autotune recommended:22.87, Default:22.86
+Sync feedback state: tension (flowrate: 100.0%)
+```
+
 <br>
 
 ## ![#f03c15](resources/f03c15.png) ![#c5f015](resources/c5f015.png) ![#1589F0](resources/1589F0.png) FlowGuard Clog/Tangle detection
@@ -404,12 +427,9 @@ mv sim_plot.png printer_data/config
 <p>
 <hr>
 ========= REVIEWING vvv ==========
-<hr>
+
+
 <p>
-<hr>
-
-
-
 TODO: MOVE TO FLOWGUARD SECTION:
 The algorithm also applies guardrails to help detect conditions such as clogs or MMU tangles when the EKF can no longer maintain synchronisation within a reasonable (sane) `rotation_distance` range, with behaviour depending on the type of sensor installed.  The active Flowguard state can be monitored and visualised via Mainsail and Fluidd Happy Hare dashboard tiles. 
 Flowguard intelligently monitors filament tension, compression, and positional data, coordinating stepper synchronisation actions, including enhanced detection of extruder clogs and MMU tangles. All Flowguard options are configured and managed in the same way, regardless of the type of sync-feedback sensor fitted.
@@ -418,24 +438,6 @@ Flowguard intelligently monitors filament tension, compression, and positional d
 ## Flowguard Configuration `mmu_parameters.cfg`:
 
  
-<br>
-Dynamically control sync-feedback behaviour as below. Post filament load, Flowguard will automatically attempt to adjust filament tension and centre and / or move the sync-feedback sensor shuttle back from either extreme to prevent issues and triggering clogs / tangles when the print resumes. `MMU_SYNC_FEEDBACK ADJUST_TENSION=1` is also called from the optional `MMU_PURGE` and `BLOBIFIER` macros post purging / blobbing.
-
-Execute without arguments to display the current status.
-<br><br>
-
-```yaml
-MMU_SYNC_FEEDBACK: Controls sync feedback and applies filament tension adjustments
-└ HELP           = [1]   display help & options
-└ ENABLE         = [1|0] enable/disable sync feedback control
-└ ADJUST_TENSION = [1|0] apply correction to neutralize filament tension
-└ AUTOTUNE       = [1|0] allow saving of autotuned rotation distance
-
-MMU_SYNC_FEEDBACK
-// Sync feedback feature with type-P (EKF mode) sensor is enabled (not currently active)
-// RD: Current:22.87, Autotune recommended:22.87, Default:22.86
-// Sync feedback state: tension (flowrate: 100.0%)
-```
 
 <br><br>
 ## Flowguard Tuning 
