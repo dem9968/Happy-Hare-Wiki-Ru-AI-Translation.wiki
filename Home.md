@@ -21,7 +21,7 @@ There are a few recurring problems with simple solutions and we've tried our bes
 [Happy Hare Troubleshooting Guide](Troubleshooting-and-Common-Issues)
 
 ### Discord
-<img src="Mainsail-Fluidd-Integration/Type-P_All_Sensors.png" align="right" alt='UI' width='25%'>
+<a href="Mainsail-Fluidd-Integration"><img src="Mainsail-Fluidd-Integration/Type-P_All_Sensors.png" align="right" alt='UI' width='25%'></a>
 
 Also you should join the [dedicated Happy Hare discord](https://discord.gg/aABQUjkZPk) where there are dedicated channels for each MMU type as well as some of the main extensions.
 
