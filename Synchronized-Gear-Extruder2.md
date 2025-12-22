@@ -271,12 +271,14 @@ If you are interested, a Kalman filter is "an algorithm for estimating and predi
 
 <p align="center"><img src="Synchronized-Gear-Extruder/Type-P_Simulation.png" width="100%" alt="AutoTune with P Sensor"></p>
 
-Explanation:
+Explanation: Similar to the Type-CO plot earlier, the gear steppers intial RD is 20, then the extruder is 20.5. The blue plot shows how Happy Hare dynamically modifes the gear's RD to very quickly lock in on the correct (AutoTune) value. This setup is extremely tolerant to noise and results in almost perfect synchronization even as the extruder changes, for example as a result of infill-underextrusion.
 
-## 
+### ![#c5f015](resources/c5f015.png) Extruder Movement Threshold
 
+There is just one more setting that you may want to tweak and this is how much extruder movement is allowed before the AutoTuner runs and this is applicable to all senser types. Note that regardless of this setting the AutoTuner will run when the sensor is an an extreme limit to be as reactive as possible to filament tension issues.
 
-TODO - explain extruder monitoring period and distance check
+This setting specified in mm the distance the extruder moves between checks. The default 5mm has been found to be a good value but it should be larger than the largest retraction distance but not too large. Also below 5mm is probably uncessary and potentially could increase the chances for TTC (Timer Too Close) errors by adding uncessary rpi load.
+
 ```yaml
 sync_feedback_extrude_threshold: 5      # Extruder movement (mm) for updates (keep small but set > retract distance)
 ```
