@@ -118,7 +118,6 @@ sync_feedback_compression_switch: TRIGGERED
 ```
 </details>
 <hr>
-<br>
 
 For the ultimate Gucci experience, fine resolution and precise, dynamic control — **Proportional Feedback Sensors are the way to go** if you don't already have a feedback sensor fitted.
 
@@ -132,9 +131,11 @@ Because proportional sensors allow very precise control without significant vari
 <p align="center"><img src="Synchronized-Gear-Extruder/P_Sensor_Position.png" width="140" alt="Switch-Type Sync-Feedback Buffer Compressed"></p>
 
 ### H/W Setup instructions and calibration
-<hr>
+
+This section below contains the hardware setup instructions for an analog sync-feedback sensor. If you are using such a sensor, expand for more details.
+
 <details>
-<summary><strong>EXPAND</strong> for Analog Sync-Feedback Sensors setup instructions...</summary>
+<summary><img src="resources/expand.svg" width="30%" alt="for Analog Sync-Feedback Sensors setup instructions..."></summary>
 <br>
 
 In the `[mmu_sensors]` portion of `mmu_hardware.cfg` specify the analog pin connected to the sensor. Leave the other settings as default for now because they will be determined when you will perform the one-time [calibration](#proportional-sensor-calibration) step later.
@@ -161,9 +162,9 @@ PSENSOR Enabled: True  Value: -0.998  Raw Value: 0.007
 
 ### Proportional sensor calibration
 This is a necessary one-time operation to determine the ADC limits for your analog sensor and correct settings for `sync_feedback_analog_max_compression`, `sync_feedback_analog_max_tension` and `sync_feedback_analog_neutral_point`
-<hr>
+
 <details>
-<summary><strong>EXPAND</strong> for P-sensor calibration instructions...</summary>
+<summary><img src="resources/expand.svg" width="30%" alt="for P-sensor calibration instructions..."></summary>
 
 `MMU_CALIBRATE_PSENSOR` can now be used to automatically determine the full range of sensor motion and required configuration values for `sync_fedback_max_compression`, `sync_feedback_anlog_max_tension` and `sync_feedback_analog_netural_point` for the sensor.
 
