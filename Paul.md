@@ -9,6 +9,7 @@ Simply specify the single or dual GPIO switch pins in the `[mmu_sensors]` portio
 <p>
 blah blah blah
 </details>
+<hr width="90%">
 
 ### H/W Setup instructions
 For Micro-switch based Sync-Feedback Sensors...
