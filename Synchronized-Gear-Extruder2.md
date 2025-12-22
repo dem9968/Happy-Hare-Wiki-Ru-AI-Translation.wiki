@@ -390,10 +390,6 @@ flowguard_max_motion: 120
 
 As explained in the TIP above you can used the error message to tune `max_relief` and `max_motion` and/or you can monitor the respective meter in the Mainsail/Fluidd UI's. However if you really want to optimize for early detection your best best is to temporarily [enable telemetry](#---how-to-enabling-telemetry-logs), then run the `plot_sync_feedback.sh` and [examine](#interpreting-telemetry) exactly how FlowGuard is behaving at various parts of your print.
 
-> [!HINT]  
-> This tuning is usually a (optional) one-time activity. I find is useful to install Happy Hare on my laptop, and copy the telemetry file from my rpi to the laptop. That way I ac
- 
-
 ### FlowGuard with Encoder
 
 Runout and Clog/Tangle detection is well documented on the Encoder [Clog/Tangle/Runout EndlessSpool](Clog-Runout-EndlessSpool) page. Unlike the sync-feedback flowguard implementation it is impossible to distinguish between a clog and a tangle. This isn't of practical importance because both require manual intervention. However, the encoder can also detect runouts and thus trigger EndlessSpool to allow uninterupted printing.
@@ -455,7 +451,7 @@ mv sim_plot.png printer_data/config
 > [!WARNING]
 > Do not attempt to execute `plot_sync_feedback.sh` on the RPi during an active print.  This is a very CPU intensive process and will likely trigger TTC (Timer Too Close) errors and Klipper / Kalico to shutdown. If you really want to run this while printing, copy the file to your laptop, load Happy Hare on that and run from there.
 
-> [!HINT]
+> [!TIP]
 > Tuning is usually an (optional) one-time activity but I find is useful to install Happy Hare on my laptop, and copy the telemetry file from my rpi to the laptop.
 > Ensure matplotlib is installed with:
 > ```
