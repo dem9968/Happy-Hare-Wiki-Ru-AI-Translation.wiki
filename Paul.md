@@ -129,7 +129,7 @@ Because proportional sensors allow very precise control without significant vari
 ### H/W Setup instructions and calibration
 <hr>
 <details>
-<summary><strong>▼ ▼ ▼ EXPAND ▼ ▼ ▼</strong> for Analog Sync-Feedback Sensors setup instructions...</summary>
+<summary><hr><strong>▼ ▼ ▼ EXPAND ▼ ▼ ▼</strong> for Analog Sync-Feedback Sensors setup instructions...</summary>
 
 In the `[mmu_sensors]` portion of `mmu_hardware.cfg` specify the analog pin connected to the sensor. Leave the other settings as default for now because they will be determined when you will perform the one-time [calibration](#proportional-sensor-calibration) step later.
 
