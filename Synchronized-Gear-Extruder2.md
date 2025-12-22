@@ -9,8 +9,8 @@
     - [H/W Setup](#hw-setup-instructions-and-calibration)
   - [Setting Buffer Sensor Dimensions](#)
 - [AutoTune Settings](#---autotune-settings)
-  - [Two-Level Mode](#two-level-mode-type-co-to-d)
-  - [EKF Mode](#ekf-mode-type-p)
+  - [Two-Level Mode](#-two-level-mode-type-co-to-d)
+  - [EKF Mode](#-ekf-mode-type-p)
   - [Extruder Movement Threshold](#)
 - [FlowGuard Clog/Tangle detection](#)
   - [Enable/Disable FlowGuard](#enable--disable-flowguard)
@@ -239,11 +239,17 @@ There are two flavors of algorithm depending on your sensor type with slightly d
 - EKF (Extended Kalman Filter)
   - Used by proportional (analog) sensors (Type-**P**)
 
-### Two-Level Mode (Type-**CO**, **TO**, **D**)
+### ![#c5f015](resources/c5f015.png) Two-Level Mode (Type-**CO**, **TO**, **D**)
 
-This mode of operation continually switches the speed of the MMU gear stepper by a % greater or lower than the autotuner's estimation of the correct RD. Initially to ensure rapid correction of filament tension and to allow for seeking the correct RD even if the starting value is way off, the algoritm uses `sync_feedback_speed_multiplier + sync_feedback_boost_multiplier` delta.  After the autotuner locks in on a good estimation of RD the clamping ranged is reduced to `sync_feedback_speed_multiplier` to slow the oscillation down. The autotuner will continue to seek for a more accurate RD resulting in a balanced oscillation. If you are interested in the internals, this is demonstrated in the flowing telemeter plot (you can even do this [yourself](#how-to-enabling-telemetry-logs)!.
+This mode of operation continually switches the speed of the MMU gear stepper by a % greater or lower than the autotuner's estimation of the correct RD. Initially to ensure rapid correction of filament tension and to allow for seeking the correct RD even if the starting value is way off, the algoritm uses:<br>
+`sync_feedback_speed_multiplier + sync_feedback_boost_multiplier`<br>
+delta.  After the autotuner locks in on a good estimation of RD the clamping ranged is reduced to:<br>
+`sync_feedback_speed_multiplier`<br>
+to slow the oscillation down. The autotuner will continue to seek for a more accurate RD resulting in a balanced oscillation. If you are interested in the internals, this is demonstrated in the flowing telemeter plot (you can even do this [yourself](#---how-to-enabling-telemetry-logs).
 
 <p align="center"><img src="Synchronized-Gear-Extruder/Type-CO_Simulation.png" width="800" alt="AutoTune with CO Sensor"></p>
+
+Explanation: Here the heavy blue line is the gear rotation distance and the orange the sensor input of a Type-CO sensor. The initial gear RD is 20, but the extruder is actually 20.5. You can see the wide rapid oscillations until the AutoTuner latches on to the correct extruder RD, then reduces oscillation and centers around the correct value.
 
 #### Speed & Boost Multipliers
 ```yml
@@ -254,7 +260,7 @@ sync_feedback_boost_multiplier: 3       # % "twolevel" extra gear speed boost fo
 > [!NOTE]
 > Unlike earlier Happy Hare **Dual** micro-switch logic, with Flowguard, all three micro switch based sensor types (**TO**, **CO**, and **D**) now operate by continuously oscillating between activated and deactivated states in a bang bang control pattern. Do not be alarmed, this is by design and expected behaviour. It allows for continuous seeking of the correct RD and is fundmental to the "two-level" logic.
 
-### EKF Mode (Type-**P**)
+### ![#c5f015](resources/c5f015.png) EKF Mode (Type-**P**)
 
 This mode of operation is available with analog type-P sensors and is very accurate. The autotuner employes an adaptive Extended Kalman Filter (EKF) to correlate sensor feedback data with extruder demands and motion, allowing it to continuously estimate the effective `rotation_distance` for the gear (follower) stepper. The EKF models how tension, compression, or positional signals evolve in response to extruder movement and uses this information to infer `rotation_distance` and adjustments needed to keep the following gear stepper synchronised—either increasing to catch up or decreasing to avoid overshooting the extruder.
 
