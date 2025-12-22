@@ -359,7 +359,10 @@ Execute without arguments to display the current status.
 
 ### FlowGuard Max Relief & Max Motion
 
-TODO .. advice on setting, reference to debugging
+These are the most important settings for FlowGuard and controller how much movement is allowed without the sensor responding before triggering a clog or tangle as appropriate. The `motion` setting is easy to explain and represents the maximum movement of the extruder allowed without seeing change. Note that this is really a defensive last resort distance and is not the one you really want to trigger first - you can read more about this in the [Interpreting Telemetry](#interpreting-telemetry) example.
+
+The `relief` is the one you want to tune. This represents how much adjustment the AutoTune algorithm has applied to the filament and represents the distance the sync-feedback "buffer" piston should have moved. On type-P sensors this can be quite small because of how well AutoTune maintains a neutral bias.  For switch based sensors, particualar type-D, you may need to increase it if you experience false triggers.
+
 ```yaml
 # The flowguard_max_relief is the amount of relief movement (mm) that Happy Hare will wait until triggering a clog or runout.
 # A smaller value is more sensitive to triggering. Since the relief depends on 'sync_feedback_speed_multiplier' and
@@ -374,9 +377,29 @@ flowguard_max_relief: 8
 flowguard_max_motion: 120
 ```
 
+> [!TIP]  
+> When a FlowGuard clog/tangle fires the error message will display the parameter that caused the trigger. E.g.
+> ```
+> MmuSyncFeedbackManager: FlowGuard detected a tangle.
+> Reason for trip: Tension stuck after 63mm motion and 8.3mm relief (triggering parameter: flowguard_max_relief))
+> ```
+> Then, if you are believe this is a little trigger happy you can increase the offending parameter. Don't forget that you
+> can even do this in-print with the `MMU_TEST_CONFIG` command!
+
+#### FlowGuard debugging
+
+As explained in the TIP above you can used the error message to tune `max_relief` and `max_motion` and/or you can monitor the respective meter in the Mainsail/Fluidd UI's. However if you really want to optimize for early detection your best best is to temporarily [enable telemetry](#---how-to-enabling-telemetry-logs), then run the `plot_sync_feedback.sh` and [examine](#interpreting-telemetry) exactly how FlowGuard is behaving at various parts of your print.
+
+> [!HINT]  
+> This tuning is usually a (optional) one-time activity. I find is useful to install Happy Hare on my laptop, and copy the telemetry file from my rpi to the laptop. That way I ac
+ 
+
 ### FlowGuard with Encoder
 
-TODO - mention briefly and refer to encoder page
+Runout and Clog/Tangle detection is well documented on the Encoder [Clog/Tangle/Runout EndlessSpool](Clog-Runout-EndlessSpool) page. Unlike the sync-feedback flowguard implementation it is impossible to distinguish between a clog and a tangle. This isn't of practical importance because both require manual intervention. However, the encoder can also detect runouts and thus trigger EndlessSpool to allow uninterupted printing.
+
+The `flowguard_encoder_max_motion` setting configured here represents the allowed extruder movement and is thus conceptually similar to `flowguard_max_motion`. This is the distance used when `flowguard_encoder_mode: 1` (manually set distance).  It is also the default until a calibrated is stored in `mmu_vars.cfg` for `flowguard_encoder_mode: 2` (automatically set distance).
+
 ```yml
 # Encoder runout/clog/tangle detection watches for movement over either a static or automatically adjusted distance - if
 # no encoder movement is seen when the extruder moves this distance runout/ clog/tangle event will be generated. Allowing
@@ -392,8 +415,6 @@ flowguard_encoder_mode: 2               # 0 = Disable, 1 = Static length clog de
 flowguard_encoder_max_motion: 20
 ```
 
-### FlowGuard debugging
-TODO - false trips and what to do. Maybe combine with max relief / max motion
 
 ### FlowGuard in Mainsail/Fluidd
 TODO
@@ -434,7 +455,14 @@ mv sim_plot.png printer_data/config
 > [!WARNING]
 > Do not attempt to execute `plot_sync_feedback.sh` on the RPi during an active print.  This is a very CPU intensive process and will likely trigger TTC (Timer Too Close) errors and Klipper / Kalico to shutdown. If you really want to run this while printing, copy the file to your laptop, load Happy Hare on that and run from there.
 
-
+> [!HINT]
+> Tuning is usually an (optional) one-time activity but I find is useful to install Happy Hare on my laptop, and copy the telemetry file from my rpi to the laptop.
+> Ensure matplotlib is installed with:
+> ```
+> pip install matplotlib
+> ```
+> Then when you run `plot_sync_feedback.sh <sync.jsonl file>`, in addition to the saved `png` image you will be presented with an interactive plot viewer with zooming controls for detailed exampination of critical sections of the plot
+> <img src="Synchronized-Gear-Extruder/Matplot_Viewer.png" width="30%" alt="Interactive matplot viewer"></p>
 
 
 
