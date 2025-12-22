@@ -8,7 +8,7 @@
   - [Analog/Proportional type](#-analogproportional-type-p)
     - [H/W Setup](#hw-setup-instructions-and-calibration)
   - [Setting Buffer Sensor Dimensions](#)
-- [Autotune Settings](#---autotune-settings)
+- [AutoTune Settings](#---autotune-settings)
   - [Speed & Boost Multipliers](#speed--boost-multipliers)
 - [FlowGuard Clog/Tangle detection](#)
   - [Enable/Disable FlowGuard](#enable--disable-flowguard)
@@ -28,13 +28,15 @@ You really have three choices:
 2) Carefully calibrate the rotational distance of the MMU gear stepper and print without feedback
 3) Approximate the rotational distance and use a sync-feedback "buffer" sensor to automate the synchronization for you
 
-If choosing option 3 then Happy Hare has a lot more features which include Autotuning the rotation distance and FlowGuard - a clog and tangle detection system.
+If choosing option 3 (and enabling sync-feedback) then Happy Hare has a lot more features which include:
+- AutoTuner - the controller for determining how to match the extruder rotation distance
+- FlowGuard - a clog and tangle detection system.
 
 <br>
 
 ## ![#f03c15](resources/f03c15.png) ![#c5f015](resources/c5f015.png) ![#1589F0](resources/1589F0.png) Synchronized Gear and Extruder
 
-Synchronization during printing is controlled by `sync_to_extruder` in `mmu_parameters.cfg`. If set to 1 (or MMU requires it like type-B designs), after a tool change, the MMU will grip the filament and the gear motor will sync with the extruder for extrusion and retraction moves. It can also be selectively enabled for tip forming and purging operations. When a Sync Feedback Sensor is configured and Happy Hare Flowguard enabled (see below - `sync_feedback_enabled: 1`), these options are dynamically enabled.
+Synchronization during printing is controlled by `sync_to_extruder` in `mmu_parameters.cfg`. If set to 1 (or MMU requires it like type-B designs), then after a tool change, the MMU will grip the filament and the gear motor will sync with the extruder for extrusion and retraction moves. It can also be selectively enabled for tip forming and purging operations if the MMU design permits.
 
 **mmu_parameters.cfg parameters:**
 ```yaml
@@ -51,19 +53,18 @@ sync_form_tip: 0                        # Synchronize during standalone tip form
 sync_purge: 0                           # Synchronize during standalone purging (last part of load)
 ```
 
-### Synchronization Workflow
+### Synchronization Workflow for Type-A MMU's
 
-When sync options are enabled, the gear stepper will automatically coordinate and follow the extruder stepper. Any MMU operation that necessitates exclusive gear stepper movement (like buzzing the gear stepper to verify filament engagement), will automatically disengage the sync. Generally, you don't need to manually manage the coordination/discoordination of the gear stepper — Happy Hare handles these actions for you. If the printer enters MMU_PAUSE state (due to a filament jam or runout, for example), synchronization is automatically disengaged and the servo lifted. Upon resuming a print synchronization will automatically resume. If you wish to enable it whilst operating the MMU during a pause, you can do so by using the `MMU_SYNC_GEAR_MOTOR` command.
+When sync options are enabled, the gear stepper will automatically coordinate and follow the extruder stepper. Any MMU operation that necessitates exclusive gear stepper movement (like buzzing the gear stepper to verify filament engagement), will automatically disengage the sync. Generally, you don't need to manually manage the coordination/discoordination of the gear stepper — Happy Hare handles these actions for you.
 
-The `MMU_SYNC_GEAR_MOTOR SYNC={0|1} SERVO={0|1} FORCE_IN_PRINT={0|1}` command functions as follows:
-- Defaults to `sync=1`, `servo=1`
-- If `sync=1` and `servo=1`, it triggers the servo and executes the synchronization
-- If `sync=1` and `servo=0`, it performs only the synchronization
-- In either of the above cases, `force_in_print=1` performs the synchronization and sets gear stepper current to `sync_gear_current`
-- If `sync=0` and `servo=1`, it disengages and lifts the servo
-- If `sync=0` and `servo=0`, it only disengages the synchronization
+In type-A MMU designs (with servo) if the printer enters MMU_PAUSE state (due to a filament jam or runout, for example), synchronization may be automatically disengaged and the servo lifted. Upon resuming a print synchronization will automatically resume. If you wish to enable it whilst operating the MMU during a pause, you can do so by using the `MMU_SYNC_GEAR_MOTOR` command.
 
-Note you can still control the gear stepper motor with the `MMU_TEST_MOVE` or `MMU_TEST_HOMING_MOVE` commands.
+The `MMU_SYNC_GEAR_MOTOR SYNC={0|1}` command functions as follows:
+- Defaults to `sync=1`
+- If `sync=1` it triggers the servo and executes the synchronization
+- If `sync=0` it disengages sync and lifts the servo
+
+Note you can still control the gear stepper motor separately with the `MMU_TEST_MOVE` or `MMU_TEST_HOMING_MOVE` commands.
 
 > [!WARNING]  
 > If you run the gear stepper synchronized for long prints you might find it can become very hot. You might want to consider using `sync_gear_current` to reduce the current while it is synced during print to keep the temperature down. Afterall you probably don't need full power while printing.  The current will be restored for loading and unloading operations.
@@ -72,7 +73,7 @@ Note you can still control the gear stepper motor with the `MMU_TEST_MOVE` or `M
 
 ## ![#f03c15](resources/f03c15.png) ![#c5f015](resources/c5f015.png) ![#1589F0](resources/1589F0.png) Sync-Feedback "Buffer" Types
 
-During extended periods of synchronised printing without intervening tool changes, the alignment between the extruder and gear steppers can gradually drift. Even with precise calibration, factors such as under extrusion during purging, printing at high speed near upper flow limits, friction and drag along the filament path, and the inertia of heavy spools can conspire to cause slippage in either the extruder or more commonly—the downstream gear stepper. Over time, this mismatch accumulates and can lead to print artefacts due to missed steps or suboptimal extrusion rates. Although not always apparent on well tuned systems, it is a legitimate and demonstrable issue. Fortunately Happy Hare can actively compensate for this behaviour by maintaining a balanced state through sensor based feedback mechanisms that counteract the buildup of tension or compression within the filament path. This is handled and managed by the Happy Hare Flowguard facility.
+During extended periods of synchronised printing without intervening tool changes, the alignment between the extruder and gear steppers can gradually drift. Even with precise calibration, factors such as under extrusion during purging, printing at high speed near upper flow limits, friction and drag along the filament path, and the inertia of heavy spools can conspire to cause slippage in either the extruder or more commonly—the downstream gear stepper. Over time, this mismatch accumulates and can lead to print artefacts due to missed steps or suboptimal extrusion rates. Although not always apparent on well tuned systems, it is a legitimate and demonstrable issue. Fortunately Happy Hare can actively compensate for this behaviour by maintaining a balanced state through sensor based feedback mechanisms that counteract the buildup of tension or compression within the filament path. This is handled and managed by the Happy Hare AutoTune facility.
 
 Happy Hare currently supports four different types of sync-feedback sensors:
 * **TO** (**Tension Only**): Single switch sensor activated by tension in the filament (buffer shortened)
@@ -93,9 +94,9 @@ Extreme tension or compression is indicated in the Mainsail/Fluidd UI with addit
 
 ### H/W Setup instructions
 <details>
-<summary><strong>EXPAND for Micro-switch based Sync-Feedback Sensors...</strong></summary>
+<summary><strong>EXPAND</strong> for Micro-switch based Sync-Feedback Sensors...</summary>
 
-Simply specify the single or dual GPIO switch pins in the `[mmu_sensors]` portion of `mmu_hardware.cfg`. If the sensor is not fitted just leave blank (no need to delete or comment out parameter). Use the `MMU_SENSORS` command whilst manually trigging to ensure the correct oriention - **Remember** that filament **tension** will usually occur with the buffer squeezed together. Make sure you have the correct pins defined.
+Simply specify the single or dual GPIO switch pins in the `[mmu_sensors]` portion of `mmu_hardware.cfg`. If the sensor is not fitted just leave blank (no need to delete or comment out parameters with Happy Hare). Use the `MMU_SENSORS` command whilst manually trigging to ensure the correct oriention - **Remember** that filament **tension** will usually occur with the buffer squeezed together. Make sure you have the correct pins defined.
 ```yml
 [mmu_sensors]
 sync_feedback_tension_pin:                  # Micro-switch that triggers when the shuttle is squeezed
@@ -106,7 +107,7 @@ Initial configuration for micro-switch based sync-feedback sensors such as [Bela
 
 Sync-feedback can be disabled even if the hardware has already been configure by changing the `sync_feedback_enable` parameter (during print you can use `MMU_TEST_CONFIG sync_feedback_enable=[0|1]` to dynamically alter its state)
 
-The current state of sync-feedback will be shown in `MMU_STATUS` if active, but you can also get the raw state of the sensor switches with `MMU_SENSORS`
+The current state of sync-feedback will be shown in `MMU_STATUS` and `MMU_SYNC_FEEDBACK` commands, but you can also get the raw state of the sensor switches with `MMU_SENSORS` command:
 ```
 > MMU_SENSORS
 sync_feedback_tension_switch: open
@@ -119,7 +120,7 @@ For the ultimate Gucci experience, fine resolution and precise, dynamic control 
 
 ### ![#c5f015](resources/c5f015.png) Analog/Proportional type (P)
 
-Proportional sync-feedback sensors incorporate linear Hall Effect sensors (or similar) to provide analog positional data, allowing Happy Hare to continuously adjust and fine tune gear stepper **R**otational **D**istance (**RD**) and if fitted with a compression spring-maintain positive compression on the filament to further unburden / unload the Bowden and extruder. Unlike micro-switch based sensors, proportional sensors require an Analog-to-Digital (ADC) capable GPIO pin (often used for thermistors) rather than the more ubiquitous end-stop port. Please verify you have a spare GPIO of the correct type as they won’t work otherwise. Happy Hare normalises and represents data from proportional sensors using a scale of `-1 to 1` with `-1` indicating full tension, `1` full compression and `0` as the midpoint (neutral). See [Calibration](#proportional-sensor-calibration).
+Proportional sync-feedback sensors incorporate linear Hall Effect sensors (or similar) to provide analog positional data, allowing Happy Hare to continuously adjust and fine tune gear stepper **R**otational **D**istance (**RD**) and if fitted with a compression spring-maintain positive compression on the filament to further unburden / unload the Bowden and extruder. Unlike micro-switch based sensors, proportional sensors require an Analog-to-Digital (ADC) capable GPIO pin (often used for thermistors) rather than the more ubiquitous endstop port. Please verify you have a spare GPIO of the correct type as they won’t work otherwise. Happy Hare normalises and represents data from proportional sensors using a scale of `-1 to 1` with `-1` indicating full tension, `1` full compression and `0` as the midpoint (neutral). See [Calibration](#proportional-sensor-calibration).
 
 Because proportional sensors allow very precise control without significant variation, the normalised value is also shown in the Mainsail/Fludd UI:
 <p align="center"><img src="Synchronized-Gear-Extruder/P_Sensor_Position.png" width="140" alt="Switch-Type Sync-Feedback Buffer Compressed"></p>
@@ -128,9 +129,9 @@ Because proportional sensors allow very precise control without significant vari
 
 ### H/W Setup instructions and calibration
 <details>
-<summary><strong>EXPAND for Analog Sync-Feedback Sensors setup instructions...</strong></summary>
+<summary><strong>EXPAND</strong> for Analog Sync-Feedback Sensors setup instructions...</summary>
 
-In the `[mmu_sensors]` portion of `mmu_hardware.cfg` specify the analog pin connected to the sensor. Leave the other settings as default for now because they will be determined when you will perform the one-time [calibration](#proportional-sync-feedback-sensor-calibration) step later.
+In the `[mmu_sensors]` portion of `mmu_hardware.cfg` specify the analog pin connected to the sensor. Leave the other settings as default for now because they will be determined when you will perform the one-time [calibration](#proportional-sensor-calibration) step later.
 
 Set the ADC GPIO pin the proportional sync-feedback sensor is plugged into. Other settings will be updated and set after its calibrated. 
 ```yml
@@ -149,8 +150,12 @@ Once you have set `sync_feedback_analog_pin:` and restarted Klipper / Kalico, yo
 > MMU_QUERY_PSENSOR
 PSENSOR Enabled: True  Value: -0.998  Raw Value: 0.007
 ```
+</details>
+<hr>
 
 ### Proportional sensor calibration
+<details>
+<summary><strong>EXPAND</strong> for P-sensor calibration instructions...</summary>
 
 `MMU_CALIBRATE_PSENSOR` can now be used to automatically determine the full range of sensor motion and required configuration values for `sync_fedback_max_compression`, `sync_feedback_anlog_max_tension` and `sync_feedback_analog_netural_point` for the sensor.
 
@@ -188,7 +193,7 @@ After updating, don't forget to restart klipper!
 <hr>
 
 ### Setting Buffer Sensor Dimensions
-The Sync-Feedback "buffer" sensor physical diimensions should be entered for all types in `mmu_parameters.cfg`. It is used in many circumstances to validate movement, optimize autotuning, etc. Most popular designs will be similar to the default but ensure that `maxrange` is set to the total physical movement available in the buffer and `range` to the distance between max-compression and max-tension. For type-P sensors this will be the range over which the ADC value changes:
+The Sync-Feedback "buffer" sensor physical dimensions should be entered for all sensor types in `mmu_parameters.cfg`. It is used in many circumstances to validate movement, optimize autotuning, etc. Most popular designs will be similar to the default but ensure that `maxrange` is set to the total physical movement available in the buffer and `range` to the distance between max-compression and max-tension.
 ```yml
 # Possible buffer setups, forth option for type where neutral is when both sensors are active:
 #
@@ -197,20 +202,32 @@ The Sync-Feedback "buffer" sensor physical diimensions should be entered for all
 #   |====================|       |====================|       |====================|       |====================|
 #        ^          ^                  ^                                     ^                       ^^
 #   compression   tension        compression-only                      tension-only
+#
 sync_feedback_buffer_range:                 # Travel in "buffer" between compression/tension or one sensor and end (see above)
 sync_feedback_buffer_maxrange:              # Absolute maximum end-to-end travel (mm) provided by buffer (see above) 
 ```
+
+For type-P sensors `range` is the distance over which the ADC value changes (and typically the same as `maxrange`)
+```yaml
+#   <------maxrange------> 
+#      <----range---->  
+#   |====================|
+#   ^                    ^
+# compression        tension
+#
+sync_feedback_buffer_range:                 # Travel in "buffer" between compression/tension or one sensor and end (see above)
+sync_feedback_buffer_maxrange:              # Absolute maximum end-to-end travel (mm) provided by buffer (see above) 
 
 <br>
 
 ## ![#f03c15](resources/f03c15.png) ![#c5f015](resources/c5f015.png) ![#1589F0](resources/1589F0.png) AutoTuner Settings
 
-Autotune is the heart of the sync-feedback system in Happy Hare - it intelligently monitors filament tension, compression, and positional data whenever Happy Hare is configured with a sync feedback sensor and dynamically adjusts the gear stepper's `rotational_distance` or `RD` for different sync-feedback sensors as follows:
+AutoTune is the heart of the sync-feedback system in Happy Hare - it intelligently monitors filament tension, compression, and positional data whenever Happy Hare is configured with a sync feedback sensor and dynamically adjusts the gear stepper's `rotational_distance` or `RD` for different sync-feedback sensors as follows:
 * **CO** and **TO** (**Single-switch sensors: Tension & Compression**): Adjusts and sets `RD` bias on the sensor switch, backing off and oscillating between activated and deactivated states.
 * **D** (**Dual**): Oscillates between both switches in a bang-bang control pattern (This is slightly different to previous Happy Hare sync-feedback sensor logic). 
 * **P** (**Proportional**): Always attempts to maintain a neutral position based on positional data from the sensor.
 
-By constantly measuring the extruder's RD Autotune is able to provide an automatic calibration value but also maintain a reference for features like FlowGuard clog/tangle detection and for flowrate monitoring (flowrate monitoring requires a proportional sensor).
+By constantly measuring the extruder's RD AutoTune is able to provide an automatic calibration value but also maintain a reference for features like FlowGuard clog/tangle detection and for flowrate monitoring (flowrate monitoring requires a proportional sensor).
 
 There are two flavors of algorithm depending on your sensor type with slightly different setup::
 - Two-Level
@@ -223,7 +240,7 @@ There are two flavors of algorithm depending on your sensor type with slightly d
 
 This mode of operation continually switches the speed of the MMU gear stepper by a % greater or lower than the autotuner's estimation of the correct RD. Initially to ensure rapid correction of filament tension and to allow for seeking the correct RD even if the starting value is way off, the algoritm uses `sync_feedback_speed_multiplier + sync_feedback_boost_multiplier` delta.  After the autotuner locks in on a good estimation of RD the clamping ranged is reduced to `sync_feedback_speed_multiplier` to slow the oscillation down. The autotuner will continue to seek for a more accurate RD resulting in a balanced oscillation. If you are interested in the internals, this is demonstrated in the flowing telemeter plot (you can even do this [yourself](#how-to-enabling-telemetry-logs)!.
 
-<p align="center"><img src="Synchronized-Gear-Extruder/Type-CO_Simulation.png" width="800" alt="Autotune with CO Sensor"></p>
+<p align="center"><img src="Synchronized-Gear-Extruder/Type-CO_Simulation.png" width="800" alt="AutoTune with CO Sensor"></p>
 
 #### Speed & Boost Multipliers
 ```yml
