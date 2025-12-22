@@ -1,0 +1,16 @@
+<svg width="320" height="48" viewBox="0 0 320 48" xmlns="http://www.w3.org/2000/svg" role="img" aria-labelledby="hd hd2" class="expand-icon">
+  <title id="hd">Click to expand</title>
+  <desc id="hd2">A rounded bar with the label More details and a chevron indicating expandable content.</desc>
+  <style>
+    .bar{fill:#f9fafb;stroke:#e5e7eb} .label{font:600 14px system-ui, -apple-system, Segoe UI, Roboto, sans-serif; fill:#111827}
+    .sub{font:400 12px system-ui, -apple-system, Segoe UI, Roboto, sans-serif; fill:#6b7280}
+    .chev{fill:none;stroke:#111827;stroke-width:2.5;stroke-linecap:round;stroke-linejoin:round;transition:transform .2s}
+    svg{cursor:pointer} svg:hover .bar{fill:#f3f4f6}
+    .expanded .chev{transform:translate(292px,24px) rotate(180deg) translate(-292px,-24px)}
+  </style>
+  <rect class="bar" x="0.5" y="0.5" width="319" height="47" rx="10"/>
+  <text class="label" x="16" y="20">More details</text>
+  <text class="sub"   x="16" y="35">Click to expand</text>
+  <path class="chev" d="M284 18l8 8 8-8"/>
+</svg>
+
