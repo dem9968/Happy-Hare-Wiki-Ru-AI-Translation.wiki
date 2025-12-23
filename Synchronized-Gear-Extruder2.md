@@ -91,7 +91,7 @@ Many MMU projects already incorporate **Type-D** dual-switch sync-feedback senso
 
 Pay attention to switch orientation - filament is under TENSION when the buffer mechanism is squeezed, and under COMPRESSION when the buffer mechanism is expanded. E.g. look at this design:
 
-<p align="center"><img src="Typical_Buffer.png" width="60%" alt="Typical Buffer"></p>
+<p align="center"><img src="Synchronized-Gear-Extruder/Typical_Buffer.png" width="60%" alt="Typical Buffer"></p>
 
 Extreme tension or compression is indicated in the Mainsail/Fluidd UI with additional annotation:
 <p align="center"><img src="Synchronized-Gear-Extruder/Switch_Based_Sensor_Compressed.png" width="250" alt="Switch-Type Sync-Feedback Buffer Compressed"></p>
