@@ -429,8 +429,8 @@ flowguard_encoder_max_motion: 20
 
 Two conditional forms of "*FlowGuard Meters*" are available in both Mainsail and Fuidd UI's. The first is the Runout / Clog / Tangle meter available when an encoder is fitted. The second when a sync-feedback "*buffer*" is fitted. It is entirely possible to have both!  Capabilities explained below:
 
-<p align="center"><img src="Synchronized-Gear-Extruder/Encoder_Meter.png" width="600" alt="Encoder Clog Meter"></p>
-<p align="center"><img src="Synchronized-Gear-Extruder/Sync_Feedback_Meter.png" width="460" alt="Sync-Feedback FlowGuard Meter"></p>
+<p align="center"><img src="Synchronized-Gear-Extruder/Encoder_Meter.png" width="550" alt="Encoder Clog Meter"></p>
+<p align="center"><img src="Synchronized-Gear-Extruder/Sync_Feedback_Meter.png" width="500" alt="Sync-Feedback FlowGuard Meter"></p>
 
 <br>
 
