@@ -8,7 +8,7 @@
   - [Analog/Proportional types](#-analogproportional-types-p)
     - [H/W Setup](#hw-setup-instructions-and-calibration)
   - [Setting Buffer Sensor Dimensions](#)
-- [AutoTune Settings](#---autotuner-settings)
+- [AutoTuner Settings](#---autotuner-settings)
   - [Two-Level Mode](#-two-level-mode-type-co-to-d)
   - [EKF Mode](#-ekf-mode-type-p)
   - [Extruder Movement Threshold](#-extruder-movement-threshold)
