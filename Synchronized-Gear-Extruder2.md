@@ -89,7 +89,7 @@ The [Belay](https://github.com/Annex-Engineering/Belay) project by Annex Enginee
 
 Many MMU projects already incorporate **Type-D** dual-switch sync-feedback sensors options. For example: [QuattroSync](https://github.com/Batalhoti/QuattroSync) from QuattroBox, [TurtleNeck](https://github.com/ArmoredTurtle/TurtleNeck) from BoxTurtle, and [EMUSync](https://github.com/DW-Tas/EMU/tree/main/STL/Tension-compression-sensor) from EMU – Expandable Multi-material Unit projects. All of these sensor options currently rely on micro-switch mechanisms.
 
-Pay attention to switch orientation - filament is under TENSION when the buffer mechanism is squeezed, and under COMPRESSION when the buffer mechanism is expanded. E.g. look at this design:
+Pay attention to switch orientation - filament is under TENSION when the buffer mechanism is squeezed, and filament is under COMPRESSION when the buffer mechanism is expanded. E.g. look at this design:
 
 <p align="center"><img src="Synchronized-Gear-Extruder/Typical_Buffer.png" width="60%" alt="Typical Buffer"></p>
 
