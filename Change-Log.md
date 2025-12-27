@@ -11,7 +11,7 @@ Flowguard Placeholder - **TBC**
 
 **Features:**
 
-**Bugfixes:** 
+**Bugfixes:**
 
 **Known issues:**<br> 
 #808: SYNC disabled/Servo issue. <br>
@@ -50,7 +50,7 @@ This is likely the last of the v3 release (v4 with vastly improved installation 
 
 ```yaml
    sync_feedback_buffer_range: 8           # Travel in "buffer" between compression/tension
-   sync_feedback_buffer_maxrange: 12	# Total max travel
+   sync_feedback_buffer_maxrange: 12	     # Total max travel
 ```
 
 and

@@ -111,10 +111,22 @@ Happy Hare can utilize a plethora of sensors to determine where the filament is 
 
 `toolhead_switch_pin` This is the switch just after the extruder gears. Happy Hare uses it to confirm the filament is loaded into the extruder and also determine how much farther to move the filament to the nozzle. If you only have one sensor in a toolhead, this one is preferred. This is also not an alias and must be entered directly.
 
-`sync_feedback_tension_pin` is the pin related to the tension side of something like the Belay sensor. Not an alias.
-`sync_feedback_compression_pin` similar to above, but for compression. Also not an alias.
+Set the following two pins when using micro‑switch based sync‑feedback sensors. Assign each pin to the corresponding switch on the sensor, leaving the unused option blank if you are only configuring a sensor with a single micro‑switch.
+
+- `sync_feedback_compression_pin` is the pin connected to the compression side of a micro‑switch sensor (e.g., Belay). This is the switch nearest the MMU. Not an alias.
+- `sync_feedback_tension_pin` is the pin connected to the tension side of the sensor, i.e., the switch nearest the printer. Also not an alias.
+
+Only configure the following options if you are using an analog proportional sync‑feedback sensor such as the [FPS board](https://github.com/OpenAMSOrg/filament-buffer) from OpenAMS Project, or [PFS Sensor](https://github.com/kashine6/Proportional-Sync-Feedback-Sensor). If you are using a proportional sensor, ensure `sync_feedback_compression_pin` and `sync_feedback_tension_pin` are blank.
+
+- `sync_feedback_analog_pin` the ADC‑capable GPIO pin connected to the analog proportional sensor output. **Note:** This must be a valid ADC pin. A standard endstop pin will not work.
+- `sync_feedback_analog_max_compression` is the raw ADC value returned when the sensor is fully compressed (nearest the MMU). This value (0–1) is determined by running `MMU_CALIBRATE_PSENSOR` and applying the recommended values.
+- `sync_feedback_analog_max_tension` similar to above, but the raw ADC value (0-1) when the sensor is fully tensioned (nearest the printer).
+- `sync_feedback_analog_neutral_point` the neutral midpoint between compression and tension extremes (defaults to the sum of raw values / 2). This is used to tune and adjust the neutral point and normalize sensors readings into a –1 (full tension), 0 (neutral), and +1 (full compression) scale.
+
+**Note:** Depending on the magnet orientation or the specific proportional sensor design, the reported compression and tension values may be reversed. For best accuracy, calibrated raw ADC values for the sensor limits should ideally be as close to 0 and 1 as possible.
 
 That's all for sensors. LED setup is next.  
+
 
 <br>
 
