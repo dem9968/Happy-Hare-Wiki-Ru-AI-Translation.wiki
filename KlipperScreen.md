@@ -1,4 +1,5 @@
 #### Page Sections:
+
 - [Main Panel](#---main-panel)
 - [State Management and Recover](#---state-management--recovery)
 - [Filament Editor](#---filament-editor)
@@ -6,7 +7,7 @@
 - [User Extensible Management Panels](#---user-extensible-management-panels)
 - [MMU Options](#---mmu-options)
 
-KlipperScreen - Happy Hare Edition is maintained as a [seperate project on github](https://github.com/moggieuk/KlipperScreen-Happy-Hare-Edition). Once setup this wiki page can be used as a guide of the additional functionality.
+KlipperScreen - Happy Hare Edition is maintained as a [separate project on github](https://github.com/moggieuk/KlipperScreen-Happy-Hare-Edition). Once setup this wiki page can be used as a guide of the additional functionality.
 
 <br>
 
@@ -76,11 +77,11 @@ There is one very important button: `Recover State...`. Since Happy Hare is stat
 
 <p align="center"><img src="KlipperScreen/mmu_recover.png" width="80%"></p>
 
-This is what the `Recover State...` button reveals.  It shows what Happy Hare thinks the current state is, allows you to manuall reset on the right side of the screen or 'Auto Recover' just the filament LOADED/UNLOADED state.
+This is what the `Recover State...` button reveals.  It shows what Happy Hare thinks the current state is, allows you to manually reset on the right side of the screen or 'Auto Recover' just the filament LOADED/UNLOADED state.
 
 You can also reset all the persisted state that Happy Hare records across restarts (useful if you have messed with Tool-To-Gate maps, EndlessSpool groups or got completely confused).
 
-One note: If you move the selector on the Manage panel you will change the gate state to another postion. This is physical are real.  Because of TTG mapping the Tool will be reset to 'unknown'.  Why?  Well, because a tool can be mapped to many gates with EndlessSpool.  A gate might not even have a tool mapped to it or it might have more that one tool.
+One note: If you move the selector on the Manage panel you will change the gate state to another position. This is physical are real.  Because of TTG mapping the Tool will be reset to 'unknown'.  Why?  Well, because a tool can be mapped to many gates with EndlessSpool.  A gate might not even have a tool mapped to it or it might have more that one tool.
 
 <br>
 
@@ -105,7 +106,7 @@ Also note that you can update MMU of a filament availability to save running an 
 
 <p align="center"><img src="KlipperScreen/mmu_toolmap.png" width="80%"></p>
 
-This panel allows for the creation of sophisticated TTG maps and also the definition or editing of EndlessSpool groups.  There is a lot going on on this panel but basically you select the tool you are interested in editing, then you can change teh gate that it maps two (note that multiple tools can point to the same gate).  The "grouping graphic" to the right of the map shows the associated EndlessSpool group and can be managed at the botton of the screen. The lower left `+/-` buttons allow editing of other EndlessSpool groups which are symbolically named with letters A,B,C,...  You can save the entire map you can created with a single push of the `Save` button.  The `Reset` button will default TTG map and EndlessSpool groups to you defined defaults. Finally, you are able to turn the endless spool feature on/off with the little checkbutton next to the EndlessSpool group.
+This panel allows for the creation of sophisticated TTG maps and also the definition or editing of EndlessSpool groups.  There is a lot going on on this panel but basically you select the tool you are interested in editing, then you can change the gate that it maps two (note that multiple tools can point to the same gate).  The "grouping graphic" to the right of the map shows the associated EndlessSpool group and can be managed at the bottom of the screen. The lower left `+/-` buttons allow editing of other EndlessSpool groups which are symbolically named with letters A,B,C,...  You can save the entire map you can created with a single push of the `Save` button.  The `Reset` button will default TTG map and EndlessSpool groups to you defined defaults. Finally, you are able to turn the endless spool feature on/off with the little check button next to the EndlessSpool group.
 
 In the example panel shown, tool T0 is selected and maps to Gate #0 and is a member of an EndlessSpool group that combines Gates #0,1,2,3; Tools T2-T5 are all mapped to Gate #5; etc.
 

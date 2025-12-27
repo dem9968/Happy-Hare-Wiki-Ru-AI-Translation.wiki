@@ -17,6 +17,7 @@ You will need to consult the [Configuring mmu\_macro\_var.cfg](Configuring-mmu_m
 <br>
 
 ### More essential config setup:
+
 - [Hardware Configuration](Hardware-Configuration)
   - [Endstops, Movement and Homing](Movement-and-Homing)
 - [Happy Hare Parameters](Happy-Hare-Parameters)

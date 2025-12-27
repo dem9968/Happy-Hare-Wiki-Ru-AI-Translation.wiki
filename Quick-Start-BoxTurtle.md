@@ -27,7 +27,7 @@ The terminology for BoxTurtle and HappyHare differ a bit. Terms map as follows:
 
 First, download the Happy Hare repository onto your Raspberry Pi using the `git` tool. Log into your Raspberry Pi via SSH (PuTTy on Windows):
 
-```
+```text
 ssh pi@klippy.local
 ```
 
@@ -36,7 +36,7 @@ ssh pi@klippy.local
 
 Now, clone the Happy Hare repository onto your Raspberry Pi:
 
-```
+```text
 cd ~
 git clone https://github.com/moggieuk/Happy-Hare.git
 ```
@@ -47,7 +47,7 @@ Happy Hare is now downloaded onto your Raspberry Pi. The next step is installing
 
 To install Happy Hare firmware, run the following commands on your Raspberry Pi through SSH:
 
-```
+```text
 cd ~/Happy-Hare
 ./install.sh -i
 ```
@@ -59,7 +59,6 @@ This will open the interactive installer. You will be presented by several optio
 This is the type of MMU you are setting up. In this case, it is a BoxTurtle v1.0. Find it in the list, and type the number located next to it.
 
 <img width="472" alt="Screenshot 2024-11-07 at 8 47 31 PM" src="https://github.com/user-attachments/assets/0fd54a7a-32ae-48c3-8508-7e4cbdea4e9a">
-
 
 ### 2. Number of Gates
 
@@ -76,16 +75,17 @@ Next, the installer will ask which controller you are using. If your controller 
 
 <img width="410" alt="Screenshot 2024-11-07 at 8 48 11 PM" src="https://github.com/user-attachments/assets/ca9faf84-5ba3-4f87-b256-5bd7f7d3c390">
 
-
 ### 4. Serial Port
 
 The installer will attempt to locate the serial port of your selected control board. If the displayed port is correct, type `y` and press enter. If not, type `n` and press enter.
 
 > [!TIP]
 > If you're unsure about the serial port, open a new SSH window, unplug your controller board, and run:
-> ```
+>
+> ```text
 > ls /dev/serial/by-id
 > ```
+>
 > Next, plug in your controller board, and re-run the command. The newly added line is your controller's serial address.
 
 <img width="577" alt="Screenshot 2024-11-07 at 6 07 30 PM" src="https://github.com/user-attachments/assets/1af43a57-4905-44fa-901b-c4502d877717">
@@ -116,11 +116,11 @@ Review the pin aliases in your `mmu/base/mmu.cfg` to ensure they are correct. Th
 
 Review the generated `mmu/base/mmu_hardware.cfg` to ensure things like:
 
-* Stepper direction pins are correct, inverting if necessary (adding/removing `!` as necessary).
-* Configure LEDs
-  * Standard BoxTurtle should set `chain_count: 4`
-  * Set `exit_range: 1-4`
-  * Remove `entry_range` and `status_index`
+- Stepper direction pins are correct, inverting if necessary (adding/removing `!` as necessary).
+- Configure LEDs
+  - Standard BoxTurtle should set `chain_count: 4`
+  - Set `exit_range: 1-4`
+  - Remove `entry_range` and `status_index`
 
 ### 9. `mmu_parameters.cfg`
 
@@ -134,18 +134,18 @@ Review `mmu/base/mmu_hardware.cfg`, `[mmu_espooler mmu_espooler]` section
 
 Review `mmu/base/mmu_parameters.cfg`, `# ESpooler control ----` section
 
-* Each lane should be configured with a `rwd` pin for each gate/lane.
-* If your mcu permits you can configure a `fwd` pin for each gate/lane.
-* You can also configure an `en` pin if needed (AFC Lite boards use the enable pin).
+- Each lane should be configured with a `rwd` pin for each gate/lane.
+- If your mcu permits you can configure a `fwd` pin for each gate/lane.
+- You can also configure an `en` pin if needed (AFC Lite boards use the enable pin).
 Depending on your hardware you may need to turn off `pwm` and `scale`.
 
-A full detailed guide for setup and use can be found in the wiki[Espooler Support](Espooler-Support) section
+A full detailed guide for setup and use can be found in the wiki [Espooler Support](Espooler-Support) section
 
 ### 11. Mainsail / Fluidd / KlipperScreen
 
 Make life easy on yourself and setup your favorite UI:
-* [Mainsail / Fluidd](Mainsail-Fluidd-Integration)
-* [KlipperScreen](KlipperScreen)
+- [Mainsail / Fluidd](Mainsail-Fluidd-Integration)
+- [KlipperScreen](KlipperScreen)
 
 ### 12. Enjoy
 

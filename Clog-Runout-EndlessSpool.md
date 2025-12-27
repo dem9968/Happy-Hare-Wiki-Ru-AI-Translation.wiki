@@ -1,4 +1,5 @@
 #### Page Sections:
+
 - [Runout Detection](#---Runout-Detection)
 - [Optional Encoder](#---Optional-Encoder)
 - [Clog Detection](#---Clog-Detection)
@@ -8,11 +9,11 @@
 
 ## ![#f03c15](resources/f03c15.png) ![#c5f015](resources/c5f015.png) ![#1589F0](resources/1589F0.png) Runout Detection
 
-Filament runout detection will be enabled if you have suitable sensors configured. These sensors include the `mmu_gate` sensor, all `pre_gate` sensors and the encoder. When this occurs the print will pause and allow you to replace filament before proceding. If EndlessSpool is enabled this filament replacement can be automatic. In addition if the MMU is enabled with an encoder it is able to detect clogs.
+Filament runout detection will be enabled if you have suitable sensors configured. These sensors include the `mmu_gate` sensor, all `pre_gate` sensors and the encoder. When this occurs the print will pause and allow you to replace filament before proceeding. If EndlessSpool is enabled this filament replacement can be automatic. In addition if the MMU is enabled with an encoder it is able to detect clogs.
 
 The runout sensors are included in the list displayed by the `MMU_SENSORS` command:
 
-```yml
+```yaml
     sync_feedback_tension: open
     toolhead: open
     mmu_gate: open                # Runout capable
@@ -35,7 +36,7 @@ This is a device that measures the movement of filament and can be used for dete
 
 > MMU\_ENCODER
 
-```yml
+```yaml
     Encoder position: 743.5mm
     Runout detection: Disabled
     Clog/Runout mode: Automatic (Detection length: 10.2)
@@ -66,10 +67,12 @@ If the MMU has an encoder it can be used to detect filament movement by comparin
 
 If it is determined to be a clog, the printer will pause in the usual manner and require fixing followed by `RESUME` to continue. If a runout is determined and EndlessSpool is enabled the fragment of filament will be unloaded, the current tool will be remapped to the next specified gate, and printing will automatically continue.
 
-Clog detection functionality is enabled with the `enable_clog_detection` parameter in `mmu_parameters.cfg`. Setting `enable_clog_detection: 1` enables clog detection employing the static clog detection length. Setting `enable_clog_detection: 2` will enable automatic adjustment of the detection length and Happy Hare will periodically update the calibration value based on what it learns about your system. Whilst this doesn't guarantee you won't get a false trigger it will continually self-tune until false triggers no longer occur. The automatic algorithm is controlled by two variables in the `[mmu_encoder]` section of `mmu_hardware.cfg`:
+Clog detection functionality is enabled with the `encoder_clog_detection_enabled` parameter in `mmu_parameters.cfg`. Setting `encoder_clog_detection_enabled: 1` enables clog detection employing the static clog detection length. Setting `encoder_clog_detection_enabled: 2` will enable automatic adjustment of the detection length and Happy Hare will periodically update the calibration value based on what it learns about your system. Whilst this doesn't guarantee you won't get a false trigger it will continually self-tune until false triggers no longer occur. The automatic algorithm is controlled by two variables in the `[mmu_encoder]` section of `mmu_hardware.cfg`:
 
-    desired_headroom: 5.0  # The runout headroom that Happy Hare will attempt to maintain (closest MMU comes to triggering runout)
-    average_samples: 4     # The "damping" effect of last measurement. Higher value means clog_length will be reduced more slowly
+```yaml
+desired_headroom: 5.0  # The runout headroom that Happy Hare will attempt to maintain (closest MMU comes to triggering runout)
+average_samples: 4     # The "damping" effect of last measurement. Higher value means clog_length will be reduced more slowly
+```
 
 These default values makes the autotune logic try to maintain 5mm of "headroom" from the trigger point. If you have very fast movements defined in your custom macros or a very long bowden tube you might want to increase this a little. The `average_samples` is purely the damping of the statistical sampling. Higher values means the automatic adjustments will be slower.
 
@@ -85,11 +88,11 @@ To enable or disable the functionality use:
 
 > MMU\_ENDLESS\_SPOOL ENABLE=0|1
 
-To set / change grouping you must specify a list which is the same length as the number of gates you have on your MMU where each postion indicates the group membership for that gate. For example:
+To set / change grouping you must specify a list which is the same length as the number of gates you have on your MMU where each position indicates the group membership for that gate. For example:
 
 > MMU\_ENDLESS\_SPOOL GROUPS=1,2,3,1,2,3,1,2,3
 
-```
+```text
     T0 -> Gate #0(B) ES_Group_1: 0*> 3?> 6?
     T1 -> Gate #1(B) ES_Group_2: 1*> 4?> 7?
     T2 -> Gate #2(B) ES_Group_3: 2*> 5?> 8* [SELECTED on gate #2]
@@ -112,7 +115,7 @@ To set / change grouping you must specify a list which is the same length as the
     Gate #8(B) -> T8, Material: ABS, Color: black, Status: Buffered
 ```
 
-Here three groups are defined. ES\_Group\_1 consisting of gates 0, 3 and 6; ES\_Group\_2 consisting of gates 1, 4 and 7; ES\_Group\_3 consisting of gates 2, 5 and 8. The first paragraph indicates how each tool would cycle through gates and the second paragraph is a remining of what filament is loaded into each gate.
+**Explaination:** Here three groups are defined. ES\_Group\_1 consisting of gates 0, 3 and 6; ES\_Group\_2 consisting of gates 1, 4 and 7; ES\_Group\_3 consisting of gates 2, 5 and 8. The first paragraph indicates how each tool would cycle through gates and the second paragraph is a remining of what filament is loaded into each gate.
 
 Since EndlessSpool is not something that triggers very often you can use the following to simulate the action and familiarize yourself with its action and validate it is correctly setup prior to needing it:
 
@@ -142,6 +145,7 @@ If you ever get confused you can reset the EndlessSpool groups to the default "o
 When EndlessSpool activates, the remains of the filament is feed back into the respective buffer. In certain compact buffer designs this can lead to the end of the filament escaping into neighboring buffers and causes those to get tangled. While this is best solved with clear separation between buffers, this is an option to designate one gate as the "waste gate".  Then when unloading the fragment is sent to this designated gate where special measures can be taken to contain the retracted filament. This option is enabled by the `endless_spool_eject_gate` parameter in `mmu_parameters.cfg`.
 
 > [!NOTE]  
+>
 > - It is only recommended to use this if you have a problem because one implication is that all "pre-gate" runout sensors are disabled - the end of the filament has to pass completely through the gate before runout is detected because the selector will need to be able to move to another gate.
 > - This option may be incompatible with type-B or C MMU designs
 

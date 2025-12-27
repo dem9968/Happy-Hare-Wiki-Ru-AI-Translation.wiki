@@ -1,4 +1,5 @@
 #### Page Sections:
+
 - [Naming Conventions](#---mmu-naming-conventions)
 - [MMU Design Categories](#---type-a)
   - [Type A](#---type-a) - Single Driver with Selector
@@ -16,9 +17,11 @@ So what is an MMU and what features distinguish it's type and how does Happy Har
 ## ![#f03c15](resources/f03c15.png) ![#c5f015](resources/c5f015.png) ![#1589F0](resources/1589F0.png) MMU Naming Conventions
 
 #### MMU
+
 Referring to "Multi-Material Unit", the term first coined by Prusa Research, this is used to refer collectively to the entire extension to a 3D printer for the purpose of changing filaments on a single extruder system. Other terms are also in use including `AFC` Automatic Filament Changer, `AMS` Automatic Material System or even `VVD` (BTT Versatility, Vibrance, Delivered). Well, maybe that last one won't stick as a generic name!
 
 #### Filament Buffer
+
 Many MMU designs employ a method to catch and manage the loose filament that has been pulled off the spool when it is unloaded from the MMU so it can be reloaded again (often at higher speed). This can take the form of a slot for loop catchment or coiling wheel, or even a passive spool rewinding device originally popularized and perfected by Filamentalist. This device is its many forms is called a Filament Buffer by Happy Hare after Prusa's origin of the name.
 
 Some MMU designs employ an active rewinding mechanism with additional electronics and additional motors to control it and as such don't have or need filament buffers.
@@ -26,15 +29,19 @@ Some MMU designs employ an active rewinding mechanism with additional electronic
 **Note:** a confusing trend is to call the sensor device that detects compression and tension in the filament (for gear/extruder stepper syncing and endstop detection purposes) a "buffer".  Whilst many of these designs do extend the bowden length to contain around 10mm of additional filament there is no reason their design has to. Their purpose is not to buffer filament but rather detect compression and tension in the filament passing through the bowden tube. Thus Happy Hare refers to these devices in their many forms as "sync-feedback sensors" even if their design can add 10mm of variability (aka "buffer") to the bowden length.
 
 #### Sync-Feedback (aka "buffer")
+
 Sensor that detects compression and tension in the filament (for gear/extruder stepper syncing and endstop detection purposes)
 
 #### Gate
+
 Sometimes referred to as a "Lane", this represents where the end of the filament sits in the MMU when it is unloaded from the printer. In Happy Hare it represents the physical filament position on a 0-based numbering system.
 
 #### Gear Stepper
+
 Sometimes referred to as the "Filament Driver Stepper" this is the stepper or steppers that are used to drive the filament in the MMU. Often once the filament is picked up by the extruder it will be synced with the extruder to double the driving force and overcome friction introduced by the MMU.
 
 #### Selector
+
 Every MMU needs the ability to select a particular filament and that is the purpose of the Selector. Some designs (loosely grouped as "type-A" designs) that often employ a single gear stepper have a mechanical selection mechanism. This mechansim is often built with one or more steppers for movement (both linear and rotary) as well as optional use of a servo for engagement purposes.
 
 Other designs ("type-B") use individual gear steppers and thus don't have a selector mechanic -- their "selector" is virtual. They trade off the complexity of the selector with the cost of additional gear steppers and a practical limit to the number of gates.
@@ -42,8 +49,8 @@ Other designs ("type-B") use individual gear steppers and thus don't have a sele
 For completeness a third type ("type-C") is defined that have both individual gear steppers and a physical selector mechanism. There aren't examples of this type yet but such a design is possible and may offer a more convenient way to combine the benefits of individual gear steppers without the limitation on number of gates.
 
 #### Combiner / Splitter
-Used interchangeably this term refers to a device on type-B MMU's that multiplexes several bowdens into one which feeds the toolhead. Technically `Combiner`is a more accurate term because many (commonly 4) filament paths are combined into one, but `Splitter` has seen wider adoption even though it isn't really splitting the path.
 
+Used interchangeably this term refers to a device on type-B MMU's that multiplexes several bowdens into one which feeds the toolhead. Technically `Combiner`is a more accurate term because many (commonly 4) filament paths are combined into one, but `Splitter` has seen wider adoption even though it isn't really splitting the path.
 
 <br>&nbsp;
 
@@ -56,6 +63,7 @@ Basic MMU types supported by Happy Hare:
 This is the most common type of MMU used today. The advantage is that it allows for a large number of gates (available filaments) at a low cost because it leverages only two steppers and a servo to complete the selection process. Examples of this design include Voron ERCF and Annex Tradrack.
 
 ### Examples:
+
 <img src="Conceptual-MMU/default_ercf.png" width="400" alt="Default ERCF Design">  <img src="Conceptual-MMU/default_tradrack.png" width="400" alt="Default Tradrack Design">
 
 Many of the sensors in this design are optional, each providing additional capabilities and benefits, but generally any design needs a way to establish a "homing point" near to the gate (for parking filament) and another near or in the extruder (for verification and accurate loading to the nozzle).
@@ -79,6 +87,7 @@ The type has been popularized by Bambu Labs and their AMS system although new op
 Despite the lack of cost effectiveness, multiple type-B MMU's can be combined by routing the output of each into an additional "combiner/splitter". Happy Hare will ensure that different units are not used at the same time and thus competing for the additional combiner that routes filament to the toolhead.
 
 ### Examples:
+
 <img src="Conceptual-MMU/default_box_turtle.png" width="400" alt="Default Box Turtle Design">
 
 PROS: Easily build, less tuning<br>

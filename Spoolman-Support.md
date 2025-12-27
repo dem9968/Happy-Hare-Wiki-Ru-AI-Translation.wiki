@@ -1,4 +1,5 @@
 #### Page Sections:
+
 - [Configuration](#---configuration)
   - [Off](#mode-off)
   - [Readonly](#mode-readonly)
@@ -10,6 +11,7 @@
 - [MMU\_SPOOLMAN Command](#---mmu_spoolman-command)
 
 Spoolman has become a popular way to manage a large collection of print spools. It is a database that you host somewhere (commonly on same rpi as your printer) that can be accessed through a web UI and web based remote procedure calls. Other than providing spool management it does two additional things:
+
 - Tracks filament usage
 - Stores attributes about the filament, like print temperature, color and material
 
@@ -22,22 +24,26 @@ To use spoolman with Happy Hare you need to configure and understand the roll of
 ## ![#f03c15](resources/f03c15.png) ![#c5f015](resources/c5f015.png) ![#1589F0](resources/1589F0.png) Configuration
 
 Firstly, Happy Hare's moonraker extension should be installed. It will be by default but check that you have the following in your `moonraker.conf`:
-```yml
+
+```yaml
 [mmu_server]
 enable_file_preprocessor: True
 enable_toolchange_next_pos: True
 update_spoolman_location: True
 ```
+
 > [!IMPORTANT]
 > The number and setting value of parameters may be different from above, but having this section is important.<br>
 > The new `update_spoolman_location` setting controls whether the spoolman "Location" field is updated with a summary of which MMU/gate the spool is located. If you already use this field for another purpose, simply set to `False` -- You then might want to display the printer & gate columns in the Spoolman UI.
 
 Secondly, in `mmu_parameters.cfg` enable support:
-```yml
+
+```yaml
 spoolman_support: get|push|pull
 ```
 
 The `spoolman_support` parameter can be set to:
+
 - `off` - No spoolman support
 - `readonly` - Only filament attributes are retrieved, spoolman db is never modified
 - `push` - The local gate map is considered as the source of truth and will be pushed to spoolman
@@ -54,7 +60,7 @@ An alternative to displaying these additional columns is to use the default beha
 > [!NOTE]
 > The use of the "Location" field can be controlled be `update_spoolman_location` parameter in `moonraker.conf`. If not specified it defaults to `True`
 >
-> ```
+> ```yaml
 > [mmu_server]
 > update_spoolman_location: False
 > ```
@@ -62,9 +68,11 @@ An alternative to displaying these additional columns is to use the default beha
 <br>
 
 ### Mode: "off":
+
 If you set `spoolman_support` to `off` then Happy Hare will not interact with spoolman and spool ids will not be seen in the gate map. In this case the local filament color and material details are used and retrieval from spoolman is disabled. Automapping of tools to gates (detailed [Here](Tool-and-Gate-Maps#---automatic-tool-to-gate-ttg-mapping)) might still be useful in this mode but will not be as powerful as when spoolman is enabled.
 
 #### Startup sequence explained
+
 The graph below details the klipper startup sequence: the local gate map and filament details is read locally
 
 ```mermaid
@@ -80,9 +88,11 @@ sequenceDiagram
 <br>
 
 ### Mode "readonly":
+
 If you set `spoolman_support` to `readonly` it behaves as it did prior to the v2.7.0 release. In this mode Happy Hare will fetch the filament color and material details from spoolman and replace local attributes if a spoolid is set for a gate otherwise the local attributes will be used.
 
 #### Startup sequence explained
+
 The graph below details the klipper startup sequence: the local gate map (gate, printer and spool_id) is read and the filament details for all referenced spool ids is retrieved and updated locally.
 
 ```mermaid
@@ -109,12 +119,13 @@ In summary:
 <br>
 
 ### Mode "push":
+
 If you set `spoolman_support` to `push` then Happy Hare will push the local gate map (that can be seen in `mmu_vars.cfg` file) to spoolman at klipper startup or when a gate is assigned a new spool id.
 In this mode klipper will read the `mmu_vars.cfg` file at startup to initialize its internal gate map and then push that to spoolman by asking moonraker to update the spoolman database. In this case the local configuration is the source of truth and spoolman is updated to match.
 When you make changes to the gate map using `MMU_GATE_MAP GATE=<int> SPOOLID=<int>` with a different spool id, the change will also be synced to spoolman.
 
-
 #### Startup sequence explained
+
 The graph below details the klipper startup sequence: the local gate map (gate, printer and spool_id) is pushed to spoolman db and filament details for gate with spool_id are retrieved/updated.
 
 ```mermaid
@@ -138,6 +149,7 @@ sequenceDiagram
 <br>
 
 #### Update sequence explained
+
 To update the gate map you would execute commands similar to this:
 > MMU_GATE_MAP GATE=3 SPOOLID=74
 
@@ -167,17 +179,20 @@ sequenceDiagram
 ```
 
 In summary:
+
 - Use the `MMU_GATE_MAP` command to adjust the gate map.
 - Use `MMU_SPOOLMAN REFRESH=1 SYNC=1` to force the update of spoolman to reflect the local map
 
 <br>
 
 ### Mode: "pull":
-If you set `spoolman_support` to `pull` then Happy Hare will pull the gate map from spoolman at klipper startup and when explicitely asked.
+
+If you set `spoolman_support` to `pull` then Happy Hare will pull the gate map from spoolman at klipper startup and when explicitly asked.
 In this mode klipper will ask moonraker to pull the gate map from spoolman at startup and then read the gate map from moonraker to initialize its internal gate map. In this case spoolman is the source of truth and klipper is updated to match. When you make changes to the gate map in spoolman the results will be synced to the local gate map. If you think the two are ever out of sync you can issue a `MMU_SPOOLMAN SYNC=1` command. (see section on [commands](Command-Reference) for more details).
 To make changes in spoolman you can either do it directly in spoolman (and then run the `MMU_SPOOLMAN REFRESH=1 SYNC=1`) or more conveniently by using the Happy Hare `MMU_SPOOLMAN GATE=<int> SPOOLID=<int>` command. (see section on [Command Reference](Command-Reference) for more details).
 
 #### Startup sequence explained
+
 The graph below details the klipper startup sequence: the remote gate map is requested and it is used to sync the local gate map.
 
 ```mermaid
@@ -198,6 +213,7 @@ sequenceDiagram
 ```
 
 #### Update sequence explained
+
 To perform a similar update to the "push" example above, you would execute (note MMU_GATE_MAP is not used):
 > MMU_SPOOLMAN GATE=3 SPOOLID=74<br>
 
@@ -229,10 +245,11 @@ In summary:
 
 ## ![#f03c15](resources/f03c15.png) ![#c5f015](resources/c5f015.png) ![#1589F0](resources/1589F0.png) Gate Map and Spool ID
 
-Each gate can have configured information about what is loaded (technically it can have information even if the gate is currently empty). This information used in various features and UI visualization but also is available to you via `printer.mmu.*` printer variables for use in your custom gocde.
+Each gate can have configured information about what is loaded (technically it can have information even if the gate is currently empty). This information used in various features and UI visualization but also is available to you via `printer.mmu.*` printer variables for use in your custom gcode.
 
 The gate map currently consists of: (1) availability of filament, (2) filament material type, (3) filament color in W3C color name or in RGB format, (4) the spoolman spool ID, (5) load/unload speed override. If spoolman is enabled the material and color is automatically retrieved from the spoolman database. Note a direct way to manipulate the gate map is via the `MMU_GATE_MAP` command. For example:
-```
+
+```text
 Gates / Filaments:
 Gate 0: Status: Unknown, SpoolId: 3, Material: TPU, Color: DC6834, Name: Filamentum Industrial Flexifill TPU 98A Grey
 Gate 1: Status: Spool, SpoolId: 2, Material: PTEG, Color: DCDA34, Name: n/a
@@ -244,6 +261,7 @@ Gate 6: Status: Buffer, SpoolId: 7, Material: ABS+, Color: 34DCAD, Name: n/a
 Gate 7: Status: Buffer, SpoolId: n/a, Material: TPU, Color: grey, Name: n/a, Load Speed: 50%
 Gate 8: Status: Unknown, SpoolId: 9, Material: TPU, Color: black, Name: n/a, Load Speed: 60%
 ```
+
 If spoolman is enabled and a `SpoolID` is available, Happy Hare will use this to pull attributes from spoolman and set the other elements of the gate map. I.e. it will replace whatever was statically created with dynamic data from spoolman. If you exploit that you can simple keep the `SpoolID` up to date when you replace or reload a filament spool and not worry about anything else. If you have LEDs installed they can display the dynamically set filament color.
 
 To set the `SpoolID` use the command like this to set the ID to 5 on gate #0:
@@ -255,13 +273,14 @@ A `SpoolID` of `-1` can be used to unset the spool ID and other attributes can b
 See the [command reference](Command-Reference) for a complete list of command arguments.
 
 > [!NOTE]
-> If you see a command similar to this appear on the console during boot, don't worry. It is the startup sync of gate map with spoolman at work. It doesn't always appears because the sync can occur before the console is ready but seeing it occassionaly is confirmation that everything is connected
+> If you see a command similar to this appear on the console during boot, don't worry. It is the startup sync of gate map with spoolman at work. It doesn't always appears because the sync can occur before the console is ready but seeing it occasionally is confirmation that everything is connected
 >
 > <img src="Spoolman-Support/spoolman_update.png" width="70%">
 
 <br>
 
 ### Activating SpoolID on Toolchange
+
 Once configured Happy Hare will, on a change of tool, let spoolman know (via moonraker) to deactivate the previous spool and activate the new one. You will see this occur in a UI like mainsail:
 
 <p align="center"><img src="Spoolman-Support/spoolman_mainsail.png" width="60%"></p>
@@ -279,6 +298,7 @@ So you have fitted all you spools with a fancy RIFD tags and built a nifty RFID 
 Maybe you are already using [nfc2klipper](https://github.com/bofh69/nfc2klipper) to be able to read the rfid info into klipper. How do you automatically use that with Happy Hare?  Here is how...
 
 Because it isn't practical to build a RFID/QR code reader into every gate, the workflow supported by Happy Hare is this:
+
 - Offer up spool to reader
 - Read the spool\_id you have programmed onto the RFID tag / QR code
 - In this reader macro, call: `MMU_GATE_MAP NEXT_SPOOLID=..` with the read spool\_id
@@ -286,7 +306,8 @@ Because it isn't practical to build a RFID/QR code reader into every gate, the w
   - If you have pre-gate sensors then **simply insert the filament into the back of the gate** (this can even be done in print although obviously the filament cannot be preloaded in that case
 
 The gate map entry for this gate will automatically be updated with the spool_id and the rest of the gate map parameters (material/color/temp) will be retrieved from spoolman. If configured, LEDs and Mainsail interface will be updated. The length of time that "NEXT_SPOOLID" remains valid is configured in `mmu_parameters.cfg`:
-```yml
+
+```yaml
 pending_spool_id_timeout: 20            # Seconds after which this pending spool_id (set with rfid/qr code) is voided
 ```
 
@@ -302,7 +323,7 @@ pending_spool_id_timeout: 20            # Seconds after which this pending spool
 
 ## ![#f03c15](resources/f03c15.png) ![#c5f015](resources/c5f015.png) ![#1589F0](resources/1589F0.png) MMU_SPOOLMAN command
 
-This command allows for management of the added functionality to Spoolman. Specifically, Happy Hare adds the printer name and gate assignment to the spoolman db (in addition to reading filament attributes from it). You can use this command to modify the the gate association as well as retrieve information about spools.
+This command allows for management of the added functionality to Spoolman. Specifically, Happy Hare adds the printer name and gate assignment to the spoolman db (in addition to reading filament attributes from it). You can use this command to modify the gate association as well as retrieve information about spools.
 
 Here you can see the additional extra fields `Printer Name` and `MMU Gate` added to the database in the Spoolman web interface. The "Location" field is updated by default but this can be controlled with the `update_spoolman_location` config option in `moonraker.conf`. Add/set it to `False` to prevent the overwriting of the "Location" field.
 
@@ -311,7 +332,8 @@ Here you can see the additional extra fields `Printer Name` and `MMU Gate` added
 To view the essential information about a spool use this command. If the `SPOOLINFO` parameter is `0` or `-1` it will default to the currently active spool (if available):
 
 > MMU_SPOOLMAN SPOOLINFO=1
-```
+
+```text
 Spool is: Matte Green (id: 1)
 - Material: n/a
 - Used: 56 g
@@ -320,17 +342,19 @@ Spool is: Matte Green (id: 1)
 
 If the spool is not currently assigned to this printer you will additionally see this action message:
 
-```
+```text
 Spool id 1 is not assigned to this printer!
 Run: MMU_SPOOLMAN SPOOLID=1 GATE=..
 ```
 
 ### Re-syncing with spoolman
+
 Happy hare will resync on its own as necessary, but you can force a re-sync of the local gate map and the remote gate map with this command. The synchronization will be in the direction of the `spoolman_support` setting.  If 'push' the printer name, gate and optionally the location field will be updated to match local map. If 'pull' the local gate mapping will be synced based on the printer name, gate assignment stored in spoolman. If 'readonly' just the filament attributes will be refreshed from spoolman. Note that this does not rebuild the moonraker cache (see `REFRESH=1` later)
 
 > MMU_SPOOLMAN SYNC=1
 
 ### Working with a remote gate map
+
 This is useful if managing more that one printer or in a print farm scenario where centralized management if preferable. To set this up, change `spoolman_support: pull` in `mmu_parameters.cfg`
 
 > [!TIP]
@@ -339,7 +363,8 @@ This is useful if managing more that one printer or in a print farm scenario whe
 If `spoolman_support: pull` set in `mmu_parameters.cfg` the MMU will get its gate map and filament attributes from spoolman. Technically it pulls from spoolman and stores locally. The local gate map will display slightly differently to remind you:
 
 > MMU_GATE_MAP
-```
+
+```text
 Gates / Filaments:
 Gate 0: Status: Unknown
 Gate 1: Status: Unknown
@@ -355,10 +380,12 @@ Gate 8: Status: Spool
 When operating in this mode these commands are also useful:
 
 ### Checking remote gate map
-Without any parameters the command will list the gate assignment for the printer. If you want to quickly check the gate assignment for another printer that shares the same spoolman db by specifing the `PRINTER=xxx` parameter:
+
+Without any parameters the command will list the gate assignment for the printer. If you want to quickly check the gate assignment for another printer that shares the same spoolman db by specifying the `PRINTER=xxx` parameter:
 
 > MMU_SPOOLMAN
-```
+
+```text
 Spoolman gate assignment for printer: BigRed
 Gate | Spool ID
 -----+---------
@@ -373,6 +400,7 @@ Gate | Spool ID
 ```
 
 #### Updating remote gate map
+
 In this mode changing the gate map locally will not have a lasting effect because it will be overwritten by the "map" stored in spoolman. Thus to update remotely specify the `SPOOLID` and/or `GATE` parameters
 
 For example to remotely **SET** (associate) gate 1 with spool id 5, run:
@@ -389,13 +417,15 @@ There are two ways to  **UNSET** (disassociate) a spool id and gate. Either run 
 To quickly clear the entire remote gate map for this printer:
 
 > MMU_SPOOLMAN CLEAR=1
-```
+
+```text
 Spool 5 gate cleared in spoolman db
 Spool 6 gate cleared in spoolman db
 ```
 
 #### Recovering if out of sync with spoolman db
-Normally this command is unecessary but since Happy Hare keeps a cache to reduce load on spoolman, it may be necessary if you remotely edit the spoolman db directly or an error condition occurs. Running it will completely reload spoolman, refresh the cache and then synchronize the local gate map with spoolman in the direction of the `spoolman_support` setting in `mmu_parameters.cfg` (either pushing the local map or pulling remote map):
+
+Normally this command is unnecessary but since Happy Hare keeps a cache to reduce load on spoolman, it may be necessary if you remotely edit the spoolman db directly or an error condition occurs. Running it will completely reload spoolman, refresh the cache and then synchronize the local gate map with spoolman in the direction of the `spoolman_support` setting in `mmu_parameters.cfg` (either pushing the local map or pulling remote map):
 
 > MMU_SPOOLMAN REFRESH=1
 
@@ -408,9 +438,9 @@ Normally this command is unecessary but since Happy Hare keeps a cache to reduce
 > This is not recommended to run during a print which large spoolman databases.
 
 #### Using in your macros
+
 If using `MMU_SPOOLMAN` in your own macros note that operations can be combined. E.g. To clear database, ensure all inconsistencies are fixed, then assign spool 6 to gate 0:
 
 > MMU_SPOOLMAN CLEAR=1 REFRESH=1 FIX=1 GATE=0 SPOOLID=6
 
 You can suppress output with the `QUIET=1` parameter.
-

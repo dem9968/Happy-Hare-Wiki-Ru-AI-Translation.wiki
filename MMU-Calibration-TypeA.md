@@ -1,4 +1,5 @@
 #### Page Sections:
+
 This guide is for [Type-A](Conceptual-MMU#---type-a) MMU/AFC's including:
 <br>
 &bull; ERCF<br>
@@ -19,11 +20,11 @@ This guide is for [Type-A](Conceptual-MMU#---type-a) MMU/AFC's including:
 - [Calibration Storage](MMU-Calibration#---calibration-storage)
 - [Calibration Commands](Command-Reference#---calibration)
 
-This discussion assumes that you have setup and debugged your hardware configuration. A detailed discusion can be found under [Hardware Configuration](Hardware-Configuration).
+This discussion assumes that you have setup and debugged your hardware configuration. A detailed discussion can be found under [Hardware Configuration](Hardware-Configuration).
 
 Before using your MMU you will need to calibrate it to adjust for differences in components used on your particular build. Be careful to calibrate in the recommended order because some settings build and depend on earlier ones. Happy Hare now automated calibration for some of the traditionally longer steps and does not require any Klipper restarts so the process is quick and painless.
 
-Note that some MMUs require slight variations to these basic steps - always refer to the the respective Quick Start Guide for details.
+Note that some MMUs require slight variations to these basic steps - always refer to the respective Quick Start Guide for details.
 
 <br>
 
@@ -58,8 +59,8 @@ graph TD;
     style ENCODER stroke-dasharray: 5 5, stroke:#1589f0, stroke-width:2px
 ```
 -->
-- MMU designs with disimilar `rotation_distance` on each gate require separate measured calibration of each with `MMU_CALIBRATE_GEAR` or, if an encoder is fitted, with `MMU_CALIBRATE_GATES` to automate the process. This is important even if the drive gears look similar. Tradrack is an example of a design that doesn't require this.
-- Most MMU designs will share the same bowden length (and only one need be calibrated), however if the design can have different lenghts each must be calibrated separately.
+- MMU designs with dissimilar `rotation_distance` on each gate require separate measured calibration of each with `MMU_CALIBRATE_GEAR` or, if an encoder is fitted, with `MMU_CALIBRATE_GATES` to automate the process. This is important even if the drive gears look similar. Tradrack is an example of a design that doesn't require this.
+- Most MMU designs will share the same bowden length (and only one need be calibrated), however if the design can have different lengths each must be calibrated separately.
 
 <br>
 
@@ -72,7 +73,8 @@ graph TD;
 Only application to MMU's with linear selector: **E.g ERCF, Tradrack**
 
 #### A) Fully automatic calibration
-Let's start by getting the selector cailbrated in this easy step (it is important to do this early because the bowden and gate calibration need to be able to select gates).  This sets up the position all of all the gates as well as the bypass position if fitted.  Firstly ensure MMU motors are off by running `MMU_MOTORS_OFF` and remove filament from gate #0 -- you may need to run `MMU_SERVO POS=up` to release the filament.  Then re-insert and remove filament through selector to ensure that gate #0 is correctly alined with selector. Be careful and move the selector side to side whilst moving the filament inside the gate. Try to assess where the filament is centered in the gate and leave the selector in that position. Then run:
+
+Let's start by getting the selector calilbrated in this easy step (it is important to do this early because the bowden and gate calibration need to be able to select gates).  This sets up the position all of all the gates as well as the bypass position if fitted.  Firstly ensure MMU motors are off by running `MMU_MOTORS_OFF` and remove filament from gate #0 -- you may need to run `MMU_SERVO POS=up` to release the filament.  Then re-insert and remove filament through selector to ensure that gate #0 is correctly aligned with selector. Be careful and move the selector side to side whilst moving the filament inside the gate. Try to assess where the filament is centered in the gate and leave the selector in that position. Then run:
 
   > MMU_CALIBRATE_SELECTOR
 
@@ -86,20 +88,23 @@ Sit back and relax. The selector will move to find the extremes of movement and 
 
 #### B) Extrapolate first and last gates
 Although the above automated method above will attempt to calibrate when the selector has no deterministic hard stop at limit at travel (Tradrack) it can result in drift unless all the gates/lanes are perfectly tight together. To address this a better method that can be used with Tradrack or any MMU design with equally spaced gates (e.g. ERCF v2) is as follows:
-```yml
+
+```yaml
 MMU_MOTORS_OFF
   # Use a piece of filament to align gate 0; remove filament
 MMU_CALIBRATE_SELECTOR GATE=0
 MMU_MOTORS_OFF
-  # Use a pieve of filament to align the last gate; remove filament
+  # Use a piece of filament to align the last gate; remove filament
 MMU_CALIBRATE_SELECTOR GATE=n
   # (where n is the last gate number, remember we are 0 based)
 ```
+
 This will automatically set the offset of all intermediate gates distributing any build variance
 
 <br>
 
 #### C) Individual gate calibration
+
 Although it should not be necessary other than for the bypass gate, there is an option update a single position if you would like to tune or run into problems. See the command reference for more detailed information on options, but basically you turn MMU motors off, line up the desired gate with the selector and run:
 
   > MMU_CALIBRATE_SELECTOR SINGLE=1 GATE=...
@@ -107,6 +112,7 @@ Although it should not be necessary other than for the bypass gate, there is an 
 Strictly speaking `SINGLE=1` is only required if calibrating just your final gate to avoid automatic extrapolation.
 
 #### D) Individual bypass gate calibration
+
 Similar to the above if your MMU has a bypass gate you can calibrate it's position by aligning the selector and running:
 
   > MMU_CALIBRATE_SELECTOR BYPASS=1
@@ -116,11 +122,12 @@ Similar to the above if your MMU has a bypass gate you can calibrate it's positi
 <br>
 
 ### ![#f03c15](resources/f03c15.png) ![#c5f015](resources/c5f015.png) ![#1589F0](resources/1589F0.png) Step 2. Calibrate your servo
+
 Only applicable to MMU's with linear selector: **E.g ERCF, Tradrack**
 
-Happy Hare sets up theoretically good servo postions during installation, however they really should be calibrated. Most MMU's require precise servo movement. To do that you need to run through this process similar to this to update and record the angle for the three symbolic positions. Be sure to consult you MMU documentation.
+Happy Hare sets up theoretically good servo positions during installation, however they really should be calibrated. Most MMU's require precise servo movement. To do that you need to run through this process similar to this to update and record the angle for the three symbolic positions. Be sure to consult you MMU documentation.
 
-```yml
+```yaml
 MMU_SERVO POS=up
   # Assume the position isn't quite right
 MMU_SERVO
@@ -133,9 +140,9 @@ MMU_SERVO POS=up SAVE=1
 ```
 
 Repeat for the three positions:
-* up   = tool is selected and filament is allowed to freely move through gate
-* down = to grip filament
-* move = ready the servo for selector move (optional - defaults to up)
+- up   = tool is selected and filament is allowed to freely move through gate
+- down = to grip filament
+- move = ready the servo for selector move (optional - defaults to up)
 
 > [!NOTE]  
 > Refer to you specific MMU doc for information to determine exactly what servo positions are required.<br>
@@ -156,21 +163,22 @@ Repeat for the three positions:
 <br>
 
 ### ![#f03c15](resources/f03c15.png) ![#c5f015](resources/c5f015.png) ![#1589F0](resources/1589F0.png) Step 3. Calibrate your gear stepper
+
 Applicable to all MMU's: **Very important to get right!**
 
 In this step you are simply ensuring that when the gear stepper is told to move 100mm of filament it really does move 100mm.  It is akin to what you did when you set up your extruder rotational distance although in this case no Klipper restart is necessary!  Select gate #0 (you can use `MMU_SELECT GATE=0` if you have finished the selector calibration above) and put some filament through the gate so that it pokes out just past the selector exit.  Run the following to ensure the filament is gripped if your MMU needs to actuate a servo to grip filament:
 
   > MMU_SERVO POS=down
 
-Next remove the bowden tube and cut the filament flush with the ECAS connector at the output of the MMU (e.g the encoder on the ERCF design). Run this command to attemp to move 100mm of filament:
+Next remove the bowden tube and cut the filament flush with the ECAS connector at the output of the MMU (e.g the encoder on the ERCF design). Run this command to attempt to move 100mm of filament:
 
   > MMU_TEST_MOVE MOVE=100
 
-Get out your ruler and very carefully measure the length of the emited filament.  Hold your ruler up to the bowden and gently pull the filament straight to get an accurate measurement. Next run this specifying your actual measured value (102.5 used in this example):
+Get out your ruler and very carefully measure the length of the emitted filament.  Hold your ruler up to the bowden and gently pull the filament straight to get an accurate measurement. Next run this specifying your actual measured value (102.5 used in this example):
 
   > MMU_CALIBRATE_GEAR MEASURED=102.5
 
-```
+```text
     Gear stepper 'rotation_distance' calculated to be 23.117387 (currently: 22.9)
     Gear calibration for gate 0 has been saved
 ```
@@ -185,6 +193,7 @@ Repeat for all other gates if your MMU has variable gears (not necessary on Trad
 <br>
 
 ### ![#f03c15](resources/f03c15.png) ![#c5f015](resources/c5f015.png) ![#1589F0](resources/1589F0.png) Step 4. Calibrate your encoder
+
 Applicable if fitted: **All ERCF, Tradrack Binky Mod, etc**
 
 If your MMU includes an encoder (like the ERCF design) the next step is to calibrate so it measures distance accurately. Re-fit the bowden to the selector/encoder (you can insert the short length of filament to tube as you fit to save time). Alternatively, just make sure you have some filament at gate #0 before starting. Now run:
@@ -193,7 +202,7 @@ If your MMU includes an encoder (like the ERCF design) the next step is to calib
 
 You will see an output similar to:
 
-```
+```text
     Calibrating over 400mm...
       + counts: 368
       - counts: 368
@@ -210,7 +219,7 @@ You will see an output similar to:
 
 > [!NOTE]  
 > (i) Use fresh filament - grooves from previous passes through extruder gears can lead to slight count differences.<br>
-> (ii) Make sure the selector is aligned with the gate. If it is off to one side you will almost certainly get disimilar counts in forward and reverse directions.<br>
+> (ii) Make sure the selector is aligned with the gate. If it is off to one side you will almost certainly get dissimilar counts in forward and reverse directions.<br>
 > (iii) You want the counts on each attempt to be the same or very similar but don't sweat +/-3 counts.  With ERCF v2.0, sprung servo and new Binky encoder design they should be very consistent though ;-)<br>
 > (iv) You can run this (like all calibration commands) without saving the result by adding a `SAVE=0` flag.
 
@@ -219,6 +228,7 @@ If this step worked then you should be able to unload the residual filament with
 <br>
 
 ### ![#f03c15](resources/f03c15.png) ![#c5f015](resources/c5f015.png) ![#1589F0](resources/1589F0.png) Step 5. Calibrate bowden length
+
 Applicable to MMU's with fast bowden move: **Most designs except Angry Beaver**
 
 The last calibration before use! Here you can calibrate the length of your bowden from MMU gate to extruder entrance. This is important because it allows the MMU to move the filament at a fast pace over this distance because getting to the more complicated part of the load sequence. To speed up this process and depending on what sensors you have fitted for extruder homing, you may need to give the calibration routine a hint of how far way the extruder is.
@@ -231,13 +241,12 @@ There are different ways to do this depending on your configuration and sensor o
   > MMU_CALIBRATE_BOWDEN<br>
   > MMU_CALIBRATE_BOWDEN BOWDEN_LENGTH=1500
 
-
 2. If `extruder_homing_endstop: collision` (and you are relying on an encoder), then during Bowden calibration `BOWDEN_LENGTH` needs to be supplied and MUST be slightly shorter than the actual length. A good rule of thumb is to manually measure the distance from exit from the selector to the entrance to your extruder. Subtract 40-50mm from that distance. I measured approximately 690mm on my system, so will supply 650mm as the starting value. For example:
 <br>(**This is the method for non modified ERCF design**)
 
   > MMU_CALIBRATE_BOWDEN BOWDEN_LENGTH=650
 
-```
+```text
     Homing MMU...
     Tool T0 enabled
     Calibrating bowden length from reference Gate #0
@@ -270,7 +279,8 @@ This will reverse homes to the gate and uses Klipper's measurement of stepper mo
 <br>
 
 ### ![#f03c15](resources/f03c15.png) ![#c5f015](resources/c5f015.png) ![#1589F0](resources/1589F0.png) Step 6. Calibrating individual gates
-Applicable to MMU's with varible per-gate rottion distance & encoder: **ERCF, Tradrack with Binky**
+
+Applicable to MMU's with variable per-gate rotation distance & encoder: **ERCF, Tradrack with Binky**
 
 This step allows for calibrating slight differences between gates and saves you from having to use `MMU_CALIBRATE_GEAR` on every gate.  It isn't required (or useful) for designs that cannot have variation like the Tradrack MMU but is useful for designs like ERCF that can have variation of feed between gates.  Even with ERCF this is optional because if not run, the gates will tune themselves as they are used automatically!  That said it be beneficial to get this out of the way with a test piece of filament but doing it also: (i) removes the need to set the `autotune_rotation_distance` in `mmu_parameters.cfg`, (ii) is necessary if there is substantial variation between gates -- e.g. if BMG gears for different gates are sourced from different vendors.
 
@@ -280,7 +290,7 @@ Simply make sure filament is available at the gate you want to calibrate -- you 
 
 You will see an output similar to:
 
-```
+```text
     Tool T1 enabled
     Calibrating gate 1 over 400.0mm...
       + measured: 404.4mm
@@ -303,6 +313,7 @@ You will see an output similar to:
 <br>
 
 ### ![#f03c15](resources/f03c15.png) ![#c5f015](resources/c5f015.png) ![#1589F0](resources/1589F0.png) Calibration Storage
+
 All calibrated results are stored in the configured `[save_variables]` file. By default and most usually this will be the `mmu_vars.cfg`. Here is a list of those variables and the command that sets them:
 
   | Variable | Command | Notes |

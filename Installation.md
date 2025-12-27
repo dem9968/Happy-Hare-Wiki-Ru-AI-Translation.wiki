@@ -1,4 +1,5 @@
 #### Page Sections:
+
 - [Cloning Happy Hare Repo](#---cloning-happy-hare-repo)
 - [Running Installer](#---running-installer)
 - [Creating Base Klipper Config](#---creating-base-klipper-config)
@@ -12,14 +13,14 @@ Happy Hare consists of a set of Klipper "extra" modules, a moonraker "component"
 Once installed it will be added to Moonraker update-manager for easy updates like other Klipper plugins.
 
 <br>
- 
+
 ## ![#f03c15](resources/f03c15.png) ![#c5f015](resources/c5f015.png) ![#1589F0](resources/1589F0.png) Cloning Happy Hare Repo
 
 The first step is to clone the Happy Hare repository onto your Raspberry Pi. If you're unfamiliar with cloning, it just copies all the data in the git repository to your local computer. Since the Happy Hare git has all the necessay software, we use the `git clone` functionality to pull everything from github to the local computer (the rpi, in most cases of Klipper). So, go ahead and log into your rpi via ssh.
 
 In power shell, and with Mainsail, this will look like this:  
 
-```yml
+```yaml
 ssh pi@mainsailos.local
 ```  
 
@@ -27,16 +28,18 @@ ssh pi@mainsailos.local
 > You will notice in the following pictures the bash prompt is `pi@brokkr:~`. Yours won't look like that. It will be `pi@<hostname.:~` where the hostname is likely "mainsailos" or the ip address. No need to worry. I have more than one printer running Klipper, so I had to change the name to keep them separate.
 
 Alternatively, you can use your Klipper ip address, which will look something like this:  
-```
+
+```text
 ssh pi@192.168.0.256
-```  
+```
+
 (You'll need to change the ip address.)  
 
 <p align="left"><img src="Installation/powershell.png" width="80%"></p>
 
 From there, you're going to clone Happy Hare software to your rpi:  
 
-```yml
+```yaml
 cd ~
 git clone https://github.com/moggieuk/Happy-Hare.git
 ```
@@ -47,7 +50,7 @@ Let that finish. It should only take a few seconds, and you'll now have your ver
 
 Now, you're going to change to the Happy Hare directory using the `cd` command (`cd` is Linux Geek for "change directory"):  
 
-```yml
+```yaml
 cd Happy-Hare
 ```
 
@@ -55,14 +58,14 @@ Here is a picture of the previous steps successfully performed:
 <p align="left"><img src="Installation/console_cloning.png"></p>
 
 <br>
- 
+
 ## ![#f03c15](resources/f03c15.png) ![#c5f015](resources/c5f015.png) ![#1589F0](resources/1589F0.png) Running Installer
 
 The install does not ship a set of template config files, instead you can create your starting templates by running the installer in interactive mode. This will ask questions that will be used to generate and install the template config. See [next section](#---creating-base-klipper-config). Read this section to familiarize yourself with command line options and determine if you need to use `-c`, `-k` or `-r` flags.
 
 You'll be asked to run:
 
-```
+```text
 cd ~/Happy-Hare
 ./install.sh -i
 ```
@@ -71,12 +74,14 @@ The `-i` option will bring up an interactive installer to aid setting some confu
 <br>
 
 Note that the installer will look for Klipper install and config in standard locations. If you have customized locations or multiple Klipper instances on the same rpi, or the installer fails to find Klipper you can use the `-k` and `-c` flags to override the Klipper home directory and Klipper config directory respectively. Also, if installing on Repetier-Server add the `-r` option. E.g.
-```
+
+```text
 ./install.sh -k /opt/klipper/LK5_Pro_ERCF -c /var/lib/Repetier-Server/database/klipper -m /opt/klipper/LK5_Pro_ERCF/moonraker -r LK5_Pro_ERCF -i
 ```
 
 If you have multiple Klipper instances installed with for example Kiauh. You can use the `-a` flag to specify the service name. E.g.
-```
+
+```text
 ./install-sh -a klipper-two -k <klipper_home_dir> -c <klipper_config_dir>
 ```
 
@@ -89,7 +94,7 @@ If you have multiple Klipper instances installed with for example Kiauh. You can
 > [!TIP]  
 > If you are concerned about running `install.sh -i` then run like this: `install.sh -i -c /tmp -k /tmp` This will build the `*.cfg` files for you but put then in /tmp rather than overwriting your active configuration. You can then refer to them, pulling out the bits you need to augment your existing install or simply see what answers to the various questions will do...
 
-```
+```text
 Usage: ./install.sh [-a <kiauh_alternate_klipper>] [-k <klipper_home_dir>] [-c <klipper_config_dir>] [-m <moonraker_home_dir>] [-b <branch>] [-r <repetier_server stub>] [-i] [-d] [-z]
 
 -i for interactive install
@@ -108,9 +113,10 @@ Usage: ./install.sh [-a <kiauh_alternate_klipper>] [-k <klipper_home_dir>] [-c <
 ## ![#f03c15](resources/f03c15.png) ![#c5f015](resources/c5f015.png) ![#1589F0](resources/1589F0.png) Creating Base Klipper Config
 
 ### Running the installation script
+
 Finally, you'll install Happy Hare using a bash script which contains all the commands necessary to install Happy Hare:  
 
-```
+```text
 ./install.sh -i
 ```  
 
@@ -127,6 +133,7 @@ Choose from the list (it grows every month!)
 For this example, we're just going to run through a ERCF V2.O install, as that is the most popular option at the time of this writing.  
 
 ### 2. Number of Gates
+
 Happy Hare installer then asks for the number of gates.  
 
 <p align="left"><img src="Installation/questions_gates.png"></p>
@@ -134,41 +141,49 @@ Happy Hare installer then asks for the number of gates.
 Enter the correct number of gates for your ERCF.  
 
 #### 3. Control Board
+
 Select the type of control board you have installed.  
 
 <p align="left"><img src="Installation/questions_mcu.png"></p>
 
 #### 4. Control Board Address
+
 Happy Hare will then attempt to figure out where your control board is. So far, this doesn't work for CANBUS boards.  
 
 <p align="left"><img src="Installation/questions_mcu_address.png"></p>
 
 #### 5. Selector Touch Operation
+
 Decide whether or not to enable Selector Touch operation. This can help with recovery of an error, but is also a bit difficult to get set up properly. It's better to say "no" and get it working after you're more familiar with the ERCF and Happy Hare.  
 
 <p align="left"><img src="Installation/questions_touch.png"></p>
 
 #### 6. LED Options
+
 If you have neopixels installed on your ERCF, enable them here.  
 
 <p align="left"><img src="Installation/questions_led.png"></p>
 
 #### 7. Servo Options
+
 Select your servo option from the list.
 
 <p align="left"><img src="Installation/questions_servo.png"></p>
 
 #### 8. Clog detection
+
 If you have a reliable encoder, it's probably best to enable clog detection and set it to automatic. This acts like a smart filament sensor and will pause the print if something goes bad with the filament feed.  
 
 <p align="left"><img src="Installation/questions_clog.png"></p>
 
 #### 9. EndlessSpool
+
 Happy Hare has the capability to map multiple gates to one tool. This allows for "endless spool" operation. When one spool runs out, if you have the same material and color mapped to another gate, it will automatically switch to the other gate and resume printing. If you have an encoder and gate switches, this option is recommended for long prints.
 
 <p align="left"><img src="Installation/questions_endless.png"></p>
 
 #### 10. Final step
+
 The last step asks to add the `[include mmu*]` lines to your printer.cfg. **On initial setup it is recommended to select yes.** In the image below, it was set to "no" because Happy Hare is already installed and wasn't needed.  
 
 <p align="left"><img src="Installation/questions_include.png"></p>
@@ -177,7 +192,7 @@ From here, Happy Hare will install itself with the options you've selected. You 
 
 <p align="left"><img src="Installation/happy_hare_ready.png"></p>
 
-Once this has been run sucessfully you will have outline configuration files installed. Happy Hare creates a hierachy of files in the klipper config directory. To review the layout and purpose of each of these files read [Configuration Reference](Configuration-Reference)
+Once this has been run successfully you will have outline configuration files installed. Happy Hare creates a hierarchy of files in the klipper config directory. To review the layout and purpose of each of these files read [Configuration Reference](Configuration-Reference)
 
 Now, you have Happy Hare installed on your rpi. Feels good, doesn't it?  
 <p align="center"><img src="Installation/happy_cat.gif"></p>
@@ -198,7 +213,7 @@ The user then addresses the issue and calls `RESUME` to continue with the print.
 
 The user's RESUME macro may do some purging or nozzle cleaning but is expected to return the toolhead to where it was left when the pause macro was called. At this point the Happy Hare wrapper takes over and is responsible for dropping the toolhead back down to the print and resumes printing.
 
-Happy Hare will always return the toolhead to the correct position, but if you leave it in your park area will will move it back very slowly. You can to follow the above sequence to make this operation fast to prevent oozing from leaking on your print.
+Happy Hare will always return the toolhead to the correct position, but if you leave it in your park area will move it back very slowly. You can follow the above sequence to make this operation fast to prevent oozing from leaking on your print.
 
 <br>
 
@@ -208,17 +223,17 @@ Happy Hare is always being improved. You can update in the same way as you updat
 
 <p align="center"><img src="Installation/update_manager.png" width="600"><p>
 
-Sometimes an update includes a major change and simply upgrading through update manager is not sufficent. When this occurs you should see an error message directing you to the [Upgrade Notice](Upgrade-Notice) page (read that now because it explains major/minor/point release conventions). You will then need to run the `install.sh` script as below.
+Sometimes an update includes a major change and simply upgrading through update manager is not sufficient. When this occurs you should see an error message directing you to the [Upgrade Notice](Upgrade-Notice) page (read that now because it explains major/minor/point release conventions). You will then need to run the `install.sh` script as below.
 
 Alternatively you can simply run the following. Note that you **must not add the `-i` option to update**. This will pull the very latest code from Github and upgrade any necessary configuration files. This is also a good option to run if you suspect you have broken something or you have upgraded Klipper and it has removed the Happy Hare added modules (Hint: If you see a "step pin not defined for..." it is highly lightly that klipper has lost the Happy Hare modules and it struggling to parse the config).
 
-```yml
+```yaml
 cd ~/Happy-Hare
 ./install.sh
 ```
 
 > [!TIP]  
-> Don't be shy about runnning this. If there is nothing to update the script will do nothing and it will always backup your entire config in a directory [see config file structure](Configuration-Reference#---location-of-configuration-files) in a parallel directory with name with date stamp, similar to `mmu-20240422_102329`. The new `mmu` directory will be rebuilt extracting all the previous configuration but with updated templates. Note that an additional backup directory is created each time you run the installer uniquely date stamped.
+> Don't be shy about running this. If there is nothing to update the script will do nothing and it will always backup your entire config in a directory [see config file structure](Configuration-Reference#---location-of-configuration-files) in a parallel directory with name with date stamp, similar to `mmu-20240422_102329`. The new `mmu` directory will be rebuilt extracting all the previous configuration but with updated templates. Note that an additional backup directory is created each time you run the installer uniquely date stamped.
 
 > [!IMPORTANT]  
 > If you have Klipper installed in a non-default location (i.e. you used the `-c`,`-k` or `-r` flags) you will need to add these flags again to the above, otherwise the upgrade will look in the default location and likely not find/upgrade what you expect.

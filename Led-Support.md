@@ -1,10 +1,11 @@
 #### Page Sections:
+
 - [Wiring](#---wiring)
 - [Hardware Config](#---hardware-config)
 - [Controlling LED Effects](#---controlling-led-effects)
 - [Summary of Default Effects](#---summary-of-default-effects)
 
-Happy Hare now can drive LEDs (NeoPixel/WS2812) on your MMU to provide both functional feedback as well as to add a little bling to your machine.  Typically you would connect a string of neopixels (either descrete components or an LED strip, or combination of both if compatible contollers) to the neopixel output on the MCU that drives your MMU although this can be changed.
+Happy Hare now can drive LEDs (NeoPixel/WS2812) on your MMU to provide both functional feedback as well as to add a little bling to your machine. Typically you would connect a string of neopixels (either discrete components or an LED strip, or combination of both if compatible controllers) to the neopixel output on the MCU that drives your MMU although this can be changed.
 
 The setup for LED's is contained at the bottom of the `mmu_hardware.cfg` file. If you would like you use LED animation you must also install the [LED Effects for Klipper](https://github.com/julianschill/klipper-led_effect). If this module is not installed, more static LED changes can be employed.
 
@@ -23,7 +24,8 @@ LED strips can be formed but soldering together individual neopixels or using pr
 
 ## ![#f03c15](resources/f03c15.png) ![#c5f015](resources/c5f015.png) ![#1589F0](resources/1589F0.png) Hardware Config
 If you have run the Happy Hare installer it should have added a section to the end of your `mmu_hardware.cfg` that starts like this:
-```yml
+
+```yaml
 # LED SUPPORT (OPTIONAL) -----------------------------------------------------------------------------------------------
 # ██╗     ███████╗██████╗ ███████╗
 # ██║     ██╔════╝██╔══██╗██╔════╝
@@ -39,10 +41,12 @@ pin: mmu:PC13
 chain_count: 6
 color_order: GRBW
 ```
+
 This section may be all commented out, if so and you wish to configure LEDS and don't have them configured elsewhere, uncomment the entire section and ensure that the `MMU_NEOPIXEL` pin is correctly set in the aliases in `mmu.cfg` and that the `color_order` matches your particular LED (don't mix type or if you do, set to a comma separated list of the type of each led in the chain. e.g. "GRB, GRB, GRB, RGBW, RGBW, RGBW").  Note that you must also install "Klipper LED Effects" plugin.
 
-The wiring of LED's is very flexible and doesn't have to be in a chain controlled by the same pin. You can mix multiple chains, individual LEDs, change the order, or choose leds from an existing chain. You may therefore add additional definitons here for each LED or LED segment. The reason is that Happy Hare creates "virtual" chains with the `[mmu_leds]` section below for each of these segments: "entry", "exit", "status" and "logo" for easy configuration and control. Thus you can create a virtual chain from leds from multiple strips on different pins (each with separate [neopixel] section) and Happy Hare will control them as if they were one!
-```yml
+The wiring of LED's is very flexible and doesn't have to be in a chain controlled by the same pin. You can mix multiple chains, individual LEDs, change the order, or choose leds from an existing chain. You may therefore add additional definitions here for each LED or LED segment. The reason is that Happy Hare creates "virtual" chains with the `[mmu_leds]` section below for each of these segments: "entry", "exit", "status" and "logo" for easy configuration and control. Thus you can create a virtual chain from leds from multiple strips on different pins (each with separate [neopixel] section) and Happy Hare will control them as if they were one!
+
+```yaml
 # MMU LED EFFECT SEGMENTS ----------------------------------------------------------------------------------------------
 # Define neopixel LEDs for your MMU. The chain_count must be large enough for your desired ranges:
 #   exit   .. this set of LEDs, one for every gate, usually would be mounted at the exit point of the gate
@@ -89,6 +93,7 @@ status_leds: neopixel:mmu_leds (5)
 logo_leds:   neopixel:mmu_leds (6)
 frame_rate: 24
 ```
+
 > [!IMPORTANT]  
 > One thing that is important for `entry` and `exit` led chains is that their length must be the same as the number of gates or a multiple of that. BTT ViViD design has 7 leds for each of the 4 gates, so there are 28 leds in the sequence. If you do have multiple leds per gate, Happy Hare will leverage that to create "mini" effects on each individual gate. E.g. can indicate loading and unloading animation!
 
@@ -101,8 +106,10 @@ Some examples of how to set these values can be seen in this illustration (ERCFv
 <br>
 
 ## ![#f03c15](resources/f03c15.png) ![#c5f015](resources/c5f015.png) ![#1589F0](resources/1589F0.png) Controlling LED Effects
+
 Happy Hare LED effects are controlled by Happy Hare but you have a large amount of configuration options. The `[mmu_leds ..]` section above continues:
-```yml
+
+```yaml
 # Default effects for LED segments when not providing action status
 #    off              - LED's off
 #    on               - LED's white
@@ -122,10 +129,12 @@ white_light: (1, 1, 1)                  # RGB color for static white light
 black_light: (.01, 0, .02)              # RGB color used to represent "black" (filament)
 empty_light: (0, 0, 0)                  # RGB color used to represent empty gate
 ```
-This is where the default function you want for each set of leds can be specified. For example `gate_status` is probably the most useful indicator for leds next to exit of each gate but you have a choice. Static colors can also be sepcified and are most useful for the "logo" leds. You will also see the default (r,g,b) colors used to indicate white and black color -- e.g. black is represented as a very faint purple (think black-light).
+
+This is where the default function you want for each set of leds can be specified. For example `gate_status` is probably the most useful indicator for leds next to exit of each gate but you have a choice. Static colors can also be specified and are most useful for the "logo" leds. You will also see the default (r,g,b) colors used to indicate white and black color -- e.g. black is represented as a very faint purple (think black-light).
 
 Finally, the effects that are applied during each stage of MMU operation follow. In each case a static alternative (r,g,b) color is configured and will be used if you turn off animation for any led chain:
-```yml
+
+```yaml
 # Default effects (animation: True) / static rbg (animation False) to apply to actions
 #   effect_name, (r,b,g)
 #
@@ -157,7 +166,7 @@ To change the default effect for a segment edit the appropriate line. These effe
 
 Happy Hare also has a command to control LEDs:
 
-```yml
+```yaml
 > MMU_LED
 Unit 0 LEDs (enabled)
 Animation: enabled
@@ -169,7 +178,8 @@ Default logo effect: '(1.0, 1.0, 1.0)'
 
 > [!TIP]  
 > Many command in Happy Hare have a built-in help system...
-> ```
+>
+> ```text
 > MMU_LED HELP=1
 > MMU_LED: Manage mode of operation of optional MMU LED's
 > └ UNIT          = #(int) default all units
@@ -189,11 +199,12 @@ The colors displayed by the `slicer_color` option is set with the command `MMU_S
 
 The Mainsail/Fluidd UI's and Happy Hare version of Klipperscreen have buttons to quickly "toggle" between `gate_status` and `filament_color` for the default gate effect...
 
-If you want to reduce load on your system (arguably because it realy is  minor) but still want to support LEDs then you can opt to turn off the animations by setting `animation: False` or using `MMU_LED ANIMATION=0`.
+If you want to reduce load on your system (arguably because it really is minor) but still want to support LEDs then you can opt to turn off the animations by setting `animation: False` or using `MMU_LED ANIMATION=0`.
 
 <br>
 
 ## ![#f03c15](resources/f03c15.png) ![#c5f015](resources/c5f015.png) ![#1589F0](resources/1589F0.png) Summary of Default Effects
+
 The default effects, which are both functional as well as adding a little color, are summerized here. The logo LED is typically a static RGB color::
 
   | State            | Filament Entry LEDs<br>(typically gate loading) | Filament Exit LEDs<br>(to bowden tube) | Status LED |
@@ -229,6 +240,7 @@ In the table above, `Effect` designates effect (animation) rather than static co
 <br>
 
 > [!NOTE]  
+>
 > - MMU Print State is the same as the printer variable `printer.mmu.print_state`
 > - Action State is the same as the printer variable `printer.mmu.action`
 > - These are built-in functional "effects":

@@ -12,7 +12,7 @@ This quickstart guide explains how to install Happy Hare firmware for use with t
 
 First, download the Happy Hare repository onto your Raspberry Pi using the `git` tool. Log into your Raspberry Pi via SSH (PuTTy on Windows):
 
-```
+```text
 ssh pi@klippy.local
 ```
 
@@ -23,11 +23,12 @@ Now, clone the Happy Hare repository onto your Raspberry Pi:
 
 > [!IMPORTANT]
 > K1 series users (K1, K1C, K1 Max, etc.) should instead perform the following steps (thank you **@trandanhlam**!):
+>
 > 1. Upgrade Klipper using [this guide]( https://github.com/K1-Klipper/installer_script_k1_and_max
 ) .
 > 2. Upgrade Klipper Firmware using [this guide](https://github.com/cryoz/k1_mcu_flasher) and [this firmware](https://github.com/pellcorp/klipper/tree/master/fw/K1) .
 
-```
+```text
 cd ~
 git clone https://github.com/moggieuk/Happy-Hare.git
 ```
@@ -38,7 +39,7 @@ Happy Hare is now downloaded onto your Raspberry Pi. The next step is installing
 
 To install Happy Hare firmware, run the following commands on your Raspberry Pi through SSH:
 
-```
+```text
 cd ~/Happy-Hare
 ./install.sh -i
 ```
@@ -74,9 +75,11 @@ The installer will attempt to locate the serial port of your selected control bo
 
 > [!TIP]
 > If you're unsure about the serial port, open a new SSH window, unplug your controller board, and run:
-> ```
+>
+> ```text
 > ls /dev/serial/by-id
 > ```
+>
 > Next, plug in your controller board, and re-run the command. The newly added line is your controller's serial address.
 
 ### 5. LEDs
@@ -107,6 +110,7 @@ If you selected `Not in list / Unknown`, read on.
 If you aren't using one of the default Happy Hare provided control boards, you will have to create a 3MS-specific configuration for your control board.
 
 ### Controller Configuration
+
 Instructions have been moved to the [3MS Configuration Generator](https://link.3dcoded.xyz/configgenerator/)
 
 <br>

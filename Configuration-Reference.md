@@ -1,4 +1,5 @@
 #### Specfic Config References:
+
 - [mmu.cfg](Configuring-mmu.cfg)
 - [mmu_hardware.cfg](Configuring-mmu_hardware.cfg)
 - [mmu_parameters.cfg](Configuring-mmu_parameters.cfg)
@@ -10,7 +11,7 @@
 
 The Klipper configuration files for Happy Hare are modular and can be found in this layout in the Klipper config directory (typically `~printer_data/config/`:
 
-```yml
+```yaml
 mmu/
   mmu_vars.cfg
 

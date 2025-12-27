@@ -1,4 +1,5 @@
 #### Page Sections:
+
 - [Operation](Command-Reference#---basic-mmu-functionality)
 - [Calibration](Command-Reference#---calibration)
 - [Testing](Command-Reference#---testing)
@@ -29,6 +30,7 @@ Happy Hare MMU commands: (use MMU_HELP SLICER=1 CALLBACKS=1 TESTING=1 STEPS=1 fo
     MMU_PRELOAD : Preloads filament at specified or current gate
     MMU_PRINT_END : Forces clean up of state after after print end
     MMU_PRINT_START : Forces initialization of MMU state ready for print (usually automatic)
+    MMU_QUERY_PSENSOR : Show raw and scaled readings for proportional (sync_feedback_analog) sensor
     MMU_RECOVER : Recover the filament location and set MMU state after manual intervention/movement
     MMU_RESET : Forget persisted state and re-initialize defaults
     MMU_SELECT : Select the specified logical tool (following TTG map) or physical gate
@@ -38,6 +40,7 @@ Happy Hare MMU commands: (use MMU_HELP SLICER=1 CALLBACKS=1 TESTING=1 STEPS=1 fo
     MMU_SPOOLMAN : Manage spoolman integration
     MMU_STATS : Dump and optionally reset the MMU statistics
     MMU_STATUS : Complete dump of current MMU state and important configuration
+    MMU_SYNC_FEEDBACK : Controls sync feedback and applies filament tension adjustments
     MMU_SYNC_GEAR_MOTOR : Sync the MMU gear motor to the extruder stepper
     MMU_TOOL_OVERRIDES : Displays, sets or clears tool speed and extrusion factors (M220 & M221)
     MMU_TTG_MAP : aka MMU_REMAP_TTG Display or remap a tool to a specific gate and set gate availability
@@ -72,7 +75,8 @@ Happy Hare MMU commands: (use MMU_HELP SLICER=1 CALLBACKS=1 TESTING=1 STEPS=1 fo
 
 <br>
 
-  ### Filament specification, Tool to Gate map and Endless spool commands
+### Filament specification, Tool to Gate map and Endless spool commands
+
   | Command | Description | Parameters |
   | ------- | ----------- | ---------- |
   | `MMU_CHECK_GATE` | Inspect the gate(s) and mark availability. By default it will check just the current gate but options allow many | `ALL=1` To check all gates. <br>`GATE=[0..n]` The specific gate to check. <br>`TOOL=[0..n]` The specific too to check (same as gate if no TTG mapping in place). <br>`TOOLS={csv}` The list of tools to check. Typically used in print start macro to validate all necessary tools. <br>`GATES={csv}` The list of gates to check. <br>If all parameters are omitted the current gate will be checked (the default). <br>`QUIET=[0\|1]` Optional, supresses dump of gate status at end of checking procedure. |
@@ -84,7 +88,8 @@ Happy Hare MMU commands: (use MMU_HELP SLICER=1 CALLBACKS=1 TESTING=1 STEPS=1 fo
 
 <br>
 
-  ### Status, Logging and Persisted state
+### Status, Logging and Persisted state
+
   | Command | Description | Parameters |
   | ------- | ----------- | ---------- |
   | `MMU_SENSORS` | Report on the state of all sensors connected to the MMU | `DETAIL=[0\|1]` Whether to show all disabled sensors or just active ones |
@@ -93,7 +98,8 @@ Happy Hare MMU commands: (use MMU_HELP SLICER=1 CALLBACKS=1 TESTING=1 STEPS=1 fo
 
 <br>
   
-  ### Servo and motor control
+### Servo and motor control
+
   | Command | Description | Parameters |
   | ------- | ----------- | ---------- |
   | `MMU_MOTORS_OFF` | Turn off both MMU motors | None. |
@@ -104,13 +110,14 @@ Happy Hare MMU commands: (use MMU_HELP SLICER=1 CALLBACKS=1 TESTING=1 STEPS=1 fo
   
 <br>
 
-  ## ![#f03c15](resources/f03c15.png) ![#c5f015](resources/c5f015.png) ![#1589F0](resources/1589F0.png) Calibration
+## ![#f03c15](resources/f03c15.png) ![#c5f015](resources/c5f015.png) ![#1589F0](resources/1589F0.png) Calibration
 
-```yml
+```yaml
     MMU_CALIBRATE_BOWDEN : Calibration of reference bowden length for gate 0
     MMU_CALIBRATE_ENCODER : Calibration routine for the MMU encoder
     MMU_CALIBRATE_GATES : Optional calibration of individual MMU gate
     MMU_CALIBRATE_GEAR : Calibration routine for gear stepper rotational distance
+    MMU_CALIBRATE_PSENSOR: Calibrate analog proprotional sync-feedback sensor
     MMU_CALIBRATE_SELECTOR : Calibration of the selector positions or postion of specified gate
     MMU_CALIBRATE_TOOLHEAD : Calibration of key toolhead distances
     MMU_COLD_PULL : Guide you through the process of cleaning your extruder with a cold pull
@@ -119,8 +126,9 @@ Happy Hare MMU commands: (use MMU_HELP SLICER=1 CALLBACKS=1 TESTING=1 STEPS=1 fo
   | Command | Description | Parameters |
   | ------- | ----------- | ---------- |
   | `MMU_SERVO` | Set the servo to specified postion or a specific angle for testing. Will also report position when run without parameters | `POS=[up\|down\|move]` Move servo to predetermined position. <br>`ANGLE=..` Move servo to specified angle. <br>`SAVE=1` Specifed with the POS= parameter will cause Happy Hare to store the current servo angle for the specified position. This is written to mmu_vars.cfg |
-  | `MMU_CALIBRATE_GEAR` | Calibration rourine for the the gear stepper rotational distance | `LENGTH=..` length to test over (default 100mm). <br>`MEASURED=..` User measured distance. <br>`SAVE=[0\|1]` (default 1) Whether to save the result. <br>`RESET=1` Reset all gate rotation distances to the mmu\_hardware.cfg defined default. |
-  | `MMU_CALIBRATE_ENCODER` | Calibration routine for MMU encoder | `LENGTH=..` Distance (mm) to measure over. Longer is better, defaults to 400mm. <br>`REPEATS=..` Number of times to average over. <br>`SPEED=..` Speed of gear motor move. Defaults to long move speed. <br>`ACCEL=..` Accel of gear motor move. Defaults to motor setting in ercf_hardware.cfg. <br>`MINSPEED=..` & `MAXSPEED=..` If specified the speed is increased over each iteration between these speeds (only for experimentation). <br>`SAVE=[0\|1]` (default 1)  Whether to save the result. |
+  | `MMU_CALIBRATE_GEAR` | Calibration of the gear stepper rotational distance | `LENGTH=..` length to test over (default 100mm). <br>`MEASURED=..` User measured distance. <br>`SAVE=[0\|1]` (default 1) Whether to save the result. <br>`RESET=1` Reset all gate rotation distances to the mmu\_hardware.cfg defined default. |
+  | `MMU_CALIBRATE_ENCODER` | Calibration of the MMU encoder | `LENGTH=..` Distance (mm) to measure over. Longer is better, defaults to 400mm. <br>`REPEATS=..` Number of times to average over. <br>`SPEED=..` Speed of gear motor move. Defaults to long move speed. <br>`ACCEL=..` Accel of gear motor move. Defaults to motor setting in `mmu_hardware.cfg.` <br>`MINSPEED=..` & `MAXSPEED=..` If specified the speed is increased over each iteration between these speeds (only for experimentation). <br>`SAVE=[0\|1]` (default 1)  Whether to save the result. |
+  | `MMU_CALIBRATE_PSENSOR` | Calibration of analog proportional sync-feedback sensors and ADC values returned for absolute limits of the sensor | `MOVE=..` The distance (mm) to seek sensor limits in 2mm steps. Default based on `sync_feedback_buffer_maxrange` defined in `mmu_parameters.cfg`. <br> <br>Used to set `sync_feedback_analog_max_compression`, `sync_feedback_analog_max_tension` and `sync_feedback_analog_neutral_point` parameters in `mmu_hardware.cfg`.|
   | `MMU_CALIBRATE_SELECTOR` | **<u>For "Linear_Selector" (ERCF, Tradrack)</u>:** <br>Calibration of the selector gate positions. By default will automatically calibrate every gate.  ERCF v1.1 users must specify the bypass block position if fitted.  If GATE to BYPASS option is specified this will update the calibrate for a single gate | `GATE=[0..n]` The individual gate position to calibrate. <br>`BYPASS=[0\|1]` Calibrate the bypass position. <br>`BYPASS_BLOCK=..` Optional (v1.1 only). Which bearing block contains the bypass where the first one is numbered 1. <br>`SAVE=[0\|1]` (default 1) Whether to save the result. |
   | `MMU_CALIBRATE_SELECTOR` | **<u>For "Rotary_Selector" (3DChameleon)</u>:** <br>Calibration of the selector gate positions. Usage: MMU_CALIBRATE_SELECTOR [GATE=x] [SAVE=0\|1] [SINGLE=0\|1] [QUICK=[0\|1] | `GATE=[0..n]` The individual gate position to calibrate. <br>`QUICK=[0\|1`] If set to 1 and an endstop is fitted, then all gate gate positions will be automatically set based on the MMU geometry (they can still be overridden/tuned with the "SINGLE" parameter later). <br>`SINGLE=[0\|1]` If set to 1 then the individual gate position will be saved. This is useful to fine tune each gate separately |
   | `MMU_CALIBRATE_SELECTOR` | **<u>For "Servo_Selector" (PicoMMU)</u>:** <br>Calibration of the selector gate positions. Usage: MMU_CALIBRATE_SELECTOR [GATE=x] [BYPASS=0\|1] ANGLE=x] [SAVE=0\|1] [SINGLE=0\|1] | `ANGLE=..` Move to the specified angle. <br>`SAVE=1` Specifed with the POS= parameter will cause Happy Hare to store the current selector angle for the specified position. This is written to `mmu_vars.cfg` <br>`GATE=[0..n]` The individual gate position to calibrate. <br>`BYPASS=[0\|1]` Calibrate the bypass position. <br>`SPACING=,,` Specifies the servo angle delta between each gate selection. By default setting any gate will cause other gates to be automatically extrapolated. <br>`SINGLE=[0\|1]` If set to 1 then the individual gate position will be saved. This is useful to fine tune each gate separately and turns off extrapolation |
@@ -133,7 +141,7 @@ Happy Hare MMU commands: (use MMU_HELP SLICER=1 CALLBACKS=1 TESTING=1 STEPS=1 fo
 
 ## ![#f03c15](resources/f03c15.png) ![#c5f015](resources/c5f015.png) ![#1589F0](resources/1589F0.png) Testing
 
-```yml
+```yaml
     MMU_SOAKTEST_LOAD_SEQUENCE : Soak test tool load/unload sequence
     MMU_SOAKTEST_SELECTOR : Soak test of selector movement
     MMU_TEST_BUZZ_MOTOR : Simple buzz the selected motor (default gear) for setup testing
@@ -146,7 +154,7 @@ Happy Hare MMU commands: (use MMU_HELP SLICER=1 CALLBACKS=1 TESTING=1 STEPS=1 fo
     MMU_TEST_RUNOUT : Manually invoke the clog/runout detection logic for testing
     MMU_TEST_TRACKING : Test the tracking of gear feed and encoder sensing
 ```
-    
+
   | Command | Description | Parameters |
   | ------- | ----------- | ---------- |
   | `MMU_SOAKTEST_SELECTOR` | Reliability testing to put the selector movement under stress to test for failures. Randomly selects gates and occasionally re-homes | `LOOP=..[100]` Number of times to repeat the test. <br>`SERVO=[0\|1]` Whether to include the servo down movement in the test. <br> `HOME=[0\|1]` Whether to include randomized homing operations |
@@ -165,7 +173,7 @@ Happy Hare MMU commands: (use MMU_HELP SLICER=1 CALLBACKS=1 TESTING=1 STEPS=1 fo
 
 ## ![#f03c15](resources/f03c15.png) ![#c5f015](resources/c5f015.png) ![#1589F0](resources/1589F0.png) Macros
 
-```yml
+```yaml
     MMU_END : Called when ending print to finalize MMU
     MMU_START_CHECK : Helper macro. Can be called to perform pre-start checks on MMU based on slicer requirements
     MMU_START_LOAD_INITIAL_TOOL : Helper to load initial tool if not paused
@@ -220,7 +228,7 @@ See [Slicer Setup](Slicer-Setup) for details
 
 ### Internal "step" macros for custom composition of load/unload sequences:
 
-```yml
+```yaml
 _MMU_LOAD_SEQUENCE : Called when MMU is asked to load filament
 _MMU_UNLOAD_SEQUENCE : Called when MMU is asked to unload filament
 _MMU_M400 : Wait on both move queues

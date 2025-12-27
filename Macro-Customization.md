@@ -1,4 +1,5 @@
 #### Page Sections:
+
 - [Methods of Customization](#---methods_of_customization)
   - [Macro Extension](#1-extension-of-existing-functionality)
   - [Macro Replacement](#2-replacing-default-callback-macros)
@@ -16,24 +17,28 @@ Happy Hare provides many "callback macros" that, if defined, will be called at s
 
 All of the default handlers and examples are defined in either `mmu_state.cfg`, `mmu_sequence.cfg`, `mmu_form_tip.cfg` or `mmu_cut_tip.cfg` and implement default behavior but can also serve as a starting point for designing your own.
 
-Since you will most likely want extend the default behavior these macros are designed to be read-only but can be replaced. Therefore there are two methods of modifying behavior:
+Since you will most likely want to extend the default behavior these macros are designed to be read-only but can be replaced. Therefore there are two methods of modifying behavior:
 
 <br>
 
 ## ![#f03c15](resources/f03c15.png) ![#c5f015](resources/c5f015.png) ![#1589F0](resources/1589F0.png) Methods of customization
 
 ### 1. Extension of existing functionality
-Generally you will be able to add functionality simply by definng the appropriate `variable_user_XXX_extension` variables in `mmu_macro_vars.cfg`. For example, if you want to do something custom when the MMU print state changes, you would define:
-```yml
+
+Generally you will be able to add functionality simply by defing the appropriate `variable_user_XXX_extension` variables in `mmu_macro_vars.cfg`. For example, if you want to do something custom when the MMU print state changes, you would define:
+
+```yaml
 variable_user_print_state_changed_extension : 'MY_MACRO'
 ```
+
 Then "MY\_MACRO" will be called when the print state changes. The "MY\_MACRO" will be passed exactly the same parameters as the original callback macro `_MMU_PRINT_STATE_CHANGED` and will be called after the default handling. In this way, although `mmu_state.cfg` (where `_MMU_PRINT_STATE_CHANGED) is read-only, you have extended the original functionality with a macro you control.
 
 > [!NOTE]  
 > Because the settings in `mmu_macro_vars.cfg` are yours, they will be retained on upgrade. This allow the default logic to be upgraded without effecting your custom additions. This is therefore the recommended method of adding functionality.
 
 This extension methodology works for many macros called by Happy Hare, including:
-```
+
+```text
 variable_user_pre_initialize_extension
 variable_user_action_changed_extension
 variable_user_print_state_changed_extension
@@ -48,17 +53,22 @@ variable_user_pause_extension
 variable_user_resume_extension
 variable_user_cancel_extension
 ```
+
 One final user extension is `variable_user_park_move_macro`. Unlike the rest in the list which extend, this **replaces** the move macro with the defined logic rather than the default behavior. This is a special case to allow for non-straight line parking moves instead of the default straight ones and saves you having to replace many macros to achieve the same behavior.
 
 ### 2. Replacing default callback macros
-If the extension cability is insufficent you can completely replace the default behavior rather than add to it. This is often a desire for tip forming for example or where no `variable_user_XXX_extension` hooks are available at the right time. To do this you don't edit the read-only defaults, but instead write your own macro in another and include in your `printer.cfg`. Then edit `mmu_parameters.cfg` to point to your replacement macro. For example, to define a new tip forming macro, you would change:
-```yml
+
+If the extension capability is insufficient you can completely replace the default behavior rather than add to it. This is often a desire for tip forming for example or where no `variable_user_XXX_extension` hooks are available at the right time. To do this you don't edit the read-only defaults, but instead write your own macro in another and include in your `printer.cfg`. Then edit `mmu_parameters.cfg` to point to your replacement macro. For example, to define a new tip forming macro, you would change:
+
+```yaml
 form_tip_macro: MY_FORM_TIP
 ```
+
 Then you would implement a macro MY\_FORM\_TIP to do your own tip forming.
 
 This methodology works for many macros called by Happy Hare, including:
-```
+
+```yaml
 form_tip_macro: _MMU_FORM_TIP
 pause_macro: PAUSE
 action_changed_macro: _MMU_ACTION_CHANGED
@@ -89,12 +99,12 @@ Most of the time Happy Hare will be in the `Idle` state but it starts to perform
 
 Possible action strings are:
 
-```yml
+```text
     Idle           No action being performed
     Loading        Filament loading
     Unloading      Filamdng unloading
     Loading Ext    Loading filament into the extruder (usually occurs after Loading)
-    Exiting Ext    Unloading filament from the extruder (usually after Foriming Tip and before Unloading)
+    Exiting Ext    Unloading filament from the extruder (usually after Forming Tip and before Unloading)
     Forming Tip    When running standalone tip forming (cannot detect when slicer does it)
     Heating        When heating the nozzle
     Checking       Checking gates for filament (MMU_CHECK_GATE)
@@ -105,9 +115,9 @@ Possible action strings are:
 
 Here is the start of the reference macro packaged in `mmu_state.cfg` which is used by default to drive LED effects:
 
-```yml
+```yaml
 ###########################################################################
-# Called when when the MMU action status changes
+# Called when the MMU action status changes
 #
 # The `ACTION` parameter will contain the current action string
 # (also available in `printer.mmu.action` printer variable).
@@ -129,18 +139,19 @@ gcode:
 <br>
 
 ## ![#f03c15](resources/f03c15.png) ![#c5f015](resources/c5f015.png) ![#1589F0](resources/1589F0.png) \_MMU\_PRINT\_STATE\_CHANGED
+
 **Defined in `mmu_state.cfg`**
 
-Happy Hare implements a state machine tracking the prgoress of a print. It is difference from the klipper `print_stats` because it is specific to MMU state during a print. Full details can be found [here](Print-Job-State-Machine#---job-state-transitions).  Every time a state changes this macro will be called. Then new state will be passed with the `STATE` parameter and the previous state as `OLD_STATE`. The state can also be read with the printer variable `printer.mmu.print_state`.
+Happy Hare implements a state machine tracking the progress of a print. It is difference from the klipper `print_stats` because it is specific to MMU state during a print. Full details can be found [here](Print-Job-State-Machine#---job-state-transitions).  Every time a state changes this macro will be called. Then new state will be passed with the `STATE` parameter and the previous state as `OLD_STATE`. The state can also be read with the printer variable `printer.mmu.print_state`.
 
 Possible state strings are:
 
-```yml
+```text
     initialized    State occurs on first bootup or after initialization command like `MMU_RESET` or `MMU ENABLE=0 -> MMU ENABLE=1`
     ready          MMU is idle out of a print
     started        Short lived state the occurs during the startup phase when starting a print
     printing       State meaning that a print is underway
-    complete       End state that occurs after a print has sucessfully finished printing
+    complete       End state that occurs after a print has successfully finished printing
     cancelled      End state that occurs if a print is cancelled
     error          End state when a print ends in an error
     pause_locked   State that indicates MMU has experienced and error and certain features are locked until `MMU_UNLOCK` is run
@@ -150,7 +161,7 @@ Possible state strings are:
 
 Here is the start of the reference macro packaged in `mmu_state.cfg` which is used by default to drive LED effects:
 
-```yml
+```yaml
 ###########################################################################
 # Called when the MMU print state changes
 #
@@ -175,18 +186,18 @@ gcode:
 <br>
 
 ## ![#f03c15](resources/f03c15.png) ![#c5f015](resources/c5f015.png) ![#1589F0](resources/1589F0.png) \_MMU\_EVENT
+
 **Defined in `mmu_state.cfg`**
 
 The extract from the cfg file illustrates current events and parameters. The `EVENT` parameter will always be defined with one of the available event strings. Optionally additional parameters by be supplied. For example:
 
 <p>
 
-Happy Hare maintains a map of all the filaments in the MMU including material type, color, etc.  When this map changes this macro is called with a `gate_map_changed` event. The `GATE` parameter will either represent a specific gate that has been updated or `-1` meaning that mutliple gates are updated. The actual gate map infomation can be read through printer variables `printer.mmu.gate_color`, `printer.mmu.gate_material`, etc..
+Happy Hare maintains a map of all the filaments in the MMU including material type, color, etc.  When this map changes this macro is called with a `gate_map_changed` event. The `GATE` parameter will either represent a specific gate that has been updated or `-1` meaning that multiple gates are updated. The actual gate map information can be read through printer variables `printer.mmu.gate_color`, `printer.mmu.gate_material`, etc..
 
 Here is the start of the reference macro packaged in `mmu_state.cfg` which is used by default to manage consumption counters:
 
-
-```yml
+```yaml
 ###########################################################################
 # Called when an atomic event occurs. Different from ACTION_CHANGE because
 # these are not necessarily part of any important state change but rather
@@ -223,11 +234,12 @@ gcode:
 <br>
 
 ## ![#f03c15](resources/f03c15.png) ![#c5f015](resources/c5f015.png) ![#1589F0](resources/1589F0.png) Unloading / Loading "Sequence" Macros
+
 **Defined in `mmu_sequence.cfg`**
 
 This set of macros are called during filament loading or unloading. They can be used for the insertion of logic specific to your printer setup. The ordering of these macros is as follows (if any are not defined they are skipped):
 
-```yml
+```text
 Unloading sequence...
   _MMU_PRE_UNLOAD             Called before starting the unload
     'form_tip_macro'          User defined macro for tip forming
@@ -242,46 +254,49 @@ Loading sequence...
 ```
 
 If changing a tool the unload sequence will be immediately followed by the load sequence. Note that Happy Hare has some built in functionality to minimize the logic necessary in these macros:
-* Happy Hare separately implements z-hop moves on toolchange (including EndlessSpool) specified with the 'z_hop_height_toolchange' parameter as well as on errors and print cancellation with 'z_hop_error' parameter.
-* Toolhead will be correctly placed prior to resuming the print although the logic will only be expecting to correct z_hop height and will be slow if horizonal moves are necessary
-* Pressure advance will automatically be restored after tip forming
-* M220 & M221 overrides will be retained after a toolchange
-* If configured, Spoolman will be notified of toolchange
-* Should an error occur causing a pause, the extruder temperature will be saved and restored on MMU_UNLOCK or resume
 
+- Happy Hare separately implements z-hop moves on toolchange (including EndlessSpool) specified with the 'z_hop_height_toolchange' parameter as well as on errors and print cancellation with 'z_hop_error' parameter.
+- Toolhead will be correctly placed prior to resuming the print although the logic will only be expecting to correct z_hop height and will be slow if horizonal moves are necessary
+- Pressure advance will automatically be restored after tip forming
+- M220 & M221 overrides will be retained after a toolchange
+- If configured, Spoolman will be notified of toolchange
+- Should an error occur causing a pause, the extruder temperature will be saved and restored on MMU_UNLOCK or resume
 
-Leveraging the basic callbacks is usually sufficent for customization, however if you really want to do something unusual you can enable the gcode loading/unloading sequences by setting the following in 'mmu_parameters.cfg'
-```yml
+Leveraging the basic callbacks is usually sufficient for customization, however if you really want to do something unusual you can enable the gcode loading/unloading sequences by setting the following in 'mmu_parameters.cfg'
+
+```yaml
 gcode_load_sequence: 1
 gcode_unload_sequence: 1
 ```
+
 This is quite advanced and you will need to understand the Happy Hare state machine before embarking on changes. Read [Custom Load/Unload Sequences](Custom-Load-Unload-Sequences) for more details.
 
 <br>
 
 ## ![#f03c15](resources/f03c15.png) ![#c5f015](resources/c5f015.png) ![#1589F0](resources/1589F0.png) Tip Forming
-Tip forming is necessary to ensure the end of the filament will pass through the MMU and extruder on subsequent loads. There are two primary methods: tip-shaping and tip-cutting. They are mutually exclusive and you choose one based on your seting and point to the macro by changing `form_tip_macro` in `mmu_parameters.cfg`
+
+Tip forming is necessary to ensure the end of the filament will pass through the MMU and extruder on subsequent loads. There are two primary methods: tip-shaping and tip-cutting. They are mutually exclusive and you choose one based on your setting and point to the macro by changing `form_tip_macro` in `mmu_parameters.cfg`
 
 <br>
 
 ## ![#f03c15](resources/f03c15.png) ![#c5f015](resources/c5f015.png) ![#1589F0](resources/1589F0.png) \_MMU\_FORM\_TIP
 **Defined in `form_tip.cfg`** (variables in `mmu_macro_vars.cfg`)
 
-This is probably the most important aspect of getting a reliable MMU after basic calibration is complete. There is plenty written about tip forming and lots of advice in the forums.  What is important to understand here is that this macro mimicks the tip forming logic from SuperSlicer (almost identical to PrusaSlicer). Read SuperSlicer documentation for hints. That said, here are a few things you should know:
+This is probably the most important aspect of getting a reliable MMU after basic calibration is complete. There is plenty written about tip forming and lots of advice in the forums.  What is important to understand here is that this macro mimics the tip forming logic from SuperSlicer (almost identical to PrusaSlicer). Read SuperSlicer documentation for hints. That said, here are a few things you should know:
 
-* This macro will always be used when not printing, but you can elect to use it instead of your slicers logic by:</li>
+- This macro will always be used when not printing, but you can elect to use it instead of your slicers logic by:</li>
   - Turning OFF all tip forming logic in your slicer</li>
   - Setting the `variable_standalone: 1` in the `T0` macro</li>
-* When tuning if is useful to pull the bowden from your extruder, load filament with the `MMU_LOAD EXTRUDER_ONLY=1` command, then call `MMU_FORM_TIP` command (and not the macro directly) or better still `MMU_UNLOAD EXTRUDER_ONLY=1`</li>
-  - The benefit of calling as desribed is the additional TMC current control and pressure advance restoration will occur so it exactly mimicks what will occur when called automatically later</li>
+- When tuning if is useful to pull the bowden from your extruder, load filament with the `MMU_LOAD EXTRUDER_ONLY=1` command, then call `MMU_FORM_TIP` command (and not the macro directly) or better still `MMU_UNLOAD EXTRUDER_ONLY=1`</li>
+  - The benefit of calling as described is the additional TMC current control and pressure advance restoration will occur so it exactly mimics what will occur when called automatically later</li>
   - If calling `MMU_FORM_TIP` you will want to set `variable_final_eject: 1` so that the filament is fully ejected for inspection (MMU\_EJECT will automatically do this and therefore is recommended)
   - Calling with `MMU_UNLOAD EXTRUDER_ONLY=1` will also report on the final parking position of the filament</li>
-* Before you start tweaking, make sure the settings accurately represent the geometry of your extruder. The defaults are for my Voron Clockwork 2 extruder with Voron Revo hotend with 0.4mm tip</li>
-* Lastely there is a setting called `parking_distance` which, if set, will determine the final resting place measured from the nozzle. This should be a postive number!</li>
+- Before you start tweaking, make sure the settings accurately represent the geometry of your extruder. The defaults are for my Voron Clockwork 2 extruder with Voron Revo hotend with 0.4mm tip</li>
+- Lastly there is a setting called `parking_distance` which, if set, will determine the final resting place measured from the nozzle. This should be a postive number!</li>
 
 Here are the default values for tip forming.  These are the exact values I used for non PLA filaments (PLA seems to like skinny dip):
 
-```yml
+```yaml
 # FORM_TIP ----------------------------------------------------------------
 # ███████╗ ██████╗ ██████╗ ███╗   ███╗    ████████╗██╗██████╗ 
 # ██╔════╝██╔═══██╗██╔══██╗████╗ ████║    ╚══██╔══╝██║██╔══██╗
@@ -357,13 +372,14 @@ variable_extruder_eject_speed   : 25            ; Speed mm/s used for parking_di
 ```
 
 ## ![#f03c15](resources/f03c15.png) ![#c5f015](resources/c5f015.png) ![#1589F0](resources/1589F0.png) \_MMU\_CUT\_TIP
+
 **Defined in `cut_tip.cfg`** (variables in `mmu_macro_vars.cfg`)
 
 To elminate the need to spend time tuning the tip forming procedure (you never wanted to understand fluid dynamics, right?!) you can opt to cut filament at the toolhead. The filametrix cutter bundled with ERCFv2 is an example of this. Note that Happy Hare can only have one tip creation macro defined. You can switch from the default tip forming to this tip cutting macro by setting `form_tip_macro: _MMU_CUT_TIP` in `mmu_parameters.cfg` to point to this macro instead.
 
 Here are the default values for tip cutting with explanation:
 
-```yml
+```yaml
 # CUT_TIP -----------------------------------------------------------------
 #  ██████╗██╗   ██╗████████╗    ████████╗██╗██████╗ 
 # ██╔════╝██║   ██║╚══██╔══╝    ╚══██╔══╝██║██╔══██╗
@@ -404,7 +420,7 @@ variable_simple_tip_forming     : 1             ; True = Perform simple tip form
 variable_pin_loc_xy             : 13, 213       ; x,y coordinates of depressor pin
 
 # This distance is added to 'pin_loc_x' to determine the starting position
-# and to create a small saftely distance that aids in generating momentum
+# and to create a small safety distance that aids in generating momentum
 variable_pin_park_x_dist        : 5.0           ; Distance in mm
 
 # Position of the toolhead when the cutter is fully compressed. Should leave

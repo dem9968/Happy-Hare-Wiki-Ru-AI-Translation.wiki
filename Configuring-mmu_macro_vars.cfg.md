@@ -1,4 +1,5 @@
 #### Page Sections:
+
 - [save\_variables](#---save_variables)
 - [\_MMU\_SOFTWARE\_VARS](#---_mmu_software_vars)
 - [\_MMU\_STATE\_VARS](#---_mmu_state_vars)
@@ -27,7 +28,7 @@ This section controls the behavior of the start up and finalization of a print t
 `variable_user_pre_initialize_extension`  This is called by `_MMU_START_SETUP` assuming you use the recommended Happy Hare start macros. You can use this extension to do a conditional home, set the printer LED status, or to put the printer into a certain state at the initiation of the print.
 
 `variable_home_mmu` tells Happy Hare if you want to include a homing move at the beginning of your print. Most likely `True` unless you call a homing move in your `START_PRINT` macro, in which case, set it to `False` to avoid unnecessary homing moves.
- 
+
 `variable_check_gates`  when set to `True` tells Happy Hare to check each gate used in the print for filament. This is helpful to make sure everything is ready. If you're certain you can print and you've loaded everything correctly, you can save a few seconds at the beginning of the print by turning it off. However, it's not a huge time savings and probably better to just leave on. Plus, it's pretty cool to watch. Usually `True`.
 
 `variable_load_initial_tool`  set to `True` will automatically load the first tool in the print before the print starts. If your Slicer doesn't explicitly call the first tool, it will error if set to `False` because the tool isn't loaded. If the first tool is already loaded, then it just happily skips the load sequence. So, there's no drawback to leaving it on. Usually `True`.
@@ -76,6 +77,7 @@ This section controls the MMU LEDs. This does not affect any of the printer LEDs
 `variable_led_animation_enable` controls if Happy Hare uses the installed "klipper-led_effects" module for animation. If set to `False` only static LEDs will be used which can be used to reduce strain on mcu's if a user runs into overload contitions like "Timer too Close" errors. This is automatically forced to false if the klipper module is not found.
 
 `variable_default_exit_effect` sets the status of the MMU exit LEDs. Choose between:  
+
 - `off` Turns exit LEDs off.
 - `gate_status` Sets the exit LEDs based on the status of the gate. Orange for no filament, Green for filament at the gate.
 - `filament_color` sets the LED color to the color of the filament in the gate map.
@@ -115,7 +117,8 @@ These control the movement of the toolhead during a tool change. For a detailed 
 
 `variable_park_complete` park location, retraction and z-hop specification for when print completes (complete).
 
-> [!NOTE] 
+> [!NOTE]
+>
 > All "park" specifications are a list of 5 parameters: Xcoord, Ycoord, Z-hop, Z-hop-ramp, retraction<br>
 > Coordinates of -1,-1 mean no movement. Z-hop of 0 means no Z-hop. Z-hop-ramp is the horizontal movement during Z-hop and can help break stringing.<br>
 > Thus `-1,-1,0,0,0` does nothing. See [Toolhead Movement](Toolhead-Movement)
@@ -126,7 +129,8 @@ These control the movement of the toolhead during a tool change. For a detailed 
 
 `variable_pre_load_position` optional move to location before executing the load sequence
 
-> [!NOTE] 
+> [!NOTE]
+>
 > All "position" specifications are a list of 3 parameters: Xcoord, Ycoord, Z-hop.<br>
 > Coordinates of -1,-1 mean no movement. Z-hop can only increase the Z-hop preceeding "park", i.e. the max of the two is applied thus potentially resetting the toolchange/movement plane.<br>
 > Thus `-1,-,1,0` does nothing. See [Toolhead Movement](Toolhead-Movement)
@@ -198,7 +202,8 @@ To measure directly, it is suggested to install a new, never used, nozzle in you
 
 The following are speeds related settings for tip cutting. If the cut speed is too fast, the steppers can lose steps and cause print problems such as layer shifts. If not fast enough, you'll add a lot of time to the filament swap.
 Here's the basic algorithm for filament cutting:
- - First make a fast move to build momentum put the blade in initial contact with the filament.
+
+- First make a fast move to build momentum put the blade in initial contact with the filament.
 - Make a slow move pushing the blade through the filament.  
 
 `variable_travel_speed` The speed at which the toolhead moves to `variable_pin_loc_xy` + the offset `variable_pin_park_x_dist`. This is a proto-rapid move.  
@@ -259,7 +264,6 @@ RapidoHF: 22
 
 <p align="center"><img src="Configuring-mmu_macro_vars/tip_forming_parameters.png" width="50%"></p>
 
-
 `variable_initial_cooling_speed`is the initial slow movement (mm/s) to solidify the tip and cool the string if formed.  
 
 `variable_final_cooling_speed` is the fast movement (mm/s) speed for tip forming.  If too fast, the tip will deform while ejecting. If too slow there will be long strings and no separation from the melt pool, leaving a string with a blob on the end of the string.  
@@ -308,7 +312,7 @@ These are variables used in general print and MMU moves.
 
 The following are alias macros for tool change (filament swap) commands:  
 
-```
+```yaml
 [gcode_macro T0]
 gcode: MMU_CHANGE_TOOL TOOL=0
 [gcode_macro T1]
@@ -333,7 +337,8 @@ gcode: MMU_CHANGE_TOOL TOOL=7
 
 > [!TIP]  
 > It's worth noting, and a very useful feature, that all the macro configuration variables (in `mmu_macro_vars.cfg`) can be modified at runtime without restarting Klipper using the standard klipper variable setting command `SET_GCODE_VARIABLE`. For example, if you have Blobifier purging macro configured as a post load extension you can disable it with (making sure to pick the correct macro name and get value quoting correct):
-> ```yml
+>
+> ```yaml
 > SET_GCODE_VARIABLE MACRO=_MMU_SEQUENCE_VARS VARIABLE=user_post_load_extension VALUE="''"
 > ```
 >

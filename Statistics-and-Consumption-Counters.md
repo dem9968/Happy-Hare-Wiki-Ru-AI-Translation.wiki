@@ -1,4 +1,5 @@
 #### Page Sections:
+
 - [Swap Timings](#---swap-timings)
 - [Gate Statistics](#---gate-statistics)
 - [Consumption Counters](#---consumption-counters)
@@ -8,6 +9,7 @@ Happy Hare records tool change statistics including things like the number of sw
 ## ![#f03c15](resources/f03c15.png) ![#c5f015](resources/c5f015.png) ![#1589F0](resources/1589F0.png) Swap Timings
 
 ### Viewing Statistics
+
 Statics can be viewed at anytime with the `MMU_STATS` command:
 ```
 +------------+-----------------------+--------------------------+----------+
@@ -30,7 +32,7 @@ This example is taken during a print and you can see the timing of each phase of
 
 You can customize which rows and columns are displayed via configuration in `mmu_parameters.cfg`.  This allows you to shrink the size of the table and can be useful to ensure it fits on say a KlipperScreen popup:
 
-```yml
+```yaml
 # Comma separated list of desired columns
 # Options: pre_unload, unload, post_unload, pre_load, load, post_load, total
 console_stat_columns: pre_unload, unload, post_unload, pre_load, load, post_load, total
@@ -42,16 +44,21 @@ console_stat_rows: total, total_average, job, job_average, last
 # Always display the full statistics table
 console_always_output_full: 1   # 1 = Show full table, 0 = Only show totals out of print
 ```
+
 `MMU_STATS TOTAL=1` will display the totals but you can also force the totals to always be displayed by this setting in `mmu_parameters.cfg`
-```yml
+
+```yaml
 console_always_output_full: 1
 ```
+
 As well as on demand display there is an option which, if enabled, will dump a table of statistics after each tool change. This defaults to enabled but can be disabled by setting to `0`:
-```yml
+
+```yaml
 log_statistics: 1      # 1 to log statistics on every toolchange (default), 0 to disable (but still recorded)
 ```
 
 ### Statistics Storage
+
 Happy Hare stores all statics in the defined `[save_variables]` file, typically `mmu_vars.cfg` so that they are persisted on roboot/restart.
 
 > [!CAUTION]  
@@ -60,14 +67,16 @@ Happy Hare stores all statics in the defined `[save_variables]` file, typically 
 <br>
 
 ## ![#f03c15](resources/f03c15.png) ![#c5f015](resources/c5f015.png) ![#1589F0](resources/1589F0.png) Gate Statistics
+
 Happy Hare also records information about the quality of operation of each gate. If an encoder is fitted this includes a measurement of filament slippage, or times the servo failed to catch/grip the filament. To see the raw details run:
 
 > MMU_STATS DETAIL=1
 
-Because that is a lot of information, it is heuristically summarised as an assement with fun ways to visualize:
+Because that is a lot of information, it is heuristically summarized as an assessment with fun ways to visualize:
 <img src="Statistics-and-Consumption-Counters/gate_statistics.png" width="70%"><br>
 Visualization is controlled by this setting in `mmu_parameters.cfg`:
-```yml
+
+```yaml
 # How you'd want to see the state of the gates and how they're performing
 #   string     - poor, good, perfect, etc..
 #   percentage - rate of success
@@ -76,6 +85,7 @@ console_gate_stat: emoticon
 ```
 
 > [!NOTE]  
+>
 > - The purpose of this this is to draw your attention to a gate that might be misbehaving. This might be due to poor calibration, slippage caused but too much friction to moving too fast. You will have to deep dive to find the source but the comparison with other gates is useful
 > - Don't be obsessed with always wanting a perfect score. The summary will slowly trend back to good after a problem is addressed - you don't need to reset
 > - The `mmu.log` will record the verbose information even if you opt to just display the summary in the console
@@ -95,14 +105,15 @@ Suppose you have fitted a filament cutter that has a blade that dulls (and ideal
 It is harmless for this to be specified multiple times because it doesn't reset so you could include in a macro if you wanted. You can also optionally specify `PAUSE=1` to the setup command. This will turn the warning into an MMU pause/error. Whilst this is not the default it could be useful if you need to take proactive action such as emptying a purge tray for example.
 
 > [!NOTE]  
-> LIMIT=-1 turns off limit checking. It can also be used on existing counters to temporarily turn off the limit.
+> `LIMIT=-1` turns off limit checking. It can also be used on existing counters to temporarily turn off the limit.
 
 ### Counting:
 
 > MMU_STATS COUNTER=cutter_blade INCR=1
 
 Typically you would add this into a macro that is called when the consumable is used. Can be any increment not just 1. When the LIMIT is exceeded this would generate a message:
-```yml
+
+```yaml
 Warning: Count cutter_blade (4001) above limit 4000 : You may need to replace your cutting blade
 ```
 
@@ -116,7 +127,7 @@ Will only reset just the "cutter_blade" count to 0.
 
 > MMU_STATS SHOWCOUNTS=1
 
-```yml
+```yaml
 Consumption counters:
 Count cutter_blade: 568 (limit 4000)
 ```

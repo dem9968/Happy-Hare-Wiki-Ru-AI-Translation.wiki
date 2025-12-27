@@ -10,13 +10,14 @@
 
 # <img src="resources/wiki.svg" width="8%" align="center">Documentation and walkthrough MMU setup
 
-This wiki serves to provide a logical set of instructions and FAQs to help you delve into the wonderful world of MMU (Multi Material Unit) printing controlled by the extensive software suite Happy Hare.  Note that the term "MMU" is fairly common and understood in the community but the Amored Turtle folks would call it an AFC (Automated Filament Changer). I prefer MMU and although it is also the name of the Prusa product, it is used generically in this wiki to cover all types of changer.
+This wiki serves to provide a logical set of instructions and FAQs to help you delve into the wonderful world of MMU (Multi Material Unit) printing controlled by the extensive software suite Happy Hare.  Note that the term "MMU" is fairly common and understood in the community but the Armored Turtle folks would call it an AFC (Automated Filament Changer). I prefer MMU and although it is also the name of the Prusa product, it is used generically in this wiki to cover all types of changer.
 
 <br clear="all">
 
 ## ![#f03c15](resources/f03c15.png) ![#c5f015](resources/c5f015.png) ![#1589F0](resources/1589F0.png) How to get help
 
 ### Look at the troubleshooting page first
+
 There are a few recurring problems with simple solutions and we've tried our best to compile them here:  
 [Happy Hare Troubleshooting Guide](Troubleshooting-and-Common-Issues)
 
@@ -25,9 +26,10 @@ There are a few recurring problems with simple solutions and we've tried our bes
 
 Also you should join the [dedicated Happy Hare discord](https://discord.gg/aABQUjkZPk) where there are dedicated channels for each MMU type as well as some of the main extensions.
 
-ERCF users can speak up on the [Voron ERCF Discord channel](https://discord.com/channels/460117602945990666/909743915475816458). There is a lot going on there, so be patient and persistent. Don't give up and someone will certainly help you.  Similarly Tradrack users can use the [TradRack General Discord](https://discord.com/channels/641407187004030997/1073213131964293180).
+ERCF users can speak up on the [Carrot Collective Discord](https://discord.gg/9wrCnCgj). There's a lot going on there including forums for ERCF and related sub projects like Jabberwocky and Filamentalist, so be patient and persistent. Don't give up and someone will certainly help you.  Similarly Tradrack users can use the [TradRack General Discord](https://discord.com/channels/641407187004030997/1073213131964293180).
 
 When you ask for help you should be prepared to provide the following information:
+
 - `klippy.log`
 - `mmu.log`
 - version information (copy output from `MMU_STATUS SHOWCONFIG=1`)
@@ -50,20 +52,21 @@ Alternatively you can use the [Github Issue](https://github.com/moggieuk/Happy-H
 The Wiki is organized to be as organic in nature as possible. The goal is to help you go step by step from having the MMU hardware built to a fully functioning setup. Since Happy Hare is intended to work for multiple MMUs, please consult the respective resources for hardware sourcing, building, and printed parts requirements.  
 
 Supported MMU types:
-* Type A (Linear\_Selector, Shared drive stepper):
-  * ERCF v1.1, v2.0
-  * Tradrack v1.0
-* Type B (Virtual\_Selector, Individual drive steppers):
-  * Box Turtle v1.0
-  * Night Owl v1.0
-  * Angry Beaver v1.0
-  * 3MS v1.0
-  * Quattro Box
-* Type A (Rotary\_Selector, Shared drive stepper):
-  * 3D Chameleon (with Rotary\_Selector)
-* Type A (Servo\_Selector, Shared drive stepper):
-  * PicoMMU (with Servo\_Selector)
-* Generic/Custom
+
+- Type A (Linear\_Selector, Shared drive stepper):
+  - ERCF v1.1, v2.0, v2.5, v3.0
+  - Tradrack v1.0
+- Type B (Virtual\_Selector, Individual drive steppers):
+  - Box Turtle v1.0
+  - Night Owl v1.0
+  - Angry Beaver v1.0
+  - 3MS v1.0
+  - Quattro Box
+- Type A (Rotary\_Selector, Shared drive stepper):
+  - 3D Chameleon (with Rotary\_Selector)
+- Type A (Servo\_Selector, Shared drive stepper):
+  - PicoMMU (with Servo\_Selector)
+- Generic/Custom
 
 ### General overview of the configuration and setup process:
 
@@ -99,6 +102,7 @@ flowchart LR
     B --- subB
     C --- subC
 ```
+
 On the right of the page is an index of pages for each step in the process. Navigate to them for a breakout description of the step and instructions to accomplish each step.
 
 <br>
@@ -106,11 +110,12 @@ On the right of the page is an index of pages for each step in the process. Navi
 ## ![#f03c15](resources/f03c15.png) ![#c5f015](resources/c5f015.png) ![#1589F0](resources/1589F0.png) Common Terms and Abbreviations
 
 This is just a list of some common terms that are thrown around the 3D printing community and by Linux geeks. Now, you'll kinda know what they're talking about!
+
 - rpi: Just a short name for [Raspberry Pi](https://en.wikipedia.org/wiki/Raspberry_Pi), which is a single board computer which runs Klipper.
 - ssh: This stands for "[Secure Shell](https://en.wikipedia.org/wiki/Secure_Shell)". It's a remote terminal, or a way to access one computer remotely. Basically, using [PuTTY](https://putty.org/) or even [Windows Power Shell](https://learn.microsoft.com/en-us/powershell/scripting/learn/remoting/ssh-remoting-in-powershell?view=powershell-7.4), you can log into the rpi computer and run it as if you were actually plugged in with a keyboard and monitor.
 - git: [Git](https://en.wikipedia.org/wiki/Git) is a version control system which helps track changes between computers. For us in the 3D printing community, this means we can keep our local files up to date with the latest files released. Git seems difficult at first, but it makes things so much easier in the long run.
 - GitHub: [GitHub](https://en.wikipedia.org/wiki/GitHub) is a development platform which allows users to store, manage revisions, and collaborate. It uses git software and has a web interface.
-- aplhabetized list: A device which puts different items in a list which is logical for humans to understand. This isn't one of those.
+- alphabetized list: A device which puts different items in a list which is logical for humans to understand. This isn't one of those.
 - bash: [Bash](https://en.wikipedia.org/wiki/Bash_(Unix_shell)) is a Linux shell which handles user inputs and translates them from one confusing language (Linux commands) to another far more confusing language (computer machine code). If you want to see which shell you're using, just type `echo $0` at the prompt, and it will likely return `bash`.
 - bash script: A file containing a bunch of "scripted" commands, which the shell executes in order.
 
@@ -131,16 +136,18 @@ If you're not a software and automation expert, you can think of Happy Hare as a
 These are links to the setup and installation pages. They're broken out into individual pages because this one would be longer than a linear algebra lecture otherwise. So, grab a cup of coffee and work your way down the list.
   
 ### Software installation
+
 [Happy Hare Software Installation](Installation)
 
-### Configuration Files Setup  
+### Configuration Files Setup
+
 Here, we'll walk through the configuration files and how the settings affect the performance of the ERCF.  
 
 It's worthwhile to note that there are only a few configuration files that are user editable. You'll notice a whole bunch more files that aren't user editable. The only files we need to worry about are:
 
- - [/base/mmu.cfg](Configuring-mmu.cfg)
- - [/base/mmu\_hardware.cfg](Configuring-mmu_hardware.cfg)
- - [/base/mmu\_parameters.cfg](Configuring-mmu_parameters.cfg)
- - [/base/mmu\_macro\_vars.cfg](Configuring-mmu_macro_vars.cfg)
+- [/base/mmu.cfg](Configuring-mmu.cfg)
+- [/base/mmu\_hardware.cfg](Configuring-mmu_hardware.cfg)
+- [/base/mmu\_parameters.cfg](Configuring-mmu_parameters.cfg)
+- [/base/mmu\_macro\_vars.cfg](Configuring-mmu_macro_vars.cfg)
 
-These files contain all the user editable parameters for the basic MMU setup. Other folders have things for additional addon functionality like the [Blobifier](https://github.com/Dendrowen/Blobifier), [EREC](https://github.com/kevinakasam/ERCF_Filament_Cutter), etc. They'll be part of a different section.  
+These files contain all the user editable parameters for the basic MMU setup. Other folders have things for additional addon functionality like the [Blobifier](https://github.com/Dendrowen/Blobifier), [EREC](https://github.com/kevinakasam/ERCF_Filament_Cutter), etc. They'll be part of a different section.

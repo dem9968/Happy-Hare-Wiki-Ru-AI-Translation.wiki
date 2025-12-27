@@ -1,4 +1,5 @@
 #### Page Sections:
+
 - [Hardware Config](#---hardware-config)
 - [Parameter Config](#---parameter-config)
 - [Option Setup](#---option-setup)
@@ -18,12 +19,14 @@ Happy Hare can optionally drive a DC "espooler" for each gate. Typically this wi
 <br>
 
 ## ![#f03c15](resources/f03c15.png) ![#c5f015](resources/c5f015.png) ![#1589F0](resources/1589F0.png) Hardware Config
+
 If you need to control an espooler, you will need to ensure that `mmu_hardware.cfg` and `mmu.cfg` are setup up correctly. On a fresh installation this should be added automatically but you can add manually if missing:
 
 ### `mmu_hardware.cfg`
+
 Add this section to you `mmu_hardware.cfg` file. The commented lines can be left commented and are there to remind you of some advanced configuration options. Note that the choice of pwm/digital motor control, hardware/software pwm, scaling, etc are applied to all gates because the assumption is that configuration will be consistent. It is recommended that you leave the pin aliases and define the actual pins in the pins alias file `mmu.cfg`
 
-```yml
+```yaml
 # ESPOOLER (OPTIONAL) -------------------------------------------------------------------------------------------------
 # ███████╗███████╗██████╗  ██████╗  ██████╗ ██╗     ███████╗██████╗
 # ██╔════╝██╔════╝██╔══██╗██╔═══██╗██╔═══██╗██║     ██╔════╝██╔══██╗
@@ -67,8 +70,10 @@ assist_trigger_pin_3: mmu:MMU_ESPOOLER_TRIG_3
 ```
 
 ### `mmu.cfg` (pin alias file):
+
 Define your pins here. Typically you will either be using just the `_RWD` pins to implement respooling or both `_RWD` and `_FWD` if you have the ability to drive in a forward (extrude) direction. Optionally some MCUs require the setup of an enable pin (e.g. Afc Lite board). The `_TRIG` pins are for an optional tension based feedback sensor See [Sensor Trigger](#-option-2-sensor-based-burst-operation).
-```yml
+
+```yaml
     MMU_ESPOOLER_RWD_0=,
     MMU_ESPOOLER_FWD_0=,
     MMU_ESPOOLER_EN_0=,
@@ -98,9 +103,10 @@ Define your pins here. Typically you will either be using just the `_RWD` pins t
 ## ![#f03c15](resources/f03c15.png) ![#c5f015](resources/c5f015.png) ![#1589F0](resources/1589F0.png) Parameter Config
 
 ### `mmu_parameters.cfg`
+
 The upgrade process should have added the following section to your `mmu_parameters.cfg` but if not you can add by hand:
 
-```yml
+```yaml
 # ESpooler control -----------------------------------------------------------------------------------------------------
 # ███████╗███████╗██████╗  ██████╗  ██████╗ ██╗     ███████╗██████╗ 
 # ██╔════╝██╔════╝██╔══██╗██╔═══██╗██╔═══██╗██║     ██╔════╝██╔══██╗
@@ -150,16 +156,19 @@ The supplied defaults are generally a good starting point. Note that unsed optio
 Most of the settings are self explanatory but a couple of worth further explanation:
 
 #### `espooler_speed_exponent`
+
 This adjusts the speed conversion ratio meaning the profile of how the DC motor speed is adjusted over the speed range of the MMU gear (filament drive) stepper.
 
 For the following examples, let's assume `espooler_max_stepper_speed = 50`<br>
 And remember actual eSpooler pwm speed values are between 0.0 (off) and 1.0 (full speed) inclusive
 
 The formula looks like this:<br>
-```yml
+
+```yaml
     (stepper_speed / espooler_max_stepper_speed) ^ espooler_speed_exponent
 ```
-```
+
+```text
   So with 'stepper_speed_exponent' of 1 you would have a linear ratio:
     With a stepper speed of 50mm/s, the eSpooler would run at full speed (1.0 PWM)
       Calculated as (50/50)^1
@@ -172,21 +181,27 @@ The formula looks like this:<br>
     With a stepper speed of 25mm/s, the eSpooler would run at a greater than half speed (0.87 PWM)
       Calculated as (25/50)^0.2
 ```
+
 Note that the PWM signal range is scaled by the h/w configuration `scale` if set (see klipper doc).
 
 #### `espooler_min_stepper_speed`
+
 This defines the stepper speed at which the espooler will start. It is generally most useful with digital controlled DC motors when you want to set a threshold below which the espooler doesn't run.
 
 #### `espooler_assist_reduced_speed`
+
 This is a percentage of the calculated "rewind" speed and is because, whilst you want the espooler to over-rewind to keep the filament tight you DON'T want it to over-unwind when loading. Thus a 50% setting will run the loading "assist" at 50% of the "rewind" speed. Note that this speed will never drop below the "in-print" power.
 
 #### `espooler_printer_power`
+
 This is a % of the maximum power (max pwm signal) that is applied to the espooler motor while printing. This should not be large enough to sping the spool but rather acts as "releasing the braking effort" so there is less strain pulling from the spool while printing. It is recommended that you exclude "print" from `espooler_operations` initially until you determine that it is causing too much of a braking effect. You might also want to look at one of the intelligent "burst" modes.
 
 #### `espooler_assist_extruder_move_length` and `espooler_assist_burst_*`
+
 These control the "Intelli-Assist" options for in-print operation discussed in detail later.
 
 > [!TIP]  
+>
 > - As with most Happy Hare `mmu_parameters` you can change these settings at any time without re-starting klipper with the `MMU_TEST_CONFIG var=value` command. Remember that parameters changed this way are only valid until the next restart.
 
 <br>
@@ -194,52 +209,70 @@ These control the "Intelli-Assist" options for in-print operation discussed in d
 ## ![#f03c15](resources/f03c15.png) ![#c5f015](resources/c5f015.png) ![#1589F0](resources/1589F0.png) Option Setup
 
 ### ![rgb](resources/rgb.png) Rewind (Respool) Setup
+
 1. Ensure you have pins defined for `respool_motor_pin_*` and `enable_motor_pin_*` if you mcu board requires it.
 2. Ensure that these parameters are correctly defined and tuned:
-```yml
+
+```yaml
 espooler_min_distance:
 espooler_max_stepper_speed:
 espooler_min_stepper_speed:
 espooler_speed_exponent:
 ```
+
 3. Then make sure that `rewind` appears in the list of operations:
-```yml
+
+```yaml
 espooler_operations: rewind
 ```
+
 4. Test with:
-```yml
+
+```yaml
 MMU_ESPOOLER GATE=0 OPERATION=rewind
 MMU_ESPOOLER GATE=0 OPERATION=off
 ```
 
 ### ![rgb](resources/rgb.png) Forward (Load Assist) Setup
+
 1. Ensure you have pins defined for `assist_motor_pin_*` and `enable_motor_pin_*` if you mcu board requires it.
-2. Ensure that parameters specified for "respool" above are correctly defined and tuned (even if not using respool) then add the percentage of  the defined rewind speed to use for forward motion:
-```yml
+2. Ensure that parameters specified for "respool" above are correctly defined and tuned (even if not using respool) then add the percentage of the defined rewind speed to use for forward motion:
+
+```yaml
 espooler_assist_reduced_speed:
 ```
+
 3. Then make sure that `assist` appears in the list of operations:
-```yml
+
+```yaml
 espooler_operations: assist
 ```
+
 4. Test with:
-```yml
+
+```yaml
 MMU_ESPOOLER GATE=0 OPERATION=assist
 MMU_ESPOOLER GATE=0 OPERATION=off
 ```
 
 ### ![rgb](resources/rgb.png) Basic In-print Assist Operation
+
 1. Ensure you have pins defined for `assist_motor_pin_*` and `enable_motor_pin_*` if you mcu board requires it.
 2. Ensure that parameters specified for "respool" above are correctly defined and tuned (even if not using respool) then add the percentage of  the defined rewind speed to use for in-print motion.  This should typically be a very small amount so that it "lifts the brakes" off the DC motor but not enough to allow it to turn uncontrollably:
-```yml
+```yaml
+
 espooler_printing_power: 5
 ```
+
 3. Then make sure that `print` appears in the list of operations:
-```yml
+
+```yaml
 espooler_operations: print
 ```
+
 4. Test with:
-```yml
+
+```yaml
 MMU_ESPOOLER GATE=0 OPERATION=print             # set to in-print assist mode
 MMU_ESPOOLER GATE=0 OPERATION=off
 ```
@@ -249,50 +282,66 @@ MMU_ESPOOLER GATE=0 OPERATION=off
 If you set the `espooler_printing_power: 0` then the burst-mode kicks into play. This waits for a trigger before advancing the espooler in a burst operation.
 
 #### ![r](resources/r.png) Option 1: Extruder movement "burst" operation
+
 This option setups up a watchdog on extruder movement so that every `espooler_assist_extruder_move_length` of extruder movement it will run the espooler at `espooler_assist_burst_power` % power for `espooler_assist_burst_duration` seconds.
 
 1. Ensure all the setup for basic in-print assist
 2. Set espooler_printing_power to 0 to enable burst mode:
-```yml
+
+```yaml
 espooler_printing_power: 0
 ```
+
 3. Define the % of motor power (equates to PWM from 0 to 1) and duration in seconds for the motor burst. E.g:
-```yml
+
+```yaml
 espooler_assist_burst_power: 80
 espooler_assist_burst_duration: 0.5
 ```
+
 4. Test with:
-```yml
+
+```yaml
 MMU_ESPOOLER GATE=0 OPERATION=print POWER=0     # set to intelli-assist mode
 MMU_ESPOOLER OPERATION=burst                    # trigger a burst
 ```
+
 You should see the jump to burst operation and then falling back to 0% but in burst mode.
 
 #### ![r](resources/r.png) Option 2: Sensor based "burst" operation
+
 As a more reliable alternative to extruder movement triggering the espooler assist, Happy Hare can accept a sensor input. This is by far the best method and overcomes variability by introducing closed loop feedback: when the sensor detects tension on the filament it "bursts" the espooler into action thus relieving tension and providing intelligent assist. If the filament is not under tension the espooler will be inactive. This both prolongs the life of the espooler DC motor but also means that problematic unspooling is eliminated. Mods to popular MMU's/AFC's like Box Turtle are in the works...
 
 1. Ensure all the setup for basic in-print assist
 2. Ensure you have pins defined for `assist_trigger_pin_*`. These would be standard input pins setup as you would for a microswitch sensor.
 3. Set espooler_printing_power to 0 to enable burst mode:
-```yml
+
+```yaml
 espooler_printing_power: 0
 ```
+
 4. Define the % of motor power (equates to a PWM from 0 to 1) and duration in seconds for the motor burst. E.g:
-```yml
+
+```yaml
 espooler_assist_burst_power: 80
 espooler_assist_burst_duration: 0.5
 ```
+
 5. Ensure that the burst trigger option is enabled and you set the maximum number of back-to-back bursts that are allowed (this is to prevent a stuck trigger sensor from ruining your print):
-```yml
+
+```yaml
 espooler_assist_burst_trigger: 1
 espooler_assist_burst_trigger_max: 3 
 ```
+
 6. Test with:
-```yml
+
+```yaml
 MMU_ESPOOLER GATE=0 OPERATION=print POWER=0     # set to intelli-assist mode
 MMU_ESPOOLER OPERATION=burst                    # trigger a burst
 MMU_ESPOOLER ALLOFF=1                           # reset intelli-assist mode
 ```
+
 You should see the jump to burst operation and then falling back to 0% but in burst trigger mode.
 
 <br>
@@ -302,7 +351,8 @@ You should see the jump to burst operation and then falling back to 0% but in bu
 The `MMU_ESPOOLER` command is idea for testing but may have uses elsewhere where you want direct control of the motors.
 
 ### Syntax
-```yml
+
+```yaml
 MMU_ESPOOLER [OPERATION=rewind|assist|print|burst|off]
              [GATE=x]
              [POWER=x]      # % of max power
@@ -312,7 +362,8 @@ MMU_ESPOOLER [OPERATION=rewind|assist|print|burst|off]
 ```
 
 ### Examples
-```yml
+
+```yaml
 # This turns on the espooler in the rewind (retract) direction at 50% power/speed for gate 0.
 MMU_ESPOOLER GATE=0 OPERATION="rewind" POWER=50
 
@@ -330,13 +381,14 @@ MMU_ESPOOLER
 
 Typically burst operation is automatic based on configuration but you can test/experiment directly with the `MMU_ESPOOLER` command. The gate, power an duration will default to the current gate, configured power and duration, if not specified. Note that if the espooler for the given gate is not in a "print" mode the burst request will be ignored. So to completely test standalone you will need to first put one of the espoolers into "in-print" mode, then the burst can be sent.
 
-```yml
+```yaml
 MMU_ESPOOLER GATE=0 OPERATION=print POWER=0
 MMU_ESPOOLER OPERATION=burst                        # configured power/duration
 MMU_ESPOOLER OPERATION=burst POWER=50 DURATION=0.8  # custom power/duration
 ```
 
 > [!TIP]  
+>
 > - `MMU_ESPOOLER ALLOFF=1` will quickly turn off ALL espoolers
 
 
@@ -359,7 +411,8 @@ The Mainsail and Fluidd support will render the operation of the espooler motor 
 </table>
 
 Don't forget you can get a quick summary with this command without options (remember that klipper can't run until the current command is complete):
-```yml
+
+```yaml
 MMU_ESPOOLER
 0 : off     (0%)
 1 : print   (0%) [assist for 0.8s at 80% power on trigger, max 3 bursts]

@@ -1,8 +1,9 @@
 #### Page Sections:
+
 - [Main Mainsail/Fluidd Panel](#---main-panel)
- - [Tool to Gate mapping](#---tool-to-gate-mapping)
- - [Gate Map Editor](#---gate-map-editor)
- - [Maintenance and State Recovery](#---maintenance-and-state-recovery)
+- [Tool to Gate mapping](#---tool-to-gate-mapping)
+- [Gate Map Editor](#---gate-map-editor)
+- [Maintenance and State Recovery](#---maintenance-and-state-recovery)
 - [Extruder/Filament Color](#---extruderfilament-color)
 
 <br>
@@ -35,7 +36,7 @@ Generally the approach in the UI is that you select the gate/lane you want to op
 
 ## ![#f03c15](resources/f03c15.png) ![#c5f015](resources/c5f015.png) ![#1589F0](resources/1589F0.png) Tool to Gate mapping
 
-When you start a print that has multiple colors with a single extruder you have the opportunity to map the tools the slicer expects to the physical gates/lanes on the MMU.  You can also map all tools at any time to adjust the tool-to-gate mapping.
+When you start a print that has multiple colors with a single extruder you have the opportunity to map the tools the slicer expects to the physical gates/lanes on the MMU. You can also map all tools at any time to adjust the tool-to-gate mapping.
 
 <p align="center"><a href="https://github.com/moggieuk/Happy-Hare/wiki/Mainsail-Fluidd-Integration/mainsail_annotated_ttg_editor.png"><img src="Mainsail-Fluidd-Integration/mainsail_annotated_ttg_editor.png" alt='annotated ttg editor' width='100%'></a>
 Click for larger image...
@@ -69,7 +70,7 @@ Mainsail and (I believe Fluidd) have added support to display additional attribu
 
 When you start a print the `MMU_START_SETUP` macro reads information from the sliced gcode file and loads it into the slicer tool map (discussed in [Tool and Gate Maps](https://github.com/moggieuk/Happy-Hare/wiki/Tool-and-Gate-Maps#---slicer-tool-map). Once this map is loaded, Happy Hare reports to Mainsail so that it can dynamically display the filament colors. What is displayed next to the tools is controlled by this parameter in `mmu_parameters.cfg`:
 
-```yml
+```yaml
 t_macro_color: slicer
 ```
 
@@ -118,4 +119,3 @@ Notice that `T0` is now red because gate 7 contains red filament.
 > > MMU_TEST_CONFIG t_macro_color=slicer QUIET=1<br>
 >
 > Now you can think of the Mainsail Extruder UI as another set of LED's! Remember though that these are "Tools" and are subject to the tool-to-gate (TTG) map unlike the gate LEDs.
-

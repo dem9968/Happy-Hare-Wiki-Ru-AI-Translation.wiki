@@ -10,7 +10,7 @@ The Klipper configuration files for Happy Hare are modular and where to find the
 Running without any parameters will display the current values broken up into `SPEEDS`, `TMC & MOTOR SYNC CONTROL`, `LOADING/UNLOADING`, `TIP FORMING`, `OTHER` and `CALIBRATION` sections:
 
 > MMU\_TEST\_CONFIG
-```
+```text
 SPEEDS:
 gear_from_buffer_speed = 160.0
 gear_from_buffer_accel = 400.0
@@ -29,7 +29,7 @@ extruder_accel = 400.0
 selector_move_speed = 200.0
 selector_homing_speed = 60.0
 selector_touch_speed = 80.0
-selector_touch_enable = 0
+selector_touch_enabled = 0
 
 TMC & MOTOR SYNC CONTROL:
 sync_to_extruder = 0
@@ -39,6 +39,7 @@ sync_multiplier_high = 2.00
 :
 :
 ```
+
 _(only partial output displayed)_
 
 Any of the displayed config settings can be modified. For example, to update the distance from extruder entrance (homing postion) to nozzle.
@@ -57,7 +58,7 @@ The first section specifies the type of MMU and is used by Happy Hare to adjust 
 > [!IMPORTANT]  
 > These three settings must be set. If "Other" is specified you will also need to specify cad dimensions [here](Configuring-mmu_parameters.cfg#---mmu-vendor-type-and-size).
 
-```yml
+```yaml
 #
 # The vendor and version config is important to define the capabilities of the MMU and basic CAD dimensions. These can
 # all be overridden with the `cad` parameters detailed in the documentation but the vendor setting saves time.
@@ -72,7 +73,7 @@ The first section specifies the type of MMU and is used by Happy Hare to adjust 
 # 1.0 add "e" if using encoder is fitted
 #
 # Prusa
-#  - Comming soon (use Other for now)
+#  - Coming soon (use Other for now)
 #
 # Other
 #  - Generic setup that will require further customization of `cad` parameters. See doc
@@ -86,26 +87,26 @@ mmu_num_gates: 9 			# Number of selector gates
 
 ## ![#f03c15](resources/f03c15.png) ![#c5f015](resources/c5f015.png) ![#1589F0](resources/1589F0.png) Hardware limits
 
-This section is where you define the hardware limitations of your build. These can be consisted the never to be exceeded settings but one important one if you are using `selector touch` operation is `selector_max_accel`. Since stallguard doesn't behave well at slow speed it is important that the accelation isn't set too low - below 600 causes problems, over 1000 ensures reliable operation. Generally these defaults work with the majority of setups.
+This section is where you define the hardware limitations of your build. These can be consisted the never to be exceeded settings but one important one if you are using `selector touch` operation is `selector_max_accel`. Since stallguard doesn't behave well at slow speed it is important that the acceleration isn't set too low - below 600 causes problems, over 1000 ensures reliable operation. Generally these defaults work with the majority of setups.
 
-```yml
+```yaml
 # MMU Limits ---------------------------------------------------------------------------------------------------------------
 #
-# Define the physical limits of your MMU. These setings will be respected regardless of individual speed settings.
+# Define the physical limits of your MMU. These settings will be respected regardless of individual speed settings.
 #
 gear_max_velocity: 300                  # Never to be exceeded gear velocity regardless of specific parameters
-gear_max_accel: 1500                    # Never to be exceeded gear accelaration regardless of specific parameters
+gear_max_accel: 1500                    # Never to be exceeded gear acceleration regardless of specific parameters
 selector_max_velocity: 250              # Never to be exceeded selector velocity regardless of specific parameters
-selector_max_accel: 1200                # Never to be exceeded selector accelaration regardless of specific parameters
+selector_max_accel: 1200                # Never to be exceeded selector acceleration regardless of specific parameters
 ```
 
 <br>
 
 ## ![#f03c15](resources/f03c15.png) ![#c5f015](resources/c5f015.png) ![#1589F0](resources/1589F0.png) Selector Servo
 
-The servo configuration allows for up to three positions but some designs (e.g. Tradrack, ERCF v1.1) only require `up`/`down`.  If `move` is not used then comment it out or set it to the same value as `up`.  The servo duraction is the length of PWM burst.  Most digital servos only require a short 0.2 second or so but slower analog servos may require longer (0.4 - 0.5s).  Be very careful if you use the `servo_active_down` option because it will can strain your electronics.
+The servo configuration allows for up to three positions but some designs (e.g. Tradrack, ERCF v1.1) only require `up`/`down`.  If `move` is not used then comment it out or set it to the same value as `up`.  The servo duration is the length of PWM burst.  Most digital servos only require a short 0.2 second or so but slower analog servos may require longer (0.4 - 0.5s).  Be very careful if you use the `servo_active_down` option because it can strain your electronics.
 
-```yml
+```yaml
 # Servo configuration  -----------------------------------------------------------------------------------------------------
 #
 # Angle of the servo in three named positions
@@ -126,17 +127,18 @@ servo_dwell: 0.5			# Minimum time given to servo to complete movement prior to n
 servo_active_down: 0			# CAUTION: 1=Force servo to stay active when down, 0=Release after movement
 servo_buzz_gear_on_down: 1              # Whether to "buzz" the gear stepper on down to aid engagement
 ```
+
 > [!TIP]  
 > As of HHv2.4 the servo calibration can be performed without updating these values and klipper restarts.  The procedure is documented in the [calibration](MMU-Calibration) doc, but briefly `MMU_SERVO SAVE=1 POS=[up|down|move]` can be used to persist position after setting correct angle with `MMU_SERVO ANGLE=..`
 
 ## ![#f03c15](resources/f03c15.png) ![#c5f015](resources/c5f015.png) ![#1589F0](resources/1589F0.png) Logging
 
-Logging controls control the verbosity level of logging to console and separate `mmu.log` file as well and fun visual filament position and various status messages - it really is unessessary to have verbose logging to the console so defaults are recommended.
+Logging controls control the verbosity level of logging to console and separate `mmu.log` file as well and fun visual filament position and various status messages - it really is unnecessary to have verbose logging to the console so defaults are recommended.
 
 > [!TIP]  
-> When an error occurs there may be insufficent information on the console to diagnose. In this case open up `mmu.log` (Mainsail now has button for this) and review the DEBUG details.
+> When an error occurs there may be insufficient information on the console to diagnose. In this case open up `mmu.log` (Mainsail now has button for this) and review the DEBUG details.
 
-```yml
+```yaml
 # Logging ------------------------------------------------------------------------------------------------------------------
 #
 # log_level & logfile_level can be set to one of (0 = essential, 1 = info, 2 = debug, 3 = trace, 4 = stepper moves)
@@ -154,12 +156,12 @@ log_startup_status: 1			# Whether to log tool to gate status on startup, 1 = sum
 
 ## ![#f03c15](resources/f03c15.png) ![#c5f015](resources/c5f015.png) ![#1589F0](resources/1589F0.png) Speeds and Accelaration
 
-All Happy Hare speeds can be configured in this section.  Most are self-explanatory and are separated into gear stepper speeds, speeds inside of the extruder (either just extruder motor or when synced with gear stepper) and selector movement. If your 'gear' filament drive stepper whines without moving it is likely that the speed or accelaration are too high.  Similarly what out that the extruder stepper can handle the load and unload speeds. If it skips steps the loading/unload process can fail. The skipping of steps can usually be heard with you ear close to the toolhead.
+All Happy Hare speeds can be configured in this section.  Most are self-explanatory and are separated into gear stepper speeds, speeds inside of the extruder (either just extruder motor or when synced with gear stepper) and selector movement. If your 'gear' filament drive stepper whines without moving it is likely that the speed or acceleration are too high. Similarly whether the extruder stepper can handle the load and unload speeds. If it skips steps, the loading/unload process can fail. The skipping of steps can usually be heard with you ear close to the toolhead.
 
 > [!IMPORTANT]  
 > These three settings must be reviewed. While they are conservative for a lot of MMUs (and can be increased significantly) they may still exceed the capabilities of your setup
 
-```yml
+```yaml
 # Movement speeds ----------------------------------------------------------------------------------------------------------
 #
 # Long moves are faster than the small ones and used for the bulk of the bowden movement. Note that you can set two fast load
@@ -169,9 +171,9 @@ All Happy Hare speeds can be configured in this section.  Most are self-explanat
 # NOTE: Encoder cannot keep up much above 300mm/s so make sure `bowden_apply_correction` is off at very high speeds!
 #
 gear_from_buffer_speed: 150             # mm/s Normal speed when loading filament. Conservative is 100mm/s, Max around 300mm/s
-gear_from_buffer_accel: 400             # Normal accelaration when loading filament
+gear_from_buffer_accel: 400             # Normal acceleration when loading filament
 gear_from_spool_speed: 80               # mm/s Use (lower) speed when loading from a gate for the first time (i.e. pulling from spool)
-gear_from_spool_accel: 100              # Accelaration when loading from spool
+gear_from_spool_accel: 100              # Acceleration when loading from spool
 gear_short_move_speed: 80               # mm/s Speed when making short moves (like incremental retracts with encoder)
 gear_short_move_accel: 400              # Usually the same as gear_from_buffer_accel (for short movements)
 gear_short_move_threshold: 70           # Move distance that controls application of 'short_move' speed/accel
@@ -185,7 +187,7 @@ extruder_sync_load_speed: 18            # mm/s speed of synchronized extruder lo
 extruder_sync_unload_speed: 18          # mm/s speed of synchronized extruder unload moves
 extruder_homing_speed: 20               # mm/s speed of extruder only homing moves (e.g. to toolhead sensor)
 
-# Selector movement speeds. (Accelaration is defined by physical MMU limits set above and passed to selector stepper driver)
+# Selector movement speeds. (Acceleration is defined by physical MMU limits set above and passed to selector stepper driver)
 #
 selector_move_speed: 200                # mm/s speed of selector movement (not touch)
 selector_homing_speed: 60               # mm/s speed of initial selector homing move (not touch)
@@ -194,10 +196,10 @@ selector_touch_speed: 80                # mm/s speed of all touch selector moves
 # Selector touch (stallguard) operation. If stallguard is configured, then this can be used to switch on touch movement which
 # can detect blocked filament path and try to recover automatically but it is more difficult to set up
 #
-selector_touch_enable: 0                # If selector touch operation configured this can be used to disable it 1=enabled, 0=disabled
+selector_touch_enabled: 0                # If selector touch operation configured this can be used to disable it 1=enabled, 0=disabled
 ```
 
-Note: Selector touch operation is discussed elsewhere and has a separate speed setting. Even if configured you can disable it's operation with the `selector_touch_enable` setting.
+Note: Selector touch operation is discussed elsewhere and has a separate speed setting. Even if configured you can disable it's operation with the `selector_touch_enabled` setting.
 
 <br>
 
@@ -205,10 +207,10 @@ Note: Selector touch operation is discussed elsewhere and has a separate speed s
 
 This section controls the module that controls filament loading and unload at the gate when an encoder is present. The `gate_unload_buffer` represents how close to the gate the filament ends up after fast bowden move. You want it close (for speed) but not too close that it can overshoot.  `gate_parking_distance` is how fast away from the gate exit the filament should be parked when unloaded.  It rarely needs to be changed from the default.
 
-```yml
+```yaml
 # Gate loading/unloading ------------------------------------------------------------------------------------------------
 #
-# These setttings control the loading and unloading filament at the gate. The primary options are you use a endstop switch
+# These settings control the loading and unloading filament at the gate. The primary options are you use a endstop switch
 # at the gate (ala TradRack) or an encoder (ERCF default).  You can even have both a gate sensor for loading/parking and still use
 # the encoder for other move verification (see advanced 'gate_endstop_to_encoder' option).
 # Note: the `encoder` method, due to the nature of its operation will overshoot a little. This is not a problem in practice
@@ -222,7 +224,7 @@ gate_homing_endstop: encoder            # Name of gate endstop, "encoder" forces
 gate_homing_max: 70                     # Maximum move distance to home to the gate (actual move distance for encoder parking)
 gate_unload_buffer: 50                  # Amount to reduce the fast unload so that filament doesn't overshoot when parking
 gate_load_retries: 2                    # Number of times MMU will attempt to grab the filament on initial load (max 5)
-gate_parking_distance: 23               # ADVANCED: Parking postion in the gate (distance back from gate endstop/encoder point)
+gate_parking_distance: 23               # ADVANCED: Parking position in the gate (distance back from gate endstop/encoder point)
 gate_endstop_to_encoder: 20             # ADVANCED: Distance between gate endstop and encoder (IF both fitted. +ve if encoder after endstop)
 gate_autoload: 1                        # If pre-gate sensor fitted this controls the automatic loading of the gate
 ```
@@ -233,7 +235,7 @@ gate_autoload: 1                        # If pre-gate sensor fitted this control
 
 For more information on the bowden correct move, read about the loading sequence [here](Basic-Operation#---filament-loading-and-unloading-sequences).  The `bowden_num_moves` allows a long move to be broken into separate moves.  Only increase this if Klipper throws errors with very long moves - setting it higher than `1` will long down the loading process.
 
-```yml
+```yaml
 # Bowden tube loading/unloading --------------------------------------------------------------------------------------------
 #
 # In addition to different bowden loading speeds for buffer and non-buffered filament it is possible to detect missed steps
@@ -249,7 +251,7 @@ bowden_pre_unload_test: 1               # 1 to check for bowden movement before 
 
 # ADVANCED: If pre-unload test is enabled, this controls the detection of successful bowden pre-unload test and represents the
 # fraction of allowable mismatch between actual movement and that seen by encoder. Setting to 50% tolerance usually works well.
-# Increasing will make test more tolerent. Value of 100% essentially disables error detection
+# Increasing will make test more tolerant. Value of 100% essentially disables error detection
 #
 bowden_pre_unload_error_tolerance: 50
 ```
@@ -260,24 +262,24 @@ bowden_pre_unload_error_tolerance: 50
 
 This section controls the optional extruder homing step. With a toolhead sensor fitted this step is not necessary and will be ignored unless you set `extruder_force_homing: 1`. Without toolhead sensor you really need to home although there is an option not to. The `extruder_homing_endstop` is either a real endstop name (the virtual `mmu_gear_touch` or the pre entry `extruder` sensor), or the string `collision` which causes Happy Hare to "feel" for the extruder entrance using the encoder, or `none` to skip homing.  Whatever homing method is chosen the maximum distance travelled before an error is declared is defined by `extruder_homing_max`. Very long bowden may want to increase this value to add error tolerance caused by slippage on earlier bowden move. When the `collision` method is employed the current of the gear stepper can be reduced to the specified %. This makes detection more sensitive and helps to prevent filament grinding.
 
-```yml
+```yaml
 # Extruder homing ---------------------------------------------------------------------------------------------------------
 #
 # Happy Hare needs a reference "homing point" close to the extruder from which to accurately complete the loading of the toolhead.
 # This homing operation takes place after the fast bowden load and it is anticipated that that load operation will leave the
-# filament just shy of the homing point. If using a toolhead sensor this initial extruder homing is unecessary (but can be forced)
+# filament just shy of the homing point. If using a toolhead sensor this initial extruder homing is unnecessary (but can be forced)
 # because the homing will occur inside the extruder for the optimum in accuracy.
 #
 # In addition to an entry sensor "mmu_extruder" it is possbile for Happy Hare to "feel" for the extruder gear entry by colliding
 # with it. Because this method is not completely deterministic you might find have to find the sweetspot for your setup by adjusting
 # the TMC current reduction. Also, touch (stallguard) sensing is possible to configure but unfortunately doesn't work well with
-# some external mcu's. Note that reduced current during collision detection can also prevent unecessary filament griding
+# some external mcu's. Note that reduced current during collision detection can also prevent unnecessary filament griding
 #
 # Possible homing_endtop names:
 #   collision      - Detect the collision with the extruder gear by monitoring encoder movement (Requires encoder)
 #   mmu_gear_touch - Use touch detection when the gear stepper hits the extruder (Requires stallguard)
 #   extruder       - If you have a "filament entry" endstop configured (Requires 'extruder' endstop)
-#   none           - Don't attempt to home. Only possibiliy if lacking all sensor options (not recommended)
+#   none           - Don't attempt to home. Only possibility if lacking all sensor options (not recommended)
 # Note: The homing_endstop will be ignored if a toolhead sensor is available unless `extruder_force_homing: 1`
 #
 extruder_homing_max: 80                 # Maximum distance to advance in order to attempt to home the extruder
@@ -285,7 +287,7 @@ extruder_homing_endstop: collision      # Filament homing method/endstop name (f
 extruder_collision_homing_current: 40   # % gear_stepper current (10%-100%) to use when homing to extruder homing (100 to disable)
 
 # In the absence of a toolhead sensor Happy Hare will automatically default to extruder entrance detection regardless of
-# this setting, however if you have a toolhead sensor you can still force the additional (unecessary) step of initially homing to
+# this setting, however if you have a toolhead sensor you can still force the additional (unnecessary) step of initially homing to
 # extruder entrance then home to the toolhead sensor
 #
 extruder_force_homing: 0
@@ -339,7 +341,7 @@ Read about the loading and unloading sequences [here](Basic-Operation#---filamen
 > [!TIP]  
 > Once Happy Hare is loaded you can use `MMU_STATUS SHOWCONFIG=1` to describe in english what you have configured for loading and unloading sequences. After changing a config value (see how to use `MMU_TEST_CONFIG` for runtime changes) you can run again to see the impact of the change. Note that this also works for dynamic changes to sensors: e.g. if you disable your toolhead sensor via Mainsail, you will be able to see the fallback approach that Happy Hare is configured to do
 
-```yml
+```yaml
 # Default toolhead loading and unloading ------------------------------------------------------------------------------
 #
 # It is possible to define highly customized loading and unloading sequences, however, unless you have a specialized
@@ -348,7 +350,7 @@ Read about the loading and unloading sequences [here](Basic-Operation#---filamen
 # macros in mmu_sequence.cfg - but be careful!
 #
 # An MMU must have a known point at the end of the bowden from which it can precisely load the extruder. Generally this
-# will either be the extruder extrance (which is controlled with settings above) or by homing to toolhead sensor. If
+# will either be the extruder entrance (which is controlled with settings above) or by homing to toolhead sensor. If
 # you have toolhead sensor it is past the extruder gear and the driver needs to know the max distance (from end of
 # bowden move) to attempt homing
 #
@@ -381,7 +383,7 @@ toolhead_ooze_reduction: 0              # Reduction in extruder loading length t
 # Distance added to the extruder unload movement to ensure filament is free of extruder. This adds some degree of tolerance
 # to slightly incorrect configuration or extruder slippage. However don't use as an excuse for incorrect toolhead settings
 #
-toolhead_unload_safety_margin: 10       # Extra movement saftey margin (default: 10mm)
+toolhead_unload_safety_margin: 10       # Extra movement safety margin (default: 10mm)
 
 # If not synchronizing gear and extruder and you experience a "false" clog detection immediately after the tool change
 # it might be because of a long bowden and/or large internal diameter that causes slack in the filament. This optional
@@ -405,7 +407,7 @@ toolhead_move_error_tolerance: 60
 
 Here you set the name of the macro to call to perform the "tip forming". Happy Hare supplies both a traditional tip shaping macro (based on what Prusa/Super slicer did) as well as a tip cutting macro designed for toolhead based cutters like ERF (Filametrix).  More details on slicer setup can be found [here](Toolchange-Movement#---role-of-the-slicer) and in the setup of the individual macros.
 
-```yml
+```yaml
 # Tip forming -------------------------------------------------------------------------------------------------------------
 #
 # Tip forming responsibility can be split between slicer (in-print) and standalone macro (not in-print) or forced to always
@@ -432,8 +434,7 @@ slicer_tip_park_pos: 0                  # This specifies the position of filamen
 > Setting `force_form_tip_standalone: 1` will cause Happy Hare to always run the supplied tip shaping macro.  If you set this then make sure you configure your slicer to not adding tip shaping logic of its own else tips will attempt to be created twice and knowledge of the filament position in the extruder may become inaccurate (see [Tip Forming and Purging](Tip-Forming-and-Purging)).
 Tip-Forming-and-Purging
 
-
-```yml
+```yaml
 # Purging -------------------------------------------------------------------------------------------------------------
 #
 # After a toolchange it is necessary to purge the old filament. Similar to tip forming this can be done by the slicer and/or
@@ -446,7 +447,7 @@ Tip-Forming-and-Purging
 #   _MMU_PURGE .. default purging that just dumps the desired amount of filament (setup correct parking before enabling this!)
 #   BLOBIFER   .. for excellent Blobifer addon (https://github.com/Dendrowen/Blobifier)
 #
-# Often it is useful to increase the extruder current for the often rapid puring movement to ensure high torque and no skipped steps
+# Often it is useful to increase the extruder current for the often rapid purging movement to ensure high torque and no skipped steps
 #
 force_purge_standalone: 0               # 0 = Slicer wipetower in print else standalone, 1 = Always standalone purging (TURN WIPETOWER OFF!)
 purge_macro: _MMU_PURGE                 # Name of macro to call to perform the standalone purging operation. E.g. BLOBIFIER, _MMU_PURGE
@@ -459,7 +460,7 @@ extruder_purge_current: 100             # % of extruder current (100%-150%) to u
 
 Happy Hare has the ability to synchronize various motors during printing operation and this section controls those options. Make sure you have [understood the caution](Synchronized-Gear-Extruder) needed when `sync_to_extruder: 1` is enabled.
 
-```yml
+```yaml
 # Synchronized gear/extruder movement --------------------------------------------------------------------------------------
 #
 # This controls whether the extruder and gear steppers are synchronized during printing operations
@@ -485,7 +486,7 @@ sync_multipler_low: 0.95                # Minimum factor to apply
 
 ## ![#f03c15](resources/f03c15.png) ![#c5f015](resources/c5f015.png) ![#1589F0](resources/1589F0.png) Filament Management Options
 
-```yml
+```yaml
 # Filament Management Options ----------------------------------------------------------------------------------------
 #
 # - Clog detection is available when encoder is fitted and it can detect when filament is not moving and pause the print
@@ -496,8 +497,8 @@ sync_multipler_low: 0.95                # Minimum factor to apply
 #   gate will disable pre-gate runout detection for EndlessSpool because filament end must completely pass through the
 #   gate for selector to move
 #
-enable_clog_detection: 2                # 0 = disable, 1 = static length clog detection, 2 = automatic length clog detection
-enable_endless_spool: 1                 # 0 = disable, 1 = enable endless spool
+encoder_clog_detection_enabled: 2                # 0 = disable, 1 = static length clog detection, 2 = automatic length clog detection
+endless_spool_enabled: 1                 # 0 = disable, 1 = enable endless spool
 endless_spool_on_load: 0                # 0 = don't apply endless spool on load, 1 = run endless spool if gate is empty
 endless_spool_final_eject: 50           # Extra unload distance on runout to prevent accidental reload
 endless_spool_eject_gate: -1            # Which gate to eject the filament remains. -1 = current gate
@@ -520,7 +521,7 @@ endless_spool_eject_gate: -1            # Which gate to eject the filament remai
 spoolman_support: off                   # off = disabled, push = local gate map is source of truth, pull = spoolman is
 pending_spool_id_timeout: 20            # Seconds after which this pending spool_id (set with rfid) is voided
 #
-# Mainsail/Fluid can visualize the color of filaments next to the extruder/tool selector. The color dynamicall
+# Mainsail/Fluid can visualize the color of filaments next to the extruder/tool selector. The color dynamically
 # shown here can be customized to your choice:
 #    slicer   - Color from slicer tool map (what the slicer expects)
 #    allgates - Color from all the tools in the gate map after running through the TTG map
@@ -530,8 +531,8 @@ pending_spool_id_timeout: 20            # Seconds after which this pending spool
 #
 t_macro_color: slicer                   # 'slicer' = default | 'allgates' = mmu | 'gatemap' = mmu without empty gates
 #
-enable_clog_detection: 2                # 0 = disable, 1 = static length clog detection, 2 = automatic length clog detection
-enable_endless_spool: 1                 # 0 = disable, 1 = enable endless spool
+encoder_clog_detection_enabled: 2                # 0 = disable, 1 = static length clog detection, 2 = automatic length clog detection
+endless_spool_enabled: 1                 # 0 = disable, 1 = enable endless spool
 endless_spool_on_load: 0                # 0 = don't apply endless spool on load, 1 = run endless spool if gate is empty
 endless_spool_final_eject: 50           # Extra unload distance on runout to prevent accidental reload
 endless_spool_eject_gate: -1            # Which gate to eject the filament remains. -1 = current gate
@@ -550,7 +551,7 @@ Clog detection and EndlessSpool feature is well documented [here](Clog-Runout-En
 
 If you want the tool change statistics can be reported on every toolchange or just at the end of a print. Separate statistics exist for all time (until reset) as well as the last print. There and many formatting options.
 
-```yml
+```yaml
 # Print Statistics ---------------------------------------------------------------------------------------------------
 #
 # These parameters determine how print statistic data is shown in the console. This table shows a lot of data, and
@@ -590,18 +591,17 @@ console_always_output_full: 1   # 1 = Show full table, 0 = Only show totals out 
 
 ## ![#f03c15](resources/f03c15.png) ![#c5f015](resources/c5f015.png) ![#1589F0](resources/1589F0.png) Miscellaneous
 
-This section contains an eclectic set of remaining options. Ask on discord if any aren't clear, however a couple warrant further explantion:<br>
+This section contains an eclectic set of remaining options. Ask on discord if any aren't clear, however a couple warrant further explanation:<br>
 `default_extruder_temp` - This is the default temperature for performing swaps and tip forming when outside of a print. It's also a fallback in the event that your printer tries to print with an unsafe temperature after a pause. When printing, the slicer will be responsible for setting the temperature. You may want to set this to a middleground temperature that works "well enough" with the full range of filaments you regularly print.<br>
 `extruder_temp_variance` - When waiting for extruder to get to temperature this is the permissible range: desired +/- extruder_temp_variance.<br>
 `slicer_tip_park_pos` - If you use the default slicer tip shaping logic then it will leave the filament at a particular place in the extruder. Unfortunately Happy Hare has no way to detect this like it can when it takes care of tip shaping. This parameter usually exists in the slicer and setting it will pass on to Happy Hare for more efficient subsequent unloading.<br>
 `autotune_bowden_length` - will tune the bowden length for gates based on telemetry from successful loads/unloads. Note which gates can be tuned is dependent of MMU type.<br>
 `autotune_rotation_distance` - will tune the rotation distance for filament drive gears over time base of telemetry from successful loads/unloads. Note which gates can be tuned is dependent of MMU type.<br>
-`strict_filament_recovery` - Occassionaly Happy Hare will be forced to try to figure our where the filament is. It employs various mechanisms to achive this depending on the capability of the MMU. Some of this steps are invasive (e.g. warming the extruder when it is cold) and are therefore skipped by default. Enabling this option will force extra detection steps.
+`strict_filament_recovery` - Occasionally Happy Hare will be forced to try to figure our where the filament is. It employs various mechanisms to achieve this depending on the capability of the MMU. Some of this steps are invasive (e.g. warming the extruder when it is cold) and are therefore skipped by default. Enabling this option will force extra detection steps.
 `retry_tool_change_on_error` - This setting defaults to off (0) because it can hide problems with your MMU, however, if enabled (1) it will cause Happy Hare to automatically retry a failed tool change but performing the equivalent commands as `MMU_RECOVER` + `Tx`.  It is useful for long prints to minimize "baby-sitting" false failures.
 `print_start_detection` - Default is `1` which will cause Happy Hare to correctly initialize the MMU on print start and finalize on print end. Set to `0` if you wish to include `_MMU_PRINT_START` and `_MMU_PRINT_END` directly in your own print start/end macros.
 
-
-```yml
+```yaml
 timeout_pause: 540              # Idle time out (printer shutsdown) in seconds used when in MMU pause state
 disable_heater: 60              # Delay in seconds after which the hotend heater is disabled in the MMU_PAUSE state
 default_extruder_temp: 200      # Default temperature for performing swaps and forming tips when not in print (overriden by gate map)
@@ -628,14 +628,14 @@ filament_recovery_on_pause: 1   # 1 = Run a quick check to determine current fil
 retry_tool_change_on_error: 1   # Whether to automatically retry a failed tool change. If enabled Happy Hare will perform
                                 # the equivalent of 'MMU_RECOVER' + 'Tx' commands which usually is all that is necessary
                                 # to recover. Note that enabling this can mask problems with your MMU
-bypass_autoload: 1              # If entruder sensor fitted this controls the automatic loading of extruder for bypass operation
+bypass_autoload: 1              # If extruder sensor fitted this controls the automatic loading of extruder for bypass operation
 #
 # Advanced options. Don't mess unless you fully understand. Read documentation.
 #
 encoder_move_validation: 1      # ADVANCED: 1 = Normally Encoder validates move distances are within given tolerance
                                 #           0 = Validation is disabled (eliminates slight pause between moves but less safe)
 print_start_detection: 1        # ADVANCED: Enabled for Happy Hare to automatically detect start and end of print and call
-                                # ADVANCED: MMU_START_PRINT and MMU_END_PRINT automatically. Harmles to leave enabled but can disable
+                                # ADVANCED: MMU_START_PRINT and MMU_END_PRINT automatically. Harmless to leave enabled but can disable
                                 #           if you think it is causing problems and known START/END is covered in your macros
 extruder: extruder              # ADVANCED: Name of the toolhead extruder that MMU is using
 gcode_load_sequence: 0          # VERY ADVANCED: Gcode loading sequence 1=enabled, 0=internal logic (default)
@@ -655,7 +655,7 @@ All of the load/unload sequence macros are well explained [here](Macro-Customiza
 * You want to set additional static arguments to either the default pause macro or your own macro
 IMPORTANT: Whatever macro you call _must_ ultimately leave the printer in a paused state
 
-```yml
+```yaml
 # ADVANCED: MMU macro overrides --- ONLY SET IF YOU'RE COMFORTABLE WITH KLIPPER MACROS -----------------------------------
 #
 # 'pause_macro' defines what macro to call on MMU error (must put printer in paused state)
@@ -688,12 +688,12 @@ Happy Hare has advanced features like:
 4. The filament color in each gate
 5. Grouping gates (spools) into Endless Spool groups
 
-Typically these will be set dynamically over time and automatically saved to 'mmu\_vars.cfg'.  When you power up your MMU these values are loaded. However, if you explicity reset your MMU state through one of the many reset commands, these values will be restored to a default. The system default values are typically empty or in the case of TTG map, 1:1 mapping of Tx to Gate #x, or no Endless Spool groups.  However you have the option to define starting values here.
+Typically these will be set dynamically over time and automatically saved to 'mmu\_vars.cfg'.  When you power up your MMU these values are loaded. However, if you explicitly reset your MMU state through one of the many reset commands, these values will be restored to a default. The system default values are typically empty or in the case of TTG map, 1:1 mapping of Tx to Gate #x, or no Endless Spool groups.  However you have the option to define starting values here.
 
 > [!IMPORTANT]  
 > The arrays of values must be the same length as the number of gates on your MMU otherwise they will be rejected.
 
-This group of settings collectively form the default gate map which can be updated with the `MMU_GATE_MAP` command or similar commands that determine gate status. They must all be the same length at the number of gates (0 .. n). Note that these are the defaults and will be overriden by saved values in mmu\_vars.cfg
+This group of settings collectively form the default gate map which can be updated with the `MMU_GATE_MAP` command or similar commands that determine gate status. They must all be the same length at the number of gates (0 .. n). Note that these are the defaults and will be overridden by saved values in mmu\_vars.cfg
 
 1. `gate_material` - Similarly this specifies the material type present in the gate. If not specified or commented out the name will be empty `MMU_GATE_MAP` is used to adjust and persist during use
 2. `gate_color` - Similarly this specifies the color of the filament in each gate. If not specified or commented out the color will be default Color can be w3c color name or RRGGBB or RRGGBBAA (no leading #) `MMU_GATE_MAP` is used to adjust and persist during use
@@ -707,7 +707,7 @@ For completeness and primarily for historical reasons rather than usefulness, th
 > #selector\_bypass: 123.4   # Set to your measured bypass position, 0 to disable
 <br>
 
-```yml
+```yaml
 # ADVANCED: See documentation for use of these ---------------------------------------------------------------------------
 #
 # Gate:                0       1       2       3       4       5       6       7       8
@@ -728,11 +728,11 @@ For completeness and primarily for historical reasons rather than usefulness, th
 
 When `mmu_vendor` and `mmu_version` are set, Happy Hare will use the correct CAD dimensions to aid setup.  Typically this is used for calibration and to apply sensible limits. If you are not using one of those standard MMUs or have heavily customized your setup you can set or override settings by uncommenting the appropriate line and setting a suitable value.
 
-```yml
+```yaml
 # ADVANCED/CUSTOM MMU: See documentation for use of these ----------------------------------------------------------------
 #
 # Normally all these settings are set based on your choice of 'mmu_vendor' and 'mmu_version', but they can be overridden.
-# If you have selected a vendor of "Other" you must set these else you will get arbitary ERCFv1.1 defaults.
+# If you have selected a vendor of "Other" you must set these else you will get arbitrary ERCFv1.1 defaults.
 #
 #cad_gate0_pos: 4.2			# Approximate distance from endstop to first gate. Used for rough calibration only
 #cad_gate_width: 21.0			# Width of each gate

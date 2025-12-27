@@ -1,4 +1,5 @@
 #### Page Sections:
+
 - [Correct Meaning of Key Dimensions](#---correct-meaning-of-key-dimensions)
 - [Calibrating Toolhead](#---calibrating-toolhead)
   - [Final Blob Tuning](#---final-blob-tuning---toolhead_ooze_reduction)
@@ -14,6 +15,7 @@ This discussion assumes that you have initial setup complete and are now ready t
 This guide will then guide you to optimize a few critical parameters for print qualit that avoids blobbing on your wipetower or print and stringing when moving to change tool.
 
 Specifically in this guide you will learn how to correctly set the following parameters (`mmu/base/mmu_parameters.cfg`):
+
 - `toolhead_extruder_to_nozzle`
 - `toolhead_sensor_to_nozzle`
 - `toolhead_entry_to_extruder`
@@ -21,12 +23,14 @@ Specifically in this guide you will learn how to correctly set the following par
 - `toolhead_ooze_reduction`
 
 It will also illustrate how to use z-hop movement/ramping and retraction settings to eliminate blobs and stringing during color changes or EndlessSpool operations in your prints (`mmu/base/mmu_macro_vars.cfg`):
+
 - `variable_park_toolchange`, `variable_park_mmu_error`, `variable_park_pause`, `variable_park_cancel`, `variable_park_complete`
 - `variable_restore_xy_pos`
 - `variable_park_travel_speed`, `variable_park_lift_speed`
 - `variable_retract`, `variable_retract_speed`, `variable_unretract_speed`
 
 And finally, set key tip cutting macro variables (`mmu/base/mmu_macros_vars.cfg`):
+
 - `variable_blade_pos`
 - `variable_retract_length`
 
@@ -36,7 +40,7 @@ And finally, set key tip cutting macro variables (`mmu/base/mmu_macros_vars.cfg`
 
 Firstly it is important to understand that while sensors like a toolhead sensor can help with extruder loading and unloading, the process relies on precise movement distances. These "dimensions" often interact with each other so it is also important that they are set correctly and match the meaning Happy Hare is expecting. Doing so will give deterministic toolchanges rather than a "these settings seem to work" scenario.
 
-When the extruder is loaded, Happy Hare will move the filament a precise distance from either the extruder gear or the toolhead sensor to the end of the nozzle. This distance is set with `toolhead_extruder_to_nozzle` and/or `toolhead_sensor_to_nozzle` and represents the CAD measured distance in a perfectly clean extruder/nozzle. The reality is that once the extruder is "dirty" this distance changes. This is because some filament is inevitably left behind in the extruder/nozzle shortening this distance. The amount of filament remaining seems to vary greatly from a couple of mm to as much as 15mm in some high flow hotends! In addition, CHT type nozzles use an insert that is not accounted for in external toolhead measurements and often neither in CAD, which equally effects the accuraacy of these measurements. 
+When the extruder is loaded, Happy Hare will move the filament a precise distance from either the extruder gear or the toolhead sensor to the end of the nozzle. This distance is set with `toolhead_extruder_to_nozzle` and/or `toolhead_sensor_to_nozzle` and represents the CAD measured distance in a perfectly clean extruder/nozzle. The reality is that once the extruder is "dirty" this distance changes. This is because some filament is inevitably left behind in the extruder/nozzle shortening this distance. The amount of filament remaining seems to vary greatly from a couple of mm to as much as 15mm in some high flow hotends! In addition, CHT type nozzles use an insert that is not accounted for in external toolhead measurements and often neither in CAD, which equally effects the accuracy of these measurements.
 
 To account for this, Happy Hare defines `toolhead_extruder_to_nozzle` and `toolhead_sensor_to_nozzle` as theoretical and thus should be able to be pulled form CAD drawings or other users. It uses `toolhead_residual_filament` to represent how much to reduce the loading move by for the new filament to butt up against the old without accidently blobbing.
 
@@ -68,7 +72,8 @@ Note that the cut piece of filament remaining and the residual filament are auto
 
 <br>
 
-> [!IMPORTANT]  
+> [!IMPORTANT]
+>
 > 1. The really important reference point is the internal nozzle "shoulder". This is considered the 0mm reference point for most parameters. For CHT nozzle this will be further away from the tip than regular nozzles.
 > 2. You can see how the `toolhead_XXX_to_nozzle` settings and `toolhead_residual_filament` are related, so while you can tune the former and ignore latter, it is recommended you use them correctly so that Happy Hare is able to control the filament movement when loading and unloading the toolhead and correctly influence purge volumes.
 > 3. `toolhead_residual_filament` is dependent on your extruder and nozzle. High flow and CHT systems generally have a much higher value i.e. more residual filament left over in the extruder) than regular ones.
@@ -106,7 +111,7 @@ Then run:
 
 This will perform a number of probing moves with a cold extruder and report back the empty toolhead parameters. For example:
 
-```
+```text
 Reminder:
 1) 'CLEAN=1' with clean extruder for: toolhead_extruder_to_nozzle, toolhead_sensor_to_nozzle (and toolhead_entry_to_extruder)
 2) No flags with dirty extruder (no cut tip) for: toolhead_residual_filament (and toolhead_entry_to_extruder)
@@ -132,7 +137,8 @@ New toolhead calibration active until restart. Update mmu_parameters.cfg to pers
 
 Assuming you didn't run with the `SAVE=0` option this will temporarily adjust your toolhead parameters, but it will not save them in the configuration files.
 
-> [!TIP]  
+> [!TIP]
+>
 > 1. You must note these down and manually update `mmu_parameters.cfg` for them to persist across a restart. Do this once you have finished the complete calibration guide on this page.
 > 2. If you want to validate your results, you can run the process again before the next step. You can add the `SAVE=0` parameter to skip updating those variables. Just be mindful that the filament will grind a little in the gears and extruder, so make sure you eject the filament fully from you MMU, cut the used portion and try with a new filament segment again.
 > 3. If you have a filament tension/compression sensor like Belay installed on your bowden path, make sure you "lock" it in place so it doesn't move. It is important that the filament path length stays static throughout the calibration process. You can either remove it and install a coupler or simply hold it firmely in its fully extended position when the calibration commands are run.
@@ -161,17 +167,20 @@ As the previous step may have ground your filament a little, make sure you unloa
 #### If you are using tip forming:
 
 Heat up your extruder to your filament print temperature , and run the load and unload filament macros as below:
+
 1. `MMU_LOAD` or `Tx`
 2. Manually extrude some filament using the printer’s web interface
 3. `MMU_UNLOAD`
 4. Switch off your nozzle heater (set the nozzle temperature to 0°C)
 
 #### If you are using tip cutting:
+
 As the tip cutting operation would normally leave additional filament in the toolhead that we don’t want, the dirtying of the extruder is slightly different to the above and avoids the actual cutting action:
+
 1. `MMU_LOAD` or `Tx`
 2. Manually extrude some filament using the printer’s web interface
 3. `MMU_UNLOAD SKIP_TIP=1` (notice the option)
-5. Switch off your nozzle heater (set the nozzle temperature to 0°C)
+4. Switch off your nozzle heater (set the nozzle temperature to 0°C)
 
 <br>
 
@@ -182,7 +191,8 @@ Now that the nozzle is “dirty” and simulating the left over material after a
 To do this, run the below command, with no arguments.
 
 > MMU\_CALIBRATE\_TOOLHEAD
-```
+
+```text
 ...blah blah blah...
 -----------------------------------
 Calibration Results (dirty nozzle):
@@ -192,6 +202,7 @@ New calibrated ooze reduction active until restart. Update mmu_parameters.cfg to
 ```
 
 > [!TIP]  
+>
 > 1. You can run a dirty calibration as often as you like and to see if it differs with different filament types, changes you make to your tip forming macro, etc.
 > 2. Just be mindful that filament will grind a little in the gears & the extruder, so make sure you eject the filament fully from your MMU, cut the used portion and try with a new filament segment again.
 > 3. If you are curious, you can also use it as a trick way to measure the "filament_remaining" after tip cutting, validating that you are not cutting molten filament. Just remember to use the SAVE=0 option because you DON'T want to `toolhead_residual_filament` to include the cut piece of filament!
@@ -224,6 +235,7 @@ If you have a toolhead cutter, you must now calibrate the blade cutting position
 These variables control the amount of cut filament left in the extruder after the cut operation, so they need to be correct to avoid oozing when loading the toolhead after a cut move.
 
 To calibrate the above:
+
 1. Run `MMU_LOAD` or `Tx` to load filament in your extruder
 2. Switch off the nozzle heating element (set nozzle temperature to 0) and wait for it to cool down.
 3. Manually press the cut lever a couple of times to ensure the filament is cleanly cut. 
@@ -234,7 +246,8 @@ To calibrate the above:
 > TIME SAVER: Rather than loading, cutting and cooling you can simply (with the extruder unloaded) press and HOLD the cutter blade in the closed postion. STAY in this position until the calibration is complete. Note that the measurement will be shorter by one blade thickness, so add 0.5mm to the reported distance.
 
 > MMU\_CALIBRATE\_TOOLHEAD CUT=1
-```
+
+```text
 ...blah blah blah...
 -----------------------------------
 Calibration Results (cut tip):
@@ -306,7 +319,7 @@ The retraction and un-retraction speed is set with the related `variable_retract
 
 ## ![#f03c15](resources/f03c15.png) ![#c5f015](resources/c5f015.png) ![#1589F0](resources/1589F0.png) Z-Hop and Ramping
 
-When a toolchange occurs, it is preferable to move the toolhead away from the print so the hot nozzle isn't left on the print causing marks. 
+When a toolchange occurs, it is preferable to move the toolhead away from the print so the hot nozzle isn't left on the print causing marks.
 
 However, such travel moves can graze the top of the print. This is mitigated by performing a z-hop move (i.e. raising the toolhead) before travelling. The height of the z-hop move is controlled by the `z_hop` parameter in the toolhead parking and movement section of `mmu_macro_vars.cfg`. It is performed immediately after the toolchange retraction (also specified in the same parking and movement section), with usually 1mm being plenty to stay clear of the print.
 
@@ -352,11 +365,12 @@ stateDiagram-v2
 
 The cold pull method to clean your extruder is one of the most useful things to be in your bag of printer maintenance tricks! 
 
-Generally, it is a great way to clean carbon deposits that build up over time and can result in under extrusion or dark spots in your prints. 
+Generally, it is a great way to clean carbon deposits that build up over time and can result in under extrusion or dark spots in your prints.
 
 For this guide, we are using it to empty the nozzle and prepare it for accurate toolhead dimension measurements. However, feel free to use it as part of your periodic nozzle cleaning too!
 
 ### Manual Cold Pull Procedure
+
 1. Move toolhead to a convenient location, often the front middle of your build plate and at least 20mm above
 2. Detach the Bowden tube from the toolhead
 3. Open the extruder latch and manually load a 250mm piece of filament all the way in to the nozzle. Then close the extruder latch.
@@ -368,6 +382,7 @@ For this guide, we are using it to empty the nozzle and prepare it for accurate 
 9. Inspect the tip to see if it has been successful
 
 ### Using MMU\_COLD\_PULL macro
+
 To help with the process Happy Hare includes a special macro that will guide you through the process and can also run it for you in a fully automated manner. To run it:
 
 1. Move the toolhead to a convenient location, often the front middle of your build plate and at least 20mm above
@@ -378,7 +393,8 @@ To help with the process Happy Hare includes a special macro that will guide you
 6. Pull directly upwards with a consistent firm pull. The extruder stepper will also spin to aid the pull. If you want to do the pull manually, unlatch the extruder and pull. Note: some extruders (like the Galileo 2) have enough grip and torque to do this without assistance, although the manual approach allows you to "feel" the correct pull speed.
 
 > MMU\_COLD\_PULL MATERIAL=pla
-```yml
+
+```yaml
 Cold Pull with pull_temp=120°C, hot_temp=250°C, min_extrude_temp=160°C, cold_temp=45°C
 Heating extruder to 250°C
 Cleaning nozzle tip with 25mm of filament
@@ -417,6 +433,7 @@ Cold pull is successful if you can see the shape of the nozzle at the filament e
 It may take a few pulls to get suitable results...
 
 > [!TIP]  
+>
 > - Some materials are better than others for cleaning with nylon often being found to be the best. PLA is also good. PTEG and ABS can be used but often stretch and snap rather than pulling with sufficient force. The cold pulling temperature will be different with each material type so you may need to experiment.
 > - You may need to repeat the process if the purpose is to completely clean your nozzle of carbon rather than just prepare for calibration
 > - Feedback is that clear filament may be the strongest. Avoid filaments with strong pigmentation.

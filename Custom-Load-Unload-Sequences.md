@@ -1,4 +1,5 @@
 #### Page Sections:
+
 - [Macro Based Sequences](Custom-Load-Unload-Sequences#---_mmu_load_sequence--_mmu_unload_sequence)
 - [Available Macro "step" Functions](Custom-Load-Unload-Sequences#---internal-step-macro-reference)
 
@@ -32,7 +33,6 @@ graph TD;
 ```
 
 In additon to these states the macros are passed some additional information and hints about the context.  An important one is `FILAMENT_POS` which represents the position of the filament in mm either from "point 0" in the gate (load direction) or from the nozzle (unload direction).  Here are the default macros with additional information:
-
 
 ```jinja
 ###########################################################################

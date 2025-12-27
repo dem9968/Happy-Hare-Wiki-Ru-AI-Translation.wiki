@@ -4,7 +4,7 @@ Essentially the state of everything from the EndlessSpool groups to the filament
 
 Here is an example startup state:
 
-```
+```text
 2:18 AM (\_/)
         ( *,*)
         (")_(") MMU Ready

@@ -1,14 +1,16 @@
 #### Page Sections:
+
 - [Gate Map](#---gate-map) - The filaments currently loaded in the MMU
 - [Slicer Tool Map](#---slicer-tool-map) - What the slicer defines for each tool of the current print
 - [Tool to Gate Map](#---tool-to-gate-ttg-mapping) - The mapping of `Tx` tool numbers to gates
-    - [Automatic Tool to Gate (TTG) Mapping](#---automatic-tool-to-gate-ttg-mapping) - The automated mapping of tools to gates
+  - [Automatic Tool to Gate (TTG) Mapping](#---automatic-tool-to-gate-ttg-mapping) - The automated mapping of tools to gates
 
 Happy Hare maintains a set of "maps" (exposed by printer variables) that are used to keep track of filaments:
 
 <br>
 
 ## ![#f03c15](resources/f03c15.png) ![#c5f015](resources/c5f015.png) ![#1589F0](resources/1589F0.png) Gate Map
+
 **Management Command: `MMU_GATE_MAP`**<br>
 
 **Printer Variables:** `printer.mmu.gate_status`, `printer.mmu.gate_material`, `printer.mmu.gate_color`, `printer.mmu.gate_color_rgb`, `printer.mmu.gate_spool_id`, `printer.mmu.gate_filament_name` and `printer.mmu.gate_temperature`
@@ -19,7 +21,7 @@ The gate map can be viewed with the following command with no parameters (shown 
 
 > MMU_GATE_MAP
 
-```
+```text
     Gates / Filaments:
     Gate 0: Status: Spool, Material: TPU, Color: dc6834, Name: Orange Pie, Temp: 225
     Gate 1: Status: Empty, Material: PTEG, Color: red, Name: eMarble, Temp: 220
@@ -50,7 +52,8 @@ Multiple gates can be specified for bulk updates. A very useful command is this,
 Although Happy Hare already does this for MMU LED's, One potentially interesting built-in functionality is the exposing of filament color and RGB values suitable for directly driving LEDs.  The `gate_color_rgb` printer value will convert any color format (string name or hex spec) into truples like this: `(0.5, 0.0, 0.0)`.  You can use this to drive LED's with the Klipper led control in your macros similar to this because "bling" is important!
 
 Here is an example snippet of a macro controlling LED's for reference:
-```
+
+```yaml
   {% set gate_color_rgb = printer['mmu']['gate_color_rgb'] %}
   {% set rgb = gate_color_rgb[GATE] %}
   SET_LED LED={leds_name} INDEX={index} RED={rgb[0]} GREEN={rgb[1]} BLUE={rgb[2]} TRANSMIT=1
@@ -61,7 +64,8 @@ Here is an example snippet of a macro controlling LED's for reference:
 > [Spoolman](Spoolman-Support) integration can also be used to automatically update colors
 >
 > If Spoolman is enabled then the gate map will display slightly differently showing the spoolman origin of data:
-> ```
+>
+> ```text
 > Gates / Filaments:
 > 0: Empty;   Id: n/a     TPU | 200°C | orange | Orange Pie
 > 1: Spool;   Id: 2   --> PTEG | 220°C | #DCDA3472 | eMarble
@@ -72,7 +76,7 @@ Here is an example snippet of a macro controlling LED's for reference:
 > [!TIP]  
 > The initial gate map (and therefore the default after a reset `MMU_GATE_MAP RESET=1`) can also be specified in the `mmu_parameters.cfg` file by updating the follow list parameters, ensuring each is the same length as the number of gates. E.g.<br>
 >
-> ```yml
+> ```text
 > gate_status:          1,      0,      1,      2,      2,     -1,     -1,      0,      1
 > gate_filament_name:   one,    two,    three,  four,   five,   six,    seven,  eight,  nine
 > gate_material:        PLA,    ABS,    ABS,    ABS+,   PLA,    PLA,    PETG,   TPU,    ABS
@@ -94,7 +98,8 @@ Here is an example snippet of a macro controlling LED's for reference:
 The slicer tool map will typically be set up in the print start macros as documented in [Slicer Setup](Slicer-Setup) and it is only valid for the current print (i.e. each print replaces the old map). It represents what the slicer is expecting to see for each tool and is pulled from information stored in the slicer's g-code file.
 
 Here is an example map stored in the printer variable:
-```yml
+
+```yaml
    printer.mmu.slicer_tool_map.
       initial_tool: 0                  ; Initial tool number expected to be loaded at the beginning of the print
       referenced_tools : [0, 3]        ; List of all the tools referenced in the print (T0 and T3)
@@ -115,7 +120,7 @@ The map can be displayed on the console at any time during the print by running 
 
 > MMU_SLICER_TOOL_MAP
 
-```
+```text
 -------- Slicer MMU Tool Summary ---------
 2 color print (Purge volume map loaded)
 T0 (Gate 0, ABS, ff0000, 240°C)
@@ -132,6 +137,7 @@ Although typical setup in the print start macro, you can manually manipulate thi
 <br>
 
 ## ![#f03c15](resources/f03c15.png) ![#c5f015](resources/c5f015.png) ![#1589F0](resources/1589F0.png) Tool to Gate (TTG) Mapping
+
 **Management Command: `MMU_TTG_MAP`**<br>
 
 **Printer Variables:** `printer.mmu.ttg_map`, `printer.mmu.endless_spool_groups`
@@ -184,7 +190,7 @@ Which would reverse tool to gate mapping for a 9 gate MMU!
 
 An example of how to interpret a TTG map (this example has EndlessSpool disabled). Here tools T0, T1, T2 and T7 are mapped to respective gates, T3, T4 and T5 are all mapped to gate #3, tools T6 and T8 have their gates swapped. This also tells you that gates #1 and #2 have filament available in the buffer rather than fresh on the the spool (this controls how fast Happy Hare will load the filament). T7 (gate #7) is currently empty/unavailable and the remaining gates have filament that is not yet buffered.
 
-```
+```text
     T0 -> Gate #0(S)
     T1 -> Gate #1(B) [SELECTED on gate #1]
     T2 -> Gate #2(B)
@@ -213,7 +219,7 @@ The lower paragraph of the status is the gate centric view showing the mapping b
 > [!TIP]  
 > The initial TTG map (and therefore the default after a reset `MMU_TTG_MAP RESET=1`) can also be specified in a similar form to other "gate map attributes" in the `mmu_parameters.cfg` file by updating the `tool_to_gate_map` list, ensuring it is the same length as the number of gates. E.g.<br>
 >
-> ```yml
+> ```yaml
 > tool_to_gate_map = 0, 1, 2, 3, 7, 6, 5, 4"
 > ```
 >
@@ -226,6 +232,7 @@ The lower paragraph of the status is the gate centric view showing the mapping b
 ## ![#f03c15](resources/f03c15.png) ![#c5f015](resources/c5f015.png) ![#1589F0](resources/1589F0.png) Automatic Tool to Gate (TTG) Mapping
 
 Automatic TTG mapping is a feature that can be enabled in the `mmu_macro_vars.cfg` file. When enabled, the [MMU_START_SETUP](Slicer-Setup#1-mmu_start_setup) macro will automatically map tools to gates based on a strategy that you define. Modify variable `variable_automap_strategy` in the `[gcode_macro _MMU_SOFTWARE_VARS]` section. The strategy can be one of the following:
+
 - `none` No automapping with occur (the default)
 - `filament_name` The tool will be mapped one or more gates based on the filament name.
 - `material` The tool will be mapped to one or more gates based on the filament material type. This can be useful if you have multiple spools of the same color but different material and don't care which one is used.

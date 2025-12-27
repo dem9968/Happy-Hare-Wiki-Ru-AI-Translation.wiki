@@ -13,7 +13,7 @@ Happy Hare will pause the print whenever a condition occurs that it can't automa
 - Unreliability issues
 - etc.
 
-Although error conditions are inevitable, that isn't to say mostely reliable operation isn't possible - I've had many multi-thousand swap prints complete without a single incident. Spending time to tune your MMU and correctly tackle problems one at a time is the key to reliability.
+Although error conditions are inevitable, that isn't to say mostly reliable operation isn't possible - I've had many multi-thousand swap prints complete without a single incident. Spending time to tune your MMU and correctly tackle problems one at a time is the key to reliability.
 
 <br>
 
@@ -47,6 +47,7 @@ The best way to describe the workflow is as follows:
 ```
 
 ### Explanation:
+
 - While the MMU is paused you can fix the problem either by careful manual manipulation or by running `MMU_*` commands.
 - If the extruder has dropped temperature or it is about to it is a good idea to run `MMU_UNLOCK` first and to wait for the extruder to get back to temperature
 - When the problem is fixed decide if `MMU_RECOVER` or similar is necessary. Generally this won't be necessary.
@@ -54,7 +55,7 @@ The best way to describe the workflow is as follows:
 - Resume printing with the `RESUME` command
 
 > [!NOTE]  
-> You can mimick a pause behavior for testing with this command:<br>
+> You can mimic a pause behavior for testing with this command:<br>
 > > MMU\_PAUSE FORCE\_IN\_PRINT=1
 
 <br>
@@ -67,7 +68,7 @@ If you fix a problem using Happy Hare command or operations you probably don't n
 
 You can decide if recovery is necessary by using the [MMU_STATUS](Understanding-Operation) command and validating the MMU state by interpreting the status display:
 
-```
+```text
 2:18 AM Gates: |#0 |#1 |#2 |#3 |#4 |#5 |#6 |#7 |#8 |
         Tools: |T0 |T1 |T2 |T3 |T4 |T5 |T6 |T7 |T8 |
         Avail: | B | B | B | ? | . | ? | S | ? | B |
@@ -81,7 +82,7 @@ If you need to recover there is a simple command that will do this automatically
 
 Here the tool or gate selection will not be changed, only the filament position reset
 
-By default this causes Happy Hare to run some tests (like reading sensors and wiggling the filament) to try to assertain the correct state, for example, to confirm the position of the filament. But you can also force it by specifying additional options. Here are some examples:
+By default this causes Happy Hare to run some tests (like reading sensors and wiggling the filament) to try to ascertain the correct state, for example, to confirm the position of the filament. But you can also force it by specifying additional options. Here are some examples:
 
 > MMU\_RECOVER TOOL=0
 
@@ -101,7 +102,7 @@ Tell Happy Hare that T1 is being serviced by gate #2 and the filament is Unloade
 
 This will ensure that Happy Hare understands that tool 1 is selected on gate 1 and the filament is loaded in the extruder. See the [Command Reference](Command-Reference) for more details.
 
-One other operation that may be useful during recovery is updating the Gate map and Tool-to-Gate map. For example, correcting the tool to gate mapping or noting availabily of filament in a gate after loading new filament. The need for this depends a lot of configuration and sensor options - e.g. pre-gate sensors will automatically set filament availability. Read [Tool and Gate Maps](Tool-and-Gate-Maps) for a better understanding of the sate contained ini these maps.
+One other operation that may be useful during recovery is updating the Gate map and Tool-to-Gate map. For example, correcting the tool to gate mapping or noting availabily of filament in a gate after loading new filament. The need for this depends a lot of configuration and sensor options - e.g. pre-gate sensors will automatically set filament availability. Read [Tool and Gate Maps](Tool-and-Gate-Maps) for a better understanding of this capability.
 
 > [!NOTE]  
 > Remember this is optional and ONLY needed if you may have confused the MMU state. I.e. if you left everything where the MMU expects it there is no need to run and indeed if you use MMU commands then the state will be correct and there is never a need to run. However, this can be useful to force Happy Hare to run its own checks to, for example, confirm the position of the filament.

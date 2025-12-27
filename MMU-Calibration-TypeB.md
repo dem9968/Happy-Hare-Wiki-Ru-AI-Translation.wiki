@@ -1,4 +1,5 @@
 #### Page Sections:
+
 This guide is for [Type-B](Conceptual-MMU#---type-b) MMU/AFC's including:
 <br>
 &bull; QuattroBox<br>
@@ -15,11 +16,11 @@ This guide is for [Type-B](Conceptual-MMU#---type-b) MMU/AFC's including:
 - [Calibration Storage](#---calibration-storage)
 - [Calibration Commands Reference](Command-Reference#---calibration)
 
-This discussion assumes that you have setup and debugged your hardware configuration. A detailed discusion can be found under [Hardware Configuration](Hardware-Configuration).
+This discussion assumes that you have setup and debugged your hardware configuration. A detailed disscusion can be found under [Hardware Configuration](Hardware-Configuration).
 
 Before using your MMU you will need to calibrate it to adjust for differences in components used on your particular build. Be careful to calibrate in the recommended order because some settings build and depend on earlier ones. Happy Hare now automated calibration for some of the traditionally longer steps and does not require any Klipper restarts so the process is quick and painless.
 
-Note that some MMUs require slight variations to these basic steps - always refer to the the respective Quick Start Guide for details.
+Note that some MMUs require slight variations to these basic steps - always refer to the respective Quick Start Guide for details.
 
 <br>
 
@@ -39,20 +40,23 @@ graph TD;
     style MMU_CALIBRATE_ENCODER stroke-dasharray: 5 5, stroke:#1589f0, stroke-width:2px
     style MMU_CALIBRATE_GATES stroke-dasharray: 5 5, stroke:#1589f0, stroke-width:2px
 ```
+
 - Most type-B MMU designs will have disimilar `rotation_distance` on each gate and really require separate measured calibration of each with `MMU_CALIBRATE_GEAR` (or if an encoder is fitted, automatied with `MMU_CALIBRATE_GATES`). This is important even if the drive gears look similar because minor differences are amplified over the movement distances managed by the MMU.
 - Most MMU designs will share the same bowden length (and thus only one needs to be calibrated), however if the design can have different lengths each must be calibrated separately.
 
 <br>
 
-> [!TIP] 
+> [!TIP]
 > All of the calibration commands can be run in a "check/test" mode. Simply add `SAVE=0` to the command and the calibration will be run but the results will not be saved. This is very useful to practice or to verify calibration
 
 <br>
 
 ### ![#f03c15](resources/f03c15.png) ![#c5f015](resources/c5f015.png) ![#1589F0](resources/1589F0.png) Step 1. Calibrate rotation distance of gear 0 stepper
+
 Applicable to all MMU's: **Very important to get right!**
 
 #### PURPOSE
+
 In this step you are simply ensuring that when the gear stepper is told to drive 100mm of filament it really does move 100mm.  It is akin to what you did when you set up your extruder rotational distance although in this case no Klipper restart is necessary! We single out gate 0 to make it the reference gate. Although it is necessary for each gate to be calibrated some MMU designs will allow Happy Hare to automatically calibrate the rest over time so gate 0 is singled out as a minimal step the user must undertake. If this step is not complete you will see this message:
 
   > Use MMU_CALIBRATE_GEAR (with gate 0 selected) to calibrate gear rotation_distance on gate: 0
@@ -60,12 +64,13 @@ In this step you are simply ensuring that when the gear stepper is told to drive
 Until this step is completed Happy Hare will use the default `rotation_distance` defined in `mmu_hardwared.cfg` as a fallback.
 
 #### RESULT
+
 After calibration the calibrated rotation distance will be persisted to `mmu_vars.cfg` in a line similar to (length of array will match the number of gates you have and the recorded rotation distance will be for the selected gate):
 
   > mmu_gear_rotation_distances: [22.56783, -1, -1, -1]
 
-
 #### PROCEDURE
+
 Select gate #0:
 
   > MMU_SELECT GATE=0
@@ -80,11 +85,11 @@ Next remove the bowden tube and cut the filament flush with the ECAS connector a
 
   > MMU_TEST_MOVE MOVE=100
 
-Get out your ruler and very carefully measure the length of the emited filament.  Hold your ruler up to the ECAS and gently pull the filament straight to get an accurate measurement. Next run this specifying your actual measured value (102.5 used in this example):
+Get out your ruler and very carefully measure the length of the emitted filament.  Hold your ruler up to the ECAS and gently pull the filament straight to get an accurate measurement. Next run this specifying your actual measured value (102.5 used in this example):
 
   > MMU_CALIBRATE_GEAR MEASURED=102.5
 
-```
+```text
     Gear stepper 'rotation_distance' calculated to be 23.117387 (currently: 22.56783)
     Gear calibration for gate 0 has been saved
 ```
@@ -96,22 +101,26 @@ If you are not in a rush and don't want to rely on auto-calibration you can cali
 
 **Validation:** If you want to test, snip the filament again flush with the ECAS connector and run `MMU_TEST_MOVE`.  Exactly 100mm should be moved this time.
 
-Although it is not strictly necesssary to do this now, you can repeat for all other gates if your MMU has variable gears (which will almost certainly be the case). This optimizes the accuracy of other gates rather than relying on the calibration of gate 0.  If you have an encoder you can shortcut and use `MMU_CALIBRATE_GATES` discussed later or one of the advanced auto-calibration options. That said, if you have the time, why not optimize all gates now...
+Although it is not strictly necessary to do this now, you can repeat for all other gates if your MMU has variable gears (which will almost certainly be the case). This optimizes the accuracy of other gates rather than relying on the calibration of gate 0.  If you have an encoder you can shortcut and use `MMU_CALIBRATE_GATES` discussed later or one of the advanced auto-calibration options. That said, if you have the time, why not optimize all gates now...
 
 <br>
 
 ### ![#f03c15](resources/f03c15.png) ![#c5f015](resources/c5f015.png) ![#1589F0](resources/1589F0.png) Step 2. Calibrate your encoder (Option)
+
 APPLICABLE ONLY IF AN ENCODER IS FITTED
 
 #### PURPOSE
+
 If your MMU includes an Encoder the next step is to calibrate so it measures distance accurately. This will set the "encoder resolution" for the encoder gear. I.e. What filament movement (distance in mm) does each signal pulse from the encoder represent.
 
 #### RESULT
+
 After this step the calibrated encoder resolution will be persisted to `mmu_vars.cfg` in a line similar to:
 
   > mmu_encoder_resolution: 1.085049
 
 #### PROCEDURE
+
 Re-fit the bowden to your MMU, re-select gate 0, if not selected, and make sure you have some filament loaded in gate #0 before starting. Use this command to advance filament into view at the start of the bowden (this is simply to ensure the filament is fully through the encoder):
 
   > MMU_TEST_MOVE MOVE=50
@@ -122,7 +131,7 @@ Now run:
 
 You will see an output similar to:
 
-```
+```text
     Calibrating over 400mm...
       + counts: 368
       - counts: 368
@@ -147,18 +156,22 @@ If this step worked then you can unload the residual filament with `MMU_UNLOAD`.
 <br>
 
 ### ![#f03c15](resources/f03c15.png) ![#c5f015](resources/c5f015.png) ![#1589F0](resources/1589F0.png) Step 3. Calibrate bowden length
+
 Applicable to MMU's with fast bowden move: **Most designs except Angry Beaver** where filaments combine at the toolhead
 
 #### PURPOSE
+
 The last calibration before use! Here you can calibrate the length of your bowden from MMU gate to extruder entrance. This is important because it allows the MMU to move the filament at a fast pace over this distance because getting to the more complicated part of the load sequence. To speed up this process and depending on what sensors you have fitted for extruder homing, you may need to give the calibration routine a hint of how far way the extruder is.
 
 #### RESULT
+
 After this step the calibrated bowden length will be persisted to `mmu_vars.cfg` in a line similar to this with one entry per gate (designs with different bowden lengths will only set the selected gate bowden distance):
 
   > mmu_calibration_bowden_lengths = [681.4, 681.4, 681.4, 681.4]
 
 
 #### PROCEDURE
+
 There are different ways to do this depending on your MMU configuration and sensor options:
 
 1. If `extruder_homing_endstop: extruder`, `mmu_gear_touch` or `filament_compression`, then you have a homing endstop and you can simply specify a `BOWDEN_LENGTH` that is GREATER than your estimated length to give plenty of room to find the homing stop (technically, Happy Hare defaults to 2000mm so you can probably omit this parameter completely).
@@ -166,20 +179,19 @@ There are different ways to do this depending on your MMU configuration and sens
   > MMU_CALIBRATE_BOWDEN<br>
   > MMU_CALIBRATE_BOWDEN BOWDEN_LENGTH=1500
 
-```
+```text
     Tool T0 enabled
     Calibrating bowden length for gate 3 (automatic method) using mmu_gate SENSOR as gate reference point
     Filament homed to extruder after 724.5mm movement
     Calibrated bowden length is 724.5mm
 ```
 
-
 2. If you are relying on an encoder (i.e. `extruder_homing_endstop: collision`, then during Bowden calibration `BOWDEN_LENGTH` needs to be supplied and MUST be slightly SHORTER than the actual length (so the sensing has room to "feel" for the end of the bowden). A good rule of thumb is to manually measure the distance from exit from the selector to the entrance to your extruder. Subtract 40-50mm from that distance. If you measure approximately 690mm, supply 650mm as the starting value. For example:
 <br>**(This method is only used if encoder is fitted AND used as extruder "endstop")**
 
   > MMU_CALIBRATE_BOWDEN BOWDEN_LENGTH=650
 
-```
+```text
     Tool T0 enabled
     Calibrating bowden length from reference Gate #0
     Heating extruder to minimum temp (200.0)
@@ -208,9 +220,11 @@ This will reverse homes to the gate and uses Klipper's measurement of stepper mo
 <br>
 
 ### ![#f03c15](resources/f03c15.png) ![#c5f015](resources/c5f015.png) ![#1589F0](resources/1589F0.png) Step 4. Calibrating individual gates
+
 Applicable to **MMU's with encoder** to automate the setting of rotation distance for gates other than the reference gate 0
 
 #### PURPOSE
+
 This step allows for calibrating slight `rotation distance` differences between gates and saves you from having to use `MMU_CALIBRATE_GEAR` on every gate. If encoder is fitted, this is still optional because if not run, the gates will tune themselves as they are used automatically (see `autotune_rotation_distance` in `mmu_parameters`)!  That said it can be beneficial to get this out of the way with a test piece of filament because doing it also: (i) removes the need to set the `autotune_rotation_distance` in `mmu_parameters.cfg`, (ii) is necessary if there is substantial variation between gates -- e.g. if BMG gears for different gates are sourced from different vendors and wildly different.
 
 If this method is possible and you have not calibrated all gates in Step 1, you will see a calibration warning message similar to:
@@ -218,18 +232,20 @@ If this method is possible and you have not calibrated all gates in Step 1, you 
   > Use MMU_CALIBRATE_GEAR (with gate selected) or MMU_CALIBRATE_GATES GATE=xx
 
 #### RESULT
+
 After calibration the calibrated rotation distance will be persisted to `mmu_vars.cfg` for remaining gate in a line similar to (length of array will match the number of gates you have and the recorded rotation distance for the calibrated gates):
 
   > mmu_gear_rotation_distances: [22.567835, 22.941324, 22.943590, 22.600300]
 
 #### PROCEDURE
+
 Simply make sure filament is available at the gate you want to calibrate -- you can hold a (500mm) loose piece of filament and run:
 
 > MMU_CALIBRATE_GATES GATE=1
 
 You will see an output similar to:
 
-```
+```text
     Tool T1 enabled
     Calibrating gate 1 over 400.0mm...
       + measured: 404.4mm
@@ -252,6 +268,7 @@ You will see an output similar to:
 <br>
 
 ### ![#f03c15](resources/f03c15.png) ![#c5f015](resources/c5f015.png) ![#1589F0](resources/1589F0.png) Calibration Storage
+
 All calibrated results are stored in the configured `[save_variables]` file. By default and most usually this will be the `mmu_vars.cfg`. Here is a list of possible modified variables and the command that sets them:
 
   | Variable | Command | Notes |
