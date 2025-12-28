@@ -5,7 +5,7 @@ _This project continues to take considerable effort and time not to mention the 
 ## ![#f03c15](resources/f03c15.png) ![#c5f015](resources/c5f015.png) ![#1589F0](resources/1589F0.png) Imperfect Log Changes since V2 launch
 
 
-### v3.4.2
+### v3.4.2 **BETA**
 
 Flowguard Placeholder - **TBC**
 
@@ -14,8 +14,6 @@ Flowguard Placeholder - **TBC**
 **Bugfixes:**
 
 **Known issues:**<br> 
-#808: SYNC disabled/Servo issue. <br>
-#789, #800: selector_touch_enable=0 & long wait times while loading.
 
 <hr>
 
