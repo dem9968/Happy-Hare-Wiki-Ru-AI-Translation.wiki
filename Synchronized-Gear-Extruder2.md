@@ -91,9 +91,9 @@ Happy Hare currently supports four different types of sync-feedback sensors:
 
 ### ![#c5f015](resources/c5f015.png) Switch based types (TO/CO/D)
 
-The [Belay](https://github.com/Annex-Engineering/Belay) project by Annex Engineering is a good example of **Type-TO**. It sits somewhere in the bowden path between the MMU and extruder and provides a spring loaded "gap" in the PTFE tube and triggers when the filament starts to compress (the shuttle moves away from the print head).
+The [Belay](https://github.com/Annex-Engineering/Belay) project by Annex Engineering is a good example of **Type-TO**. It sits somewhere in the bowden path between the MMU and extruder and provides a spring loaded "gap" in the PTFE tube and triggers when the filament starts to come under tension (the sensor shuttle moves towards the print head).
 
-Many MMU projects already incorporate **Type-D** dual-switch sync-feedback sensors options. For example: [QuattroSync](https://github.com/Batalhoti/QuattroSync) from QuattroBox, [TurtleNeck](https://github.com/ArmoredTurtle/TurtleNeck) from BoxTurtle, and [EMUSync](https://github.com/DW-Tas/EMU/tree/main/STL/Tension-compression-sensor) from EMU – Expandable Multi-material Unit projects. All of these sensor options currently rely on micro-switch mechanisms.
+Many MMU projects already incorporate **Type-D** dual-switch sync-feedback sensors options. For example: [QuattroSync](https://github.com/Batalhoti/QuattroSync) from QuattroBox, [TurtleNeck](https://github.com/ArmoredTurtle/TurtleNeck) from BoxTurtle, and [EMUSync](https://github.com/DW-Tas/EMU/tree/main/STL/Tension-compression-sensor) from EMU – Expandable Multi-material Unit projects. Most of these sensor options currently rely on micro-switch mechanisms although the EMU project has a proportional sensor under development using the [PFS Sensor](https://github.com/kashine6/Proportional-Sync-Feedback-Sensor) module.
 
 Pay attention to switch orientation - filament is under TENSION when the buffer mechanism is squeezed, and filament is under COMPRESSION when the buffer mechanism is expanded. E.g. look at this design:
 
