@@ -163,6 +163,7 @@ sync_feedback_analog_max_tension: 0             # Raw sensor reading at max fila
 sync_feedback_analog_neutral_point: 0.50        # Biasing of neutral point (sensor value 0). Normally close to 0.5
 ```
 
+
 > [!NOTE] 
 > Proportional Sync-Feedback sensors must be plugged into an ADC capable GPIO port to function properly.
 
