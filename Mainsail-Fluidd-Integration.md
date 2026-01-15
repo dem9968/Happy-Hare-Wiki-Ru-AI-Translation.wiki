@@ -84,13 +84,13 @@ The default is slicer, but possible values are:
 
 Here is an example from a three color print (T0, T1, T2) with the default `slicer` setting where tools that are not used have not color:
 
-<img src="Mainsail-Fluidd-Integration/mainsail_extruder_colors_slicer.png" alt='slicer' width='60%'></p>
+<img src="Mainsail-Fluidd-Integration/mainsail_extruder_colors_slicer.png" alt='slicer' width='40%'></p>
 
 <br>
 
 If you would prefer to see the colors of all the filaments loaded into the gates of your MMU, simple use the `allgates` setting:
 
-<img src="Mainsail-Fluidd-Integration/mainsail_extruder_colors_allgates.png" alt='allgates' width='60%'></p>
+<img src="Mainsail-Fluidd-Integration/mainsail_extruder_colors_allgates.png" alt='allgates' width='40%'></p>
 
 <br>
 
