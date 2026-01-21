@@ -295,7 +295,7 @@ Similar plot for <a href="Synchronized-Gear-Extruder/Type-D_Simulation.png">Type
 The default values of the `speed` and `boost` multipliers are almost certainly good enough but now you know what adjusting them will do.
 
 ```yaml
-sync_feedback_speed_multiplier: 3       # % "twolevel" gear speed delta to keep filament neutral in buffer (recommend 3%)
+sync_feedback_speed_multiplier: 5       # % "twolevel" gear speed delta to keep filament neutral in buffer (recommend 5%)
 sync_feedback_boost_multiplier: 3       # % "twolevel" extra gear speed boost for finding initial neutral position (recommend 3%)
 ```
 
@@ -392,16 +392,16 @@ These are the most important settings for FlowGuard and control how much movemen
 ```yaml
 # The flowguard_max_relief is the amount of relief movement (effective mm change in filament length between MMU and extruder)
 # that Happy Hare will wait until triggering a clog or runout. A smaller value is more sensitive to triggering. Since the
-# relief movement depends highly on bowden "spring", filament friction, and 'sync_feedback_buffer_range', it is generally a
-# good starting point to use at least double the 'sync_feedback_buffer_range' then decrease if more sensitive trigger is desired.
-# Analog proportional (type P) sensors can generally have a lower value.
-flowguard_max_relief: 12
+# relief movement is hightly dependent on filament "spring" in the bowden tube, filament friction, and
+# 'sync_feedback_buffer_range', it is generally good to start high and then decrease if a more sensitive trigger is desired.
+# Analog proportional (type P) sensors can generally have a much lower value. Increase if you have false triggers
+flowguard_max_relief: 40
 
 # The max_motion is the absolute max permitted extruder movement (mm) while the sensor is in an extreme state. Consider
 # this added protection on top of the primary max_relief amount. Again a smaller value is more sensitive to triggering.
 # Note that this will have to increase if 'sync_feedback_speed_multiplier' is decreased because of slower recovery.
-# Analog proportional (type P) sensors can generally have a lower value.
-flowguard_max_motion: 150
+# Analog proportional (type P) sensors can generally have a much lower value. Increase if you have false triggers
+flowguard_max_motion: 500
 ```
 
 > [!TIP]  
@@ -432,13 +432,13 @@ The `flowguard_encoder_max_motion` setting configured here represents the maximu
 # no encoder movement is seen when the extruder moves this distance runout/ clog/tangle event will be generated. Allowing
 # the distance to be adjusted automatically (mode=2) will generally allow for a quicker trigger but use a static length
 # (mode=1, set max_motion) if you get false triggers (see flowguard guide on wiki for more details)
-# Note that this feature cannot distinguish between a clog or tangle.
+# Note that this feature cannot disinguish between clog or tangle.
 flowguard_encoder_mode: 2               # 0 = Disable, 1 = Static length clog detection, 2 = Automatic length clog detection
 
 # The encoder_max_motion is the absolute max permitted extruder movement without the encoder seeing movement when using
 # status mode (mode=1). Smaller values are more sensitive but beware of going too small - slack and friction in the
-# bowden may cause gaps in encoder movement.
-# Note that this value is overridden by any calibrated value stored in 'mmu_vars.cfg' if in automatic mode (mode=2).
+# bowden may cause gaps in encoder movement. Increase if you have false triggers
+# Note that this value is overriden by any calibrated value stored in 'mmu_vars.cfg' if in automatic mode (mode=2).
 flowguard_encoder_max_motion: 20
 ```
 
