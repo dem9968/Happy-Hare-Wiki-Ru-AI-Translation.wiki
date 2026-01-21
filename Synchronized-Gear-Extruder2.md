@@ -390,17 +390,18 @@ These are the most important settings for FlowGuard and control how much movemen
 `Relief` is the primary parameter to tune. This represents how much adjustment the AutoTune algorithm can apply to the filament and the distance the sync-feedback "*buffer*" shuttle should have moved. For type-**P** sensors this can be quite small because of how well AutoTune is able to maintain a neutral bias.  For switch-based sensors, particularly type-**D**, you may need to increase this if you experience too many false triggers.
 
 ```yaml
-# The flowguard_max_relief is the amount of relief movement (mm) that Happy Hare will wait until triggering a clog or runout.
-# A smaller value is more sensitive to triggering. Since the relief depends on 'sync_feedback_speed_multiplier' and
-# 'sync_feedback_buffer_range'. It is generally a good starting point if using 5% sync_feedback_speed_multiplier to use
-# about the same distance as sync_feedback_buffer_range. Note that one sided switches (Compression-only and Tension-only)
-# can generally be lower.
-flowguard_max_relief: 8
+# The flowguard_max_relief is the amount of relief movement (effective mm change in filament length between MMU and extruder)
+# that Happy Hare will wait until triggering a clog or runout. A smaller value is more sensitive to triggering. Since the
+# relief movement depends highly on bowden "spring", filament friction, and 'sync_feedback_buffer_range', it is generally a
+# good starting point to use at least double the 'sync_feedback_buffer_range' then decrease if more sensitive trigger is desired.
+# Analog proportional (type P) sensors can generally have a lower value.
+flowguard_max_relief: 12
 
-# The max_motion is the absolute max permitted extruder movement while the sensor is in an extreme state. Consider this
-# added protection on top of the primary max_relief amount. Again a smaller value is more sensitive to triggering.
+# The max_motion is the absolute max permitted extruder movement (mm) while the sensor is in an extreme state. Consider
+# this added protection on top of the primary max_relief amount. Again a smaller value is more sensitive to triggering.
 # Note that this will have to increase if 'sync_feedback_speed_multiplier' is decreased because of slower recovery.
-flowguard_max_motion: 120
+# Analog proportional (type P) sensors can generally have a lower value.
+flowguard_max_motion: 150
 ```
 
 > [!TIP]  
@@ -496,6 +497,8 @@ mv sim_plot.png printer_data/config
 
 > [!WARNING]
 > Do not attempt to execute `plot_sync_feedback.sh` on the RPi during an active print. This is a very CPU intensive process and will likely trigger TTC (Timer Too Close) errors and Klipper / Kalico to shutdown. If you really want to run this while printing, copy the file to your laptop, load Happy Hare on that and run from there.
+
+<br>
 
 #### Interactive Plot Viewer
 
