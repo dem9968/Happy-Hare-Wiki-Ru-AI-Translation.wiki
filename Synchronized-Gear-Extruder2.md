@@ -411,7 +411,7 @@ flowguard_max_relief: 40
 
 #### FlowGuard debugging
 
-As explained in the above TIP, you can use the error message to tune `max_relief` and `max_motion` and / or monitor the respective meters in the Mainsail / Fluidd UI's. However if you really want to optimize for early detection, your best option is to temporarily [enable telemetry](#---how-to-enabling-telemetry-logs), then run the `plot_sync_feedback.sh` script and [examine](#interpreting-telemetry) the plot to determine FlowGuard behaviour at various parts of your print.
+As explained in the above TIP, you can use the error message to tune `max_relief` and / or monitor the respective meters in the Mainsail / Fluidd UI's. However if you really want to optimize for early detection, your best option is to temporarily [enable telemetry](#---how-to-enabling-telemetry-logs), then run the `plot_sync_feedback.sh` script and [examine](#interpreting-telemetry) the plot to determine FlowGuard behaviour at various parts of your print.
 
 <br>
 
