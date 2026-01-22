@@ -394,14 +394,8 @@ These are the most important settings for FlowGuard and control how much movemen
 # that Happy Hare will wait until triggering a clog or runout. A smaller value is more sensitive to triggering. Since the
 # relief movement is hightly dependent on filament "spring" in the bowden tube, filament friction, and
 # 'sync_feedback_buffer_range', it is generally good to start high and then decrease if a more sensitive trigger is desired.
-# Analog proportional (type P) sensors can generally have a much lower value. Increase if you have false triggers
+# Analog proportional (type P) sensors can generally have a much lower value. Increase if you have false triggers.
 flowguard_max_relief: 40
-
-# The max_motion is the absolute max permitted extruder movement (mm) while the sensor is in an extreme state. Consider
-# this added protection on top of the primary max_relief amount. Again a smaller value is more sensitive to triggering.
-# Note that this will have to increase if 'sync_feedback_speed_multiplier' is decreased because of slower recovery.
-# Analog proportional (type P) sensors can generally have a much lower value. Increase if you have false triggers
-flowguard_max_motion: 500
 ```
 
 > [!TIP]  
@@ -425,19 +419,19 @@ As explained in the above TIP, you can use the error message to tune `max_relief
 
 Runout and Clog / Tangle detection is well documented on the Encoder [Clog/Tangle/Runout EndlessSpool](Clog-Runout-EndlessSpool) page. Unlike the sync-feedback flowguard implementation it is impossible to distinguish between a clog and a tangle with just an encoder. This isn't of practical importance because both require manual intervention. However, the encoder can also detect runouts and thus trigger EndlessSpool to enable uninterrupted printing.
 
-The `flowguard_encoder_max_motion` setting configured here represents the maximum permitted extruder movement and is thus conceptually similar to `flowguard_max_motion`. This is the distance used when `flowguard_encoder_mode: 1` (manually set distance).  It is also the default until a calibrated value is determined and stored in `mmu_vars.cfg` for `flowguard_encoder_mode: 2` (automatically set distance).
+The `flowguard_encoder_max_motion` setting configured here represents the maximum permitted extruder movement. This is the distance used when `flowguard_encoder_mode: 1` (manually set distance).  It is also the default until a calibrated value is determined and stored in `mmu_vars.cfg` for `flowguard_encoder_mode: 2` (automatically set distance).
 
 ```yaml
 # Encoder runout/clog/tangle detection watches for movement over either a static or automatically adjusted distance - if
 # no encoder movement is seen when the extruder moves this distance runout/ clog/tangle event will be generated. Allowing
 # the distance to be adjusted automatically (mode=2) will generally allow for a quicker trigger but use a static length
-# (mode=1, set max_motion) if you get false triggers (see flowguard guide on wiki for more details)
+# (mode=1, set encoder_max_motion) if you get false triggers (see flowguard guide on wiki for more details)
 # Note that this feature cannot disinguish between clog or tangle.
 flowguard_encoder_mode: 2               # 0 = Disable, 1 = Static length clog detection, 2 = Automatic length clog detection
 
 # The encoder_max_motion is the absolute max permitted extruder movement without the encoder seeing movement when using
 # status mode (mode=1). Smaller values are more sensitive but beware of going too small - slack and friction in the
-# bowden may cause gaps in encoder movement. Increase if you have false triggers
+# bowden may cause gaps in encoder movement. Increase if you have false triggers.
 # Note that this value is overriden by any calibrated value stored in 'mmu_vars.cfg' if in automatic mode (mode=2).
 flowguard_encoder_max_motion: 20
 ```
@@ -459,7 +453,7 @@ Two conditional forms of "*FlowGuard Meters*" are available in both Mainsail and
 
 Once you’ve collected and plotted telemetry data, you can use it to diagnose and debug a tangle condition. This typically appears toward the end of the log, but remember that a separate log is maintained for every gate on the MMU, and each tool change is appended to it until the log is reset at the start of the next print. Locate the region of interest—this is much easier when using the interactive viewer described later.
 
-The two fine red “*ramp*” traces are the key signals to watch. The dashed `_ _ _` line shows the rise toward the `flowguard_max_motion` threshold, while the dash‑dotted `_ . _ .` line shows the rise toward the `flowguard_max_relief` threshold. Crossing the origin (“0”) axis marks the trigger point, highlighted by the heavy red vertical bar.
+The fine red “*ramp*” trace is the key signal to watch. The dash‑dotted `_ . _ .` line shows the rise toward the `flowguard_max_relief` threshold. Crossing the origin (“0”) axis marks the trigger point, highlighted by the heavy red vertical bar. Generally a false trigger is because of "spring" or filament coiling in the bowden that results in more that expected "relief" movement. Imagine a perfect system where there is NO PLAY in the filament in the bowden. Then the "relief" movement would be exactly the distance the sync-feedback sensor piston should  move.
 
 Other useful indicators include the green dots, which mark AutoTune points, and the small x symbols on the FlowGuard trace, which indicate moments when FlowGuard is inactive (e.g. while unloading / loading and during purging). The thick orange line is the normalized sensor input, and the blue line shows the actual RD adjustments being applied.
 
