@@ -15,7 +15,7 @@
   - [Extruder Movement Threshold](#-extruder-movement-threshold)
 - [FlowGuard Clog/Tangle detection](#---flowguard-clogtangle-detection)
   - [Enable/Disable FlowGuard](#enabledisable-flowguard)
-  - [FlowGuard Max Relief & Max Motion](#flowguard-max-relief--max-motion)
+  - [FlowGuard Max Relief](#flowguard-max-relief)
     - [FlowGuard debugging](#flowguard-debugging)
   - [FlowGuard with Encoder ](#flowguard-with-encoder)
   - [FlowGuard in Mainsail/Fluidd](#flowguard-in-mainsailfluidd)
@@ -383,11 +383,13 @@ Dynamically control Happy Hare sync-feedback behaviour as below. Post filament l
 
 Execute without arguments to display the current status.
 
-### FlowGuard Max Relief & Max Motion
+### FlowGuard Max Relief
 
-These are the most important settings for FlowGuard and control how much movement is allowed without the sensor responding before triggering a clog or tangle as appropriate. The `motion` setting is easy to understand and represents the maximum movement of the extruder permitted without seeing any change. Note that this is really a defensive, last resort distance and is not the one you really want to trigger first - you can read more about this in the [Interpreting Telemetry](#interpreting-telemetry) example.
+This is the most important setting for FlowGuard and control how much movement is allowed without the sensor responding before triggering a clog or tangle as appropriate.
 
-`Relief` is the primary parameter to tune. This represents how much adjustment the AutoTune algorithm can apply to the filament and the distance the sync-feedback "*buffer*" shuttle should have moved. For type-**P** sensors this can be quite small because of how well AutoTune is able to maintain a neutral bias.  For switch-based sensors, particularly type-**D**, you may need to increase this if you experience too many false triggers.
+The `Relief` parameter represents how much adjustment the AutoTune algorithm can apply to the filament and the distance the sync-feedback "*buffer*" shuttle should have moved in a perfect system. For type-**P** sensors this can be quite small because of how well AutoTune is able to maintain a neutral bias. For switch-based sensors, particularly type-**D**, you may need to increase this if you experience too many false triggers.
+
+The biggest obstacle in tuning this parameter is understanding that the filament inside a bowden has a lot of "play". The play can be a result of using large ID bowden tube (e.g. 3mm ID), or a long bowden length - the filament tends to coil up inside the tube. This play must generally be ADDED to the range of movement in the sync-feedback buffer to determine the right trigger value.  I recommend starting high and reducing until you experience false triggers and then increase about 20% from there. Alternatively you can learn to [Interpret the Telemetry](#interpreting-telemetry) for precise setting or even watch the FlowGuard dial in Mainsail or Fluidd UI's
 
 ```yaml
 # The flowguard_max_relief is the amount of relief movement (effective mm change in filament length between MMU and extruder)
