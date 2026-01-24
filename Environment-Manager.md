@@ -11,7 +11,7 @@
   - [Raw Per-Gate Heater Control](#-raw-per-gate-heater-control)
 - [Venting Macro](#---venting-macro)
 - [Spool Rotation](#---spool-rotation)
-- [Status Variables](#---status-variables)
+- [Printer Variables](#---printer-variables)
 - [Troubleshooting](#---troubleshooting)
 
 Happy Hare includes an **MMU Environment Manager** that can control one heater (shared enclosure) or multiple heaters (one per gate) and provides a managed **filament drying cycle**. Drying can terminate on time or (if the sensor supports it) humidity. During drying the manager can optionally call a **venting macro** and, if an **eSpooler** is fitted, periodically rotate spools.
@@ -103,7 +103,7 @@ drying_data: { 'pla': (45, 300), 'pla+': (55, 300), 'petg': (60, 300), 'tpu': (5
 
 <br>
 
-### ![#f03c15](resources/f03c15.png) Drying Data Setup
+### ![#c5f015](resources/c5f015.png) Drying Data Setup
 
 The `drying_data` table defines recommended temperature and time per material. Keys are treated case-insensitively (internally normalized to uppercase). This table gives the drying functionality some power but also safeguards: Loaded filaments types are compared to this table and the optimum temperature and duration are calculated. In most MMU designs with shared enclosure this will pick the lowest common denominator but in advanced module designs like the EMU, per-gate heating can be different. Read more about this later.
 
@@ -141,38 +141,75 @@ Execute without arguments to display the current status.
 
 MMU_HEATER: Control MMU heater(s) and filament drying cycle
 └ STOP            = [0|1] Turn off heater and drying cycle
+└ DRYING_DATA     = [0|1] Dump configured drying data for filament types
 └ DRY             = [0|1] Disable/enable filament heater for filament drying cycle
 └ TIMER           = #(mins) Force drying time
 └ TEMP            = #(degrees) Force temperature
 └ HUMIDITY        = % Terminate drying when humidty goal is reached
 └ GATES           = x,y Gates to control ONLY IF MMU has per-gate heaters/dryers
 └ ROTATE          = [0|1] Rotate spool (requires eSpooler and explicit GATES)
-└ DRYING_DATA     = [0|1] Dump configured drying data for filament types
-└ VENT_INTERVAL   = #(mins) How often to call 'vent' macro in drying cycle
 └ ROTATE_INTERVAL = #(mins) How often to rotate spools when drying (requires eSpooler)
+└ VENT_INTERVAL   = #(mins) How often to call 'vent' macro in drying cycle
 └ (no parameters for status report)
 ```
 
 ### Parameters
 
 - **STOP** – Stop drying and turn off heater(s). In per-gate mode, `GATES=` cancels only those gates.
-- **DRY** – Start a drying cycle.
-- **TEMP** – Override temperature for a cycle, or set raw heater temperature (no managed cycle).
-- **TIMER** – Override drying time.
-- **HUMIDITY** – End the drying cycle early once humidity <= target (if sensor supports humidity).
-- **GATES** – In per-gate mode selects which gates to control or dry. Required for `ROTATE=1`.
-- **VENT_INTERVAL** – Override the configured vent interval for this drying cycle.
-- **ROTATE** – Enable periodic eSpooler rotation during drying (if eSpooler is fitted).
+- **DRY** – Start a drying cycle. Most other parameters are to qualify this
+- **TEMP** – Override automatic temperature for a cycle, or set raw heater temperature (no managed cycle).
+- **TIMER** – Override automatic filament drying time.
+- **HUMIDITY** – End the drying cycle early once humidity <= target (overrides `heater_default_humidity`)
+- **GATES** – In per-gate mode selects which gates to control (dry or stop). Required for `ROTATE=1`.
+- **ROTATE** – Enable periodic eSpooler rotation during drying (if eSpooler is fitted). `GATES` must be specified.
+- **ROTATE_INTERVAL** – Override the configured `heater_rotate_interval` timer for this drying cycle
+- **VENT_INTERVAL** – Override the configured `heater_vent_interval` timer for this drying cycle.
 
 ### Status report
 
-Calling `MMU_HEATER` with no parameters prints a status report (drying state, temps/humidity, per-gate state in per-gate mode, venting/rotation state when applicable).
+Calling `MMU_HEATER` with no parameters prints a status report (drying state, temps/humidity, per-gate state in per-gate mode, venting/rotation state when applicable). E.g.
+```
+> MMU_HEATER
+Not in drying cycle and heater is off
+```
+or if in single heater drying cycle:
+```
+> MMU_HEATER
+MMU is in filament drying cycle:
+Drying filaments in gates: 1,2,6,7
+Cycle time: 4 hours (remaining: 3 hours 46 minutes)
+Target humidity: 25.5% (current: 63.6%)
+Drying temp: 55.0°C (current: 48.3°C)
+Venting operational (runing macro _MMU_VENT every 15 minutes, next in 11 minutes)
+Spool rotation enabled (every 5 minutes, next in <1 minute)
+```
+
+with per-gate heaters, additional status will be reported, for example:
+```
+...
+Per-gate dryer mode (max concurrent heaters: 3). Humidty target 25.5%
+Gate 1: (timer complete, final humidity: 22.3%)
+Gate 2: Drying ABS 27.3°C (target 65.0°C), humidity 62.9%, 1 hour 1 minute remaining
+Gate 5: Drying PLA 27.3°C (target 45.0°C), humidity 63.1%, 1 hour 1 minute remaining
+Gate 6: Drying PETG 27.3°C (target 55.0°C), humidity 63.6%, 13 minutes remaining
+Gate 7: (queued waiting for heater slot, PLA target 45.0°C)
+Gate 8: (queued waiting for heater slot, ABS target 65.0°C)
+```
 
 <br>
 
 ## ![#f03c15](resources/f03c15.png) ![#c5f015](resources/c5f015.png) ![#1589F0](resources/1589F0.png) Single-Heater Mode Operation
 
-Single-heater mode is used when `filament_heater` + `environment_sensor` are configured (and per-gate lists are not).
+Single-heater mode is used when `filament_heater` + `environment_sensor` are configured (and per-gate lists are not). This is the most common setup for MMU designs with a shared heated enclosure.
+
+### Simple heater control
+
+```yaml
+MMU_HEATER TEMP=50
+```
+
+- This simply sets the heater temperature. If in a drying cycle it adjusts that currently in use.
+- CAUTION: If not in a drying cycle there is no automatic off, so use `MMU_HEATER TEMP=0`, `MMU_HEATER STOP=0` or other heater controls to switch off.
 
 ### Start a drying cycle
 
@@ -181,7 +218,9 @@ MMU_HEATER DRY=1
 ```
 
 - If `TEMP` is not specified, the manager selects a recommended temperature/time from `drying_data` based on current gate materials.
-- Recommended behavior is typically: **lowest safe temp** across selected materials, and **longest time** across selected materials.
+- This is the **lowest safe temp** across selected materials, and **longest time** across selected materials in gates that are **not empty**.
+ - If a gate is empty then filament data is ignored
+ - If a gate doesn't have a filament type then the default `heater_default_dry_temp` and `heater_default_dry_time` will be assumed.
 
 Override defaults:
 
@@ -197,13 +236,13 @@ MMU_HEATER STOP=1
 
 ### Early termination (humidity)
 
-If the configured environment sensor supports humidity, drying can end early once `humidity <= HUMIDITY`.
+If the configured environment sensor supports humidity, drying will end early once `humidity <= HUMIDITY`.
 
 <br>
 
 ## ![#f03c15](resources/f03c15.png) ![#c5f015](resources/c5f015.png) ![#1589F0](resources/1589F0.png) Per-Gate Heater Mode Operation
 
-Per-gate mode is used when both `filament_heaters` and `environment_sensors` lists are configured.
+Per-gate mode is used when the MMU has a heater and senser per gate with separate spool enclosures. In this case both `filament_heaters` and `environment_sensors` lists must be configured in `mmu_hardware.cfg`.
 
 ### Start a per-gate drying cycle
 
@@ -220,7 +259,7 @@ MMU_HEATER DRY=1 GATES=0,2,3
 If `GATES` is not supplied, the manager defaults to **all non-empty gates**.
 
 > [!NOTE]  
-> - When using `ROTATE=1`, you must explicitly supply `GATES=`.
+> - When using `ROTATE=1`, you must explicitly supply `GATES=` because spool rotation is only possible if the filament tip is removed from the MMU (`MMU_EJECT`) and secured to the spool. The gate will therefore be marked empty and hence the need for the `GATES` specifcation.
 
 <br>
 
@@ -268,9 +307,11 @@ Behavior when a managed cycle is running:
 
 ## ![#f03c15](resources/f03c15.png) ![#c5f015](resources/c5f015.png) ![#1589F0](resources/1589F0.png) Venting Macro
 
-Venting is optional and runs **only during a drying cycle**.
+Venting is optional and runs **only during a drying cycle**. The purpose is to allow warm humid air to be flushed from the enclosure thus decreasing drying time. Many MMU's have a passive vent system but some employ a servo actuated vent and perhaps even an extraction fan. The use of a user defined macro allows complete flexibilty for you particular setup.
 
-Enable by setting:
+The vent macro should both open and close the vent hoever it is only called once. It is not recommended to wait (M400) inside of the macro but instead queue a dealyed vent close macro. The supplied examples `_MMU_VENT` is a great template and demonstrates how this can be accomplished.
+
+Venting functional is enabled by setting:
 
 - `heater_vent_macro`
 - `heater_vent_interval > 0`
@@ -283,7 +324,7 @@ MMU_HEATER DRY=1 VENT_INTERVAL=10
 
 Behavior:
 - Single-heater mode: macro runs with no args
-- Per-gate mode: macro runs with `GATES=<currently active gates>`
+- Per-gate mode: macro runs with `GATES=<list of currently active gates>`
 
 <br>
 
@@ -299,36 +340,43 @@ MMU_HEATER DRY=1 ROTATE=1 GATES=1,3
 
 Rules:
 - `GATES=` must be explicitly provided when `ROTATE=1`
-- On start, the manager **warns** if any specified gates are not EMPTY (drying still proceeds)
+- On start, the manager **warns** if any specified gates are not EMPTY (drying still proceeds). This is necessary because a loaded gate cannot rotate!
 - Every `heater_rotate_interval` minutes, the manager:
   - re-checks the current gate status
-  - rotates only gates that are EMPTY at that moment (supports dynamic transitions to EMPTY)
+  - rotates only gates that are EMPTY at that moment (so you can unload a gate and secure filament end whist drying is active)
 
 > [!IMPORTANT]  
-> Filament must be removed from the MMU inlet and fastened to the spool. Rotation is only safe when the gate is EMPTY.
+> Filament must be removed from the MMU inlet and fastened to the spool. Rotation is only possible when the gate is EMPTY!
 
 <br>
 
-## ![#f03c15](resources/f03c15.png) ![#c5f015](resources/c5f015.png) ![#1589F0](resources/1589F0.png) Status Variables
+## ![#f03c15](resources/f03c15.png) ![#c5f015](resources/c5f015.png) ![#1589F0](resources/1589F0.png) Printer Variables
 
 The manager exports structured status values for UI/clients:
-
-- `drying_cycle` – boolean: in drying cycle or not
-- `drying_per_gate` – boolean: true if per-gate heaters are configured
-- `drying_active_gates` – list[int]: gates currently active (heaters on)
-- `drying_pending_gates` – list[int]: gates queued
-- `drying_completed_gates` – list[int]: completed/cancelled gates
+```yml
+    drying_cycle : {bool} True if in drying cycle
+```
+If in drying cycle:
+```yml
+    drying_per_gate : {int} True if per-gate heaters are configured on MMU
+```
+If in drying cycle and per-gate heaters available:
+```yml
+    drying_active_gates : [{int}] List of gates currently active gates (heaters on)
+    drying_pending_gates : [{int}] List of  gates queued for future heating/drying
+    drying_completed_gates : [{int}] List of completed/cancelled gates
+```
 
 <br>
 
 ## ![#f03c15](resources/f03c15.png) ![#c5f015](resources/c5f015.png) ![#1589F0](resources/1589F0.png) Troubleshooting
 
 ### Humidity is always missing / None
-- The environment sensor may not support humidity, or humidity chip object may not be present.
+- The environment sensor may not support humidity, or humidity chip is not supported.
 - Drying will still run using time, but humidity early-termination will not occur.
 
 ### Venting does not run
-- `heater_vent_macro` is blank, or `heater_vent_interval` is `0`.
+- `heater_vent_macro` is blank or not available, or `heater_vent_interval` is `0`.
 - If venting is enabled, check logs for macro errors.
 
 ### Drying takes longer than expected in per-gate mode
@@ -336,6 +384,6 @@ The manager exports structured status values for UI/clients:
 - Total time = sum of per-gate timers when fully serialized by the queue.
 
 ### Rotation does not occur
-- eSpooler not fitted (`has_espooler()` false), or
-- `ROTATE=1` not used, or
-- gates were not EMPTY at rotation tick (rotation only applies to EMPTY gates).
+- eSpooler not fitted or enabled on MMU or
+- `ROTATE=1` not specified, or
+- gates were not EMPTY at rotation tick (rotation can only occure on "EMPTY" gates with filament secured to the spool).
