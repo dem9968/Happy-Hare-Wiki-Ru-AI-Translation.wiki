@@ -7,6 +7,7 @@
 - [Single-Heater Mode Operation](#---single-heater-mode-operation)
 - [Per-Gate Heater Mode Operation](#---per-gate-heater-mode-operation)
 - [Venting Macro](#---venting-macro)
+  - [Example macro](#-example-macro)
 - [Spool Rotation](#---spool-rotation)
 - [Printer Variables](#---printer-variables)
 - [Troubleshooting](#---troubleshooting)
@@ -323,6 +324,35 @@ MMU_HEATER DRY=1 VENT_INTERVAL=10
 Behavior:
 - Single-heater mode: macro runs with no args
 - Per-gate mode: macro runs with `GATES=<list of currently active gates>`
+
+### i![rgb](resources/rgb.png) Example macro
+
+You can find this skeleton macro in `config/mmu/base/mmu_heater_vent.cfg`. It demonstrates how to use `delayed_gcode` to close the vent after some time period.
+```
+[gcode_macro _MMU_VENT]
+description: Simple reference MMU enclosure venting control
+
+gcode:
+    {% set gates = (params.GATES | default('')).split(',') | map('trim') | list %}
+
+    {% if gates == [''] %}
+        MMU_LOG MSG="Opening MMU vent..."
+    {% else %}
+        MMU_LOG MSG="Opening MMU vent to dry filaments in gates: {", ".join(gates)}..."
+    {% endif %}
+
+    # Add logic to operate servo to open vent here, perhaps also turn on/up extraction fan
+
+    # Close the vent after 10 seconds
+    UPDATE_DELAYED_GCODE ID=_MMU_VENT_CLOSE DURATION=10
+
+
+[delayed_gcode _MMU_VENT_CLOSE]
+gcode:
+    MMU_LOG MSG="Closing MMU vent..."
+
+    # Add logic to operate servo to close vent here, perhaps also turn on/up extraction fan
+```
 
 <br>
 
