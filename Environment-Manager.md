@@ -103,7 +103,7 @@ drying_data: { 'pla': (45, 300), 'pla+': (55, 300), 'petg': (60, 300), 'tpu': (5
 
 <br>
 
-### ![#c5f015](resources/c5f015.png) Drying Data Setup
+### ![rgb](resources/rgb.png) Drying Data Setup
 
 The `drying_data` table defines recommended temperature and time per material. Keys are treated case-insensitively (internally normalized to uppercase). This table gives the drying functionality some power but also safeguards: Loaded filaments types are compared to this table and the optimum temperature and duration are calculated. In most MMU designs with shared enclosure this will pick the lowest common denominator but in advanced module designs like the EMU, per-gate heating can be different. Read more about this later.
 
@@ -219,7 +219,7 @@ MMU_HEATER DRY=1
 - If `TEMP` is not specified, the manager selects a recommended temperature/time from `drying_data` based on current gate materials.
   - This is the **lowest safe temp** across selected materials, and **longest time** across selected materials in gates that are **not empty**.
 - If a gate is empty then filament data is ignored
-- If a gate doesn't have a filament type then the default `heater_default_dry_temp` and `heater_default_dry_time` will be assumed.
+- If a gate doesn't have a filament type defined in the gate map (PAUL TODO) then the default `heater_default_dry_temp` and `heater_default_dry_time` will be assumed.
 
 Override defaults:
 
@@ -252,10 +252,7 @@ MMU_HEATER DRY=1 GATES=0,2,3
 - Each gate uses its own recommended temperature/time from `drying_data` unless overridden.
 - If `TEMP` is specified, it overrides temperatures for all selected gates.
 - Each gate monitors humidity from its own environment sensor (if available).
-
-### Gate selection default
-
-If `GATES` is not supplied, the manager defaults to **all non-empty gates**.
+- If `GATES` parameters is not supplied, the manager defaults to **all non-empty gates**.
 
 > [!NOTE]  
 > - When using `ROTATE=1`, you must explicitly supply `GATES=` because spool rotation is only possible if the filament tip is removed from the MMU (`MMU_EJECT`) and secured to the spool. The gate will therefore be marked empty and hence the need for the `GATES` specifcation.
