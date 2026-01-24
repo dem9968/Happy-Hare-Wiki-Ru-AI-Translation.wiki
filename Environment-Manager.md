@@ -25,7 +25,7 @@ Two setups are supported:
 1. **Single-heater / shared enclosure**  
    A single heater warms a shared chamber; a single environment sensor provides temperature (and optionally humidity).
 
-2. **Per-gate heaters (e.g. the module EMU MMU design)**  
+2. **Per-gate heaters (e.g. the modular EMU MMU design)**  
    Each gate has its own heater and environment sensor. A basic “power management” queue limits the number of simultaneously active heaters.
 
 ### `mmu_hardware.cfg`
@@ -60,6 +60,7 @@ filament_heaters: mmu_heater_0, mmu_heater_1, mmu_heater_2, mmu_heater_3
 
 max_concurrent_heaters: 2              # Limit the number of simultaneously active heaters (power/PSU protection)
 ```
+<br>
 
 > [!IMPORTANT]  
 > - Configure only a single heater/sensor or per-gate heater/sensor. Configuring both will result in an config error.
