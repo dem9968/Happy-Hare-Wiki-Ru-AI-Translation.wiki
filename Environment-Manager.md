@@ -2,7 +2,7 @@
 
 - [Hardware Config](#---hardware-config)
 - [Parameter Config](#---parameter-config)
-- [Drying Data Setup](#---drying-data-setup)
+  - [Drying Data Setup](#-drying-data-setup)
 - [MMU_HEATER Command](#---mmu_heater-command)
 - [Single-Heater Mode Operation](#---single-heater-mode-operation)
 - [Per-Gate Heater Mode Operation](#---per-gate-heater-mode-operation)
@@ -45,7 +45,7 @@ environment_sensor: temperature_sensor mmu_environment
 filament_heater: mmu_heater
 ```
 
-#### 2) Per-gate heater mode
+#### 2) Per-gate heater mode (e.g. EMU design)
 
 Configure a list of heaters and sensors, one per gate, plus a concurrency limit:
 
@@ -56,18 +56,13 @@ Configure a list of heaters and sensors, one per gate, plus a concurrency limit:
 
 environment_sensors: temperature_sensor env_0, temperature_sensor env_1, temperature_sensor env_2, temperature_sensor env_3
 
-filament_heaters:                      # Comma separated list of heater names
+filament_heaters: mmu_heater_0, mmu_heater_1, mmu_heater_2, mmu_heater_3
 
-max_concurrent_heaters: 1              # Limit the number of simultaneous heaters that can operate to prevent overloading available power
-
-filament_heaters: heater_generic mmu_heater_0, heater_generic mmu_heater_1, heater_generic mmu_heater_2, heater_generic mmu_heater_3
-
-# Limit the number of simultaneously active heaters (power/PSU protection)
-max_concurrent_heaters: 2
+max_concurrent_heaters: 2              # Limit the number of simultaneously active heaters (power/PSU protection)
 ```
 
-> [!NOTE]  
-> - Per-gate mode requires both `filament_heaters` and `environment_sensors` to be present. If either list is missing, the manager uses single-heater mode.
+> [!IMPORTANT]  
+> - Configure only a single heater/sensor or per-gate heater/sensor. Configuring both will result in an config error.
 
 <br>
 
@@ -108,7 +103,7 @@ drying_data: { 'pla': (45, 300), 'pla+': (55, 300), 'petg': (60, 300), 'tpu': (5
 
 <br>
 
-## ![#f03c15](resources/f03c15.png) ![#c5f015](resources/c5f015.png) ![#1589F0](resources/1589F0.png) Drying Data Setup
+### ![#f03c15](resources/f03c15.png) Drying Data Setup
 
 The `drying_data` table defines recommended temperature and time per material. Keys are treated case-insensitively (internally normalized to uppercase). This table gives the drying functionality some power but also safeguards: Loaded filaments types are compared to this table and the optimum temperature and duration are calculated. In most MMU designs with shared enclosure this will pick the lowest common denominator but in advanced module designs like the EMU, per-gate heating can be different. Read more about this later.
 
