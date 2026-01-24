@@ -13,6 +13,8 @@
 
 Happy Hare includes an **MMU Environment Manager** that can control one heater (shared enclosure) or multiple heaters (one per gate) and provides a managed **filament drying cycle**. Drying can terminate based on a timer or (if the sensor supports it) humidity goal. During drying the manager can optionally call a **venting macro** and, if an **eSpooler** is fitted, periodically rotate spools -- converting your MMU into a forbidible filament dryer!
 
+<br>
+
 > [!WARNING]
 > This functionality provides the ability to keep heaters powered for a long period of time. Always exercise caution when using to ensure no malfunction occurs - you don't want your MMU to melt or anything far worse!
 
