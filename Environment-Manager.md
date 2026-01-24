@@ -134,7 +134,7 @@ Execute without arguments to display the current status.
 <br><br>
 
 
-### Syntax
+### Syntax and Parameters
 
 ```text
 > MMU_HEATER HELP=1 
@@ -153,8 +153,7 @@ MMU_HEATER: Control MMU heater(s) and filament drying cycle
 └ (no parameters for status report)
 ```
 
-### Parameters
-
+More details:
 - **STOP** – Stop drying and turn off heater(s). In per-gate mode, `GATES=` cancels only those gates.
 - **DRY** – Start a drying cycle. Most other parameters are to qualify this
 - **TEMP** – Override automatic temperature for a cycle, or set raw heater temperature (no managed cycle).
