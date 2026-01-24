@@ -337,7 +337,11 @@ Note:
 - Every `heater_rotate_interval` minutes, the manager:
   - re-checks the current gate status
   - rotates only gates that are EMPTY at that moment (so you can unload a gate and secure filament end whist drying is active)
-  - spool rotation is a short burst in the rewind direction. The speed and duration are exactly the same as the [assist burst](Espooler-Support#-intelli-assist-trigger-based-assist-operation) but in the opposite direction and defined with:<br>```foo```
+  - spool rotation is a short burst in the rewind direction. The speed and duration are exactly the same as the [assist burst](Espooler-Support#-intelli-assist-trigger-based-assist-operation) but in the opposite direction and defined with:<br>
+```yml
+espooler_assist_burst_power: 80
+espooler_assist_burst_duration: 0.5
+```
 
 > [!IMPORTANT]  
 > Filament must be removed from the MMU inlet and fastened to the spool. Rotation is only possible when the gate is EMPTY!
