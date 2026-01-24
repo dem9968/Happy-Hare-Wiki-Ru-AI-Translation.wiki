@@ -11,7 +11,7 @@
 - [Printer Variables](#---printer-variables)
 - [Troubleshooting](#---troubleshooting)
 
-Happy Hare includes an **MMU Environment Manager** that can control one heater (shared enclosure) or multiple heaters (one per gate) and provides a managed **filament drying cycle**. Drying can terminate on time or (if the sensor supports it) humidity. During drying the manager can optionally call a **venting macro** and, if an **eSpooler** is fitted, periodically rotate spools.
+Happy Hare includes an **MMU Environment Manager** that can control one heater (shared enclosure) or multiple heaters (one per gate) and provides a managed **filament drying cycle**. Drying can terminate based on a timer or (if the sensor supports it) humidity goal. During drying the manager can optionally call a **venting macro** and, if an **eSpooler** is fitted, periodically rotate spools -- converting your MMU into a forbidible filament dryer!
 
 <br>
 
@@ -216,7 +216,7 @@ MMU_HEATER DRY=1
 - If `TEMP` is not specified, the manager selects a recommended temperature/time from `drying_data` based on current gate materials.
   - This is the **lowest safe temp** across selected materials, and **longest time** across selected materials in gates that are **not empty**.
 - If a gate is empty then filament data is ignored
-- If a gate doesn't have a filament type defined in the gate map (PAUL TODO) then the default `heater_default_dry_temp` and `heater_default_dry_time` will be assumed.
+- If a gate doesn't have a filament type defined in the [gate map](Tool-and-Gate-Maps#---gate-map) then the default `heater_default_dry_temp` and `heater_default_dry_time` will be assumed.
 
 Override defaults:
 
@@ -331,12 +331,13 @@ The manager can optionally rotate spools during drying if an **eSpooler** is fit
 MMU_HEATER DRY=1 ROTATE=1 GATES=1,3
 ```
 
-Rules:
+Note:
 - `GATES=` must be explicitly provided when `ROTATE=1`
 - On start, the manager **warns** if any specified gates are not EMPTY (drying still proceeds). This is necessary because a loaded gate cannot rotate!
 - Every `heater_rotate_interval` minutes, the manager:
   - re-checks the current gate status
   - rotates only gates that are EMPTY at that moment (so you can unload a gate and secure filament end whist drying is active)
+  - spool rotation is a short burst in the rewind direction. The speed and duration are exactly the same as the [assist burst](Espooler-Support#-intelli-assist-trigger-based-assist-operation) but in the opposite direction and defined with:<br>```foo```
 
 > [!IMPORTANT]  
 > Filament must be removed from the MMU inlet and fastened to the spool. Rotation is only possible when the gate is EMPTY!
@@ -345,7 +346,7 @@ Rules:
 
 ## ![#f03c15](resources/f03c15.png) ![#c5f015](resources/c5f015.png) ![#1589F0](resources/1589F0.png) Printer Variables
 
-The manager exports structured status values for UI/clients:
+The environment manager exposes the follow print variables for UI / clients:
 ```yml
     drying_cycle : {bool} True if in drying cycle
 ```
@@ -370,13 +371,13 @@ If in drying cycle and per-gate heaters available:
 
 ### Venting does not run
 - `heater_vent_macro` is blank or not available, or `heater_vent_interval` is `0`.
-- If venting is enabled, check logs for macro errors.
+- If venting is enabled, check console and `mmu.log` for macro errors.
 
 ### Drying takes longer than expected in per-gate mode
 - Gates may be queued due to `max_concurrent_heaters`.
 - Total time = sum of per-gate timers when fully serialized by the queue.
 
 ### Rotation does not occur
-- eSpooler not fitted or enabled on MMU or
+- eSpooler not fitted or enabled, or
 - `ROTATE=1` not specified, or
 - gates were not EMPTY at rotation tick (rotation can only occure on "EMPTY" gates with filament secured to the spool).
