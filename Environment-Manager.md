@@ -6,9 +6,6 @@
 - [MMU_HEATER Command](#---mmu_heater-command)
 - [Single-Heater Mode Operation](#---single-heater-mode-operation)
 - [Per-Gate Heater Mode Operation](#---per-gate-heater-mode-operation)
-  - [Power Management Queue](#-power-management-queue)
-  - [Per-Gate Cancellation](#-per-gate-cancellation)
-  - [Raw Per-Gate Heater Control](#-raw-per-gate-heater-control)
 - [Venting Macro](#---venting-macro)
 - [Spool Rotation](#---spool-rotation)
 - [Printer Variables](#---printer-variables)
@@ -259,7 +256,7 @@ MMU_HEATER DRY=1 GATES=0,2,3
 
 <br>
 
-### ![rgb](resources/rgb.png) Power Management Queue
+### Power Management Queue
 
 If `max_concurrent_heaters` is less than the number of gates being dried, the manager:
 
@@ -271,7 +268,7 @@ This means the **total wall-clock time** may be longer than a single-gate timer.
 
 <br>
 
-### ![rgb](resources/rgb.png) Per-Gate Cancellation
+### Per-Gate Cancellation
 
 To cancel only specific gates during an active per-gate cycle:
 
@@ -286,7 +283,7 @@ If all selected gates are completed/cancelled, the overall cycle ends automatica
 
 <br>
 
-### ![rgb](resources/rgb.png) Raw Per-Gate Heater Control
+### Raw Per-Gate Heater Control
 
 To directly set per-gate heater targets (not a managed drying cycle):
 
