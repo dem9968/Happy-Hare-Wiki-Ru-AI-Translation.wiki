@@ -36,7 +36,7 @@ Two setups are supported:
 
 Configure a heater and an environment sensor:
 
-```ini
+```yml
 # Fullname of environment sensor for MMU filament storage (displays temp and humidity in UI). Leave empty if sensor is not fitted
 # Polls for "temperature" and "humidity"
 # E.g. If you have a section like this: [temperature_sensor MMU_enclosure]
@@ -51,7 +51,7 @@ filament_heater: mmu_heater
 
 Configure a list of heaters and sensors, one per gate, plus a concurrency limit:
 
-```ini
+```yml
 # PER-GATE heaters and environment sensors. Some modular MMU designs have per-gate control (e.g. EMU). For this type of MMU, leave
 # 'environment_sensor' and 'filament_heater' empty and define a list of heaters and sensors here. Note the length of the list must
 # match the number of gates. Empty entries may be left blank if a gate has no heater/sensor.
