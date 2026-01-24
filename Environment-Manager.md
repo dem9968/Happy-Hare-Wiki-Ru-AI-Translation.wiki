@@ -60,10 +60,9 @@ filament_heaters: mmu_heater_0, mmu_heater_1, mmu_heater_2, mmu_heater_3
 
 max_concurrent_heaters: 2              # Limit the number of simultaneously active heaters (power/PSU protection)
 ```
-<br>
 
 > [!IMPORTANT]  
-> - Configure only a single heater/sensor or per-gate heater/sensor. Configuring both will result in an config error.
+> Configure only a single heater/sensor or per-gate heater/sensor. Configuring both will result in an config error.
 
 <br>
 
@@ -71,7 +70,7 @@ max_concurrent_heaters: 2              # Limit the number of simultaneously acti
 
 ### `mmu_parameters.cfg`
 
-The manager uses the following parameters. Defaults are generally good starting points.
+The manager uses the following parameters. Defaults are generally a good starting point.
 
 ```yaml
 # Heater / Environment Management ------------------------------------------------------------------------------------
@@ -98,7 +97,7 @@ drying_data: { 'pla': (45, 300), 'pla+': (55, 300), 'petg': (60, 300), 'tpu': (5
 ```
 
 > [!NOTE]  
-> - Venting and rotation are only active **during a drying cycle** and not just with heater activated.
+> - Venting and spool rotation are only active **during a drying cycle** and not just with heater activated.
 > - Venting requires the user to complete the venting macro based on the supplied template
 > - Rotation is only available if eSpooler is fitted to MMU
 
@@ -208,7 +207,7 @@ Single-heater mode is used when `filament_heater` + `environment_sensor` are con
 MMU_HEATER TEMP=50
 ```
 
-- This simply sets the heater temperature. If in a drying cycle it adjusts that currently in use.
+- This simply sets the heater temperature and if in a drying cycle it adjusts that currently in use.
 - CAUTION: If not in a drying cycle there is no automatic off, so use `MMU_HEATER TEMP=0`, `MMU_HEATER STOP=0` or other heater controls to switch off.
 
 ### Start a drying cycle
@@ -218,9 +217,9 @@ MMU_HEATER DRY=1
 ```
 
 - If `TEMP` is not specified, the manager selects a recommended temperature/time from `drying_data` based on current gate materials.
-- This is the **lowest safe temp** across selected materials, and **longest time** across selected materials in gates that are **not empty**.
- - If a gate is empty then filament data is ignored
- - If a gate doesn't have a filament type then the default `heater_default_dry_temp` and `heater_default_dry_time` will be assumed.
+  - This is the **lowest safe temp** across selected materials, and **longest time** across selected materials in gates that are **not empty**.
+- If a gate is empty then filament data is ignored
+- If a gate doesn't have a filament type then the default `heater_default_dry_temp` and `heater_default_dry_time` will be assumed.
 
 Override defaults:
 
