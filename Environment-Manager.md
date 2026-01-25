@@ -17,7 +17,7 @@ Happy Hare includes an **MMU Environment Manager** that can control one heater (
 <br>
 
 > [!WARNING]
-> This functionality provides the ability to keep heaters powered for a long period of time. Always exercise caution when using to ensure no malfunction occurs - you don't want your MMU to melt or anything far worse!
+> This functionality provides the ability to keep heaters powered for a long period of time. Always exercise caution when using to ensure no malfunction occurs - you don't want your MMU to melt or anything worse!
 
 <br>
 
@@ -328,6 +328,9 @@ Behavior:
 ### ![rgb](resources/rgb.png) Example Macro
 
 You can find this skeleton macro in `config/mmu/base/mmu_heater_vent.cfg`. It demonstrates how to use `delayed_gcode` to close the vent after some time period.
+<details>
+<summary><img src="resources/expand.svg" width="30%" alt="skeleton vent macro..."></summary>
+<br>
 ```
 [gcode_macro _MMU_VENT]
 description: Simple reference MMU enclosure venting control
@@ -360,6 +363,7 @@ gcode:
 
     # Add logic to operate servo to close vent here, perhaps also turn off/down extraction fan
 ```
+</details>
 
 <br>
 
