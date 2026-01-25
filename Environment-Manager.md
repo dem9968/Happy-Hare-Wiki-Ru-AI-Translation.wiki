@@ -363,6 +363,8 @@ gcode:
 
     # Add logic to operate servo to close vent here, perhaps also turn off/down extraction fan
 ```
+
+<hr>
 </details>
 
 <br>
