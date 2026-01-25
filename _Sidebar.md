@@ -85,7 +85,8 @@
 - [Gcode Preprocessing](Gcode-Preprocessing)
 - [LED Support](Led-Support)
 - [Spoolman Support](Spoolman-Support)
-- [Espooler Rewind/Assist](Espooler-Support) :new:
+- [Espooler Rewind/Assist](Espooler-Support)
+- [Environment Management](Environment-Manager) :new:
 - [Third Party Addon Features](Addon-Feature-Setup)
 
 </details>
