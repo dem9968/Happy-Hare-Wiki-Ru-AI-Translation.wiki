@@ -331,6 +331,7 @@ You can find this skeleton macro in `config/mmu/base/mmu_heater_vent.cfg`. It de
 <details>
 <summary><img src="resources/expand.svg" width="30%" alt="skeleton vent macro..."></summary>
 <br>
+
 ```
 [gcode_macro _MMU_VENT]
 description: Simple reference MMU enclosure venting control
