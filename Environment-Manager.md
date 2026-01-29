@@ -38,14 +38,16 @@ Two setups are supported:
 Configure a heater and an environment sensor:
 
 ```yml
-# Fullname of environment sensor for MMU filament storage (displays temp and humidity in UI). Leave empty if sensor is not fitted
-# Polls for "temperature" and "humidity"
+# Full name of environment sensor object for MMU filament storage (displays temp and humidity in UI).
+# Leave empty if sensor is not fitted. Polls for "temperature" and "humidity"
 # E.g. If you have a section like this: [temperature_sensor MMU_enclosure]
 #      Set: environment_sensor: temperature_sensor MMU_enclosure
 environment_sensor: temperature_sensor mmu_environment
 
-# Name of filament heater if available. Leave empty if heater is not fitted
-filament_heater: mmu_heater
+# Full name of filament heater object. Leave empty if heater is not fitted
+# E.g. If you have a section like this: [heater_generic MMU_heater]
+#      Set: filament_heater: heater_generic MMU_heater
+filament_heater: heater_generic mmu_heater
 ```
 
 #### 2) Per-gate heater mode (e.g. EMU design)
@@ -55,13 +57,10 @@ Configure a list of heaters and sensors, one per gate, plus a concurrency limit:
 ```yml
 # PER-GATE heaters and environment sensors. Some modular MMU designs have per-gate control (e.g. EMU). For this type of MMU, leave
 # 'environment_sensor' and 'filament_heater' empty and define a list of heaters and sensors here. Note the length of the list must
-# match the number of gates. Empty entries may be left blank if a gate has no heater/sensor.
-
-environment_sensors: temperature_sensor env_0, temperature_sensor env_1, temperature_sensor env_2, temperature_sensor env_3
-
-filament_heaters: mmu_heater_0, mmu_heater_1, mmu_heater_2, mmu_heater_3
-
-max_concurrent_heaters: 2              # Limit the number of simultaneously active heaters (power/PSU protection)
+# match the number of gates. Leave this settings empty if defining a single sensor/heater.
+environment_sensors:                    # Comma separated list of full environment sensor object names
+filament_heaters:                       # Comma separated list of full heater object names
+max_concurrent_heaters: 1               # Limit the number of simultaneously active heaters (power/PSU protection)
 ```
 
 > [!IMPORTANT]  
@@ -84,6 +83,7 @@ The manager uses the following parameters. Defaults are generally a good startin
 # ██║  ██║███████╗██║  ██║   ██║   ███████╗██║  ██║
 # ╚═╝  ╚═╝╚══════╝╚═╝  ╚═╝   ╚═╝   ╚══════╝╚═╝  ╚═╝
 #
+heater_max_temp: 70                     # Absolute max heater setting to protect the MMU enclosure construction (adjust to match material)
 heater_default_dry_temp: 45             # Default drying temperature if filament type is not matched in drying_data
 heater_default_dry_time: 300            # Default drying cycle time in minutes
 heater_default_humidity: 25             # Default humidity % goal. Drying will terminate if this value is reached
