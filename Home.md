@@ -60,7 +60,7 @@ Supported MMU types:
   - 3MS v1.0
   - Angry Beaver v1.0
   - Box Turtle v1.0
-  - **E**xpandable **M**ulti-material **U**nit (EMU) v1.0
+  - **E**xpandable **M**ulti-material **U**nit (EMU)
   - Night Owl v1.0
   - Quattro Box
 - Type A (Rotary\_Selector, Shared drive stepper):
