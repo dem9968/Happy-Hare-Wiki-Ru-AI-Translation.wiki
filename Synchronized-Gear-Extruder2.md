@@ -166,11 +166,11 @@ sync_feedback_analog_neutral_point: 0.50        # Biasing of neutral point (sens
 > **NOTE**
 > Proportional Sync-Feedback sensors must be plugged into an ADC capable GPIO port to function properly.
 
-Once you have set the `sync_feedback_analog_pin:` and restarted Klipper / Kalico, you can use the `MMU_QUERY_PSENSOR` command to verify positional data is being received from the sensor. When the sensor is configured correctly and plugged into a ADC GPIO port, `MMU_QUERY_PSENSOR` will return raw (`0 to 1`) and normalised (`-1 to 1`) positional sensor values. Check the ***raw value*** changes when you move the sensor shuttle and rerun the command before continuing.
+Once you have set the `sync_feedback_analog_pin:` and restarted Klipper / Kalico, you can use the `MMU_QUERY_PSENSOR` command to verify positional data is being received from the sensor. When the sensor is configured correctly and plugged into a valid ADC GPIO port, `MMU_QUERY_PSENSOR` will return raw (`0 to 1`) and normalised (`-1 to 1`) positional sensor values. Check the ***raw value*** changes when you move the sensor shuttle and rerun the command before continuing.
 
-In this example, when the shuttle is held against each extreme and `MMU_QUERY_PSENSOR` is run, the sensor has returned raw values of `0.004` and `0.99` which is ideal and close to the sensors full range.
+In this example, when the shuttle is held against each extreme, the sensor has returned raw values of `0.004` and `0.99` which is ideal and close to the sensors full ADC range.
 
-<p align="left"><img src="Synchronized-Gear-Extruder//MMU_QUERY_PSENSOR_example.png" width="70%" alt="MMU_QUERY_PSENSOR validation example"></p>
+<p align="left"><img src="Synchronized-Gear-Extruder/MMU_QUERY_PSENSOR_example.png" width="70%" alt="MMU_QUERY_PSENSOR validation example"></p>
 
 
 If your raw values never approach this (e.g. close to `0` or `1`), verify the ADC GPIO is configured correctly and the pin isn’t jumpered or configured as a stepper diag input.
