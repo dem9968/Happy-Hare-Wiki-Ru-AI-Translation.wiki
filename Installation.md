@@ -148,7 +148,9 @@ Select the type of control board you have installed.
 
 #### 4. Control Board Address
 
-Happy Hare will then attempt to figure out where your control board is. So far, this doesn't work for CANBUS boards.  
+Happy Hare will then attempt to figure out where your control board is. So far, this doesn't work for CAN BUS boards.
+
+> [!NOTE] The control board is defined in `mmu/base/mmu.cfg` and needs to be called `mmu` as it's referenced throughout the hardware configuration. You don't need to manually define this in `printer.cfg`.  
 
 <p align="left"><img src="Installation/questions_mcu_address.png"></p>
 
