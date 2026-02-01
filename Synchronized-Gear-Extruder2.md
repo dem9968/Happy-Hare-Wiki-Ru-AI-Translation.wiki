@@ -157,7 +157,7 @@ Set the ADC GPIO pin the proportional sync-feedback sensor is plugged into. Othe
 
 ```yaml
 [mmu_sensors]
-sync_feedback_analog_pin:                       # The ADC pin where the proportional filament pressure sensor is installed
+sync_feedback_analog_pin: <your GPIO>           # The ADC pin where the proportional filament pressure sensor is installed
 sync_feedback_analog_max_compression: 1         # Raw sensor reading at max filament compression (buffer squeezed)
 sync_feedback_analog_max_tension: 0             # Raw sensor reading at max filament tension (buffer expanded)
 sync_feedback_analog_neutral_point: 0.50        # Biasing of neutral point (sensor value 0). Normally close to 0.5
