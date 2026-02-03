@@ -151,7 +151,7 @@ This section below contains the hardware setup instructions for a proportional a
 <summary><img src="resources/expand.svg" width="30%" alt="for Analog Sync-Feedback Sensors setup instructions..."></summary>
 <br>
 
-In the `[mmu_sensors]` portion of `mmu_hardware.cfg` specify the analog pin connected to the sensor. Leave the other settings as default for now because they will be determined when you will perform the one-time [calibration](#proportional-sensor-calibration) step later.
+In the `[mmu_sensors]` portion of `mmu_hardware.cfg` specify the analog pin connected to the sensor. Leave the other settings as default for now because they will be determined when you perform the one-time [calibration](#proportional-sensor-calibration) step later.
 
 Set the ADC GPIO pin the proportional sync-feedback sensor is plugged into. Other settings will be updated and set after its calibrated.
 
@@ -171,7 +171,6 @@ Once you have set the `sync_feedback_analog_pin:` and restarted Klipper / Kalico
 In this example, when the shuttle is held against each extreme, the sensor has returned raw values of `0.004` and `0.99` which is ideal and close to the sensors full ADC range.
 
 <p align="left"><img src="Synchronized-Gear-Extruder/MMU_QUERY_PSENSOR_example.png" width="70%" alt="MMU_QUERY_PSENSOR validation example"></p>
-
 
 If your raw values never approach this (e.g. close to `0` or `1`), verify the ADC GPIO is configured correctly and the pin isn’t jumpered or configured as a stepper diag input.
 
@@ -219,7 +218,7 @@ sync_feedback_analog_neutral_point:   0.4952
 After updating, don't forget to restart klipper!
 ```
 
-Enter these details in ``mmu_parameters.cfg`` and restart Klipper / Kalico.
+Manually enter and update these details in ``mmu_parameters.cfg`` and restart Klipper / Kalico.
 <hr>
 </details>
 
