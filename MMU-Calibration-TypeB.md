@@ -213,7 +213,7 @@ Note this method uses telemetry to also sets a good starting value for the clog 
 3. Finally, if you run into problems or don't have an encoder or one of the possible homing sensors (or have problems with collision detection) you can run manually. To do this, select gate 0, push filament through manually all the way to the extruder gears. Then run with the `MANUAL=1` option. This will measure the distance in the reverse to the configured gate homing position:
 <br>(**This is the method for MMU designs like Tradrack that don't have encoder but do have `mmu_gate` sensor**)
 
-  > MMU_CALIBRATE_BOWDEN MANUAL=1
+  > MMU_CALIBRATE_BOWDEN MANUAL=1<br>
   > MMU_CALIBRATE_BOWDEN BOWDEN_LENGTH=1500 MANUAL=1
 
 This will reverse homes to the gate and uses Klipper's measurement of stepper movement.
