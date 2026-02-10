@@ -399,19 +399,9 @@ espooler_rotate_burst_duration: 0.5
 
 ## ![#f03c15](resources/f03c15.png) ![#c5f015](resources/c5f015.png) ![#1589F0](resources/1589F0.png) Printer Variables
 
-The environment manager exposes the follow print variables for UI / clients:
+The environment manager exposes the follow printer variable for UI / clients:
 ```yml
-    drying_cycle : {bool} True if in drying cycle
-```
-If in drying cycle:
-```yml
-    drying_per_gate : {int} True if per-gate heaters are configured on MMU
-```
-If in drying cycle and per-gate heaters available:
-```yml
-    drying_active_gates : [{int}] List of gates currently active gates (heaters on)
-    drying_pending_gates : [{int}] List of  gates queued for future heating/drying
-    drying_completed_gates : [{int}] List of completed/cancelled gates
+    drying_state : [{string}] List of state for each gate (active|queued|complete|cancelled|'')
 ```
 
 <br>
