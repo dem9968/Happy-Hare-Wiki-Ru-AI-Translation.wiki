@@ -1,6 +1,6 @@
 #### Previous Versions
 
-- [v3.4.1 and earlier](v341/Synchronized-Gear-Extruder)
+- [v3.4.1 and earlier](v341-Synchronized-Gear-Extruder)
 
 
 #### Page Sections:
