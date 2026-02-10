@@ -1,3 +1,8 @@
+#### Using Previous Versions of Happy Hare?
+
+- [v3.4.1 and earlier](v341-Espooler-Support)
+
+
 #### Page Sections:
 
 - [Hardware Config](#---hardware-config)
