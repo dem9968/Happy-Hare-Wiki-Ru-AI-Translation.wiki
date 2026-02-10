@@ -151,13 +151,13 @@ This section below contains the hardware setup instructions for a proportional a
 <summary><img src="resources/expand.svg" width="30%" alt="for Analog Sync-Feedback Sensors setup instructions..."></summary>
 <br>
 
-In the `[mmu_sensors]` portion of `mmu_hardware.cfg` specify the analog pin connected to the sensor. Leave the other settings as default for now because they will be determined when you will perform the one-time [calibration](#proportional-sensor-calibration) step later.
+In the `[mmu_sensors]` portion of `mmu_hardware.cfg` specify the analog pin connected to the sensor. Leave the other settings as default for now because they will be determined when you perform the one-time [calibration](#proportional-sensor-calibration) step later.
 
 Set the ADC GPIO pin the proportional sync-feedback sensor is plugged into. Other settings will be updated and set after its calibrated.
 
 ```yaml
 [mmu_sensors]
-sync_feedback_analog_pin:                       # The ADC pin where the proportional filament pressure sensor is installed
+sync_feedback_analog_pin: <your GPIO>           # The ADC pin where the proportional filament pressure sensor is installed
 sync_feedback_analog_max_compression: 1         # Raw sensor reading at max filament compression (buffer squeezed)
 sync_feedback_analog_max_tension: 0             # Raw sensor reading at max filament tension (buffer expanded)
 sync_feedback_analog_neutral_point: 0.50        # Biasing of neutral point (sensor value 0). Normally close to 0.5
@@ -166,12 +166,13 @@ sync_feedback_analog_neutral_point: 0.50        # Biasing of neutral point (sens
 > **NOTE**
 > Proportional Sync-Feedback sensors must be plugged into an ADC capable GPIO port to function properly.
 
-Once you have set the `sync_feedback_analog_pin:` and restarted Klipper / Kalico, you can use the `MMU_QUERY_PSENSOR` command to verify positional data is being received from the sensor. When the sensor is configured correctly and plugged into a ADC GPIO port, `MMU_QUERY_PSENSOR` will return raw (`0 to 1`) and normalised (`-1 to 1`) positional sensor values. Check the ***raw value*** changes when you move the sensor shuttle and rerun the command before continuing. In this example, the sensor has returned a raw value of `0.007`, putting the shuttle near the start or end of the sensors range.
+Once you have set the `sync_feedback_analog_pin:` and restarted Klipper / Kalico, you can use the `MMU_QUERY_PSENSOR` command to verify positional data is being received from the sensor. When the sensor is configured correctly and plugged into a valid ADC GPIO port, `MMU_QUERY_PSENSOR` will return raw (`0 to 1`) and normalised (`-1 to 1`) positional sensor values. Check the ***raw value*** changes when you move the sensor shuttle and rerun the command before continuing.
 
-```text
-> MMU_QUERY_PSENSOR
-PSENSOR Enabled: True  Value: -0.998  Raw Value: 0.007
-```
+In this example, when the shuttle is held against each extreme, the sensor has returned raw values of `0.004` and `0.99` which is ideal and close to the sensors full ADC range.
+
+<p align="left"><img src="Synchronized-Gear-Extruder/MMU_QUERY_PSENSOR_example.png" width="70%" alt="MMU_QUERY_PSENSOR validation example"></p>
+
+If your raw values never approach this (e.g. close to `0` or `1`), verify the ADC GPIO is configured correctly and the pin isn’t jumpered or configured as a stepper diag input.
 
 <hr>
 </details>
@@ -217,7 +218,7 @@ sync_feedback_analog_neutral_point:   0.4952
 After updating, don't forget to restart klipper!
 ```
 
-Enter these details in ``mmu_parameters.cfg`` and restart Klipper / Kalico.
+Manually enter and update these details in ``mmu_parameters.cfg`` and restart Klipper / Kalico.
 <hr>
 </details>
 

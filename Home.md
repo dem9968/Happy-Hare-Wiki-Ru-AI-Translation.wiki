@@ -57,10 +57,11 @@ Supported MMU types:
   - ERCF v1.1, v2.0, v2.5, v3.0
   - Tradrack v1.0
 - Type B (Virtual\_Selector, Individual drive steppers):
-  - Box Turtle v1.0
-  - Night Owl v1.0
-  - Angry Beaver v1.0
   - 3MS v1.0
+  - Angry Beaver v1.0
+  - Box Turtle v1.0
+  - **E**xpandable **M**ulti-material **U**nit (EMU)
+  - Night Owl v1.0
   - Quattro Box
 - Type A (Rotary\_Selector, Shared drive stepper):
   - 3D Chameleon (with Rotary\_Selector)
