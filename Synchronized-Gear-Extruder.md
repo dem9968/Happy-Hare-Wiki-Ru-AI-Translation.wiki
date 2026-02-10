@@ -1,6 +1,8 @@
 #### Previous Versions
 
-- [PRIOR TO v3.4.2](v341-Synchronized-Gear-Extruder)
+If using older versions of Happy Hare please refer to these legacy docs:
+
+- [v3.4.1 and earlier](v341-Synchronized-Gear-Extruder)
 
 
 #### Page Sections:
