@@ -116,7 +116,7 @@
   - [Flowrate Monitoring](Clog-Runout-EndlessSpool#---flowrate-monitoring)
 - [Consumption Counters](Statistics-and-Consumption-Counters#---consumption-counters)
 - [Synchronized Gear/Extruder](Synchronized-Gear-Extruder)
-  - [Sync Feedback Sensors](Synchronized-Gear-Extruder#---sync-feedback-sensor-options)
+  - [Sync Feedback Sensors](Synchronized-Gear-Extruder#---sync-feedback-sensor-options) :new:
 
 <details open><summary><b>11. Quick References</b></summary>
 
