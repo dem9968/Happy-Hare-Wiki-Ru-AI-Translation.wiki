@@ -64,9 +64,9 @@ cd ~/Happy-Hare
 If you see this startup error:
 <p align="center"><img src="Troubleshooting-and-Common-Issues/menu__main__mmu_error.png" alt="" width="600"/></p>
 
-This means you checked the option in the installer for optional text based mmu menus and dont have a compatible Mini12864 screen and controller installed on your printer.  **Note:** This is not required for Happy Hare KlipperScreen.
+You enabled the optional text‑based MMU menus during installation, but your printer doesn’t have a compatible Mini12864 display and controller.  **Note:** This is not required for Happy Hare KlipperScreen.
 
-Comment or delete the following line from your `printer.cfg`:
+To fix the issue, comment out or remove this line from your `printer.cfg`:
 
 ```yaml
 include [include mmu/optional/mmu_menu.cfg]
