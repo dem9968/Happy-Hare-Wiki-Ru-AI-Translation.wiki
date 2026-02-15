@@ -10,13 +10,13 @@ _This project continues to take considerable effort and time not to mention the 
 I couldn't wait for v4 so have dumped a lot of new features on v3. There is lots of exciting features and fixes:
 
 **Features:**
+<img src="Synchronized-Gear-Extruder/FilamentStatus.png" align="right" width="25%" alt="Sync Feedback UI Bling">
 - **FlowGuard**: Accurate clog and tangle detection and handling when using any kind of sync-feedback "buffer" sensor.  This also integrates the existing encoder based clog/tangle detection.
 - **Sync-Feedback**: Re-implemented with two algorithms for keeping MMU stepper in sync with the extruder:
   - "Two-Level" for switch based sensors
   - **Extended Kalman Filter (EKF)** for proportional  sensors.
   - This new implementation also can create telemetry logs and plot graphs for easy debugging.
   - Lot's to read about in the new [Synchronized Gear & Extruder](https://github.com/moggieuk/Happy-Hare/wiki/Synchronized-Gear-Extruder) wiki page.
-  - <img src="Synchronized-Gear-Extruder/FilamentStatus.png" align="right" width="25%" alt="Sync Feedback UI Bling">
 
 - **AutoTuner**: Constantly evaluating the correct rotation distance with option to save calibrated value
 - **Analog Sync-Feedback sensors:** Two great examples include: [FPS board](https://github.com/OpenAMSOrg/filament-buffer), and [PFS Sensor](https://github.com/kashine6/Proportional-Sync-Feedback-Sensor).
