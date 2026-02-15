@@ -53,7 +53,7 @@ I couldn't wait for v4 so have dumped a lot of new features on v3. There is lots
 - Many Happy Hare PR's integrated. Check [here](https://github.com/moggieuk/Happy-Hare/pulls?q=is%3Apr+is%3Aclosed) for full list, but includes: multi-unit led fixes, VVD hardware update, orca flush volume updates, MMU_PURGE fix, ...
 - Start of a new integrated help system (pulled from v4 work) for important commands that often are hard to remember.  Add a `HELP=1` option to the command for help without any action occuring. Only are few newer commands have this (MMU_RECOVER, MMU_ESPOOLER, MMU_FLOWGUARD, MMU_HEATER, but it will develop.. ).
 
-<img src="Change-Log/new_help_system.png" align="left" width="25%">
+<img src="Change-Log/new_help_system.png" width="50%">
 
 **Potential issues:**
 With Happy Hare v3 I have made effort to retain Python 2.7 support despite being deprecated Jan 1 2020.  I have continued this committment but no long have a Python 2.7 system to test with, so it is possible there could be errors -- these would be blatent and easy to fix. Let me know.  BTW Be warned, HHv4 will drop Python 2.7 support.
