@@ -22,45 +22,47 @@ Accurate clog and tangle detection and handling when using any kind of sync-feed
 
 ### Analog Sync-Feedback sensors:
 Two great examples include: [FPS board](https://github.com/OpenAMSOrg/filament-buffer), and [PFS Sensor](https://github.com/kashine6/Proportional-Sync-Feedback-Sensor).
-  - Proportional sync-feedback sensors are AMAZING and definitely represent the future - they allow for very controlled sync feedback adjustments and reliable FlowGuard clog/tangle triggering. They are also easy to set up with a new `MMU_CALIBRATE_PSENSOR` command.
-  - Full setup details in the new [Synchronized Gear & Extruder](https://github.com/moggieuk/Happy-Hare/wiki/Synchronized-Gear-Extruder#-analogproportional-types-p) wiki page.
+- Proportional sync-feedback sensors are AMAZING and definitely represent the future - they allow for very controlled sync feedback adjustments and reliable FlowGuard clog/tangle triggering. They are also easy to set up with a new `MMU_CALIBRATE_PSENSOR` command.
+- Full setup details in the new [Synchronized Gear & Extruder](https://github.com/moggieuk/Happy-Hare/wiki/Synchronized-Gear-Extruder#-analogproportional-types-p) wiki page.
 
 ### AutoTuner:
 Constantly evaluates the correct rotation distance of the MMU as it's synchronizing with the extruder.
-  - Now with option to save calibrated value
-  - Experimental "flowrate" display in UI's if used in conjunction with analog sync-feedback sensor
+- Now with option to save calibrated value
+- Experimental "flowrate" display in UI's if used in conjunction with analog sync-feedback sensor
 
 ### Revised Espooler Control:
 Upgraded `MMU_ESPOOLER` command to conveniently operate on any spool. Includes tightening and loosening operations.
 
-- **MMU Heater control**: Many new designs have integrated heaters into the filament enclosures so now Happy Hare can conveniently control the heater temperature and display the environment in the new Mainsail/Fluidd UI's.
-  - This system controls a list of max filament temperatures so wil never exceed the lowest temperature OR that of your MMU construction!
+### MMU Heater control:
+Many new designs have integrated heaters into the filament enclosures so now Happy Hare can conveniently control the heater temperature and display the environment in the new Mainsail/Fluidd UI's.
+- This system controls a list of max filament temperatures so wil never exceed the lowest temperature OR that of your MMU construction!
 
-- **MMU Filament Dryer!**: Want to convert your MMU into a filament drying machine? `MMU_HEATER DRY=1` now allows for a supervised drying cycle that can even rotate spools as they dry.
-  - Uses eSpooler if fitted to optional rotate spools (need to unload and secure filament end to spool)
-  - Manages multiple per-gate heaters (check out EMU MMU design) and will perform simple power management to prevent too many heaters at once if your PSU can't handle it
+### MMU Filament Dryer!:
+Want to convert your MMU into a filament drying machine? `MMU_HEATER DRY=1` now allows for a supervised drying cycle that can even rotate spools as they dry.
+- Uses eSpooler if fitted to optional rotate spools (need to unload and secure filament end to spool)
+- Manages multiple per-gate heaters (check out EMU MMU design) and will perform simple power management to prevent too many heaters at once if your PSU can't handle it
 
-**New Mainsail/Fluidd updates:**
-- Revised main panel display
-  - More rounded and realistic enclosure look
-  - New MMU unit footer area to show evironment, heater and drying cycle (tooltip for multi-heater/sensor designs)
-  - Click to select replaced with click for action menu (includes selection).
-  - Direct navigation to edit the filament in a particular gate
-  - Integrated OR separated bypass representation. Keep integrated for designs like ERCF or external for BoxTurtle, EMU, QuattroBox, VVD, etc.
-  - Bug fixes for sync-feedback display and some font sizes
-  - Operation of multiple espoolers can now be rendered at once (previously it was just active gate)
+### New Mainsail/Fluidd updates:
+A few fixes and improved look an useability of the main panel display
+- More rounded and realistic enclosure look
+- New MMU unit footer area to show evironment, heater and drying cycle (tooltip for multi-heater/sensor designs)
+- Click to select replaced with click for action menu (includes selection).
+- Direct navigation to edit the filament in a particular gate
+- Integrated OR separated bypass representation. Keep integrated for designs like ERCF or external for BoxTurtle, EMU, QuattroBox, VVD, etc.
+- Bug fixes for sync-feedback display and some font sizes
+- Operation of multiple espoolers can now be rendered at once (previously it was just active gate)
 
 <img src="Change-Log/context-menu.png" width="25%"><img src="Change-Log/dryer.png" width="25%"><img src="Change-Log/multi-espooler.png" width="25%">
 <img src="Change-Log/mmu_unit_ercf_bypass.png" width="40%"><img src="Change-Log/mmu_unit_ercf_no_bypass.png" width="40%">
 
-**Bugfixes / Other:**
+### Bugfixes / Other:
 - My KlipperScreen fork has been updated with upstream and all PR's integrated (smaller screen support, proportional sensor feedback, install support for root-only systems)
 - Many Happy Hare PR's integrated. Check [here](https://github.com/moggieuk/Happy-Hare/pulls?q=is%3Apr+is%3Aclosed) for full list, but includes: multi-unit led fixes, VVD hardware update, orca flush volume updates, MMU_PURGE fix, ...
 - Start of a new integrated help system (pulled from v4 work) for important commands that often are hard to remember.  Add a `HELP=1` option to the command for help without any action occuring. Only are few newer commands have this (MMU_RECOVER, MMU_ESPOOLER, MMU_FLOWGUARD, MMU_HEATER, but it will develop.. ).
 
 <img src="Change-Log/new_help_system.png" width="50%">
 
-**Potential issues:**
+### Potential issues:
 With Happy Hare v3 I have made effort to retain Python 2.7 support despite being deprecated Jan 1 2020.  I have continued this committment but no long have a Python 2.7 system to test with, so it is possible there could be errors -- these would be blatent and easy to fix. Let me know.  BTW Be warned, HHv4 will drop Python 2.7 support.
 
 <hr>
