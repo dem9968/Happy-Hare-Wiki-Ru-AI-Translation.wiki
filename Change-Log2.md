@@ -10,7 +10,7 @@ _This project continues to take considerable effort and time not to mention the 
 I couldn't wait for v4 so have dumped a lot of new features on v3. There is lots of exciting features and fixes:
 
 **Features:**
-<img src="Synchronized-Gear-Extruder/FilamentStatus.png" align="right" width="25%" alt="Sync Feedback UI Bling">
+<img src="Change-Log/FilamentStatus.png" align="right" width="25%" alt="Sync Feedback UI Bling">
 - **FlowGuard**: Accurate clog and tangle detection and handling when using any kind of sync-feedback "buffer" sensor.  This also integrates the existing encoder based clog/tangle detection.
 - **Sync-Feedback**: Re-implemented with two algorithms for keeping MMU stepper in sync with the extruder:
   - "Two-Level" for switch based sensors
@@ -22,7 +22,9 @@ I couldn't wait for v4 so have dumped a lot of new features on v3. There is lots
   - Proportional sync-feedback sensors are AMAZING and definitely represent the future - they allow for very controlled sync feedback adjustments and reliable FlowGuard clog/tangle triggering. They are also easy to set up with a new `MMU_CALIBRATE_PSENSOR` command.
   - Full setup details in the new [Synchronized Gear & Extruder](https://github.com/moggieuk/Happy-Hare/wiki/Synchronized-Gear-Extruder#-analogproportional-types-p) wiki page.
 
-- **AutoTuner**: Constantly evaluating the correct rotation distance with option to save calibrated value
+- **AutoTuner**: Constantly evaluates the correct rotation distance of the MMU as it's synchronizing with the extruder.
+  - Now with option to save calibrated value
+  - Experimental "flowrate" display in UI's if used in conjunction with analog sync-feedback sensor
 
 - **Revised Espooler Control**: Upgraded `MMU_ESPOOLER` command to conveniently operate on any spool. Includes tightening and loosening operations.
 
@@ -43,12 +45,18 @@ I couldn't wait for v4 so have dumped a lot of new features on v3. There is lots
   - Bug fixes for sync-feedback display and some font sizes
   - Operation of multiple espoolers can now be rendered at once (previously it was just active gate)
 
+<img src="Change-Log/context-menu.png" width="25%">
+<img src="Change-Log/dryer.png" width="25%">
+<img src="Change-Log/multi-espooler.png" width="25%">
+<img src="Change-Log/mmu_unit_ercf_bypass.png" width="25%">
+<img src="Change-Log/mmu_unit_ercf_no_bypass.png" width="25%">
+
 **Bugfixes / Other:**
 - My KlipperScreen fork has been updated with upstream and all PR's integrated (smaller screen support, proportional sensor feedback, install support for root-only systems)
 - Many Happy Hare PR's integrated. Check [here](https://github.com/moggieuk/Happy-Hare/pulls?q=is%3Apr+is%3Aclosed) for full list, but includes: multi-unit led fixes, VVD hardware update, orca flush volume updates, MMU_PURGE fix, ...
 - Start of a new integrated help system (pulled from v4 work) for important commands that often are hard to remember.  Add a `HELP=1` option to the command for help without any action occuring. Only are few newer commands have this (MMU_RECOVER, MMU_ESPOOLER, MMU_FLOWGUARD, MMU_HEATER, but it will develop.. ).
 
-ADD EXAMPLE IMAGE FOR MMU_RECOVER
+<img src="Change-Log/new_help_system.png" align="left" width="25%">
 
 **Potential issues:**
 With Happy Hare v3 I have made effort to retain Python 2.7 support despite being deprecated Jan 1 2020.  I have continued this committment but no long have a Python 2.7 system to test with, so it is possible there could be errors -- these would be blatent and easy to fix. Let me know.  BTW Be warned, HHv4 will drop Python 2.7 support.
