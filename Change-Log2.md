@@ -5,9 +5,9 @@ _This project continues to take considerable effort and time not to mention the 
 ## ![#f03c15](resources/f03c15.png) ![#c5f015](resources/c5f015.png) ![#1589F0](resources/1589F0.png) Imperfect Log Changes since V2 launch
 
 
-### v3.4.2
+## v3.4.2
 
-I couldn't wait for v4 so have dumped a lot of new features on v3. There is lots of exciting features and fixes:
+I couldn't wait for v4 so have dumped a lot of new features on v3. There is a lot here so read carefully:
 
 **Features:**
 <img src="Change-Log/FilamentStatus.png" align="right" width="25%" alt="Sync Feedback UI Bling">
@@ -58,6 +58,7 @@ A few fixes and improved look an useability of the main panel display
 ### Bugfixes / Other:
 - My KlipperScreen fork has been updated with upstream and all PR's integrated (smaller screen support, proportional sensor feedback, install support for root-only systems)
 - Many Happy Hare PR's integrated. Check [here](https://github.com/moggieuk/Happy-Hare/pulls?q=is%3Apr+is%3Aclosed) for full list, but includes: multi-unit led fixes, VVD hardware update, orca flush volume updates, MMU_PURGE fix, ...
+- Allow `MMU_SYNC_GEAR_MOTOR` to force gear syncing even if HH doesn't think it's necessary (helps error recovery)
 - Start of a new integrated help system (pulled from v4 work) for important commands that often are hard to remember.  Add a `HELP=1` option to the command for help without any action occuring. Only are few newer commands have this (MMU_RECOVER, MMU_ESPOOLER, MMU_FLOWGUARD, MMU_HEATER, but it will develop.. ).
 
 <img src="Change-Log/new_help_system.png" width="50%">
@@ -67,7 +68,7 @@ With Happy Hare v3 I have made effort to retain Python 2.7 support despite being
 
 <hr>
 
-### v3.4.1
+## v3.4.1
 
 I know some folks have been having problems with the latest klipper updates that would manifest as `stepcompress` errors ... this release should fix those errors as well as still supporting older version of klipper.
 
@@ -91,7 +92,7 @@ cd Happy-Hare
 
 <hr>
 
-### v3.3.0
+## v3.3.0
 
 This is likely the last of the v3 release (v4 with vastly improved installation and modular hardware definition comming soon!)
 
@@ -144,7 +145,7 @@ and
 
 <hr>
 
-### v3.2.0
+## v3.2.0
 
 New version available that builds on 3 years of experience with a ton of new features supporting: **Box Turtle, QuattroBox, ERCF, Tradrack, 3MS, PicoMMU, Night Owl, Angry Beaver, MMX, 3D Chameleon**, and more...
 
@@ -226,7 +227,7 @@ New purge configuration and reference "bucket" purge macro:
 
 <hr>
 
-### v3.0.2
+## v3.0.2
 
 **Support for Multiple MMU**
 
@@ -247,7 +248,7 @@ New purge configuration and reference "bucket" purge macro:
 
 <hr>
 
-### v3.1.0
+## v3.1.0
 
 **Mainsail beta!!**
 
@@ -259,7 +260,7 @@ New purge configuration and reference "bucket" purge macro:
 
 <hr>
 
-### v3.0.1
+## v3.0.1
 
 **Production Release for v3**
 
@@ -269,7 +270,7 @@ New purge configuration and reference "bucket" purge macro:
 
 <hr>
 
-### v3.0.0
+## v3.0.0
 
 **Major code refactor for modular design**
 
