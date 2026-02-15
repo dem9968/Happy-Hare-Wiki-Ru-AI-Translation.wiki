@@ -23,11 +23,12 @@ Accurate clog and tangle detection and handling when using any kind of sync-feed
 ```yml
 sync_multiplier_high: 1.05
 sync_multiplier_low: 0.95
-```has been changed to:
+```
+has been changed to:
 ```yml
-sync_feedback_speed_multiplier: 5       # % "twolevel" gear speed delta to keep filament neutral in buffer (recommend 5%)
-sync_feedback_boost_multiplier: 3       # % "twolevel" extra gear speed boost for finding initial neutral position (recommend 3%)
-sync_feedback_extrude_threshold: 5      # Extruder movement (mm) for updates (keep small but set > retract distance)
+sync_feedback_speed_multiplier: 5
+sync_feedback_boost_multiplier: 3
+sync_feedback_extrude_threshold: 5
 ```
 
 ### Analog Sync-Feedback sensors:
