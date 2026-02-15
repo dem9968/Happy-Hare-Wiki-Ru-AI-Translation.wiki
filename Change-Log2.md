@@ -11,7 +11,7 @@ I couldn't wait for v4 so have dumped a lot of new features on v3. There is lots
 
 **Features:**
 <img src="Change-Log/FilamentStatus.png" align="right" width="25%" alt="Sync Feedback UI Bling">
-#### FlowGuard:
+### FlowGuard:
 Accurate clog and tangle detection and handling when using any kind of sync-feedback "buffer" sensor.  This also integrates the existing encoder based clog/tangle detection.
 
 - **Sync-Feedback**: Re-implemented with two algorithms for keeping MMU stepper in sync with the extruder:
