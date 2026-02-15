@@ -68,6 +68,8 @@ With Happy Hare v3 I have made effort to retain Python 2.7 support despite being
 
 <hr>
 
+<br>
+
 ## v3.4.1
 
 I know some folks have been having problems with the latest klipper updates that would manifest as `stepcompress` errors ... this release should fix those errors as well as still supporting older version of klipper.
