@@ -5,19 +5,115 @@ _This project continues to take considerable effort and time not to mention the 
 ## ![#f03c15](resources/f03c15.png) ![#c5f015](resources/c5f015.png) ![#1589F0](resources/1589F0.png) Imperfect Log Changes since V2 launch
 
 
-### v3.4.2 **BETA**
+## v3.4.2
 
-Flowguard Placeholder - **TBC**
+I couldn't wait for v4 so have dumped a lot of new features on v3. There is a lot here so read carefully:
 
 **Features:**
+<img src="Change-Log/FilamentStatus.png" align="right" width="25%" alt="Sync Feedback UI Bling">
+### FlowGuard:
+Accurate clog and tangle detection and handling when using any kind of sync-feedback "buffer" sensor.  This also integrates the existing encoder based clog/tangle detection.
 
-**Bugfixes:**
+- **Sync-Feedback**: Re-implemented with two algorithms for keeping MMU stepper in sync with the extruder:
+  - "Two-Level" for switch based sensors
+  - **Extended Kalman Filter (EKF)** for proportional  sensors.
+  - This new implementation also can create telemetry logs and plot graphs for easy debugging.
+  - Lot's to read about in the new [Synchronized Gear & Extruder](https://github.com/moggieuk/Happy-Hare/wiki/Synchronized-Gear-Extruder) wiki page.
+  - Note that there are some `mmu_parameter.cfg` changes that will be made on upgrade:
+```yml
+sync_multiplier_high: 1.05
+sync_multiplier_low: 0.95
+```
+has been changed to:
+```yml
+sync_feedback_speed_multiplier: 5
+sync_feedback_boost_multiplier: 3
+sync_feedback_extrude_threshold: 5
+```
 
-**Known issues:**<br> 
+### Analog Sync-Feedback sensors:
+Two great examples include: [FPS board](https://github.com/OpenAMSOrg/filament-buffer), and [PFS Sensor](https://github.com/kashine6/Proportional-Sync-Feedback-Sensor).
+- Proportional sync-feedback sensors are AMAZING and definitely represent the future - they allow for very controlled sync feedback adjustments and reliable FlowGuard clog/tangle triggering. They are also easy to set up with a new `MMU_CALIBRATE_PSENSOR` command.
+- Full setup details in the new [Synchronized Gear & Extruder](https://github.com/moggieuk/Happy-Hare/wiki/Synchronized-Gear-Extruder#-analogproportional-types-p) wiki page.
+
+### AutoTuner:
+Constantly evaluates the correct rotation distance of the MMU as it's synchronizing with the extruder.
+- Now with option to save calibrated value
+- Experimental "flowrate" display in UI's if used in conjunction with analog sync-feedback sensor
+
+### Revised Espooler Control:
+Upgraded `MMU_ESPOOLER` command to conveniently operate on any spool.
+- Includes tightening and loosening operations.
+- New assist and rewind burst configuration.
+- Full info in updated [Espooler Support](https://github.com/moggieuk/Happy-Hare/wiki/Espooler-Support) wiki page.
+
+### MMU Heater control:
+Many new designs have integrated heaters into the filament enclosures so now Happy Hare can conveniently control the heater temperature and display the environment in the new Mainsail/Fluidd UI's.
+- This system controls a list of max filament temperatures so wil never exceed the lowest temperature OR that of your MMU construction!
+- See [Environment Manager](https://github.com/moggieuk/Happy-Hare/wiki/Environment-Manager) wiki page.
+
+### MMU Filament Dryer!:
+Want to convert your MMU into a filament drying machine? `MMU_HEATER DRY=1` now allows for a supervised drying cycle that can even rotate spools as they dry.
+- Uses eSpooler if fitted to optional rotate spools (need to unload and secure filament end to spool)
+- Manages multiple per-gate heaters (check out EMU MMU design) and will perform simple power management to prevent too many heaters at once if your PSU can't handle it
+- Full setup and usage details in the new [Environment Manager](https://github.com/moggieuk/Happy-Hare/wiki/Environment-Manager) wiki page.
+
+### New Mainsail/Fluidd updates:
+A few fixes and improved look an useability of the main panel display
+- More rounded and realistic enclosure look
+- New MMU unit footer area to show evironment, heater and drying cycle (tooltip for multi-heater/sensor designs)
+- Click to select replaced with click for action menu (includes selection).
+- Direct navigation to edit the filament in a particular gate
+- Integrated OR separated bypass representation. Keep integrated for designs like ERCF or external for BoxTurtle, EMU, QuattroBox, VVD, etc.
+- Bug fixes for sync-feedback display and some font sizes
+- Operation of multiple espoolers can now be rendered at once (previously it was just active gate)
+
+<img src="Change-Log/context-menu.png" width="25%"><img src="Change-Log/dryer.png" width="25%"><img src="Change-Log/multi-espooler.png" width="25%">
+<img src="Change-Log/mmu_unit_ercf_bypass.png" width="40%"><img src="Change-Log/mmu_unit_ercf_no_bypass.png" width="40%">
+
+### Bugfixes / Other:
+- My KlipperScreen fork has been updated with upstream and all PR's integrated (smaller screen support, proportional sensor feedback, install support for root-only systems)
+- Many Happy Hare PR's integrated. Check [here](https://github.com/moggieuk/Happy-Hare/pulls?q=is%3Apr+is%3Aclosed) for full list, but includes: multi-unit led fixes, VVD hardware update, orca flush volume updates, MMU_PURGE fix, ...
+- Allow `MMU_SYNC_GEAR_MOTOR` to force gear syncing even if HH doesn't think it's necessary (helps error recovery)
+- New printer variables: `drying_state` (for filament dryer info), `espooler` (list of espooler states per gate), `sync_feedback_*` (new sync algorithm), `flowguard.*` for flowguard info
+- Start of a new integrated help system (pulled from v4 work) for important commands that often are hard to remember.  Add a `HELP=1` option to the command for help without any action occuring. Only are few newer commands have this (MMU_RECOVER, MMU_ESPOOLER, MMU_FLOWGUARD, MMU_HEATER, but it will develop.. ).
+
+<img src="Change-Log/new_help_system.png" width="60%">
+
+### Potential issues:
+With Happy Hare v3 I have made effort to retain Python 2.7 support despite being deprecated Jan 1 2020.  I have continued this committment but no long have a Python 2.7 system to test with, so it is possible there could be errors -- these would be blatent and easy to fix. Let me know.  BTW Be warned, HHv4 will drop Python 2.7 support.
 
 <hr>
 
-### v3.3.0
+<br>
+
+## v3.4.1
+
+I know some folks have been having problems with the latest klipper updates that would manifest as `stepcompress` errors ... this release should fix those errors as well as still supporting older version of klipper.
+
+**Other updates include:**
+- Lazy servo movement for Tradrack/ERCF where the servo would unnecessarily flutter especially during the call to the EREC filament cutter (thanks @ningpj )
+- Fixed recovery of filament position on BoxTurtle and NightOwl when setup with gate homing to `mmu_gear` and a negative parking distance (thanks @gabrielwong1991 )
+- Improved logic for preload and ejecting the not active lane on type-B MMU's
+- Fixed corner cases and improved detection of incorrect configuration of the automated sync-feedback  (also thanks to @gabrielwong1991 ).
+   - If you haven't used this and have a sync-feedback "buffer" with both compression and tension sensors I **would suggest you try.**.. set this parameter.  It will ensure **perfect filament tension AND autotune **the correct rotation distance.
+```autotune_rotation_distance: 1```
+- Added installer support for @jacksky007  new WGB Mcu (https://github.com/kashine6/WGB-Board-For-BoxTurtle-MMU) . It was designed for BoxTurtle but perfect for other type-B designs
+- Inclusion of many PR's (refer to github closed PR's to check)
+
+NOTE: you will be asked to upgrade but it is very straightforward: (note that if you are upgrading from a version < v3.3 then see the previous announcement because some manual edits of config might be necessary
+```
+cd Happy-Hare
+./install.sh -b main
+```
+
+**Before you ask: **Mainsail integration is still underway. @meteyou is being super helpful in ensuring the integration is perfect.  Until released you can still use my fork (see #mainsail-fluidd ).  Fluidd integration is already available.
+
+<hr>
+
+<br>
+
+## v3.3.0
 
 This is likely the last of the v3 release (v4 with vastly improved installation and modular hardware definition comming soon!)
 
@@ -70,7 +166,9 @@ and
 
 <hr>
 
-### v3.2.0
+<br>
+
+## v3.2.0
 
 New version available that builds on 3 years of experience with a ton of new features supporting: **Box Turtle, QuattroBox, ERCF, Tradrack, 3MS, PicoMMU, Night Owl, Angry Beaver, MMX, 3D Chameleon**, and more...
 
@@ -152,7 +250,9 @@ New purge configuration and reference "bucket" purge macro:
 
 <hr>
 
-### v3.0.2
+<br>
+
+## v3.0.2
 
 **Support for Multiple MMU**
 
@@ -173,7 +273,9 @@ New purge configuration and reference "bucket" purge macro:
 
 <hr>
 
-### v3.1.0
+<br>
+
+## v3.1.0
 
 **Mainsail beta!!**
 
@@ -185,7 +287,9 @@ New purge configuration and reference "bucket" purge macro:
 
 <hr>
 
-### v3.0.1
+<br>
+
+## v3.0.1
 
 **Production Release for v3**
 
@@ -195,7 +299,9 @@ New purge configuration and reference "bucket" purge macro:
 
 <hr>
 
-### v3.0.0
+<br>
+
+## v3.0.0
 
 **Major code refactor for modular design**
 
@@ -281,7 +387,9 @@ E.g. In this example I have my "gate map" populated with filaments (that were pu
 
 <hr>
 
-### v2.7.3
+<br>
+
+## v2.7.3
 
 ** Blobifier v1.5 update. Pretty cool update by @dendrowen incorporating @igiannakas idea of pulsing purging!**
 
@@ -300,7 +408,9 @@ E.g. In this example I have my "gate map" populated with filaments (that were pu
 
 <hr>
 
-### v2.7.2
+<br>
+
+## v2.7.2
 
 **Addressed design oversight in toolhead calibration settings when cutting tips**
 
@@ -319,7 +429,9 @@ E.g. In this example I have my "gate map" populated with filaments (that were pu
 
 <hr>
 
-### v2.7.1
+<br>
+
+## v2.7.1
 
 **Completely revised parking and movement for toolchange operations:**
 
@@ -369,14 +481,18 @@ E.g. In this example I have my "gate map" populated with filaments (that were pu
 
 <hr>
 
-### v2.7.0 (patches)
+<br>
+
+## v2.7.0 (patches)
 
 - Lots of work to avoid TTC errors. Specifically working around what appears to be a klipper bug when lots of homing moves are used. I know this has solved the problem for the 4 users I was working closely with.
 - Improved error reporting for connection problems with SpoolMan.
 
 <hr>
 
-### v2.7.0
+<br>
+
+## v2.7.0
 
 **Main focus: tighter integration with spoolman**
 
@@ -410,7 +526,9 @@ E.g. In this example I have my "gate map" populated with filaments (that were pu
 
 <hr>
 
-### v2.6.0
+<br>
+
+## v2.6.0
 
 **Main focus on this release is the reduction of blobing, stringing and tuning** for beautiful prints Read [here](https://github.com/moggieuk/Happy-Hare/wiki/Blobbing-and-Stringing). Most issues are because of incorrect toolhead parameters and the former lack of a retract setting when the toolhead is moving.  Both of those are now solved with automated toolhead calibration (including tip cutting variables) and an new z-hop ramp setting:
 
@@ -441,13 +559,17 @@ E.g. In this example I have my "gate map" populated with filaments (that were pu
 
 <hr>
 
-### v2.5.2
+<br>
+
+## v2.5.2
 
 - Doc converted to Wiki and removed from distribution. Old doc links will be invalid
 
 <hr>
 
-### v2.5.1 (patches)
+<br>
+
+## v2.5.1 (patches)
 
 - Fixed incorrect doc in `mmu_macro_vars`
 - Bug: Fixed user defined load/unload_sequence macro names (previously would always look for default names)
@@ -456,7 +578,9 @@ E.g. In this example I have my "gate map" populated with filaments (that were pu
 
 <hr>
 
-### v2.5.1
+<br>
+
+## v2.5.1
 
 The release provides more flexibilty in tool change movement, introduces consumption counters, optimizes statistics output
 
@@ -478,8 +602,10 @@ The release provides more flexibilty in tool change movement, introduces consump
 
 <hr>
 
+<br>
 
-### v2.5.0 (Recommend Klipperscreen-Happy Hare edition should be updated to get dialog popup fixes)
+
+## v2.5.0 (Recommend Klipperscreen-Happy Hare edition should be updated to get dialog popup fixes)
 
 This release centralizes macro configuration and extends will a lot more pre-packaged options
 
@@ -553,14 +679,18 @@ E.g.
 
 <hr>
 
-### v2.4.3
+<br>
+
+## v2.4.3
 
 - Bug fixes reported via github "Issues"
 - Added capability to install to auto-check github to ensure the latest version and to switch branches with `-b <branch name>` option
 
 <hr>
 
-### v2.4.2 (Klipperscreen-Happy Hare edition will also need to be updated)
+<br>
+
+## v2.4.2 (Klipperscreen-Happy Hare edition will also need to be updated)
 
 - New placeholder preprocessing for colors and filament temps pulled from you slicer ( !colors! and !temperatures! ). See [here](Gcode-Preprocessing)
 - LED update: New effect `custom_color`.  This will display colors stored for each gate based on user setting. One example use is to render the colors used in the slicer so you can visually compare with what is loaded.  Documentation is in the gcode pre-processing section.
@@ -579,7 +709,9 @@ E.g.
 
 <hr>
 
-### v2.4.1
+<br>
+
+## v2.4.1
 
 - Fixes / update to the way toolhead movement occurs through the "sequence macros" like `_MMU_PRE_UNLOAD` and `_MMU_POST_LOAD` etc. 
   - Also if enabled these will now work while not actively printing (that was an oversight)
@@ -591,7 +723,9 @@ E.g.
 
 <hr>
 
-### v2.4.0
+<br>
+
+## v2.4.0
 
 - Updated LED support with lots more "multi-segment" flexibility
 - New servo calibration - to fine tune and save without klipper restart!
@@ -613,7 +747,9 @@ E.g.
 
 <hr>
 
-### v2.3.1
+<br>
+
+## v2.3.1
 
 - Better Spoolman integration: will now pull material and colors from spoolman in addition to activating the spool
 - Allow the LED effects to be configure anywhere on a chain (as well as gate 0->N or N->0 ordering)
@@ -629,7 +765,9 @@ E.g.
 
 <hr>
 
-### v2.3.0
+<br>
+
+## v2.3.0
 
 **NOTE: Requires Klipper 0.12.0 or greater**
 
@@ -648,7 +786,9 @@ New Features:
 
 <hr>
 
-### v2.2.0
+<br>
+
+## v2.2.0
 
 - Replacement of manual steppers with new MMU toolhead - faster homing and movements in general, new optional `gate` and `extruder` sensors, optional encoder, intial support for Tradrack and other customized designs.
 - Ever wanted to use Happy Hare on a non-ERCF MMU?
@@ -661,7 +801,9 @@ New Features:
 
 <hr>
 
-### v2.1.0
+<br>
+
+## v2.1.0
 
 - Speed and extrusion overrides (M220/M221) support .. records overrides across tool changes (MMU_TOOL_OVERRIDES command to see/reset)
 - SpoolMan support (new options to MMU_GATE_MAP for SpoolD.. see  doc)
@@ -678,7 +820,9 @@ New Features:
 
 <hr>
 
-### v2.0.1
+<br>
+
+## v2.0.1
 
 - Initial Release (forked from my ERCF-Software-V3 project which is now deprecated).
 - HHv2 is a rewrite to structure the software so it can support all types of MMU (only ERCF at release) and sanitize command set
@@ -688,6 +832,8 @@ New Features:
 - Much better doc and LOTS of new features to discover
 
 <hr>
+
+<br>
 
 <br>
 
