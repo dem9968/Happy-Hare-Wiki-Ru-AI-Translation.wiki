@@ -45,11 +45,8 @@ I couldn't wait for v4 so have dumped a lot of new features on v3. There is lots
   - Bug fixes for sync-feedback display and some font sizes
   - Operation of multiple espoolers can now be rendered at once (previously it was just active gate)
 
-<img src="Change-Log/context-menu.png" width="25%">
-<img src="Change-Log/dryer.png" width="25%">
-<img src="Change-Log/multi-espooler.png" width="25%">
-<img src="Change-Log/mmu_unit_ercf_bypass.png" width="25%">
-<img src="Change-Log/mmu_unit_ercf_no_bypass.png" width="25%">
+<img src="Change-Log/context-menu.png" width="25%"><img src="Change-Log/dryer.png" width="25%"><img src="Change-Log/multi-espooler.png" width="25%">
+<img src="Change-Log/mmu_unit_ercf_bypass.png" width="40%"><img src="Change-Log/mmu_unit_ercf_no_bypass.png" width="40%">
 
 **Bugfixes / Other:**
 - My KlipperScreen fork has been updated with upstream and all PR's integrated (smaller screen support, proportional sensor feedback, install support for root-only systems)
