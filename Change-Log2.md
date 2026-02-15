@@ -19,6 +19,16 @@ Accurate clog and tangle detection and handling when using any kind of sync-feed
   - **Extended Kalman Filter (EKF)** for proportional  sensors.
   - This new implementation also can create telemetry logs and plot graphs for easy debugging.
   - Lot's to read about in the new [Synchronized Gear & Extruder](https://github.com/moggieuk/Happy-Hare/wiki/Synchronized-Gear-Extruder) wiki page.
+  - Note that there are some `mmu_parameter.cfg` changes that will be made on upgrade:
+```yml
+sync_multiplier_high: 1.05
+sync_multiplier_low: 0.95
+```has been changed to:
+```yml
+sync_feedback_speed_multiplier: 5       # % "twolevel" gear speed delta to keep filament neutral in buffer (recommend 5%)
+sync_feedback_boost_multiplier: 3       # % "twolevel" extra gear speed boost for finding initial neutral position (recommend 3%)
+sync_feedback_extrude_threshold: 5      # Extruder movement (mm) for updates (keep small but set > retract distance)
+```
 
 ### Analog Sync-Feedback sensors:
 Two great examples include: [FPS board](https://github.com/OpenAMSOrg/filament-buffer), and [PFS Sensor](https://github.com/kashine6/Proportional-Sync-Feedback-Sensor).
