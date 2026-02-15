@@ -70,6 +70,7 @@ A few fixes and improved look an useability of the main panel display
 - My KlipperScreen fork has been updated with upstream and all PR's integrated (smaller screen support, proportional sensor feedback, install support for root-only systems)
 - Many Happy Hare PR's integrated. Check [here](https://github.com/moggieuk/Happy-Hare/pulls?q=is%3Apr+is%3Aclosed) for full list, but includes: multi-unit led fixes, VVD hardware update, orca flush volume updates, MMU_PURGE fix, ...
 - Allow `MMU_SYNC_GEAR_MOTOR` to force gear syncing even if HH doesn't think it's necessary (helps error recovery)
+- New printer variables: `drying_state` (for filament dryer info), `espooler` (list of espooler states per gate), `sync_feedback_*` (new sync algorithm), `flowguard.*` for flowguard info
 - Start of a new integrated help system (pulled from v4 work) for important commands that often are hard to remember.  Add a `HELP=1` option to the command for help without any action occuring. Only are few newer commands have this (MMU_RECOVER, MMU_ESPOOLER, MMU_FLOWGUARD, MMU_HEATER, but it will develop.. ).
 
 <img src="Change-Log/new_help_system.png" width="50%">
