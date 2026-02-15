@@ -42,7 +42,10 @@ Constantly evaluates the correct rotation distance of the MMU as it's synchroniz
 - Experimental "flowrate" display in UI's if used in conjunction with analog sync-feedback sensor
 
 ### Revised Espooler Control:
-Upgraded `MMU_ESPOOLER` command to conveniently operate on any spool. Includes tightening and loosening operations.
+Upgraded `MMU_ESPOOLER` command to conveniently operate on any spool.
+- Includes tightening and loosening operations.
+- New assist and rewind burst configuration.
+- Full info in updated [Espooler Support](https://github.com/moggieuk/Happy-Hare/wiki/Espooler-Support) wiki page.
 
 ### MMU Heater control:
 Many new designs have integrated heaters into the filament enclosures so now Happy Hare can conveniently control the heater temperature and display the environment in the new Mainsail/Fluidd UI's.
@@ -52,6 +55,7 @@ Many new designs have integrated heaters into the filament enclosures so now Hap
 Want to convert your MMU into a filament drying machine? `MMU_HEATER DRY=1` now allows for a supervised drying cycle that can even rotate spools as they dry.
 - Uses eSpooler if fitted to optional rotate spools (need to unload and secure filament end to spool)
 - Manages multiple per-gate heaters (check out EMU MMU design) and will perform simple power management to prevent too many heaters at once if your PSU can't handle it
+- Full setup and usage details in the new [Environment Manager](https://github.com/moggieuk/Happy-Hare/wiki/Environment-Manager) wiki page.
 
 ### New Mainsail/Fluidd updates:
 A few fixes and improved look an useability of the main panel display
@@ -73,7 +77,7 @@ A few fixes and improved look an useability of the main panel display
 - New printer variables: `drying_state` (for filament dryer info), `espooler` (list of espooler states per gate), `sync_feedback_*` (new sync algorithm), `flowguard.*` for flowguard info
 - Start of a new integrated help system (pulled from v4 work) for important commands that often are hard to remember.  Add a `HELP=1` option to the command for help without any action occuring. Only are few newer commands have this (MMU_RECOVER, MMU_ESPOOLER, MMU_FLOWGUARD, MMU_HEATER, but it will develop.. ).
 
-<img src="Change-Log/new_help_system.png" width="50%">
+<img src="Change-Log/new_help_system.png" width="60%">
 
 ### Potential issues:
 With Happy Hare v3 I have made effort to retain Python 2.7 support despite being deprecated Jan 1 2020.  I have continued this committment but no long have a Python 2.7 system to test with, so it is possible there could be errors -- these would be blatent and easy to fix. Let me know.  BTW Be warned, HHv4 will drop Python 2.7 support.
