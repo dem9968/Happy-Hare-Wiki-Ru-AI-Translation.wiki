@@ -20,15 +20,18 @@ Accurate clog and tangle detection and handling when using any kind of sync-feed
   - This new implementation also can create telemetry logs and plot graphs for easy debugging.
   - Lot's to read about in the new [Synchronized Gear & Extruder](https://github.com/moggieuk/Happy-Hare/wiki/Synchronized-Gear-Extruder) wiki page.
 
-- **Analog Sync-Feedback sensors:** Two great examples include: [FPS board](https://github.com/OpenAMSOrg/filament-buffer), and [PFS Sensor](https://github.com/kashine6/Proportional-Sync-Feedback-Sensor).
+### Analog Sync-Feedback sensors:
+Two great examples include: [FPS board](https://github.com/OpenAMSOrg/filament-buffer), and [PFS Sensor](https://github.com/kashine6/Proportional-Sync-Feedback-Sensor).
   - Proportional sync-feedback sensors are AMAZING and definitely represent the future - they allow for very controlled sync feedback adjustments and reliable FlowGuard clog/tangle triggering. They are also easy to set up with a new `MMU_CALIBRATE_PSENSOR` command.
   - Full setup details in the new [Synchronized Gear & Extruder](https://github.com/moggieuk/Happy-Hare/wiki/Synchronized-Gear-Extruder#-analogproportional-types-p) wiki page.
 
-- **AutoTuner**: Constantly evaluates the correct rotation distance of the MMU as it's synchronizing with the extruder.
+### AutoTuner:
+Constantly evaluates the correct rotation distance of the MMU as it's synchronizing with the extruder.
   - Now with option to save calibrated value
   - Experimental "flowrate" display in UI's if used in conjunction with analog sync-feedback sensor
 
-- **Revised Espooler Control**: Upgraded `MMU_ESPOOLER` command to conveniently operate on any spool. Includes tightening and loosening operations.
+### Revised Espooler Control:
+Upgraded `MMU_ESPOOLER` command to conveniently operate on any spool. Includes tightening and loosening operations.
 
 - **MMU Heater control**: Many new designs have integrated heaters into the filament enclosures so now Happy Hare can conveniently control the heater temperature and display the environment in the new Mainsail/Fluidd UI's.
   - This system controls a list of max filament temperatures so wil never exceed the lowest temperature OR that of your MMU construction!
