@@ -94,6 +94,8 @@ cd Happy-Hare
 
 <hr>
 
+<br>
+
 ## v3.3.0
 
 This is likely the last of the v3 release (v4 with vastly improved installation and modular hardware definition comming soon!)
@@ -146,6 +148,8 @@ and
   - Prevent error when color certain colored messages
 
 <hr>
+
+<br>
 
 ## v3.2.0
 
@@ -229,6 +233,8 @@ New purge configuration and reference "bucket" purge macro:
 
 <hr>
 
+<br>
+
 ## v3.0.2
 
 **Support for Multiple MMU**
@@ -250,6 +256,8 @@ New purge configuration and reference "bucket" purge macro:
 
 <hr>
 
+<br>
+
 ## v3.1.0
 
 **Mainsail beta!!**
@@ -262,6 +270,8 @@ New purge configuration and reference "bucket" purge macro:
 
 <hr>
 
+<br>
+
 ## v3.0.1
 
 **Production Release for v3**
@@ -271,6 +281,8 @@ New purge configuration and reference "bucket" purge macro:
 - Dare I say **fixed the majority of Timer Too Close (TTC) errors**.  Really... results are very promising.
 
 <hr>
+
+<br>
 
 ## v3.0.0
 
@@ -358,7 +370,9 @@ E.g. In this example I have my "gate map" populated with filaments (that were pu
 
 <hr>
 
-### v2.7.3
+<br>
+
+## v2.7.3
 
 ** Blobifier v1.5 update. Pretty cool update by @dendrowen incorporating @igiannakas idea of pulsing purging!**
 
@@ -377,7 +391,9 @@ E.g. In this example I have my "gate map" populated with filaments (that were pu
 
 <hr>
 
-### v2.7.2
+<br>
+
+## v2.7.2
 
 **Addressed design oversight in toolhead calibration settings when cutting tips**
 
@@ -396,7 +412,9 @@ E.g. In this example I have my "gate map" populated with filaments (that were pu
 
 <hr>
 
-### v2.7.1
+<br>
+
+## v2.7.1
 
 **Completely revised parking and movement for toolchange operations:**
 
@@ -446,14 +464,18 @@ E.g. In this example I have my "gate map" populated with filaments (that were pu
 
 <hr>
 
-### v2.7.0 (patches)
+<br>
+
+## v2.7.0 (patches)
 
 - Lots of work to avoid TTC errors. Specifically working around what appears to be a klipper bug when lots of homing moves are used. I know this has solved the problem for the 4 users I was working closely with.
 - Improved error reporting for connection problems with SpoolMan.
 
 <hr>
 
-### v2.7.0
+<br>
+
+## v2.7.0
 
 **Main focus: tighter integration with spoolman**
 
@@ -487,7 +509,9 @@ E.g. In this example I have my "gate map" populated with filaments (that were pu
 
 <hr>
 
-### v2.6.0
+<br>
+
+## v2.6.0
 
 **Main focus on this release is the reduction of blobing, stringing and tuning** for beautiful prints Read [here](https://github.com/moggieuk/Happy-Hare/wiki/Blobbing-and-Stringing). Most issues are because of incorrect toolhead parameters and the former lack of a retract setting when the toolhead is moving.  Both of those are now solved with automated toolhead calibration (including tip cutting variables) and an new z-hop ramp setting:
 
@@ -518,13 +542,17 @@ E.g. In this example I have my "gate map" populated with filaments (that were pu
 
 <hr>
 
-### v2.5.2
+<br>
+
+## v2.5.2
 
 - Doc converted to Wiki and removed from distribution. Old doc links will be invalid
 
 <hr>
 
-### v2.5.1 (patches)
+<br>
+
+## v2.5.1 (patches)
 
 - Fixed incorrect doc in `mmu_macro_vars`
 - Bug: Fixed user defined load/unload_sequence macro names (previously would always look for default names)
@@ -533,7 +561,9 @@ E.g. In this example I have my "gate map" populated with filaments (that were pu
 
 <hr>
 
-### v2.5.1
+<br>
+
+## v2.5.1
 
 The release provides more flexibilty in tool change movement, introduces consumption counters, optimizes statistics output
 
@@ -555,8 +585,10 @@ The release provides more flexibilty in tool change movement, introduces consump
 
 <hr>
 
+<br>
 
-### v2.5.0 (Recommend Klipperscreen-Happy Hare edition should be updated to get dialog popup fixes)
+
+## v2.5.0 (Recommend Klipperscreen-Happy Hare edition should be updated to get dialog popup fixes)
 
 This release centralizes macro configuration and extends will a lot more pre-packaged options
 
@@ -630,14 +662,18 @@ E.g.
 
 <hr>
 
-### v2.4.3
+<br>
+
+## v2.4.3
 
 - Bug fixes reported via github "Issues"
 - Added capability to install to auto-check github to ensure the latest version and to switch branches with `-b <branch name>` option
 
 <hr>
 
-### v2.4.2 (Klipperscreen-Happy Hare edition will also need to be updated)
+<br>
+
+## v2.4.2 (Klipperscreen-Happy Hare edition will also need to be updated)
 
 - New placeholder preprocessing for colors and filament temps pulled from you slicer ( !colors! and !temperatures! ). See [here](Gcode-Preprocessing)
 - LED update: New effect `custom_color`.  This will display colors stored for each gate based on user setting. One example use is to render the colors used in the slicer so you can visually compare with what is loaded.  Documentation is in the gcode pre-processing section.
@@ -656,7 +692,9 @@ E.g.
 
 <hr>
 
-### v2.4.1
+<br>
+
+## v2.4.1
 
 - Fixes / update to the way toolhead movement occurs through the "sequence macros" like `_MMU_PRE_UNLOAD` and `_MMU_POST_LOAD` etc. 
   - Also if enabled these will now work while not actively printing (that was an oversight)
@@ -668,7 +706,9 @@ E.g.
 
 <hr>
 
-### v2.4.0
+<br>
+
+## v2.4.0
 
 - Updated LED support with lots more "multi-segment" flexibility
 - New servo calibration - to fine tune and save without klipper restart!
@@ -690,7 +730,9 @@ E.g.
 
 <hr>
 
-### v2.3.1
+<br>
+
+## v2.3.1
 
 - Better Spoolman integration: will now pull material and colors from spoolman in addition to activating the spool
 - Allow the LED effects to be configure anywhere on a chain (as well as gate 0->N or N->0 ordering)
@@ -706,7 +748,9 @@ E.g.
 
 <hr>
 
-### v2.3.0
+<br>
+
+## v2.3.0
 
 **NOTE: Requires Klipper 0.12.0 or greater**
 
@@ -725,7 +769,9 @@ New Features:
 
 <hr>
 
-### v2.2.0
+<br>
+
+## v2.2.0
 
 - Replacement of manual steppers with new MMU toolhead - faster homing and movements in general, new optional `gate` and `extruder` sensors, optional encoder, intial support for Tradrack and other customized designs.
 - Ever wanted to use Happy Hare on a non-ERCF MMU?
@@ -738,7 +784,9 @@ New Features:
 
 <hr>
 
-### v2.1.0
+<br>
+
+## v2.1.0
 
 - Speed and extrusion overrides (M220/M221) support .. records overrides across tool changes (MMU_TOOL_OVERRIDES command to see/reset)
 - SpoolMan support (new options to MMU_GATE_MAP for SpoolD.. see  doc)
@@ -755,7 +803,9 @@ New Features:
 
 <hr>
 
-### v2.0.1
+<br>
+
+## v2.0.1
 
 - Initial Release (forked from my ERCF-Software-V3 project which is now deprecated).
 - HHv2 is a rewrite to structure the software so it can support all types of MMU (only ERCF at release) and sanitize command set
@@ -765,6 +815,8 @@ New Features:
 - Much better doc and LOTS of new features to discover
 
 <hr>
+
+<br>
 
 <br>
 
