@@ -25,11 +25,11 @@ Happy Hare can optionally drive a DC "espooler" for each gate. Typically this wi
 
 ## ![#f03c15](resources/f03c15.png) ![#c5f015](resources/c5f015.png) ![#1589F0](resources/1589F0.png) Hardware Config
 
-If you need to control an espooler, you will need to ensure that `mmu_hardware.cfg` and `mmu.cfg` are setup up correctly. On a fresh installation this should be added automatically but you can add manually if missing:
+If you need to control an espooler, you will need to ensure that `mmu_hardware.cfg` and `mmu.cfg` are setup correctly. On a fresh installation this should be added automatically but you can add manually if missing:
 
 ### `mmu_hardware.cfg`
 
-Add this section to you `mmu_hardware.cfg` file. The commented lines can be left commented and are there to remind you of some advanced configuration options. Note that the choice of pwm/digital motor control, hardware/software pwm, scaling, etc are applied to all gates because the assumption is that configuration will be consistent. It is recommended that you leave the pin aliases and define the actual pins in the pins alias file `mmu.cfg`
+Add this section to your `mmu_hardware.cfg` file. The commented lines can be left commented and are there to remind you of some advanced configuration options. Note that the choice of pwm/digital motor control, hardware/software pwm, scaling, etc. are applied to all gates because the assumption is that configuration will be consistent. It is recommended that you leave the pin aliases and define the actual pins in the pins alias section in `mmu.cfg`
 
 ```yaml
 # ESPOOLER (OPTIONAL) -------------------------------------------------------------------------------------------------
@@ -101,7 +101,7 @@ Define your pins here. Typically you will either be using just the `_RWD` pins t
 ```
 
 > [!NOTE]  
-> - If you were using the previous macro based respooler then you might need to remove the old pin aliases
+> - If you were using the previous macro based respooler then you might need to remove old pin aliases
 
 <br>
 
@@ -109,7 +109,7 @@ Define your pins here. Typically you will either be using just the `_RWD` pins t
 
 ### `mmu_parameters.cfg`
 
-The upgrade process should have added the following section to your `mmu_parameters.cfg` but if not you can add by hand:
+The upgrade process should have added the following section to your `mmu_parameters.cfg` but if not, you can add by hand:
 
 ```yaml
 # ESpooler control -----------------------------------------------------------------------------------------------------
@@ -165,7 +165,7 @@ espooler_rewind_burst_power: 100                # The % power of the rewind burs
 espooler_rewind_burst_duration: 0.4             # The duration of the rewind burst move is seconds
 ```
 
-The supplied defaults are generally a good starting point. Note that unsed options are ignored so it is advised to leave them in place (upgrade will likely reinstall them anyway). For example, if you don't have "assist" motors configured in the hardware, the `espooler_operations` "assist" and "print" will be ignored -- this option is most useful if you wanted to turn OFF the functionality even if the hardware is configured.
+The supplied defaults are generally a good starting point. Note that unused options are ignored so it is advised to leave them in place (upgrade will likely reinstall them anyway). For example, if you don't have "assist" motors configured in the hardware, the `espooler_operations` "assist" and "print" will be ignored -- this option is most useful if you wanted to turn OFF the functionality even if the hardware is configured.
 
 Most of the settings are self explanatory but a couple of worth further explanation:
 
@@ -204,11 +204,11 @@ This defines the stepper speed at which the espooler will start. It is generally
 
 #### `espooler_assist_reduced_speed`
 
-This is a percentage of the calculated "rewind" speed and is because, whilst you want the espooler to over-rewind to keep the filament tight you DON'T want it to over-unwind when loading. Thus a 50% setting will run the loading "assist" at 50% of the "rewind" speed. Note that this speed will never drop below the "in-print" power.
+This is a percentage of the calculated "rewind" speed. While you want the espooler to over-rewind to keep the filament tight, you DON'T want it to over-unwind when loading. Thus a 50% setting will run the loading "assist" at 50% of the "rewind" speed. Note that this speed will never drop below the "in-print" power.
 
 #### `espooler_printer_power`
 
-This is a % of the maximum power (max pwm signal) that is applied to the espooler motor while printing. This should not be large enough to sping the spool but rather acts as "releasing the braking effort" so there is less strain pulling from the spool while printing. It is recommended that you exclude "print" from `espooler_operations` initially until you determine that it is causing too much of a braking effect. You might also want to look at one of the intelligent "burst" modes.
+This is a % of the maximum power (max pwm signal) that is applied to the espooler motor while printing. This should not be large enough to spin the spool but rather acts as "releasing the braking effort" so there is less strain pulling from the spool while printing. It is recommended that you exclude "print" from `espooler_operations` initially until you determine that it is causing too much of a braking effect. You might also want to look at one of the intelligent "burst" modes.
 
 #### `espooler_assist_extruder_move_length` and `espooler_assist_burst_*`
 
@@ -362,7 +362,7 @@ You should see the jump to burst operation and then falling back to 0% but in bu
 
 ## ![#f03c15](resources/f03c15.png) ![#c5f015](resources/c5f015.png) ![#1589F0](resources/1589F0.png) MMU_ESPOOLER Command
 
-The `MMU_ESPOOLER` command is idea for testing but may have uses elsewhere where you want direct control of the motors.
+The `MMU_ESPOOLER` command is ideal for testing but may have application elsewhere where you want direct control of the motors.
 
 ### Syntax
 
@@ -393,7 +393,7 @@ MMU_ESPOOLER GATE=0 OPERATION="rewind" POWER=50
 # This will turn off the epooler for gate 0
 MMU_ESPOOLER GATE=0 OPERATION="off"
 
-# This will energise the gate 2 espooler ready for printing at the default configured power level.. perhaps useful when purging out of a print
+# This will energise the gate 2 espooler ready for printing at the default configured power level.. perhaps useful when purging out of print
 MMU_ESPOOLER GATE=2 OPERATION="print"
 
 # Without options this will give a status of all espooler motors
@@ -402,7 +402,7 @@ MMU_ESPOOLER
 
 ### Burst operation
 
-Typically burst operation is automatic based on configuration but you can test/experiment directly with the `MMU_ESPOOLER` command. The gate, power an duration will default to the current gate, configured power and duration, if not specified. Note that if the espooler for the given gate is not in a "print" mode the burst request will be ignored. So to completely test standalone you will need to first put one of the espoolers into "in-print" mode, then the burst can be sent.
+Typically burst operation is automatic based on configuration but you can test/experiment directly with the `MMU_ESPOOLER` command. The gate, power and duration will default to the current gate, configured power and duration if not specified. Note that if the espooler for the given gate is not in a "print" mode, the burst request will be ignored. So to completely test standalone you will need to first put one of the espoolers into "in-print" mode, then the burst can be sent.
 
 ```yaml
 MMU_ESPOOLER GATE=0 OPERATION=print POWER=0

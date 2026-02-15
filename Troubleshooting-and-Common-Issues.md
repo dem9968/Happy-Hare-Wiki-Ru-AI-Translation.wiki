@@ -59,6 +59,19 @@ cd ~/Happy-Hare
 ./install.sh
 ```
 
+### <img src="Troubleshooting-and-Common-Issues/carrot.png" alt="" width="24"> "Section 'menu __main __mmu' is not a valid config section error
+
+If you see this startup error:
+<p align="center"><img src="Troubleshooting-and-Common-Issues/menu__main__mmu_error.png" alt="" width="600"/></p>
+
+You enabled the optional text‑based MMU menus during installation, but your printer doesn’t have a compatible Mini12864 display and controller.  **Note:** This is not required for Happy Hare KlipperScreen.
+
+To fix the issue, comment out or remove this line from your `printer.cfg`:
+
+```yaml
+include [include mmu/optional/mmu_menu.cfg]
+```
+
 <br>
 
 ## ![#f03c15](resources/f03c15.png) ![#c5f015](resources/c5f015.png) ![#1589F0](resources/1589F0.png) Klipper Issues

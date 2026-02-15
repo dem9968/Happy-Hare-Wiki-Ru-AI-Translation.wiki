@@ -12,7 +12,7 @@
 - [Printer Variables](#---printer-variables)
 - [Troubleshooting](#---troubleshooting)
 
-Happy Hare includes an **MMU Environment Manager** that can control one heater (shared enclosure) or multiple heaters (one per gate) and provides a managed **filament drying cycle**. Drying can terminate based on a timer or (if the sensor supports it) humidity goal. During drying the manager can optionally call a **venting macro** and, if an **eSpooler** is fitted, periodically rotate spools -- converting your MMU into a forbidible filament dryer!
+Happy Hare includes an **MMU Environment Manager** that can control one heater (shared enclosure) or multiple heaters (one per gate) and provides a managed **filament drying cycle**. Drying can terminate based on a timer or (if the sensor supports it) humidity goal. During drying the manager can optionally call a **venting macro** and, if an **eSpooler** is fitted, periodically rotate spools -- converting your MMU into a formidable filament dryer!
 
 <br>
 
@@ -182,14 +182,14 @@ Drying filaments in gates: 1,2,6,7
 Cycle time: 4 hours (remaining: 3 hours 46 minutes)
 Target humidity: 25.5% (current: 63.6%)
 Drying temp: 55.0°C (current: 48.3°C)
-Venting operational (runing macro _MMU_VENT every 15 minutes, next in 11 minutes)
+Venting operational (running macro _MMU_VENT every 15 minutes, next in 11 minutes)
 Spool rotation enabled (every 5 minutes, next in <1 minute)
 ```
 
 with per-gate heaters, additional status will be reported, for example:
 ```
 ...
-Per-gate dryer mode (max concurrent heaters: 3). Humidty target 25.5%
+Per-gate dryer mode (max concurrent heaters: 3). Humidity target 25.5%
 Gate 1: (timer complete, final humidity: 22.3%)
 Gate 2: Drying ABS 27.3°C (target 65.0°C), humidity 62.9%, 1 hour 1 minute remaining
 Gate 5: Drying PLA 27.3°C (target 45.0°C), humidity 63.1%, 1 hour 1 minute remaining
@@ -306,9 +306,9 @@ Behavior when a managed cycle is running:
 
 ## ![#f03c15](resources/f03c15.png) ![#c5f015](resources/c5f015.png) ![#1589F0](resources/1589F0.png) Venting Macro
 
-Venting is optional and runs **only during a drying cycle**. The purpose is to allow warm humid air to be flushed from the enclosure thus decreasing drying time. Many MMU's have a passive vent system but some employ a servo actuated vent and perhaps even an extraction fan. The use of a user defined macro allows complete flexibilty for you particular setup.
+Venting is optional and runs **only during a drying cycle**. The purpose is to allow warm humid air to be flushed from the enclosure thus decreasing drying time. Many MMU's have a passive vent system but some employ a servo actuated vent and perhaps even an extraction fan. The use of a user defined macro allows complete flexibility for your particular setup.
 
-The vent macro should both open and close the vent hoever it is only called once. It is not recommended to wait (M400) inside of the macro but instead queue a dealyed vent close macro. The supplied examples `_MMU_VENT` is a great template and demonstrates how this can be accomplished.
+The vent macro should both open and close the vent, however it is only called once. It is not recommended to wait (M400) inside of the macro but instead queue a delayed vent close macro. The supplied example `_MMU_VENT` is a great template and demonstrates how this can be accomplished.
 
 Venting functional is enabled by setting:
 
