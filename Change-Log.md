@@ -85,7 +85,7 @@ Several Happy Hare `mmu_parameters.cfg` settings have also been renamed in this 
 ```yaml
 selector_touch_enable --> selector_touch_enabled 
 enable_clog_detection --> encoder_clog_detection_enabled 
-enable_endless_spool --> endless_spool_enabled
+enable_endless_spool  --> endless_spool_enabled
 ```
 
 ### Potential issues:
