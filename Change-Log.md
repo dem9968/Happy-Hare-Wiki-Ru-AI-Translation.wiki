@@ -80,6 +80,14 @@ A few fixes and improved look an useability of the main panel display
 
 <img src="Change-Log/new_help_system.png" width="60%">
 
+### Renamed Settings
+Several Happy Hare `mmu_parameters.cfg` settings have also been renamed in this release:
+```yaml
+selector_touch_enable --> selector_touch_enabled 
+enable_clog_detection --> encoder_clog_detection_enabled 
+enable_endless_spool --> endless_spool_enabled
+```
+
 ### Potential issues:
 With Happy Hare v3 I have made effort to retain Python 2.7 support despite being deprecated Jan 1 2020.  I have continued this committment but no long have a Python 2.7 system to test with, so it is possible there could be errors -- these would be blatent and easy to fix. Let me know.  BTW Be warned, HHv4 will drop Python 2.7 support.
 
