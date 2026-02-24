@@ -170,7 +170,7 @@ sync_feedback_analog_neutral_point: 0.50        # Biasing of neutral point (sens
 
 > **NOTE**
 > Proportional Sync-Feedback sensors must be plugged into an ADC capable GPIO port to function properly. <br>
-> If the above block isn't defined under `[mmu_sensors]` section in `mmu_hardware.cfg`, you will need to manually add it to your configuration.
+> Also if the above block isn't defined under `[mmu_sensors]` section in `mmu_hardware.cfg`, you will need to manually add it to your configuration.
 
 Once you have set the `sync_feedback_analog_pin:` and restarted Klipper / Kalico, you can use the `MMU_QUERY_PSENSOR` command to verify positional data is being received from the sensor. When the sensor is configured correctly and plugged into a valid ADC GPIO port, `MMU_QUERY_PSENSOR` will return raw (`0 to 1`) and normalised (`-1 to 1`) positional sensor values. Check the ***raw value*** changes when you move the sensor shuttle and rerun the command before continuing.
 
