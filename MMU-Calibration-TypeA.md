@@ -14,7 +14,7 @@ This guide is for [Type-A](Conceptual-MMU#---type-a) MMU/AFC's including:
   - [1. Selector Offsets](MMU-Calibration-TypeA#---step-1-calibrate-selector-offsets)
   - [2. Servo](MMU-Calibration-TypeA#---step-2-calibrate-your-servo)
   - [3. Gear Stepper](MMU-Calibration-TypeA#---step-3-calibrate-your-gear-stepper)
-  - [4. Encoder](MMU-Calibration-TypeA#---step-4-calibrate-your-encoder-if-fitted)
+  - [4. Encoder](MMU-Calibration-TypeA#---step-4-calibrate-your-encoder)
   - [5. Bowden Length](MMU-Calibration-TypeA#---step-5-calibrate-bowden-length)
   - [6. Gates](MMU-Calibration-TypeA#---step-6-calibrating-individual-gates)
 - [Calibration Storage](MMU-Calibration-TypeA#---calibration-storage)

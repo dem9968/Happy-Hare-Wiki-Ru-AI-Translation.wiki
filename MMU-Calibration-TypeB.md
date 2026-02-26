@@ -9,12 +9,12 @@ This guide is for [Type-B](Conceptual-MMU#---type-b) MMU/AFC's including:
 &bull; Night Owl<br>
 &bull; QuattroBox<br>
 
-- [Calibration Steps](#---calibration-steps)
-  - [1. Gear 0 Stepper](#---step-1-calibrate-rotation-distance-of-gear-0-stepper)
-  - [2. Encoder (option)](#---step-2-calibrate-your-encoder-option)
-  - [3. Bowden Length](#---step-3-calibrate-bowden-length)
-  - [4. Gates/Lanes](#---step-4-calibrating-individual-gates)
-- [Calibration Storage](#---calibration-storage)
+- [Calibration Steps](MMU-Calibration-TypeB#---calibration-steps)
+  - [1. Gear 0 Stepper](MMU-Calibration-TypeB#---step-1-calibrate-rotation-distance-of-gear-0-stepper)
+  - [2. Encoder (option)](MMU-Calibration-TypeB#---step-2-calibrate-your-encoder-option)
+  - [3. Bowden Length](MMU-Calibration-TypeB#---step-3-calibrate-bowden-length)
+  - [4. Gates/Lanes](MMU-Calibration-TypeB#---step-4-calibrating-individual-gates)
+- [Calibration Storage](MMU-Calibration-TypeB#---calibration-storage)
 - [Calibration Commands Reference](Command-Reference#---calibration)
 
 This discussion assumes that you have setup and debugged your hardware configuration. A detailed disscusion can be found under [Hardware Configuration](Hardware-Configuration).
