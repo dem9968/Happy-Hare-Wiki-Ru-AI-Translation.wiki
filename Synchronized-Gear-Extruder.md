@@ -98,7 +98,7 @@ Happy Hare currently supports four different types of sync-feedback sensors:
 
 The [Belay](https://github.com/Annex-Engineering/Belay) project by Annex Engineering is a good example of **Type-TO**. It sits somewhere in the bowden path between the MMU and extruder and provides a spring loaded "gap" in the PTFE tube and triggers when the filament starts to come under tension (the sensor shuttle moves towards the print head).
 
-Many MMU projects already incorporate **Type-D** dual-switch sync-feedback sensors options. For example: [QuattroSync](https://github.com/Batalhoti/QuattroSync) from QuattroBox, [TurtleNeck](https://github.com/ArmoredTurtle/TurtleNeck) from BoxTurtle, and [EMUSync](https://github.com/DW-Tas/EMU/tree/main/STL/Tension-compression-sensor) from EMU – Expandable Multi-material Unit projects. Most of these sensor options currently rely on micro-switch mechanisms although the EMU project has a proportional sensor under development using the [PFS Sensor](https://github.com/kashine6/Proportional-Sync-Feedback-Sensor) module.
+Many MMU projects already incorporate **Type-D** dual-switch sync-feedback sensor options. For example: [QuattroSync](https://github.com/Batalhoti/QuattroSync) from QuattroBox, [TurtleNeck](https://github.com/ArmoredTurtle/TurtleNeck) from BoxTurtle, and [EMUSync](https://github.com/DW-Tas/EMU/tree/main/STL/Tension-compression-sensor) from EMU – Expandable Multi-material Unit projects. Most of these sensor options currently rely on micro-switch mechanisms although the EMU project has a proportional sensor under development using the [PFS Sensor](https://github.com/kashine6/Proportional-Sync-Feedback-Sensor) module.
 
 Pay attention to switch orientation - filament is under TENSION when the buffer mechanism is squeezed, and filament is under COMPRESSION when the buffer mechanism is expanded. E.g. look at this design:
 
@@ -169,7 +169,8 @@ sync_feedback_analog_neutral_point: 0.50        # Biasing of neutral point (sens
 ```
 
 > **NOTE**
-> Proportional Sync-Feedback sensors must be plugged into an ADC capable GPIO port to function properly.
+> Proportional Sync-Feedback sensors must be plugged into an ADC capable GPIO port to function properly. <br>
+> Also if the above block isn't already defined under the `[mmu_sensors]` section in `mmu_hardware.cfg`, manually add it to your configuration.
 
 Once you have set the `sync_feedback_analog_pin:` and restarted Klipper / Kalico, you can use the `MMU_QUERY_PSENSOR` command to verify positional data is being received from the sensor. When the sensor is configured correctly and plugged into a valid ADC GPIO port, `MMU_QUERY_PSENSOR` will return raw (`0 to 1`) and normalised (`-1 to 1`) positional sensor values. Check the ***raw value*** changes when you move the sensor shuttle and rerun the command before continuing.
 
@@ -192,7 +193,7 @@ This is a necessary one-time operation to determine the ADC limits for your anal
 
 `MMU_CALIBRATE_PSENSOR` can now be used to automatically determine the full range of sensor motion and required configuration values for the sensor.
 
-Before running `MMU_CALIBRATE_PSENSOR`, ensure filament is loaded. The calibration routine will advance / retract the gear stepper in 2mm increments in both directions until the extremes are reached and sensor readings stop changing. If repeated calibrations produce significantly different results and recommendations, you may need to override and increase the maximum distanced probed e.g. `MMU_CALIBRATE_PSENSOR MOVE=<distance in mm>` By default, this distance is based on `sync_feedback_buffer_maxrange` defined in `mmu_parameters.cfg` (as above).
+Before running `MMU_CALIBRATE_PSENSOR`, ensure filament is loaded. The calibration routine will advance / retract the gear stepper in 2mm increments in both directions until the extremes are reached and sensor readings stop changing. If repeated calibrations produce significantly different results and recommendations, you may need to override and increase the maximum distanced probed e.g. `MMU_CALIBRATE_PSENSOR MOVE=<distance in mm>` By default, this distance is based on `sync_feedback_buffer_maxrange` defined in `mmu_parameters.cfg`.
 
 Depending on the orientation of the sensors magnet or proportional feedback sensor design, reported values for compression and tension may be reversed or differ from the example shown below. For best fidelity, raw ADC values returned for sensor limits should ideally be as close to `0` and `1` as possible.
 
