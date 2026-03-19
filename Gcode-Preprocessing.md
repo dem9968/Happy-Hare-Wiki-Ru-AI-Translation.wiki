@@ -34,11 +34,11 @@ The Happy Hare pre-processor implements similar functionality but runs when the 
 
 > [!IMPORTANT]  
 > The preprocessing is quite efficient but for very large gcode files could exceed the moonraker default of 20 seconds resulting in a moonraker error. To address this, set:<br>
-> ```
+> ```yml
 > [file_manager]
 > default_metadata_parser_timeout: 120
-> 
-> with other options in the file_manager section
+> ```
+> (with other options in the file_manager section)
 
 > [!NOTE]  
 > The `{referenced_tools}` placeholder has been submitted as a PR for PrusaSlicer (over 3 years ago!) but it has not yet been incorporated, so you can use `!referenced_tools!` instead!
