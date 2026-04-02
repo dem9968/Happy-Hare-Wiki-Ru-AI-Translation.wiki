@@ -1,125 +1,125 @@
-#### Page Sections:
+#### Разделы страницы:
 
-- [Tuning Filament Tips](#---tuning-filament-tips)
-  - [Tuning Happy Hare Cut Tip Macro](#tuning-happy-hare-_mmu_cut_tip-macro)
-- [Purge Volumes](#---purge-volumes)
-  - [Tuning `toolhead_ooze_reduction`](#tuning-toolhead_ooze_reduction)
-- [No Wipe Tower Option](#---no-wipe-tower-option)
-- [Tip Cutting](#---tip-cutting)
+- [Настройка кончиков филамента](#---настройка-кончиков-филамента)
+  - [Настройка макроса резки кончика Happy Hare](#настройка-макроса-_mmu_cut_tip-happy-hare)
+- [Объёмы продувки](#---объёмы-продувки)
+  - [Настройка `toolhead_ooze_reduction`](#настройка-toolhead_ooze_reduction)
+- [Опция без башни протирки](#---опция-без-башни-протирки)
+- [Резка кончика](#---резка-кончика)
 
-There are two parts to an MMU toolchange that are critical to get set up correctly: tip forming and purging. Tip forming is optional if you go the extra step and configure a filament cutting option, but even if you do, it is advisable to have the ability to create decent tips for times when you are not using the cutter or want to fallback to the "traditional" method. Purging is the process of removing remnants of the old filament (and color) so that your print has clean color changes with sharp edges. Let's look at setting up those two capabilities.
+Есть две части смены инструмента MMU, которые критически важно правильно настроить: формирование кончика и продувка. Формирование кончика опционально, если вы делаете дополнительный шаг и настраиваете опцию резки филамента, но даже если вы это делаете, рекомендуется иметь возможность создавать достойные кончики для случаев, когда вы не используете резак или хотите вернуться к «традиционному» методу. Продувка — это процесс удаления остатков старого филамента (и цвета), чтобы ваша печать имела чистые переходы цвета с чёткими краями. Давайте рассмотрим настройку этих двух возможностей.
 
 <br>
 
-## ![#f03c15](resources/f03c15.png) ![#c5f015](resources/c5f015.png) ![#1589F0](resources/1589F0.png) Tuning Filament Tips
+## ![#f03c15](resources/f03c15.png) ![#c5f015](resources/c5f015.png) ![#1589F0](resources/1589F0.png) Настройка кончиков филамента
 
 <img align="right" src="Tip-Forming-and-Purging/good_tips.png" width="150" alt="Good Tips">
-The shape of filament tips is of crucial importance for a reliable system. The filament tips need to look like tiny spears, free of any blobs or long hairs. Here are some proper tips that won’t cause any issue:
+Форма кончиков филамента имеет решающее значение для надёжной системы. Кончики филамента должны выглядеть как крошечные копья, без каких-либо капель или длинных волосков. Вот несколько правильных кончиков, которые не вызовут никаких проблем:
 
 <br>&nbsp;
 <br>&nbsp;
 <br>&nbsp;
 <br>&nbsp;
 
-### Prusa Defaults
+### Значения по умолчанию Prusa
 
-A very solid base for filament profile multimaterial section is to use the default filament Prusa MMU profiles. To do that, add an Prusa printer + MMU from the system presets printers, and then select the MMU printer (NOT the Single one). From there, you’ll be able to access the list of filament system presets built for MultiMaterial (they have the @MMU tag in their name, only use those).
+Очень солидная база для раздела мультиматериала профиля филамента — использовать профили филамента Prusa MMU по умолчанию. Для этого добавьте принтер Prusa + MMU из системных пресетов принтеров, а затем выберите принтер MMU (НЕ одиночный). Оттуда вы сможете получить доступ к списку системных пресетов филамента, созданных для MultiMaterial (они имеют тег @MMU в своём имени, используйте только их).
 
 <p align="center"><img src="Tip-Forming-and-Purging/prusa_starting_point.png" width="60%" alt="Good Starting Point"></p>
 
-Use the filament type of your choice (ABS, PETG, PLA etc.) and use their Multimaterial section settings (Filament Settings) as the basis for your own filaments profiles.
+Используйте тип филамента по вашему выбору (ABS, PETG, PLA и т.д.) и используйте их настройки раздела Multimaterial (Filament Settings) в качестве основы для ваших собственных профилей филаментов.
 
 <p align="center"><img src="Tip-Forming-and-Purging/prusa_tip_params.png" width="40%" alt="Example Tip Params"></p>
 
-Also, even if not using the slicer tip forming and ONLY using Happy Hare tip forming, you might still want to consult the Prusa Slicer / Super Slicer  reference as a starting point for `_MMU_FORM_TIP` macro variables since they mimic the behavior of these slicers.
+Кроме того, даже если не используете формирование кончика слайсером и ТОЛЬКО используете формирование кончика Happy Hare, вы всё равно можете обратиться к справочнику Prusa Slicer / Super Slicer в качестве отправной точки для переменных макроса `_MMU_FORM_TIP`, поскольку они имитируют поведение этих слайсеров.
 
 <br>
 
-### Tuning Happy Hare `_MMU_FORM_TIP` Macro
+### Настройка макроса `_MMU_FORM_TIP` Happy Hare
 
-Happy Hare has a default macro to form tips. It uses a similar approach to Super Slicer / Prusa Slicer and thus the leanings from one can be applied to the other. The macro is defined in `mmu_form_tip.cfg` but the configuration variables are in `mmu_macro_vars.cfg` under the `_MMU_FORM_TIP_VARS` section. Tuning tips is a pain (hence the advent of filament cutting) but it can be made easier by following this procedure:
+Happy Hare имеет макрос по умолчанию для формирования кончиков. Он использует подход, аналогичный Super Slicer / Prusa Slicer, и поэтому выводы из одного могут быть применены к другому. Макрос определён в `mmu_form_tip.cfg`, но переменные конфигурации находятся в `mmu_macro_vars.cfg` в разделе `_MMU_FORM_TIP_VARS`. Настройка кончиков — это боль (отсюда появление резки филамента), но это можно упростить, следуя этой процедуре:
 
-- Remove the bowden tube from your toolhead so you can freely pass in filament
-- Cut a 400mm piece of filament you are trying to tune
-- Set you extruder temperature
-- Hold the fragment of filament up to the extruder gears and type:
+- Снимите боуден-трубку с вашего тулхеда, чтобы вы могли свободно пропускать филамент
+- Отрежьте кусок филамента 400 мм, который вы пытаетесь настроить
+- Установите температуру экструдера
+- Поднесите фрагмент филамента к шестерням экструдера и введите:
 
 ```text
 MMU_LOAD EXTRUDER_ONLY=1
 ```
 
-(assuming the rest of the MMU setup is complete this will load the filament to the nozzle)
-- Extrude a few more mm of filament (via console or your favorite UI like Mainsail) to ensure the extruder is primed. then:
+(при условии, что остальная настройка MMU завершена, это загрузит филамент до сопла)
+- Экструдируйте ещё несколько мм филамента (через консоль или ваш любимый UI, такой как Mainsail), чтобы убедиться, что экструдер готов. затем:
 
 ```yaml
 MMU_TEST_FORM_TIP
 ```
 
-(this will run the tip forming macro and eject the filament for inspection)
+(это запустит макрос формирования кончика и вытолкнет филамент для инспекции)
 
-- To make adjustments you can specify any of the macro variables on the command line. They are sticky so you don't have to set each one each time. E.g.
+- Для внесения корректировок вы можете указать любую из переменных макроса в командной строке. Они липкие, поэтому вам не нужно устанавливать каждую каждый раз. Например,
 
 ```yaml
 MMU_TEST_FORM_TIP cooling_moves=5 unloading_speed=15
 ```
 
-(although shown changing two parameters at once it is often better to do one at a time so you understand the effect)
-- After each test, reinsert the filament and run the `MMU_LOAD EXTRUDER_ONLY=1` command again.
+(хотя показано изменение двух параметров одновременно, часто лучше делать по одному, чтобы вы понимали эффект)
+- После каждого теста снова вставьте филамент и выполните команду `MMU_LOAD EXTRUDER_ONLY=1` снова.
 
-It might take 40-50 attempts until you start to home in on the optimum values for your particular extruder.
+Может потребоваться 40-50 попыток, пока вы не начнёте приближаться к оптимальным значениям для вашего конкретного экструдера.
 
 > [!TIP]  
-> Timesaver: If you have an extruder (entry) sensor configured, then select the bypass before tuning tip forming. Then whenever you insert the filament fragment into the extruder it will automatically be loaded ready for the next test (see `bypass_autoload` setting).
+> Экономия времени: Если у вас настроен сенсор экструдера (входа), то выберите обход перед настройкой формирования кончика. Затем каждый раз, когда вы вставляете фрагмент филамента в экструдер, он будет автоматически загружен, готовый к следующему тесту (см. настройку `bypass_autoload`).
 
 > [!IMPORTANT]  
-> The parameters your just set will only be valid until klipper is restarted. To make this persistent, make sure you edit `mmu_marco_vars.cfg` and your chosen settings.
+> Параметры, которые вы только что установили, будут действительны только до перезапуска klipper. Чтобы сделать это постоянным, убедитесь, что вы отредактировали `mmu_marco_vars.cfg` и ваши выбранные настройки.
 
 <br>
 
-## ![#f03c15](resources/f03c15.png) ![#c5f015](resources/c5f015.png) ![#1589F0](resources/1589F0.png) Purge Volumes
+## ![#f03c15](resources/f03c15.png) ![#c5f015](resources/c5f015.png) ![#1589F0](resources/1589F0.png) Объёмы продувки
 
-In the slicer there are 3 different options when it comes to defining the purging volumes for multi-filament prints:
+В слайсере есть 3 различных опции для определения объёмов продувки для многофиламентных печатей:
 
-- Manual definition
-- Manual matrix volume
-- Advanced purging volume using filament pigmentation
+- Ручное определение
+- Ручной объём матрицы
+- Расширенный объём продувки с использованием пигментации филамента
 
-The manual volume definition is simple to setup but lacks depth and may result in wasted filament, the matrix one becomes complicated if you have a high number of tools and finally the advanced purging volume algorithm requires a filament profile for each different pigmentation value. The latter offers the most control and elimination of waste.
+Ручное определение объёма просто настроить, но ему не хватает глубины и может привести к отходам филамента, матричный становится сложным, если у вас большое количество инструментов, и, наконец, расширенный алгоритм объёма продувки требует профиль филамента для каждого различного значения пигментации. Последний предлагает наибольший контроль и устранение отходов.
 
-Although we are initially talking about how the slicer can create the purge volume matrix who will see later how that information can be passed into Happy Hare for use with custom purge systems that don't require a wipe tower!
+Хотя мы изначально говорим о том, как слайсер может создать матрицу объёма продувки, мы увидим позже, как эта информация может быть передана в Happy Hare для использования с пользовательскими системами продувки, которые не требуют башни протирки!
 
-### Manual Purging Volume Definition
+### Ручное определение объёма продувки
 
-This option allows you to define the total purge volume for each tool by defining the unloaded and loaded values. For instance, swapping from Tool 0 to Tool 1, the purge volume used will be the sum of the Tool 0 unloaded and the Tool 1 loaded.
+Эта опция позволяет вам определить общий объём продувки для каждого инструмента, определяя значения выгруженного и загруженного. Например, при переходе с инструмента 0 на инструмент 1, используемый объём продувки будет суммой выгруженного инструмента 0 и загруженного инструмента 1.
 
 <p align="center">
   <img src="Tip-Forming-and-Purging/manual_purging_volumes.png" width="50%" alt="Manual Purging Volumes">
 </p>
 
-### Matrix Purging Volume Definition
+### Определение объёма продувки матрицы
 
-Clicking on the Show advanced settings in the manual purging volume panel will pop the purging matrix. With this, you can define every single transition precisely, from whatever tool to whatever tool you have. As you can see, when you have a lot of tools you’ll have to track a lot of transitions, which can be painful.
+Нажатие на «Show advanced settings» в панели ручного объёма продувки откроет матрицу продувки. С этим вы можете определить каждый отдельный переход точно, от любого инструмента к любому инструменту, который у вас есть. Как вы можете видеть, когда у вас много инструментов, вам нужно отслеживать много переходов, что может быть болезненным.
 
 <p align="center">
   <img src="Tip-Forming-and-Purging/matrix_purging_volumes.png" width="50%" alt="Matrix Purging Volumes">
 </p>
 
-### Advanced Purge Volumes
+### Расширенные объёмы продувки
 
-#### Slicer Algorithm
+#### Алгоритм слайсера
 
-If you enable the Advanced wiping volume option in the Printer settings, Single Extruder MM setup section, the slicer will use the Pigment percentage, ranging from 0 to 1, to define the purge volume for each swap. You can adjust the different values of this option to finely tune the final purging volume. Note that if you have the same profile for filaments of different colors, you’ll need to duplicate those filament profiles and adjust, for each, the pigment percentage value. Don’t forget to select the proper filament profile for each tool.
+Если вы включите опцию Advanced wiping volume в настройках принтера, разделе Single Extruder MM, слайсер будет использовать процент пигмента, от 0 до 1, для определения объёма продувки для каждой замены. Вы можете регулировать различные значения этой опции для точной настройки финального объёма продувки. Обратите внимание, что если у вас один и тот же профиль для филаментов разных цветов, вам нужно будет продублировать эти профили филаментов и скорректировать для каждого значение процента пигмента. Не забудьте выбрать правильный профиль филамента для каждого инструмента.
 
-#### Happy Hare Algorithm
+#### Алгоритм Happy Hare
 
-Probably the most versatile option is to instruct Happy Hare to calculate a purge volume matrix based on filament colors. This is achieved with the `MMU_CALC_PURGE_VOLUMES` command which could be run by hand but generally would be embedded in your print startup gcode. This command allow for the selection of where the filament color definition comes from:
+Наиболее универсальная опция — инструктировать Happy Hare рассчитать матрицу объёма продувки на основе цветов филаментов. Это достигается с помощью команды `MMU_CALC_PURGE_VOLUMES`, которую можно запустить вручную, но обычно она будет встроена в ваш g-код запуска печати. Эта команда позволяет выбрать, откуда берётся определение цвета филамента:
 
-- gatemap (including imports from Spoolman if configured)
-- slicer extruder color definitions available during the print start sequence when gcode file has been parsed
+- gatemap (включая импорт из Spoolman, если настроено)
+- определения цвета экструдера слайсера, доступные во время последовательности запуска печати, когда файл gcode был проанализирован
 
-It is based on the from/to color pigmentation but can be scaled by using the `MULTIPLIER` parameter. It is also possible to limit the min and max purge volume outside of the default (0-800 mm^3 range) by specifying `MIN=` and `MAX=` parameters.
+Он основан на пигментации цвета from/to, но может быть масштабирован с помощью параметра `MULTIPLIER`. Также возможно ограничить минимальный и максимальный объём продувки за пределами по умолчанию (диапазон 0-800 мм^3), указав параметры `MIN=` и `MAX=`.
 
-E.g. To populate the purge volume matrix from the filament colors defined in the gate map:
+Например, для заполнения матрицы объёма продувки из цветов филаментов, определённых в карте гейтов:
 
 ```text
 MMU_CALC_PURGE_VOLUMES SOURCE=gatemap MULTIPLIER=1.1
@@ -142,7 +142,7 @@ T7   102  122  120  116   65   65  111   -   111
 T8   314  224   98  212  352  352   -   541   -
 ```
 
-E.g. To populate the purge volume matrix from the filament colors read in from the slicer with a minimum purge volume of 50mm^3 you would use:
+Например, для заполнения матрицы объёма продувки из цветов филаментов, прочитанных из слайсера, с минимальным объёмом продувки 50 мм^3, вы будете использовать:
 
 ```text
 MMU_CALC_PURGE_VOLUMES SOURCE=slicer MIN=50
@@ -150,116 +150,116 @@ MMU_CALC_PURGE_VOLUMES SOURCE=slicer MIN=50
 
 
 > [!NOTE] 
-> During a toolchange the printer variable `printer.mmu.toolchange_purge_volume` will contain the suggested TOTAL purge volume comprised of the sum of components:<br>
+> Во время смены инструмента переменная принтера `printer.mmu.toolchange_purge_volume` будет содержать предлагаемый ОБЩИЙ объём продувки, состоящий из суммы компонентов:<br>
 > `purge_volume_from_matrix + residual_filament + cut_tip_fragment`<br>
-> This is recommended to be read by any purging logic
+> Это рекомендуется читать любой логикой продувки
 
-### Purging on the Wipe Tower
+### Продувка на башне протирки
 
-Normally the purging logic is performed by the slicer and written into the g-code. The purged filament will be deposited onto the wipe tower (BTW that is why `enable wipe tower` must be checked to access the purge matrix and then disabled if you want to use the volumes but not the wipe tower).
+Обычно логика продувки выполняется слайсером и записывается в g-код. Продуваемый филамент будет отложен на башню протирки (кстати, поэтому `enable wipe tower` должен быть проверен для доступа к матрице продувки, а затем отключён, если вы хотите использовать объёмы, но не башню протирки).
 
-Even with purge volumes setup correctly the configuration of your toolhead parameters also come into play.  Let's assume that you have correctly defined your toolhead geometry [here](Configuration#---toolhead-loading--unloading) noting that these settings are based on the CAD of your toolhead and are not designed to be tunables. It is still necessary define `toolhead_residual_filament` - the amount of filament naturally left behind in the extruder after filament ejection. In addition if cutting the filament the tip will still be in the extruder. Unfortunately the slicer has no way to know this information and thus it is often necessary to over-compensate and set large purge volumes.
+Даже при правильной настройке объёмов продувки конфигурация параметров вашего тулхеда также вступает в игру. Давайте предположим, что вы правильно определили геометрию вашего тулхеда [здесь](Configuration#---toolhead-loading--unloading), отметив, что эти настройки основаны на CAD вашего тулхеда и не предназначены для настройки. Всё ещё необходимо определить `toolhead_residual_filament` — количество филамента, естественно оставшегося в экструдере после выгрузки филамента. Кроме того, при резке филамента кончик всё ещё будет в экструдере. К сожалению, слайсер не имеет способа узнать эту информацию, и поэтому часто необходимо перекомпенсировать и установить большие объёмы продувки.
 
-Later we describe alternative methods of purging controlled by Happy Hare that take into account, both the configured `toolhead_residual_filament` and the cut filament piece to intelligently calculate the necessary extra purge based on your particular setup.
+Позже мы описываем альтернативные методы продувки, контролируемые Happy Hare, которые учитывают как настроенный `toolhead_residual_filament`, так и отрезанный кусок филамента для интеллектуального расчёта необходимой дополнительной продувки на основе вашей конкретной настройки.
 
 <br>
 
-### Tuning `toolhead_ooze_reduction`
+### Настройка `toolhead_ooze_reduction`
 
-Once you are printing your first multi filament print, check the purge tower to verify that the toolhead calibration settings including `toolhead_residual_filament` are correct. If you notice over extrusion during loads (i.e., plastic blobs on the purge tower after a load) you can fine tune using the `toolhead_ooze_reduction` setting. This controls a small delta in the theoretical loading distance. Typically this would be 0 or a small positive value to reduce the load distance so that the extruder doesn't prematurely extrude plastic.  If you find you need a negative or large value (>5mm) it is likely that your toolhead calibration dimensions or `toolhead_residual_filament` settings are sub-optimum and it is recommended that you fix these before tuning `toolhead_ooze_reduction`.
+Как только вы напечатаете вашу первую многофиламентную печать, проверьте башню продувки, чтобы убедиться, что настройки калибровки тулхеда, включая `toolhead_residual_filament`, правильные. Если вы заметите переэкструзию при загрузках (т.е. пластиковые капли на башне продувки после загрузки), вы можете точно настроить с помощью настройки `toolhead_ooze_reduction`. Это контролирует небольшую дельту в теоретическом расстоянии загрузки. Обычно это будет 0 или небольшое положительное значение для уменьшения расстояния загрузки, чтобы экструдер не экструдировал пластик преждевременно. Если вы обнаружите, что вам нужно отрицательное или большое значение (>5 мм), вероятно, ваши размеры калибровки тулхеда или настройки `toolhead_residual_filament` неоптимальны, и рекомендуется исправить их перед настройкой `toolhead_ooze_reduction`.
 
-To set, if you notice big gaps on the purge tower after a load, you need to decrease the `toolhead_ooze_reduction` value. Note that although small negative values are allowed, going negative almost certainly means that the `toolhead_extruder_to_nozzle` or `toolhead_sensor_to_nozzle` are too long. Here is an example purge tower here, with values for the `toolhead_ooze_reduction` from -3 to +8 mm. In this example, the proper value seems to be around 1 mm. Note that because there is some uncertainty in this process (because of the filament tip shape), there will be some slight differences even when the value is the same, as shown in the green to grey and white to orange transitions. As explained in [Blobbing and Stringing](Blobbing-and-Stringing) this value represents the final reduction in load length after the length has already been reduced by the `toolhead_residual_filament` and by any cut filament top.
+Для установки, если вы заметите большие зазоры на башне продувки после загрузки, вам нужно уменьшить значение `toolhead_ooze_reduction`. Обратите внимание, что хотя небольшие отрицательные значения разрешены, отрицательное значение почти наверняка означает, что `toolhead_extruder_to_nozzle` или `toolhead_sensor_to_nozzle` слишком длинные. Вот пример башни продувки здесь, со значениями для `toolhead_ooze_reduction` от -3 до +8 мм. В этом примере правильное значение кажется около 1 мм. Обратите внимание, что из-за некоторой неопределённости в этом процессе (из-за формы кончика филамента) будут некоторые небольшие различия, даже когда значение одинаковое, как показано в переходах от зелёного к серому и от белого к оранжевому. Как объяснено в [Натекание и паутина](Blobbing-and-Stringing), это значение представляет финальное уменьшение длины загрузки после того, как длина уже была уменьшена на `toolhead_residual_filament` и на любой отрезанный кончик филамента.
 
-Tweaking this is something that can be done in print with:
+Настройка этого — то, что можно сделать в печати с помощью:
 
 ```text
 MMU_TEST_CONFIG toolhead_ooze_reduction=N
 ```
 
-Just don't forget to persist the final result in `mmu_parameters.cfg` when the print is done.
+Только не забудьте сохранить финальный результат в `mmu_parameters.cfg`, когда печать завершена.
 
 <p align="center"><img src="Tip-Forming-and-Purging/toolhead_ooze_reduction.png" width="60%" alt="ooze reduction"></p>
 
 > [!IMPORTANT] 
-> This information is included here as a last resort but really the `toolhead_residual_filament` should be set first by calibrating the toolhead in the [Blobbing and Stringing](Blobbing-and-Stringing) section since it represents the amount of residual filament left behind in your extruder.  That amount is often much bigger that you expect (2-3mm for low flow extruders and 12-15mm for high flow) and thus it is important to run the not automated calibration if you have a toolhead sensor so you have an accurate starting point. Once you have done this you would only really need to tweak at most +/-3mm with `toolhead_ooze_reduction`
+> Эта информация включена здесь как последнее средство, но действительно `toolhead_residual_filament` должен быть установлен первым путём калибровки тулхеда в разделе [Натекание и паутина](Blobbing-and-Stringing), поскольку он представляет количество остаточного филамента, оставшегося в вашем экструдере. Это количество часто намного больше, чем вы ожидаете (2-3 мм для экструдеров с низким потоком и 12-15 мм для высокого потока), и поэтому важно запустить неавтоматизированную калибровку, если у вас есть сенсор тулхеда, чтобы у вас была точная отправная точка. После этого вам действительно нужно будет подкрутить максимум +/-3 мм с помощью `toolhead_ooze_reduction`
 
 <br>
 
-## ![#f03c15](resources/f03c15.png) ![#c5f015](resources/c5f015.png) ![#1589F0](resources/1589F0.png) No Wipe Tower Option
+## ![#f03c15](resources/f03c15.png) ![#c5f015](resources/c5f015.png) ![#1589F0](resources/1589F0.png) Опция без башни протирки
 
-The wipe tower is a great solution for handling the purge necessary when changing tools (Prusa Slicer also has an experimental "purge to infill" to minimize waste) but it has the downside of taking up a large portion of the build plate. To avoid this an add-on purging system can be used during the toolchange allowing the wipe tower to be disabled! A great example of such a system is [Blobifier](Addon-Feature-Setup#---blobifier) by Sjon Huisman. In fact the additional macro to drive Blobifier is supplied in the Happy Hare "config/mmu/addons/" directory. It can be added to Happy Hare with a single line addition in `mmu_macros_vars.cfg`.
+Башня протирки — отличное решение для обработки продувки, необходимой при смене инструментов (Prusa Slicer также имеет экспериментальную «продувку в заполнение» для минимизации отходов), но у неё есть недостаток — она занимает большую часть печатной пластины. Чтобы избежать этого, можно использовать дополнительную систему продувки во время смены инструмента, позволяя отключить башню протирки! Отличный пример такой системы — [Blobifier](Addon-Feature-Setup#---blobifier) от Sjon Huisman. Фактически, дополнительный макрос для управления Blobifier поставляется в директории Happy Hare «config/mmu/addons/». Он может быть добавлен в Happy Hare с помощью добавления одной строки в `mmu_macros_vars.cfg`.
 
-Setting up a purge system is beyond the scope of this page but such a system will require purging volumes discussed above. These purge volumes can be automatically [pre-processed](Gcode-Preprocessing) from the g-code and stored by Happy Hare for the duration of the print. This information is made available to your macros through printer variables, e.g. `printer.mmu.slicer_tool_map`.  The other way to setup purge volumes is via the `MMU_SLICER_TOOL_MAP` command. All three of these commands would establish the simple 9-tool matrix shown in the illustration above from Prusa Slicer. Read more about this command [here](Slicer-Setup) and [here](Command-Reference)
+Настройка системы продувки выходит за рамки этой страницы, но такая система потребует объёмы продувки, обсуждённые выше. Эти объёмы продувки могут быть автоматически [предварительно обработаны](Gcode-Preprocessing) из g-кода и сохранены Happy Hare на время печати. Эта информация доступна вашим макросам через переменные принтера, например, `printer.mmu.slicer_tool_map`. Другой способ настройки объёмов продувки — через команду `MMU_SLICER_TOOL_MAP`. Все три эти команды создадут простую матрицу из 9 инструментов, показанную на иллюстрации выше из Prusa Slicer. Подробнее об этой команде читайте [здесь](Slicer-Setup) и [здесь](Command-Reference)
 
 ```text
 MMU_SLICER_TOOL_MAP PURGE_VOLUMES=70
-MMU_SLICER_TOOL_MAP PURGE_VOLUMES=70,70,70,70,70,70,70,70,70 "list of 9 elements"
-MMU_SLICER_TOOL_MAP PURGE_VOLUMES=70,70,70,70,70,70,70,70,70,70,... "list of 18 or 81 elements"
+MMU_SLICER_TOOL_MAP PURGE_VOLUMES=70,70,70,70,70,70,70,70,70 "список из 9 элементов"
+MMU_SLICER_TOOL_MAP PURGE_VOLUMES=70,70,70,70,70,70,70,70,70,70,... "список из 18 или 81 элементов"
 ```
 
 ```text
 > MMU_SLICER_TOOL_MAP PURGE_MAP=1
 Purge Volume Map:
-To -> T0   T1   T2   T3   T4   T5   T6   T7   T8
-T0    -   140  140  140  140  140  140  140  140
-T1   140   -   140  140  140  140  140  140  140
-T2   140  140   -   140  140  140  140  140  140
-T3   140  140  140   -   140  140  140  140  140
-T4   140  140  140  140   -   140  140  140  140
-T5   140  140  140  140  140   -   140  140  140
-T6   140  140  140  140  140  140   -   140  140
-T7   140  140  140  140  140  140  140   -   140
-T8   140  140  140  140  140  140  140  140   -
+To -> T0   T1   T2   T3   T4   T5   T6   T7   T8
+T0    -   140  140  140  140  140  140  140  140
+T1   140   -   140  140  140  140  140  140  140
+T2   140  140   -   140  140  140  140  140  140
+T3   140  140  140   -   140  140  140  140  140
+T4   140  140  140  140   -   140  140  140  140
+T5   140  140  140  140  140   -   140  140  140
+T6   140  140  140  140  140  140   -   140  140
+T7   140  140  140  140  140  140  140   -   140
+T8   140  140  140  140  140  140  140  140   -
 ```
 
 > [!NOTE]
 >
-> - It is unusual but ok for your slicer is setup with less tools that the number of gates in your MMU. If this is the case, the purge map will show all possible tools but only values for slicer defined tools will be shown. This capability is controlled with the `NUM_SLICER_TOOLS` parameter
-> - The CNC world and Happy Hare use tool names that are zero-based. Thus T0 is the first tool. Some slicers prefer to start with tool T1(!) Unfortunately this can lead to confusion but since the actual gcode will always contain `T0` that is the preferred numbering convention. Sorry Prusa
+> - Необычно, но нормально, если ваш слайсер настроен с меньшим количеством инструментов, чем количество гейтов в вашем MMU. Если это так, карта продувки покажет все возможные инструменты, но только значения для инструментов, определённых слайсером, будут показаны. Эта возможность контролируется параметром `NUM_SLICER_TOOLS`
+> - Мир ЧПУ и Happy Hare используют имена инструментов, основанные на нуле. Таким образом, T0 — первый инструмент. Некоторые слайсеры предпочитают начинать с инструмента T1(!) К сожалению, это может привести к путанице, но поскольку фактический gcode всегда будет содержать `T0`, это предпочтительное соглашение о нумерации. Извините, Prusa
 
 > [!TIP]
 >
-> - Use `MMU_SLICER_TOOL_MAP SPARSE_PURGE_MAP=1` to see a more readable purge map that removes all toolchanges that are not possible in the print
-> - When displaying purge map with slicer setup for less gates than your MMU you can combine `NUM_SLICER_TOOLS=` to trim the matrix
+> - Используйте `MMU_SLICER_TOOL_MAP SPARSE_PURGE_MAP=1` для просмотра более читаемой карты продувки, которая удаляет все смены инструментов, которые невозможны в печати
+> - При отображении карты продувки с настройкой слайсера для меньшего количества гейтов, чем ваш MMU, вы можете комбинировать `NUM_SLICER_TOOLS=` для обрезки матрицы
 
 <br>
 
-## ![#f03c15](resources/f03c15.png) ![#c5f015](resources/c5f015.png) ![#1589F0](resources/1589F0.png) Tip Cutting
+## ![#f03c15](resources/f03c15.png) ![#c5f015](resources/c5f015.png) ![#1589F0](resources/1589F0.png) Резка кончика
 
-Tuning a tip forming macro is time consuming and very frustrating, mainly because filament type and temperature have a configurable effect meaning its hard to find the sweet spot. You can, however, do away with tip forming altogether and cut the end of the filament instead.
+Настройка макроса формирования кончика занимает много времени и очень разочаровывает, в основном потому, что тип филамента и температура имеют настраиваемый эффект, что означает, что трудно найти sweet spot. Однако вы можете полностью отказаться от формирования кончика и вместо этого отрезать конец филамента.
 
-- Advantages:
-  - Guarantees clean tips without hairs for reliable filament loading
-  - No need to beat your head against the wall tuning tip forming
-  - Works with all filament types
-- Disadvantages:
-  - Additional hardware
-  - Blade is a consumable that will need to be replaced 
-  - Wastes a little more filament and time when purging (if cutter is in toolhead)
+- Преимущества:
+  - Гарантирует чистые кончики без волосков для надёжной загрузки филамента
+  - Нет необходимости биться головой о стену, настраивая формирование кончика
+  - Работает со всеми типами филаментов
+- Недостатки:
+  - Дополнительное оборудование
+  - Лезвие — расходный материал, который нужно будет заменять 
+  - Тратит немного больше филамента и времени при продувке (если резак в тулхеде)
 
-Whilst it is possible to added a cutter at the MMU (see [EREC](Addon-Feature-Setup#---erec-filament-cutter)), tip cutting is generally achieved by a toolhead mounted cutter. Usually the cutter is activated by moving the toolhead to a specific position which has a depressor or a servo retractable arm which pushes on the activation mechanism of the toolhead cutter as the toolhead moves into the cutting position.
+Хотя возможно добавить резак на MMU (см. [EREC](Addon-Feature-Setup#---erec-резак-филамента)), резка кончика обычно достигается резаком, установленным на тулхеде. Обычно резак активируется перемещением тулхеда в определённую позицию, которая имеет депрессор или убираемый сервоприводом рычаг, который нажимает на механизм активации резака тулхеда, когда тулхед перемещается в позицию резки.
 
-### Turning on Tip Cutting
+### Включение резки кончика
 
-Tip cutting is activated by changing `form_tip_macro` to `_MMU_CUT_TIP` in `mmu_parameters.cfg` telling Happy Hare to use the tip cutting routine instead of the tip forming routine.
+Резка кончика активируется изменением `form_tip_macro` на `_MMU_CUT_TIP` в `mmu_parameters.cfg`, сообщая Happy Hare использовать процедуру резки кончика вместо процедуры формирования кончика.
 
-### The Tip Cutting Routine
+### Процедура резки кончика
 
-Tip cutting is activated when Happy Hare sees a tool change command in the g-code. When this happens, happy hare starts by moving the toolhead to the prime tower location (or other specified location), then preparing the toolhead for cutting.<br>
-The toolhead is prepared with a few cooling moves, then positions the filament to the cutting position. The cooling moves help keep the cut tip from jamming up while the filament swap happens.<br>
-The filament is then moved to the cutting position (inside the toolhead, the toolhead doesn't move during this operation), which is tuned by the user to cut the filament using the minimum necessary amount of filament behind while still having a good tip.<br>
-Then, the toolhead is moved to the cutting staging position. This is a position just outside the cut position which is a safe location from which to start the cut move.<br>
-Next the toolhead makes a slow approach to the depressor, then a quick move to cut the filament, a quick retract move, then a slow move back to the staging position.<br>
-Finally, Happy Hare unloads the filament, loads the new filament, then purges, and resumes printing.
+Резка кончика активируется, когда Happy Hare видит команду смены инструмента в g-коде. Когда это происходит, Happy Hare начинает с перемещения тулхеда к позиции прайм-башни (или другой указанной позиции), затем подготавливая тулхед для резки.<br>
+Тулхед подготавливается с несколькими ходами охлаждения, затем позиционирует филамент в позицию резки. Ходы охлаждения помогают предотвратить заклинивание отрезанного кончика, пока происходит замена филамента.<br>
+Затем филамент перемещается в позицию резки (внутри тулхеда, тулхед не перемещается во время этой операции), которая настраивается пользователем для резки филамента с использованием минимально необходимого количества филамента позади, но всё ещё имея хороший кончик.<br>
+Затем тулхед перемещается в позицию подготовки резки. Это позиция сразу за позицией резки, которая является безопасным местом для начала хода резки.<br>
+Далее тулхед делает медленный подход к депрессору, затем быстрое перемещение для резки филамента, быстрое перемещение отката, затем медленное перемещение обратно в позицию подготовки.<br>
+Наконец, Happy Hare выгружает филамент, загружает новый филамент, затем продувает и возобновляет печать.
 
-### Tuning Tip cutting
+### Настройка резки кончика
 
-The bulk of tip cutting, and indeed, the only user editable parameters, is in `mmu_macro_vars.cfg`. There are several parameters which need attention, but this isn't overwhelming. Just take it step by step, as laid out in the config file. For detailed explanation of all the parameters read [Configuring mmu_macro_vars.cfg](Configuring-mmu_macro_vars.cfg#---_mmu_cut_tip_vars).
+Основная часть резки кончика и, действительно, единственные редактируемые пользователем параметры, находятся в `mmu_macro_vars.cfg`. Есть несколько параметров, которые требуют внимания, но это не overwhelming. Просто делайте это шаг за шагом, как изложено в файле конфигурации. Для подробного объяснения всех параметров прочитайте [Настройка mmu_macro_vars.cfg](Configuring-mmu_macro_vars.cfg#---_mmu_cut_tip_vars).
 
 <br>
 
-### Related docs:
+### Связанная документация:
 
-- [Slicer Setup](Slicer-Setup)
-- [Tip Forming and Purging]
-- [Toolchange Movement](Toolchange-Movement)
+- [Настройка слайсера](Slicer-Setup)
+- [Формирование кончика и продувка]
+- [Перемещение при смене инструмента](Toolchange-Movement)

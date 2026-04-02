@@ -1,6 +1,6 @@
-#### Page Sections:
+#### Разделы страницы:
 
-This guide is for [Type-B](Conceptual-MMU#---type-b) MMU/AFC's including:
+Это руководство для [Type-B](Conceptual-MMU#---type-b) MMU/AFC, включая:
 <br>
 &bull; 3MS<br>
 &bull; Angry Beaver<br>
@@ -9,84 +9,84 @@ This guide is for [Type-B](Conceptual-MMU#---type-b) MMU/AFC's including:
 &bull; Night Owl<br>
 &bull; QuattroBox<br>
 
-- [Calibration Steps](MMU-Calibration-TypeB#---calibration-steps)
-  - [1. Gear 0 Stepper](MMU-Calibration-TypeB#---step-1-calibrate-rotation-distance-of-gear-0-stepper)
-  - [2. Encoder (option)](MMU-Calibration-TypeB#---step-2-calibrate-your-encoder-option)
-  - [3. Bowden Length](MMU-Calibration-TypeB#---step-3-calibrate-bowden-length)
-  - [4. Gates/Lanes](MMU-Calibration-TypeB#---step-4-calibrating-individual-gates)
-- [Calibration Storage](MMU-Calibration-TypeB#---calibration-storage)
-- [Calibration Commands Reference](Command-Reference#---calibration)
+- [Шаги калибровки](MMU-Calibration-TypeB#---шаги-калибровки)
+  - [1. Шаговый двигатель шестерни 0](MMU-Calibration-TypeB#---шаг-1-калибровка-расстояния-вращения-шагового-двигателя-шестерни-0)
+  - [2. Энкодер (опция)](MMU-Calibration-TypeB#---шаг-2-калибровка-энкодера-опция)
+  - [3. Длина боудена](MMU-Calibration-TypeB#---шаг-3-калибровка-длины-боудена)
+  - [4. Гейты/линии](MMU-Calibration-TypeB#---шаг-4-калибровка-отдельных-гейтов)
+- [Хранение калибровки](MMU-Calibration-TypeB#---хранение-калибровки)
+- [Справочник команд калибровки](Command-Reference#---калибровка)
 
-This discussion assumes that you have setup and debugged your hardware configuration. A detailed disscusion can be found under [Hardware Configuration](Hardware-Configuration).
+Это обсуждение предполагает, что вы настроили и отладили вашу конфигурацию оборудования. Подробное обсуждение можно найти в разделе [Настройка оборудования](Hardware-Configuration).
 
-Before using your MMU you will need to calibrate it to adjust for differences in components used on your particular build. Be careful to calibrate in the recommended order because some settings build and depend on earlier ones. Happy Hare now automated calibration for some of the traditionally longer steps and does not require any Klipper restarts so the process is quick and painless.
+Перед использованием вашего MMU вам нужно будет откалибровать его для корректировки различий в компонентах, используемых в вашей конкретной сборке. Будьте осторожны, калибруя в рекомендуемом порядке, потому что некоторые настройки строятся и зависят от предыдущих. Happy Hare теперь автоматизировал калибровку для некоторых традиционно более длинных шагов и не требует перезапусков Klipper, поэтому процесс быстрый и безболезненный.
 
-Note that some MMUs require slight variations to these basic steps - always refer to the respective Quick Start Guide for details.
+Обратите внимание, что некоторые MMU требуют небольших вариаций этих базовых шагов — всегда обращайтесь к соответствующему руководству по быстрому старту для подробностей.
 
 <br>
 
-## ![#f03c15](resources/f03c15.png) ![#c5f015](resources/c5f015.png) ![#1589F0](resources/1589F0.png) Calibration Steps
+## ![#f03c15](resources/f03c15.png) ![#c5f015](resources/c5f015.png) ![#1589F0](resources/1589F0.png) Шаги калибровки
 
 > [!IMPORTANT]  
-> When calibrating the first time you must perform in the prescribed order.  Once complete you can re-calibrate particular steps but remember that some calibration changes will cascade.  E.g. after calibrating the gear, you must recalibrate the encoder (if fitted), and the bowden.
+> При первой калибровке вы должны выполнять в предписанном порядке. После завершения вы можете перекалибровать отдельные шаги, но помните, что некоторые изменения калибровки будут каскадными. Например, после калибровки шестерни вы должны перекалибровать энкодер (если установлен) и боуден.
 
 ```mermaid
 graph TD;
-    Hardware_Working --> MMU_CALIBRATE_GEAR["1.MMU_CALIBRATE_GEAR<br/><span style='font-size:10px'>(to accurately set rotation distance))</span>"]
-    MMU_CALIBRATE_GEAR --> MMU_CALIBRATE_ENCODER["2.MMU_CALIBRATE_ENCODER<br/><span style='font-size:10px'>(if MMU has an encoder)</span>"]
-    MMU_CALIBRATE_ENCODER --> MMU_CALIBRATE_BOWDEN["3.MMU_CALIBRATE_BOWDEN<br/><span style='font-size:10px'>(can use to set length on every gate)</span>"]
-    MMU_CALIBRATE_BOWDEN --> MMU_CALIBRATE_GATES["4.MMU_CALIBRATE_GATES<br/><span style='font-size:10px'>(available if MMU has an encoder)</span>"]
+    Hardware_Working --> MMU_CALIBRATE_GEAR["1.MMU_CALIBRATE_GEAR<br/><span style='font-size:10px'>(для точной установки расстояния вращения)</span>"]
+    MMU_CALIBRATE_GEAR --> MMU_CALIBRATE_ENCODER["2.MMU_CALIBRATE_ENCODER<br/><span style='font-size:10px'>(если MMU имеет энкодер)</span>"]
+    MMU_CALIBRATE_ENCODER --> MMU_CALIBRATE_BOWDEN["3.MMU_CALIBRATE_BOWDEN<br/><span style='font-size:10px'>(можно использовать для установки длины на каждом гейте)</span>"]
+    MMU_CALIBRATE_BOWDEN --> MMU_CALIBRATE_GATES["4.MMU_CALIBRATE_GATES<br/><span style='font-size:10px'>(доступно, если MMU имеет энкодер)</span>"]
 
     style Hardware_Working stroke-width:0px
     style MMU_CALIBRATE_ENCODER stroke-dasharray: 5 5, stroke:#1589f0, stroke-width:2px
     style MMU_CALIBRATE_GATES stroke-dasharray: 5 5, stroke:#1589f0, stroke-width:2px
 ```
 
-- Most type-B MMU designs will have disimilar `rotation_distance` on each gate and really require separate measured calibration of each with `MMU_CALIBRATE_GEAR` (or if an encoder is fitted, automatied with `MMU_CALIBRATE_GATES`). This is important even if the drive gears look similar because minor differences are amplified over the movement distances managed by the MMU.
-- Most MMU designs will share the same bowden length (and thus only one needs to be calibrated), however if the design can have different lengths each must be calibrated separately.
+- Большинство конструкций MMU типа B будут иметь различное `rotation_distance` на каждом гейте и действительно требуют отдельной измеренной калибровки каждого с помощью `MMU_CALIBRATE_GEAR` (или, если установлен энкодер, автоматизированной с помощью `MMU_CALIBRATE_GATES`). Это важно, даже если ведущие шестерни выглядят одинаково, потому что незначительные различия усиливаются на расстояниях перемещения, управляемых MMU.
+- Большинство конструкций MMU будут использовать одну и ту же длину боудена (и поэтому нужно откалибровать только одну), однако, если конструкция может иметь разные длины, каждая должна быть откалибрована отдельно.
 
 <br>
 
 > [!TIP]
-> All of the calibration commands can be run in a "check/test" mode. Simply add `SAVE=0` to the command and the calibration will be run but the results will not be saved. This is very useful to practice or to verify calibration
+> Все команды калибровки могут быть запущены в режиме «проверки/теста». Просто добавьте `SAVE=0` к команде, и калибровка будет выполнена, но результаты не будут сохранены. Это очень полезно для практики или проверки калибровки
 
 <br>
 
-### ![#f03c15](resources/f03c15.png) ![#c5f015](resources/c5f015.png) ![#1589F0](resources/1589F0.png) Step 1. Calibrate rotation distance of gear 0 stepper
+### ![#f03c15](resources/f03c15.png) ![#c5f015](resources/c5f015.png) ![#1589F0](resources/1589F0.png) Шаг 1. Калибровка расстояния вращения шагового двигателя шестерни 0
 
-Applicable to all MMU's: **Very important to get right!**
+Применимо ко всем MMU: **Очень важно сделать правильно!**
 
-#### PURPOSE
+#### НАЗНАЧЕНИЕ
 
-In this step you are simply ensuring that when the gear stepper is told to drive 100mm of filament it really does move 100mm.  It is akin to what you did when you set up your extruder rotational distance although in this case no Klipper restart is necessary! We single out gate 0 to make it the reference gate. Although it is necessary for each gate to be calibrated some MMU designs will allow Happy Hare to automatically calibrate the rest over time so gate 0 is singled out as a minimal step the user must undertake. If this step is not complete you will see this message:
+На этом шаге вы просто убеждаетесь, что когда шаговому двигателю шестерни сказано продвинуть 100 мм филамента, он действительно перемещает 100 мм. Это аналогично тому, что вы делали при настройке расстояния вращения вашего экструдера, хотя в этом случае перезапуск Klipper не требуется! Мы выделяем гейт 0, чтобы сделать его опорным гейтом. Хотя необходимо, чтобы каждый гейт был откалиброван, некоторые конструкции MMU позволят Happy Hare автоматически откалибровать остальные со временем, поэтому гейт 0 выделяется как минимальный шаг, который должен предпринять пользователь. Если этот шаг не завершён, вы увидите это сообщение:
 
   > Use MMU_CALIBRATE_GEAR (with gate 0 selected) to calibrate gear rotation_distance on gate: 0
 
-Until this step is completed Happy Hare will use the default `rotation_distance` defined in `mmu_hardwared.cfg` as a fallback.
+Пока этот шаг не завершён, Happy Hare будет использовать `rotation_distance` по умолчанию, определённое в `mmu_hardware.cfg`, в качестве резервного.
 
-#### RESULT
+#### РЕЗУЛЬТАТ
 
-After calibration the calibrated rotation distance will be persisted to `mmu_vars.cfg` in a line similar to (length of array will match the number of gates you have and the recorded rotation distance will be for the selected gate):
+После калибровки откалиброванное расстояние вращения будет сохранено в `mmu_vars.cfg` в строке, похожей на (длина массива будет соответствовать количеству гейтов, которые у вас есть, и записанное расстояние вращения будет для выбранного гейта):
 
   > mmu_gear_rotation_distances: [22.56783, -1, -1, -1]
 
-#### PROCEDURE
+#### ПРОЦЕДУРА
 
-Select gate #0:
+Выберите гейт #0:
 
   > MMU_SELECT GATE=0
 
-Now you need to get some filament to a point you want to use for measurement. This will be the point at which the filament emerges from the MMU. If the design has an embedded combiner/splitter (like Box Turtle) then it will be the exit of the MMU (e.g. Turtle Neck). If the design has separate bowden tubes then it will be that specific exit.
+Теперь вам нужно довести немного филамента до точки, которую вы хотите использовать для измерения. Это будет точка, где филамент выходит из MMU. Если конструкция имеет встроенный комбайнер/сплиттер (например, Box Turtle), то это будет выход MMU (например, Turtle Neck). Если конструкция имеет отдельные боуден-трубки, то это будет конкретный выход.
 
-Load the gate and use this command repeatedly to advance the filament so it is visible:
+Загрузите гейт и используйте эту команду неоднократно для продвижения филамента, чтобы он был виден:
 
   > MMU_TEST_MOVE MOVE=50
 
-Next remove the bowden tube and cut the filament flush with the ECAS connector at the output of the MMU (as determined above). Then run this command to attempt to move exactly 100mm of filament:
+Затем снимите боуден-трубку и отрежьте филамент заподлицо с соединителем ECAS на выходе MMU (как определено выше). Затем выполните эту команду для попытки переместить ровно 100 мм филамента:
 
   > MMU_TEST_MOVE MOVE=100
 
-Get out your ruler and very carefully measure the length of the emitted filament.  Hold your ruler up to the ECAS and gently pull the filament straight to get an accurate measurement. Next run this specifying your actual measured value (102.5 used in this example):
+Достаньте линейку и очень осторожно измерьте длину выпущенного филамента. Держите линейку у ECAS и осторожно потяните филамент прямо для получения точного измерения. Затем выполните это, указав ваше фактическое измеренное значение (102.5 использовано в этом примере):
 
   > MMU_CALIBRATE_GEAR MEASURED=102.5
 
@@ -95,42 +95,42 @@ Get out your ruler and very carefully measure the length of the emitted filament
     Gear calibration for gate 0 has been saved
 ```
 
-If you are not in a rush and don't want to rely on auto-calibration you can calibrate other gates now by repeating replacing `GATE=0` with the gate to calibrate.
+Если вы не спешите и не хотите полагаться на автокалибровку, вы можете откалибровать другие гейты сейчас, повторяя, заменяя `GATE=0` на гейт для калибровки.
 
 > [!NOTE]  
-> You can also measure over a different length by using something like `MMU_TEST_MOVE MOVE=200` and `MMU_CALIBRATE_GEAR LENGTH=200 MEASURED=205.25` for a 200mm length for example.
+> Вы также можете измерить на другой длине, используя что-то вроде `MMU_TEST_MOVE MOVE=200` и `MMU_CALIBRATE_GEAR LENGTH=200 MEASURED=205.25` для длины 200 мм, например.
 
-**Validation:** If you want to test, snip the filament again flush with the ECAS connector and run `MMU_TEST_MOVE`.  Exactly 100mm should be moved this time.
+**Проверка:** Если хотите протестировать, отрежьте филамент снова заподлицо с соединителем ECAS и выполните `MMU_TEST_MOVE`. Ровно 100 мм должно быть перемещено на этот раз.
 
-Although it is not strictly necessary to do this now, you can repeat for all other gates if your MMU has variable gears (which will almost certainly be the case). This optimizes the accuracy of other gates rather than relying on the calibration of gate 0.  If you have an encoder you can shortcut and use `MMU_CALIBRATE_GATES` discussed later or one of the advanced auto-calibration options. That said, if you have the time, why not optimize all gates now...
+Хотя это не строго необходимо делать сейчас, вы можете повторить для всех других гейтов, если ваш MMU имеет переменные шестерни (что почти наверняка будет так). Это оптимизирует точность других гейтов, а не полагается на калибровку гейта 0. Если у вас есть энкодер, вы можете сократить путь и использовать `MMU_CALIBRATE_GATES`, обсуждаемый позже, или одну из расширенных опций автокалибровки. Тем не менее, если у вас есть время, почему бы не оптимизировать все гейты сейчас...
 
 <br>
 
-### ![#f03c15](resources/f03c15.png) ![#c5f015](resources/c5f015.png) ![#1589F0](resources/1589F0.png) Step 2. Calibrate your encoder (Option)
+### ![#f03c15](resources/f03c15.png) ![#c5f015](resources/c5f015.png) ![#1589F0](resources/1589F0.png) Шаг 2. Калибровка энкодера (опция)
 
-APPLICABLE ONLY IF AN ENCODER IS FITTED
+ПРИМЕНИМО ТОЛЬКО ЕСЛИ УСТАНОВЛЕН ЭНКОДЕР
 
-#### PURPOSE
+#### НАЗНАЧЕНИЕ
 
-If your MMU includes an Encoder the next step is to calibrate so it measures distance accurately. This will set the "encoder resolution" for the encoder gear. I.e. What filament movement (distance in mm) does each signal pulse from the encoder represent.
+Если ваш MMU включает энкодер, следующий шаг — откалибровать его для точного измерения расстояния. Это установит «разрешение энкодера» для шестерни энкодера. Т.е. Какое перемещение филамента (расстояние в мм) представляет каждый импульс сигнала от энкодера.
 
-#### RESULT
+#### РЕЗУЛЬТАТ
 
-After this step the calibrated encoder resolution will be persisted to `mmu_vars.cfg` in a line similar to:
+После этого шага откалиброванное разрешение энкодера будет сохранено в `mmu_vars.cfg` в строке, похожей на:
 
   > mmu_encoder_resolution: 1.085049
 
-#### PROCEDURE
+#### ПРОЦЕДУРА
 
-Re-fit the bowden to your MMU, re-select gate 0, if not selected, and make sure you have some filament loaded in gate #0 before starting. Use this command to advance filament into view at the start of the bowden (this is simply to ensure the filament is fully through the encoder):
+Снова установите боуден на ваш MMU, повторно выберите гейт 0, если не выбран, и убедитесь, что у вас есть немного филамента, загруженного в гейт #0, перед началом. Используйте эту команду для продвижения филамента в поле зрения в начале боудена (это просто для обеспечения того, что филамент полностью прошёл через энкодер):
 
   > MMU_TEST_MOVE MOVE=50
 
-Now run:
+Теперь выполните:
 
   > MMU_CALIBRATE_ENCODER
 
-You will see an output similar to:
+Вы увидите вывод, похожий на:
 
 ```text
     Calibrating over 400mm...
@@ -148,34 +148,34 @@ You will see an output similar to:
 ```
 
 > [!NOTE]  
-> (i) Use fresh filament - grooves from previous passes through extruder gears can lead to slight count differences.<br>
-> (ii) You want the counts on each attempt to be the same or very similar but don't sweat +/-3 counts.<br>
-> (iii) You can run this (like all calibration commands) without saving the result by adding a `SAVE=0` flag.
+> (i) Используйте свежий филамент — канавки от предыдущих проходов через шестерни экструдера могут привести к небольшим различиям в подсчётах.<br>
+> (ii) Вы хотите, чтобы подсчёты на каждой попытке были одинаковыми или очень похожими, но не переживайте из-за +/-3 подсчётов.<br>
+> (iii) Вы можете запустить это (как и все команды калибровки) без сохранения результата, добавив флаг `SAVE=0`.
 
-If this step worked then you can unload the residual filament with `MMU_UNLOAD`. If you aren't happy with results, leave the filament ready for the next run and run the calibration again.
+Если этот шаг сработал, вы можете выгрузить остаточный филамент с помощью `MMU_UNLOAD`. Если вы не довольны результатами, оставьте филамент готовым для следующего запуска и запустите калибровку снова.
 
 <br>
 
-### ![#f03c15](resources/f03c15.png) ![#c5f015](resources/c5f015.png) ![#1589F0](resources/1589F0.png) Step 3. Calibrate bowden length
+### ![#f03c15](resources/f03c15.png) ![#c5f015](resources/c5f015.png) ![#1589F0](resources/1589F0.png) Шаг 3. Калибровка длины боудена
 
-Applicable to MMU's with fast bowden move: **Most designs except Angry Beaver** where filaments combine at the toolhead
+Применимо к MMU с быстрым перемещением боудена: **Большинство конструкций, кроме Angry Beaver**, где филаменты объединяются у тулхеда
 
-#### PURPOSE
+#### НАЗНАЧЕНИЕ
 
-The last calibration before use! Here you can calibrate the length of your bowden from MMU gate to extruder entrance. This is important because it allows the MMU to move the filament at a fast pace over this distance because getting to the more complicated part of the load sequence. To speed up this process and depending on what sensors you have fitted for extruder homing, you may need to give the calibration routine a hint of how far way the extruder is.
+Последняя калибровка перед использованием! Здесь вы можете откалибровать длину вашего боудена от гейта MMU до входа в экструдер. Это важно, потому что это позволяет MMU перемещать филамент на высокой скорости на этом расстоянии, переходя к более сложной части последовательности загрузки. Для ускорения этого процесса и в зависимости от того, какие сенсоры у вас установлены для хоуминга экструдера, вам может потребоваться дать подсказку процедуре калибровки о том, как далеко находится экструдер.
 
-#### RESULT
+#### РЕЗУЛЬТАТ
 
-After this step the calibrated bowden length will be persisted to `mmu_vars.cfg` in a line similar to this with one entry per gate (designs with different bowden lengths will only set the selected gate bowden distance):
+После этого шага откалиброванная длина боудена будет сохранена в `mmu_vars.cfg` в строке, похожей на эту, с одной записью на гейт (конструкции с разными длинами боудена установят только расстояние боудена выбранного гейта):
 
   > mmu_calibration_bowden_lengths = [681.4, 681.4, 681.4, 681.4]
 
 
-#### PROCEDURE
+#### ПРОЦЕДУРА
 
-There are different ways to do this depending on your MMU configuration and sensor options:
+Есть разные способы сделать это в зависимости от конфигурации вашего MMU и опций сенсоров:
 
-1. If `extruder_homing_endstop: extruder`, `mmu_gear_touch` or `filament_compression`, then you have a homing endstop and you can simply specify a `BOWDEN_LENGTH` that is GREATER than your estimated length to give plenty of room to find the homing stop (technically, Happy Hare defaults to 2000mm so you can probably omit this parameter completely).
+1. Если `extruder_homing_endstop: extruder`, `mmu_gear_touch` или `filament_compression`, то у вас есть концевик хоуминга, и вы можете просто указать `BOWDEN_LENGTH`, который БОЛЬШЕ вашей оценочной длины, чтобы дать достаточно места для поиска остановки хоуминга (технически, Happy Hare по умолчанию использует 2000 мм, так что вы, вероятно, можете полностью опустить этот параметр).
 
   > MMU_CALIBRATE_BOWDEN<br>
   > MMU_CALIBRATE_BOWDEN BOWDEN_LENGTH=1500
@@ -187,8 +187,8 @@ There are different ways to do this depending on your MMU configuration and sens
     Calibrated bowden length is 724.5mm
 ```
 
-2. If you are relying on an encoder (i.e. `extruder_homing_endstop: collision`, then during Bowden calibration `BOWDEN_LENGTH` needs to be supplied and MUST be slightly SHORTER than the actual length (so the sensing has room to "feel" for the end of the bowden). A good rule of thumb is to manually measure the distance from exit from the selector to the entrance to your extruder. Subtract 40-50mm from that distance. If you measure approximately 690mm, supply 650mm as the starting value. For example:
-<br>**(This method is only used if encoder is fitted AND used as extruder "endstop")**
+2. Если вы полагаетесь на энкодер (т.е. `extruder_homing_endstop: collision`), то во время калибровки боудена `BOWDEN_LENGTH` должен быть предоставлен и ДОЛЖЕН быть немного КОРОЧЕ фактической длины (чтобы у сенсора было место для «ощупывания» конца боудена). Хорошее эмпирическое правило — вручную измерить расстояние от выхода селектора до входа в ваш экструдер. Вычтите 40-50 мм из этого расстояния. Если вы измерили примерно 690 мм, укажите 650 мм в качестве начального значения. Например:
+<br>**(Этот метод используется только если установлен энкодер И используется как «концевик» экструдера)**
 
   > MMU_CALIBRATE_BOWDEN BOWDEN_LENGTH=650
 
@@ -208,43 +208,43 @@ There are different ways to do this depending on your MMU configuration and sens
     Recommended calibration reference is 680.2mm. Clog detection length: 16.8mm
     Bowden calibration and clog detection length have been saved
 ```
-Note this method uses telemetry to also sets a good starting value for the clog detection length.
+Обратите внимание, что этот метод использует телеметрию для также установки хорошего начального значения для длины обнаружения засора.
 
-3. Finally, if you run into problems or don't have an encoder or one of the possible homing sensors (or have problems with collision detection) you can run manually. To do this, select gate 0, push filament through manually all the way to the extruder gears. Then run with the `MANUAL=1` option. This will measure the distance in the reverse to the configured gate homing position:
-<br>(**This is the method for MMU designs like Tradrack that don't have encoder but do have `mmu_gate` sensor**)
+3. Наконец, если вы столкнётесь с проблемами или у вас нет энкодера или одного из возможных сенсоров хоуминга (или есть проблемы с обнаружением столкновения), вы можете запустить вручную. Для этого выберите гейт 0, протолкните филамент вручную до шестерён экструдера. Затем выполните с опцией `MANUAL=1`. Это измерит расстояние в обратном направлении к настроенной позиции хоуминга гейта:
+<br>(**Это метод для конструкций MMU, таких как Tradrack, которые не имеют энкодера, но имеют сенсор `mmu_gate`**)
 
   > MMU_CALIBRATE_BOWDEN MANUAL=1<br>
   > MMU_CALIBRATE_BOWDEN BOWDEN_LENGTH=1500 MANUAL=1
 
-This will reverse homes to the gate and uses Klipper's measurement of stepper movement.
+Это выполнит обратный хоуминг к гейту и использует измерение перемещения шагового двигателя Klipper.
 
 <br>
 
-### ![#f03c15](resources/f03c15.png) ![#c5f015](resources/c5f015.png) ![#1589F0](resources/1589F0.png) Step 4. Calibrating individual gates
+### ![#f03c15](resources/f03c15.png) ![#c5f015](resources/c5f015.png) ![#1589F0](resources/1589F0.png) Шаг 4. Калибровка отдельных гейтов
 
-Applicable to **MMU's with encoder** to automate the setting of rotation distance for gates other than the reference gate 0
+Применимо к **MMU с энкодером** для автоматизации установки расстояния вращения для гейтов, отличных от опорного гейта 0
 
-#### PURPOSE
+#### НАЗНАЧЕНИЕ
 
-This step allows for calibrating slight `rotation distance` differences between gates and saves you from having to use `MMU_CALIBRATE_GEAR` on every gate. If encoder is fitted, this is still optional because if not run, the gates will tune themselves as they are used automatically (see `autotune_rotation_distance` in `mmu_parameters`)!  That said it can be beneficial to get this out of the way with a test piece of filament because doing it also: (i) removes the need to set the `autotune_rotation_distance` in `mmu_parameters.cfg`, (ii) is necessary if there is substantial variation between gates -- e.g. if BMG gears for different gates are sourced from different vendors and wildly different.
+Этот шаг позволяет откалибровать небольшие различия `расстояния вращения` между гейтами и избавляет вас от необходимости использовать `MMU_CALIBRATE_GEAR` на каждом гейте. Если установлен энкодер, это всё ещё опционально, потому что, если не запущено, гейты будут настраиваться сами по мере использования автоматически (см. `autotune_rotation_distance` в `mmu_parameters`)! Тем не менее, может быть полезно избавиться от этого с тестовым куском филамента, потому что это также: (i) устраняет необходимость устанавливать `autotune_rotation_distance` в `mmu_parameters.cfg`, (ii) необходимо, если есть существенные вариации между гейтами — например, если шестерни BMG для разных гейтов получены от разных поставщиков и сильно различаются.
 
-If this method is possible and you have not calibrated all gates in Step 1, you will see a calibration warning message similar to:
+Если этот метод возможен и вы не откалибровали все гейты в Шаге 1, вы увидите предупреждающее сообщение о калибровке, похожее на:
 
   > Use MMU_CALIBRATE_GEAR (with gate selected) or MMU_CALIBRATE_GATES GATE=xx
 
-#### RESULT
+#### РЕЗУЛЬТАТ
 
-After calibration the calibrated rotation distance will be persisted to `mmu_vars.cfg` for remaining gate in a line similar to (length of array will match the number of gates you have and the recorded rotation distance for the calibrated gates):
+После калибровки откалиброванное расстояние вращения будет сохранено в `mmu_vars.cfg` для оставшихся гейтов в строке, похожей на (длина массива будет соответствовать количеству гейтов, которые у вас есть, и записанное расстояние вращения для откалиброванных гейтов):
 
   > mmu_gear_rotation_distances: [22.567835, 22.941324, 22.943590, 22.600300]
 
-#### PROCEDURE
+#### ПРОЦЕДУРА
 
-Simply make sure filament is available at the gate you want to calibrate -- you can hold a (500mm) loose piece of filament and run:
+Просто убедитесь, что филамент доступен в гейте, который вы хотите откалибровать — вы можете держать свободный кусок филамента (500 мм) и выполнить:
 
 > MMU_CALIBRATE_GATES GATE=1
 
-You will see an output similar to:
+Вы увидите вывод, похожий на:
 
 ```text
     Tool T1 enabled
@@ -263,19 +263,19 @@ You will see an output similar to:
 ```
 
 > [!NOTE]  
-> (i) You can also quickly run through all gates (even pass the loose filament from gate to gate) with `MMU_CALIBRATE_GATES ALL=1`<br>
-> (ii) If you see "Calibration ignored because it is not considered valid (>20% difference from gate 0)" then it either means the calibration failed because filament was not moving or the encoder was not working correctly. Less likely but possible is because you have not calibrated gate 0 (`MMU_CALIBRATE_GEAR` and `MMU_CALIBRATE_ENCODER`) correctly which serves as the reference gate.
+> (i) Вы также можете быстро пройти через все гейты (даже передавая свободный филамент от гейта к гейту) с помощью `MMU_CALIBRATE_GATES ALL=1`<br>
+> (ii) Если вы видите «Calibration ignored because it is not considered valid (>20% difference from gate 0)», то это либо означает, что калибровка не удалась, потому что филамент не перемещался или энкодер не работал правильно. Менее вероятно, но возможно, потому что вы не откалибровали гейт 0 (`MMU_CALIBRATE_GEAR` и `MMU_CALIBRATE_ENCODER`) правильно, который служит опорным гейтом.
 
 <br>
 
-### ![#f03c15](resources/f03c15.png) ![#c5f015](resources/c5f015.png) ![#1589F0](resources/1589F0.png) Calibration Storage
+### ![#f03c15](resources/f03c15.png) ![#c5f015](resources/c5f015.png) ![#1589F0](resources/1589F0.png) Хранение калибровки
 
-All calibrated results are stored in the configured `[save_variables]` file. By default and most usually this will be the `mmu_vars.cfg`. Here is a list of possible modified variables and the command that sets them:
+Все откалиброванные результаты сохраняются в настроенном файле `[save_variables]`. По умолчанию и чаще всего это будет `mmu_vars.cfg`. Вот список возможных изменённых переменных и команд, которые их устанавливают:
 
-  | Variable | Command | Notes |
+  | Переменная | Команда | Заметки |
   | -------- | ------- | ----- |
-  | mmu_gear_rotation_distances | MMU_CALIBRATE_GEAR or MMU_CALIBRATE_GATES | The list represents `rotation_distance` for each gate |
-  | mmu_encoder_resolution | MMU_CALIBRATE_ENCODER | The distance each encoder signal transition represents |
-  | mmu_calibration_bowden_home | MMU_CALIBRATE_BOWDEN | Records the gate homing endstop used as a basis for the calibration |
-  | mmu_calibration_bowden_lengths | MMU_CALIBRATE_BOWDEN | The list will be the same length as the number of gates on your MMU |
-  | mmu_calibration_clog_length | MMU_CALIBRATE_BOWDEN | Only used with encoder although always set incase you add in the future |
+  | mmu_gear_rotation_distances | MMU_CALIBRATE_GEAR или MMU_CALIBRATE_GATES | Список представляет `rotation_distance` для каждого гейта |
+  | mmu_encoder_resolution | MMU_CALIBRATE_ENCODER | Расстояние, которое представляет каждый переход сигнала энкодера |
+  | mmu_calibration_bowden_home | MMU_CALIBRATE_BOWDEN | Записывает концевик хоуминга гейта, используемый как основа для калибровки |
+  | mmu_calibration_bowden_lengths | MMU_CALIBRATE_BOWDEN | Список будет той же длины, что и количество гейтов на вашем MMU |
+  | mmu_calibration_clog_length | MMU_CALIBRATE_BOWDEN | Используется только с энкодером, хотя всегда устанавливается на случай, если вы добавите в будущем |

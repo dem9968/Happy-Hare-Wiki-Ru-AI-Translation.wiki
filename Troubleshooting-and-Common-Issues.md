@@ -1,20 +1,20 @@
-Got problems? Here are some "carrots of wisdom" and common solutions.  
+Есть проблемы? Вот несколько «морковок мудрости» и распространённых решений.  
 
-## ![#f03c15](resources/f03c15.png) ![#c5f015](resources/c5f015.png) ![#1589F0](resources/1589F0.png) Install Issues
+## ![#f03c15](resources/f03c15.png) ![#c5f015](resources/c5f015.png) ![#1589F0](resources/1589F0.png) Проблемы установки
 
-### <img src="Troubleshooting-and-Common-Issues/carrot.png" alt="" width="24"> Upgrading to v3.0 from v2.6 or earlier
+### <img src="Troubleshooting-and-Common-Issues/carrot.png" alt="" width="24"> Обновление до v3.0 с v2.6 или более ранней
 
-If you get this error:
+Если вы получаете эту ошибку:
 > `Please upgrade to v2.7.0 or later before attempting v3.0 upgrade`
 
-Then you must complete a 2-step upgrade process:
+Тогда вы должны выполнить двухэтапный процесс обновления:
 
 ```yaml
 cd ~/Happy-Hare
 ./install.sh -b tags/v2.7.1
 ```
 
-Once this upgrade is complete, run:
+После завершения этого обновления выполните:
 
 ```yaml
 cd ~/Happy-Hare
@@ -22,51 +22,51 @@ git checkout main
 ./install.sh
 ```
 
-This first updates to v2.7.1 and then reverts back to the main release and completes the upgrade to v3.0
+Это сначала обновляет до v2.7.1, а затем возвращается к основному релизу и завершает обновление до v3.0
 
-### <img src="Troubleshooting-and-Common-Issues/carrot.png" alt="" width="24"> No "extras.mmu" error
+### <img src="Troubleshooting-and-Common-Issues/carrot.png" alt="" width="24"> Ошибка отсутствия «extras.mmu»
 
-If you get this error after upgrade to v3.0:
+Если вы получаете эту ошибку после обновления до v3.0:
 > `Internal error during connect: No module named 'extras.mmu'`
 
-Then it means you simply need to run:
+Это означает, что вам просто нужно выполнить:
 
 ```yaml
 cd ~/Happy-Hare
 ./install.sh
 ```
 
-### <img src="Troubleshooting-and-Common-Issues/carrot.png" alt="" width="24"> Cannot open "mmu_ercf_compat.cfg" error
+### <img src="Troubleshooting-and-Common-Issues/carrot.png" alt="" width="24"> Ошибка невозможности открыть «mmu_ercf_compat.cfg»
 
-If you see this error
+Если вы видите эту ошибку
 > `Unable to open config file /home/pi/printer_data/config/mmu/optional/mmu_ercf_compat.cfg`
 
-This is because this optional "compatibility" module has been deprecated and removed from the install. To fix the error simple remove this line from your `printer.cfg` configuration:
+Это потому, что этот опциональный модуль «совместимости» устарел и удалён из установки. Для исправления ошибки просто удалите эту строку из вашей конфигурации `printer.cfg`:
 
 ```yaml
 [include mmu/optional/mmu_ercf_compat.cfg]
 ```
 
-### <img src="Troubleshooting-and-Common-Issues/carrot.png" alt="" width="24"> "mmu_machine" not valid error
+### <img src="Troubleshooting-and-Common-Issues/carrot.png" alt="" width="24"> Ошибка недействительности «mmu_machine»
 
-If you see this startup error:
+Если вы видите эту ошибку запуска:
 > `Section 'mmu_machine' is not a valid config section`
 
-This can happen if you perform a hard reset to update your klipper install. This will remove all added modules including Happy Hare. To restore simple run:
+Это может произойти, если вы выполняете жёсткий сброс для обновления вашей установки klipper. Это удалит все добавленные модули, включая Happy Hare. Для восстановления просто выполните:
 
 ```yaml
 cd ~/Happy-Hare
 ./install.sh
 ```
 
-### <img src="Troubleshooting-and-Common-Issues/carrot.png" alt="" width="24"> "Section 'menu __main __mmu' is not a valid config section error
+### <img src="Troubleshooting-and-Common-Issues/carrot.png" alt="" width="24"> Ошибка «Section 'menu __main __mmu' is not a valid config section»
 
-If you see this startup error:
+Если вы видите эту ошибку запуска:
 <p align="center"><img src="Troubleshooting-and-Common-Issues/menu__main__mmu_error.png" alt="" width="600"/></p>
 
-You enabled the optional text‑based MMU menus during installation, but your printer doesn’t have a compatible Mini12864 display and controller.  **Note:** This is not required for Happy Hare KlipperScreen.
+Вы включили опциональные текстовые меню MMU во время установки, но ваш принтер не имеет совместимого дисплея и контроллера Mini12864. **Примечание:** Это не требуется для Happy Hare KlipperScreen.
 
-To fix the issue, comment out or remove this line from your `printer.cfg`:
+Для исправления проблемы закомментируйте или удалите эту строку из вашего `printer.cfg`:
 
 ```yaml
 include [include mmu/optional/mmu_menu.cfg]
@@ -74,41 +74,41 @@ include [include mmu/optional/mmu_menu.cfg]
 
 <br>
 
-## ![#f03c15](resources/f03c15.png) ![#c5f015](resources/c5f015.png) ![#1589F0](resources/1589F0.png) Klipper Issues
+## ![#f03c15](resources/f03c15.png) ![#c5f015](resources/c5f015.png) ![#1589F0](resources/1589F0.png) Проблемы Klipper
 
 ### <img src="Troubleshooting-and-Common-Issues/carrot.png" alt="" width="24"> Timer too close
 
-This error typically occurs when the host sends a message to the MCU, scheduling an event at a time that is in the past. Reasons High system load of the host High disk activity of the host Swapping due to low free memory Disk errors / dying SD card Unstable voltage Other hardware hogging the USB bus or other system resources Running in a Virtual Machine USB, UART or CANBUS wiring faults leading to extremely delayed messages ElectroMagnetic Interference (EMI) affecting proper signal. Remember that the host (rPi) only needs to experience a tiny period of high load so watching an average load meter doesn't tell the whole story. Also, as we drive additional functionality on our printers we are naturally getting closer to this annoying error condition. That said it can be avoided with these tips:
+Эта ошибка обычно возникает, когда хост отправляет сообщение MCU, планируя событие на время, которое уже прошло. Причины: высокая системная нагрузка хоста, высокая дисковая активность хоста, свопинг из-за низкой свободной памяти, ошибки диска / умирающая SD-карта, нестабильное напряжение, другое оборудование, захватывающее USB-шину или другие системные ресурсы, работа в виртуальной машине, неисправности проводки USB, UART или CANBUS, приводящие к чрезвычайно задержанным сообщениям, электромагнитные помехи (EMI), влияющие на правильный сигнал. Помните, что хосту (rPi) нужно испытать лишь крошечный период высокой нагрузки, поэтому наблюдение за средним счётчиком нагрузки не рассказывает всей истории. Также, по мере того как мы добавляем дополнительную функциональность на наши принтеры, мы естественно приближаемся к этому раздражающему условию ошибки. Тем не менее, этого можно избежать с помощью этих советов:
 
-- Avoid overly high microsteps on steppers, especially on MMU gear stepper and extruder. Take into account the gear ratio -- the higher the ratio the lower the microsteps can be for the same resolution. Good values are generally 32 for extruder, 8 or 16 for gear stepper.
-- Ensure rPi doesn't run too hot because if it reaches certain thresholds (starting a 60 degrees), it will automatically throttle performance, so consider adding a fan hat to keep it frosty
-- A known communication delay has been found in some of the latest operating systems that can result in a message from a mcu being delayed beyond the limits set in Klipper. This is especially true when performing a homing move - something that Happy Hare does a lot. You have to manually patch klipper by editing `~/klipper/klippy/mcu.py` and changing:
+- Избегайте чрезмерно высоких микрошагов на шаговых двигателях, особенно на шаговом двигателе шестерни MMU и экструдере. Учитывайте передаточное отношение — чем выше отношение, тем ниже могут быть микрошаги для того же разрешения. Хорошие значения обычно 32 для экструдера, 8 или 16 для шагового двигателя шестерни.
+- Убедитесь, что rPi не работает слишком горячо, потому что если он достигает определённых порогов (начиная с 60 градусов), он автоматически снизит производительность, поэтому рассмотрите возможность добавления вентилятора для охлаждения
+- Известная задержка связи была найдена в некоторых из последних операционных систем, что может привести к задержке сообщения от mcu за пределы, установленные в Klipper. Это особенно верно при выполнении перемещения хоуминга — то, что Happy Hare делает много. Вам нужно вручную пропатчить klipper, отредактировав `~/klipper/klippy/mcu.py` и изменив:
 `TRSYNC_TIMEOUT = 0.025`
-to
+на
 `TRSYNC_TIMEOUT = 0.05`
-(Until klipper incorporates a way to make this permanent you will need to make this change after a major klipper update)<br>
+(Пока klipper не включит способ сделать это постоянным, вам нужно будет вносить это изменение после крупного обновления klipper)<br>
 
-**Update:** Happy Hare v2.7.0 has a parameter called `update_trsync: 1` will automatically apply this without modifying klipper!
+**Обновление:** Happy Hare v2.7.0 имеет параметр `update_trsync: 1`, который автоматически применит это без модификации klipper!
 
-Other ideas:
+Другие идеи:
 
-- Decrease load (webcams, plugins, etc..)
-- Decrease logging verbosity
-- Check load: https://www.klipper3d.org/Debugging.html#generating-load-graphs
-- Check wiring
-- Increase Pi voltage to 5.1V
-- Backup rpi, reformat SD card and restore. This will eliminate slowdown that occurs from bad-blocks and residual data erasure that can increase over time
-- Replace SD card with one with fast read/write (especially write)
-- Upgrade rPi
+- Уменьшите нагрузку (веб-камеры, плагины и т.д.)
+- Уменьшите подробность логирования
+- Проверьте нагрузку: https://www.klipper3d.org/Debugging.html#generating-load-graphs
+- Проверьте проводку
+- Увеличьте напряжение Pi до 5.1В
+- Сделайте резервную копию rpi, переформатируйте SD-карту и восстановите. Это устранит замедление, возникающее из-за плохих блоков и остаточного стирания данных, которое может увеличиваться со временем
+- Замените SD-карту на одну с быстрым чтением/записью (особенно записью)
+- Обновите rPi
 
-One additional observation that has been made is if you are running KlipperScreen on the same rpi as your printer.  Whilst there shouldn't be any issues this, certain conditions or timeouts can lead KlipperScreen to swamp `/var/log/syslog` with repeated messages such as "[job\_status.py:update\_file\_metadata()] - Cannot find file metadata. Listening for updated metadata".  This places severe load on writing to the SD card and can lead to TTC errors. A [PR](https://github.com/Arksine/moonraker/pull/862) has been created to update Moonraker, but until then you can enable "object processing" in `moonraker.conf` which will give it more time to perform the pre-processing and thus not generate the KlipperScreen "metadata" error:
+Одно дополнительное наблюдение, которое было сделано: если вы запускаете KlipperScreen на том же rPi, что и ваш принтер. Хотя не должно быть никаких проблем, определённые условия или таймауты могут привести к тому, что KlipperScreen затопит `/var/log/syslog` повторяющимися сообщениями, такими как "[job\_status.py:update\_file\_metadata()] - Cannot find file metadata. Listening for updated metadata". Это создаёт серьёзную нагрузку на запись на SD-карту и может привести к ошибкам TTC. Был создан [PR](https://github.com/Arksine/moonraker/pull/862) для обновления Moonraker, но до тех пор вы можете включить «object processing» в `moonraker.conf`, что даст ему больше времени для выполнения предварительной обработки и, таким образом, не будет генерировать ошибку «metadata» KlipperScreen:
 
 ```yaml
 [file_manager]
 enable_object_processing: True
 ```
 
-**UPDATE: PR for Moonraker was incorporated.** This increases the pre-processing default timeout and also allows you to increase it without having to enable object\_processing:
+**ОБНОВЛЕНИЕ: PR для Moonraker был включён.** Это увеличивает таймаут предварительной обработки по умолчанию, а также позволяет вам увеличить его без необходимости включения object\_processing:
 
 ```yaml
 [file_manager]
@@ -116,61 +116,61 @@ default_metadata_parser_timeout: 30
 ```
 
 > [!NOTE]  
-> Esoterical has written a really [good guide](https://canbus.esoterical.online/) of common errors and mitigations. Although it is titled as CANbus, most of it is more generic. The only advice I question is the size of the CANbus queue of 1024. This is too large for homing moves (Klipper's Kevin O'Conner recommends 128).
+> Esoterical написал действительно [хорошее руководство](https://canbus.esoterical.online/) по распространённым ошибкам и способам их устранения. Хотя оно озаглавлено как CANbus, большая часть его более общая. Единственный совет, который я ставлю под сомнение — это размер очереди CANbus 1024. Это слишком много для перемещений хоуминга (Kevin O'Conner из Klipper рекомендует 128).
 
-### <img src="Troubleshooting-and-Common-Issues/carrot.png" alt="" width="24"> Klipper internal "Step Compress" error
+### <img src="Troubleshooting-and-Common-Issues/carrot.png" alt="" width="24"> Внутренняя ошибка Klipper «Step Compress»
 
-This can occur when syncing the gear and extruder steppers (they are always synced through part of the extruder loading process even if you are not printing with them synced).  It occurs when there is too big a mismatch in the movement of a single step on the gear and the extruder - a small movement can issue "step instructions" to one stepper but not the other.  This is easily avoided by changing the microstep setting on either the gear or extruder.  Often the extruder is set with too high a microstep setting when really no higher than 32 is necessary with common gear ratios. If the extruder is set to 32, try increasing the MMU gear stepper to 16, 32, ...
+Это может произойти при синхронизации шаговых двигателей шестерни и экструдера (они всегда синхронизируются через часть процесса загрузки экструдера, даже если вы не печатаете с их синхронизацией). Это происходит, когда есть слишком большое несоответствие в перемещении одного шага на шестерне и экструдере — небольшое перемещение может выдать «инструкции шага» одному шаговому двигателю, но не другому. Этого легко избежать, изменив настройку микрошагов на шестерне или экструдере. Часто экструдер установлен со слишком высокой настройкой микрошагов, когда на самом деле не выше 32 необходимо с обычными передаточными отношениями. Если экструдер установлен на 32, попробуйте увеличить шаговый двигатель шестерни MMU до 16, 32, ...
 
-### <img src="Troubleshooting-and-Common-Issues/carrot.png" alt="" width="24"> Move out of range error
+### <img src="Troubleshooting-and-Common-Issues/carrot.png" alt="" width="24"> Ошибка выхода за пределы перемещения
 
-Often it is tempting to set park and similar moves in Happy Hare macros to the absolute limit of your printer range. This is not a good idea if you have skew/tilt correction enabled because a move that works at z=0mm will fail at heigher heights as the skew correction is added. This will be seen with an error similar to:
+Часто возникает соблазн установить парковку и подобные перемещения в макросах Happy Hare на абсолютный предел диапазона вашего принтера. Это не хорошая идея, если у вас включена коррекция перекоса/наклона, потому что перемещение, которое работает при z=0 мм, завершится ошибкой на больших высотах, поскольку добавляется коррекция перекоса. Это будет видно с ошибкой, похожей на:
 
 <p align="center"><img src="Troubleshooting-and-Common-Issues/move_out_of_range.png" alt="move out of range" width="400"/></p>
 
-Happy Hare v2.7.0 now includes logic to keep the position within bounds after homing that was previously a common source of this error. If it ocurs elsewhere it is likely to be because of skew/tilt correction and height. To fix, simply change parking positions from using the absolute minimum or maximum movement to say 0.5mm short of that.  This gives Klipper's correction some room to work.
+Happy Hare v2.7.0 теперь включает логику для удержания позиции в пределах после хоуминга, что ранее было распространённым источником этой ошибки. Если это происходит в другом месте, это, вероятно, связано с коррекцией перекоса/наклона и высотой. Для исправления просто измените позиции парковки с использования абсолютного минимума или максимума перемещения на, скажем, на 0.5 мм меньше. Это даёт коррекции Klipper немного места для работы.
 
 <br>
 
-## ![#f03c15](resources/f03c15.png) ![#c5f015](resources/c5f015.png) ![#1589F0](resources/1589F0.png) Slicer Errors
+## ![#f03c15](resources/f03c15.png) ![#c5f015](resources/c5f015.png) ![#1589F0](resources/1589F0.png) Ошибки слайсера
 
-### <img src="Troubleshooting-and-Common-Issues/carrot.png" alt="" width="24"> Purge Volume Error
+### <img src="Troubleshooting-and-Common-Issues/carrot.png" alt="" width="24"> Ошибка объёма продувки
 
 `Incorrect number of values for PURGE_VOLUMES. Expect 1, 8, 16, or 64, got XXX`
-This usually happens when your number of filaments in the slicer doesn't match the number of gates in the MMU.
-For instance, if you have an 8 gate MMU and your slicer only has 7 filaments:
+Обычно это происходит, когда количество филаментов в слайсере не соответствует количеству гейтов в MMU.
+Например, если у вас 8-гейтовый MMU, а в вашем слайсере только 7 филаментов:
 
 <p align="center"><img src="Troubleshooting-and-Common-Issues/purge_volume_error1.png" alt="" width="422"/></p>
 
-Add in a placeholder filament so the number of tools and filaments matches the number of gates in the MMU:
+Добавьте placeholder-филамент, чтобы количество инструментов и филаментов соответствовало количеству гейтов в MMU:
 
 <p align="center"><img src="Troubleshooting-and-Common-Issues/purge_volume_error2.png" alt="" width="419"/></p>
 
-**Update:** Since Happy Hare v2.7.0 you can have less extrudes defined than gates in your MMU.
+**Обновление:** Начиная с Happy Hare v2.7.0 вы можете иметь меньше определённых экструдеров, чем гейтов в вашем MMU.
 
 <br>
 
-## ![#f03c15](resources/f03c15.png) ![#c5f015](resources/c5f015.png) ![#1589F0](resources/1589F0.png) BTT MMB Issues
+## ![#f03c15](resources/f03c15.png) ![#c5f015](resources/c5f015.png) ![#1589F0](resources/1589F0.png) Проблемы BTT MMB
 
 ### <img src="Troubleshooting-and-Common-Issues/carrot.png" alt="" width="24"> No rule to make target 'flash'
 
-This is because the Linux operating system on the Raspberry Pi doesn't know how to flash the firmware. When you do the `make` command, it compiles the firmware from a bunch of options that you entered in `make menuconfig` into machine readable code. `make flash` is used to send that compiled firmware to the MMB. Somewhere along the way, the `make` command doesn't get the right instructions for pushing the file to the board.
+Это потому, что операционная система Linux на Raspberry Pi не знает, как прошить прошивку. Когда вы выполняете команду `make`, она компилирует прошивку из множества опций, которые вы ввели в `make menuconfig`, в машиночитаемый код. `make flash` используется для отправки этой скомпилированной прошивки на MMB. Где-то по пути команда `make` не получает правильные инструкции для отправки файла на плату.
 
-- Make sure you have all the correct options for the processor and communication ports set in `make menuconfig`.
-- Make sure your flash device (usually the CANBUS UUID) is correct.  
+- Убедитесь, что у вас есть все правильные опции для процессора и портов связи, установленные в `make menuconfig`.
+- Убедитесь, что ваше устройство прошивки (обычно UUID CANBUS) правильное.  
 
-The MMB is notorious for being difficult to flash. It doesn't seem to like running Katapult without Klipper installed. The instructions from BTT, well, they leave a lot to be desired. Some have had luck flashing both Katapult and Klipper (including the 8kib bootloader offset) over USB. That puts Katapult on the board so you can later flash firmware over CANBUS, as well as having the Klipper firmware running on the MMB before establishing CANBUS communications. So, try flashing both over USB. You'll need to get your UUID and save it first, so it can be put in `printer.cfg` or `mmu.cfg`.  
+MMB печально известен тем, что его трудно прошить. Похоже, ему не нравится запуск Katapult без установленного Klipper. Инструкции от BTT, ну, они оставляют желать лучшего. Некоторым повезло прошить и Katapult, и Klipper (включая смещение загрузчика 8kib) через USB. Это помещает Katapult на плату, чтобы вы могли позже прошить прошивку через CANBUS, а также иметь прошивку Klipper, работающую на MMB до установления связи CANBUS. Так что попробуйте прошить оба через USB. Вам нужно будет получить ваш UUID и сохранить его сначала, чтобы его можно было поместить в `printer.cfg` или `mmu.cfg`.  
 
 <br>
 
-## ![#f03c15](resources/f03c15.png) ![#c5f015](resources/c5f015.png) ![#1589F0](resources/1589F0.png) Issues During Printing
+## ![#f03c15](resources/f03c15.png) ![#c5f015](resources/c5f015.png) ![#1589F0](resources/1589F0.png) Проблемы во время печати
 
-### <img src="Troubleshooting-and-Common-Issues/carrot.png" alt="" width="24"> Happy Hare pauses the print for a clog when there is no clog
+### <img src="Troubleshooting-and-Common-Issues/carrot.png" alt="" width="24"> Happy Hare приостанавливает печать из-за засора, когда засора нет
 
-This typically happens when the extruder looses steps. When a stepper on the X or Y looses steps, it's loud, obnoxious, and frightens the neighbors. When an extruder looses steps, you'll probably not even notice due to the other noise the machine makes. So, look for reasons the extruder may be overloading.
+Обычно это происходит, когда экструдер теряет шаги. Когда шаговый двигатель на X или Y теряет шаги, это громко, неприятно и пугает соседей. Когда экструдер теряет шаги, вы, вероятно, даже не заметите из-за другого шума, который издаёт машина. Так что ищите причины, по которым экструдер может перегружаться.
 
-- Heavy prime lines are a big cause. If your prime line exceeds the physical capacity for the extruder to melt and move plastic, it will lose steps and cause a pause due to clog.
-- Extruder tension setting is off. If the tension is light and it grinds the filament, Happy Hare will see the difference between the encoder and expected movement and pause due to clog. If the tension is too heavy, and it squishes the filament into an oval shape that drags on the filament path after the extruder, this can cause the extruder to grind the filament as well. A good inspection of the filament should give you hints here.
-- Poor encoder calibration. Try going back and re-doing the encoder calibration and make sure your Gate 0 calibration is correct, i.e. commanding 100mm of filament movement produces 100mm of measured movement.
+- Тяжёлые начальные линии — большая причина. Если ваша начальная линия превышает физическую способность экструдера плавить и перемещать пластик, он потеряет шаги и вызовет паузу из-за засора.
+- Настройка натяжения экструдера неверна. Если натяжение слабое и он перемалывает филамент, Happy Hare увидит разницу между энкодером и ожидаемым перемещением и приостановит из-за засора. Если натяжение слишком сильное и он сплющивает филамент в овальную форму, которая цепляется за путь филамента после экструдера, это также может привести к перемалыванию филамента экструдером. Хороший осмотр филамента должен дать вам подсказки здесь.
+- Плохая калибровка энкодера. Попробуйте вернуться и переделать калибровку энкодера и убедитесь, что ваша калибровка гейта 0 правильная, т.е. команда на 100 мм перемещения филамента производит 100 мм измеренного перемещения.
 
-One other cause that will be seen immediately after a toolchange occurs when synchronized gear and extruder is disabled but there is a lot of slack in the filament in the bowden tube and this slack is greater than the calibrated clog detection length. This is common with very long bowden lengths or use of 3mm internal diamenter from MMU to toolhead. To help with this the `toolhead_post_load_tighten` (in `mmu_parameters.cfg`) should be enabled. This will add a small filament tightening move after load. Note that this option is ignored if you synchronize gear and extruder.
+Ещё одна причина, которая будет видна сразу после смены инструмента, возникает, когда синхронизированные шестерня и экструдер отключены, но в боуден-трубке много слабости филамента, и эта слабость больше, чем откалиброванная длина обнаружения засора. Это распространено с очень длинными длинами боудена или использованием внутреннего диаметра 3 мм от MMU до тулхеда. Для помощи с этим параметр `toolhead_post_load_tighten` (в `mmu_parameters.cfg`) должен быть включён. Это добавит небольшое перемещение затягивания филамента после загрузки. Обратите внимание, что эта опция игнорируется, если вы синхронизируете шестерню и экструдер.

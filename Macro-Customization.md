@@ -1,42 +1,42 @@
-#### Page Sections:
+#### Разделы страницы:
 
-- [Methods of Customization](#---methods_of_customization)
-  - [Macro Extension](#1-extension-of-existing-functionality)
-  - [Macro Replacement](#2-replacing-default-callback-macros)
+- [Методы кастомизации](#---методы-кастомизации)
+  - [Расширение макросов](#1-расширение-существующей-функциональности)
+  - [Замена макросов](#2-замена-макросов-обратного-вызова-по-умолчанию)
 - [MMU\_ACTION\_CHANGED](#---_mmu_action_changed)
-- [MMU\_PRINT\_STATE\_CHANGED](#---_mmu_action_changed)
-- [MMU\_EVENT](#---_mmu_action_changed)
-- [Unloading & Loading Sequence Macros](#---unloading--loading-sequence-macros)
-- [Tip Forming](#)
+- [MMU\_PRINT\_STATE\_CHANGED](#---_mmu_print_state_changed)
+- [MMU\_EVENT](#---_mmu_event)
+- [Макросы последовательности выгрузки и загрузки](#---макросы-последовательности-выгрузки--загрузки)
+- [Формирование кончика](#)
   - [\_MMU\_FORM\_TIP](#---_mmu_form_tip)
   - [\_MMU\_CUT\_TIP](#---_mmu_cut_tip)
 
 <br>
 
-Happy Hare provides many "callback macros" that, if defined, will be called at specific times.  They are designed for you to be able to extend the base functionality and to implement additional operations.  For example, if you want to control your printers LED's based on the action Happy Hare is performing you would replace/extend `_MMU_ACTION_CHANGED`.
+Happy Hare предоставляет множество «макросов обратного вызова», которые, если определены, будут вызываться в определённые моменты. Они разработаны для того, чтобы вы могли расширить базовую функциональность и реализовать дополнительные операции. Например, если вы хотите управлять LED вашего принтера на основе действия, которое выполняет Happy Hare, вы замените/расширите `_MMU_ACTION_CHANGED`.
 
-All of the default handlers and examples are defined in either `mmu_state.cfg`, `mmu_sequence.cfg`, `mmu_form_tip.cfg` or `mmu_cut_tip.cfg` and implement default behavior but can also serve as a starting point for designing your own.
+Все обработчики по умолчанию и примеры определены либо в `mmu_state.cfg`, `mmu_sequence.cfg`, `mmu_form_tip.cfg` или `mmu_cut_tip.cfg` и реализуют поведение по умолчанию, но также могут служить отправной точкой для разработки ваших собственных.
 
-Since you will most likely want to extend the default behavior these macros are designed to be read-only but can be replaced. Therefore there are two methods of modifying behavior:
+Поскольку вы, скорее всего, захотите расширить поведение по умолчанию, эти макросы разработаны как read-only, но могут быть заменены. Поэтому существует два метода изменения поведения:
 
 <br>
 
-## ![#f03c15](resources/f03c15.png) ![#c5f015](resources/c5f015.png) ![#1589F0](resources/1589F0.png) Methods of customization
+## ![#f03c15](resources/f03c15.png) ![#c5f015](resources/c5f015.png) ![#1589F0](resources/1589F0.png) Методы кастомизации
 
-### 1. Extension of existing functionality
+### 1. Расширение существующей функциональности
 
-Generally you will be able to add functionality simply by defing the appropriate `variable_user_XXX_extension` variables in `mmu_macro_vars.cfg`. For example, if you want to do something custom when the MMU print state changes, you would define:
+Обычно вы сможете добавить функциональность, просто определив соответствующие переменные `variable_user_XXX_extension` в `mmu_macro_vars.cfg`. Например, если вы хотите сделать что-то пользовательское при изменении состояния печати MMU, вы определите:
 
 ```yaml
 variable_user_print_state_changed_extension : 'MY_MACRO'
 ```
 
-Then "MY\_MACRO" will be called when the print state changes. The "MY\_MACRO" will be passed exactly the same parameters as the original callback macro `_MMU_PRINT_STATE_CHANGED` and will be called after the default handling. In this way, although `mmu_state.cfg` (where `_MMU_PRINT_STATE_CHANGED) is read-only, you have extended the original functionality with a macro you control.
+Тогда «MY\_MACRO» будет вызван при изменении состояния печати. В «MY\_MACRO» будут переданы точно те же параметры, что и в оригинальный макрос обратного вызова `_MMU_PRINT_STATE_CHANGED`, и он будет вызван после обработки по умолчанию. Таким образом, хотя `mmu_state.cfg` (где находится `_MMU_PRINT_STATE_CHANGED`) является read-only, вы расширили оригинальную функциональность макросом, который контролируете.
 
 > [!NOTE]  
-> Because the settings in `mmu_macro_vars.cfg` are yours, they will be retained on upgrade. This allow the default logic to be upgraded without effecting your custom additions. This is therefore the recommended method of adding functionality.
+> Поскольку настройки в `mmu_macro_vars.cfg` ваши, они будут сохранены при обновлении. Это позволяет обновить логику по умолчанию без влияния на ваши пользовательские дополнения. Поэтому это рекомендуемый метод добавления функциональности.
 
-This extension methodology works for many macros called by Happy Hare, including:
+Эта методология расширения работает для многих макросов, вызываемых Happy Hare, включая:
 
 ```text
 variable_user_pre_initialize_extension
@@ -54,19 +54,19 @@ variable_user_resume_extension
 variable_user_cancel_extension
 ```
 
-One final user extension is `variable_user_park_move_macro`. Unlike the rest in the list which extend, this **replaces** the move macro with the defined logic rather than the default behavior. This is a special case to allow for non-straight line parking moves instead of the default straight ones and saves you having to replace many macros to achieve the same behavior.
+Одно финальное пользовательское расширение — `variable_user_park_move_macro`. В отличие от остальных в списке, которые расширяют, это **заменяет** макрос перемещения определённой логикой вместо поведения по умолчанию. Это особый случай для разрешения перемещений парковки не по прямой линии вместо прямых по умолчанию и избавляет вас от необходимости заменять множество макросов для достижения того же поведения.
 
-### 2. Replacing default callback macros
+### 2. Замена макросов обратного вызова по умолчанию
 
-If the extension capability is insufficient you can completely replace the default behavior rather than add to it. This is often a desire for tip forming for example or where no `variable_user_XXX_extension` hooks are available at the right time. To do this you don't edit the read-only defaults, but instead write your own macro in another and include in your `printer.cfg`. Then edit `mmu_parameters.cfg` to point to your replacement macro. For example, to define a new tip forming macro, you would change:
+Если возможности расширения недостаточно, вы можете полностью заменить поведение по умолчанию, а не добавлять к нему. Это часто желательно для формирования кончика, например, или когда нет хуков `variable_user_XXX_extension` в нужный момент. Для этого вы не редактируете значения по умолчанию read-only, а вместо этого пишете свой собственный макрос в другом файле и включаете в ваш `printer.cfg`. Затем редактируете `mmu_parameters.cfg`, чтобы указать на ваш заменяющий макрос. Например, для определения нового макроса формирования кончика, вы измените:
 
 ```yaml
 form_tip_macro: MY_FORM_TIP
 ```
 
-Then you would implement a macro MY\_FORM\_TIP to do your own tip forming.
+Затем вы реализуете макрос MY\_FORM\_TIP для выполнения вашего собственного формирования кончика.
 
-This methodology works for many macros called by Happy Hare, including:
+Эта методология работает для многих макросов, вызываемых Happy Hare, включая:
 
 ```yaml
 form_tip_macro: _MMU_FORM_TIP
@@ -84,53 +84,53 @@ load_sequence_macro: _MMU_LOAD_SEQUENCE
 ```
 
 > [!IMPORTANT]  
-> Before embarking on this approach it is important that you understand the operation of the existing macro and the parameters that may be sent to it. Therefore it is best practice to copy the reference macro as a starting point into your own renaming all "helper" macros that may be called. This method also will survive upgrades (because `mmu_parameters.cfg` is maintained) but has the disadvantage that you will not see updated functionality unless you also update your replacement macro. Other than for `form_tip_macro` replacement of these macros is rare and instead the use of `variable_user_XXX_extension` mechanism is encouraged.
+> Перед тем как приступить к этому подходу, важно, чтобы вы понимали работу существующего макроса и параметры, которые могут быть ему переданы. Поэтому лучшей практикой является копирование справочного макроса в качестве отправной точки в ваш собственный с переименованием всех «вспомогательных» макросов, которые могут быть вызваны. Этот метод также переживёт обновления (потому что `mmu_parameters.cfg` поддерживается), но имеет недостаток в том, что вы не увидите обновлённую функциональность, если также не обновите ваш заменяющий макрос. За исключением замены `form_tip_macro`, замена этих макросов редка, и вместо этого рекомендуется использование механизма `variable_user_XXX_extension`.
 
 <hr>
 
 <br>
 
-Here are all the callout macros together with details of where to find them:
+Вот все макросы вызова вместе с деталями, где их найти:
 
 ## ![#f03c15](resources/f03c15.png) ![#c5f015](resources/c5f015.png) ![#1589F0](resources/1589F0.png) \_MMU\_ACTION\_CHANGED
-**Defined in `mmu_state.cfg`**
+**Определён в `mmu_state.cfg`**
 
-Most of the time Happy Hare will be in the `Idle` state but it starts to perform a new action this macro is called.  The action string is passed as a `ACTION` parameter to the macro but can also be read with the printer variable `printer.mmu.action`. The previous action is passed in as `OLD_ACTION`.
+Большую часть времени Happy Hare будет в состоянии `Idle`, но когда он начинает выполнять новое действие, вызывается этот макрос. Строка действия передаётся как параметр `ACTION` макросу, но также может быть прочитана через переменную принтера `printer.mmu.action`. Предыдущее действие передаётся как `OLD_ACTION`.
 
-Possible action strings are:
+Возможные строки действий:
 
 ```text
-    Idle           No action being performed
-    Loading        Filament loading
-    Unloading      Filamdng unloading
-    Loading Ext    Loading filament into the extruder (usually occurs after Loading)
-    Exiting Ext    Unloading filament from the extruder (usually after Forming Tip and before Unloading)
-    Forming Tip    When running standalone tip forming (cannot detect when slicer does it)
-    Heating        When heating the nozzle
-    Checking       Checking gates for filament (MMU_CHECK_GATE)
-    Homing         Homing the selector
-    Selecting      When the selector is moving to select a new filament
-    Unknown        Should not occur
+     Idle           Действие не выполняется
+     Loading        Загрузка филамента
+     Unloading      Выгрузка филамента
+     Loading Ext    Загрузка филамента в экструдер (обычно происходит после Loading)
+     Exiting Ext    Выгрузка филамента из экструдера (обычно после Forming Tip и перед Unloading)
+     Forming Tip    При запуске автономного формирования кончика (не может определить, когда это делает слайсер)
+     Heating        При нагреве сопла
+     Checking       Проверка гейтов на наличие филамента (MMU_CHECK_GATE)
+     Homing         Хоуминг селектора
+     Selecting      Когда селектор перемещается для выбора нового филамента
+     Unknown        Не должно происходить
 ```
 
-Here is the start of the reference macro packaged in `mmu_state.cfg` which is used by default to drive LED effects:
+Вот начало справочного макроса, поставляемого в `mmu_state.cfg`, который используется по умолчанию для управления эффектами LED:
 
 ```yaml
 ###########################################################################
-# Called when the MMU action status changes
+# Вызывается при изменении статуса действия MMU
 #
-# The `ACTION` parameter will contain the current action string
-# (also available in `printer.mmu.action` printer variable).
-# Also the previous action is available in `OLD_ACTION`.
+# Параметр `ACTION` будет содержать текущую строку действия
+# (также доступно в переменной принтера `printer.mmu.action`).
+# Также предыдущее действие доступно в `OLD_ACTION`.
 #
-# See Happy Hare README for full list of action strings, but a quick ref is:
+# См. Happy Hare README для полного списка строк действий, но быстрая справка:
 #
 #  Idle|Loading|Unloading|Loading Ext|Exiting Ext|Forming Tip|Heating|Checking|Homing|Selecting
 #
-# The reference logic here drives a set of optional LED's
+# Логика по умолчанию здесь управляет набором опциональных LED
 #
 [gcode_macro _MMU_ACTION_CHANGED]
-description: Called when an action has changed
+description: Вызывается при изменении действия
 gcode:
     {% set ACTION = params.ACTION|string %}
     {% set OLD_ACTION = params.OLD_ACTION|string %}
@@ -140,44 +140,44 @@ gcode:
 
 ## ![#f03c15](resources/f03c15.png) ![#c5f015](resources/c5f015.png) ![#1589F0](resources/1589F0.png) \_MMU\_PRINT\_STATE\_CHANGED
 
-**Defined in `mmu_state.cfg`**
+**Определён в `mmu_state.cfg`**
 
-Happy Hare implements a state machine tracking the progress of a print. It is difference from the klipper `print_stats` because it is specific to MMU state during a print. Full details can be found [here](Print-Job-State-Machine#---job-state-transitions).  Every time a state changes this macro will be called. Then new state will be passed with the `STATE` parameter and the previous state as `OLD_STATE`. The state can also be read with the printer variable `printer.mmu.print_state`.
+Happy Hare реализует машину состояний, отслеживающую прогресс печати. Она отличается от `print_stats` klipper, потому что специфична для состояния MMU во время печати. Полные детали можно найти [здесь](Print-Job-State-Machine#---переходы-состояний-задания). Каждый раз, когда состояние изменяется, этот макрос будет вызван. Новое состояние будет передано с параметром `STATE`, а предыдущее состояние как `OLD_STATE`. Состояние также можно прочитать через переменную принтера `printer.mmu.print_state`.
 
-Possible state strings are:
+Возможные строки состояний:
 
 ```text
-    initialized    State occurs on first bootup or after initialization command like `MMU_RESET` or `MMU ENABLE=0 -> MMU ENABLE=1`
-    ready          MMU is idle out of a print
-    started        Short lived state the occurs during the startup phase when starting a print
-    printing       State meaning that a print is underway
-    complete       End state that occurs after a print has successfully finished printing
-    cancelled      End state that occurs if a print is cancelled
-    error          End state when a print ends in an error
-    pause_locked   State that indicates MMU has experienced and error and certain features are locked until `MMU_UNLOCK` is run
-    paused         State that occurs after `MMU_UNLOCK`
-    standby        Printer has been idle for extended period of time
+     initialized    Состояние возникает при первом запуске или после команды инициализации, такой как `MMU_RESET` или `MMU ENABLE=0 -> MMU ENABLE=1`
+     ready          MMU простаивает вне печати
+     started        Кратковременное состояние, возникающее во время фазы запуска при начале печати
+     printing       Состояние означает, что печать идёт
+     complete       Конечное состояние, возникающее после успешного завершения печати
+     cancelled      Конечное состояние, возникающее если печать отменена
+     error          Конечное состояние, когда печать завершается ошибкой
+     pause_locked   Состояние, указывающее, что MMU испытал ошибку и определённые функции заблокированы до запуска `MMU_UNLOCK`
+     paused         Состояние, возникающее после `MMU_UNLOCK`
+     standby        Принтер простаивал в течение длительного периода времени
 ```
 
-Here is the start of the reference macro packaged in `mmu_state.cfg` which is used by default to drive LED effects:
+Вот начало справочного макроса, поставляемого в `mmu_state.cfg`, который используется по умолчанию для управления эффектами LED:
 
 ```yaml
 ###########################################################################
-# Called when the MMU print state changes
+# Вызывается при изменении состояния печати MMU
 #
-# The `STATE` parameter will contain the current state string
-# (also available in `printer.mmu.print_state` printer variable)
-# Also the previous action is available in `OLD_STATE`.
+# Параметр `STATE` будет содержать текущую строку состояния
+# (также доступно в переменной принтера `printer.mmu.print_state`)
+# Также предыдущее состояние доступно в `OLD_STATE`.
 #
-# See Happy Hare README for full list of state strings and the state transition
-# diagram, but a quick ref is:
+# См. Happy Hare README для полного списка строк состояний и диаграммы
+# переходов состояний, но быстрая справка:
 #
 #  initialized|ready|started|printing|complete|cancelled|error|pause_locked|paused|standby
 #
-# The reference logic here drives a set of optional LED's
+# Логика по умолчанию здесь управляет набором опциональных LED
 #
 [gcode_macro _MMU_PRINT_STATE_CHANGED]
-description: Called when print state changes
+description: Вызывается при изменении состояния печати
 gcode:
     {% set STATE = params.STATE|string %}
     {% set OLD_STATE = params.OLD_STATE|string %}
@@ -187,114 +187,114 @@ gcode:
 
 ## ![#f03c15](resources/f03c15.png) ![#c5f015](resources/c5f015.png) ![#1589F0](resources/1589F0.png) \_MMU\_EVENT
 
-**Defined in `mmu_state.cfg`**
+**Определён в `mmu_state.cfg`**
 
-The extract from the cfg file illustrates current events and parameters. The `EVENT` parameter will always be defined with one of the available event strings. Optionally additional parameters by be supplied. For example:
+Извлечение из файла cfg иллюстрирует текущие события и параметры. Параметр `EVENT` всегда будет определён одной из доступных строк событий. Опционально могут быть предоставлены дополнительные параметры. Например:
 
 <p>
 
-Happy Hare maintains a map of all the filaments in the MMU including material type, color, etc.  When this map changes this macro is called with a `gate_map_changed` event. The `GATE` parameter will either represent a specific gate that has been updated or `-1` meaning that multiple gates are updated. The actual gate map information can be read through printer variables `printer.mmu.gate_color`, `printer.mmu.gate_material`, etc..
+Happy Hare поддерживает карту всех филаментов в MMU, включая тип материала, цвет и т.д. Когда эта карта изменяется, этот макрос вызывается с событием `gate_map_changed`. Параметр `GATE` будет представлять либо конкретный гейт, который был обновлён, либо `-1`, что означает, что обновлено несколько гейтов. Фактическую информацию карты гейтов можно прочитать через переменные принтера `printer.mmu.gate_color`, `printer.mmu.gate_material` и т.д.
 
-Here is the start of the reference macro packaged in `mmu_state.cfg` which is used by default to manage consumption counters:
+Вот начало справочного макроса, поставляемого в `mmu_state.cfg`, который используется по умолчанию для управления счётчиками потребления:
 
 ```yaml
 ###########################################################################
-# Called when an atomic event occurs. Different from ACTION_CHANGE because
-# these are not necessarily part of any important state change but rather
-# informational
+# Вызывается при возникновении атомарного события. Отличается от ACTION_CHANGE, потому что
+# это не обязательно часть какого-либо важного изменения состояния, а скорее
+# информационное
 #
-# The `EVENT` parameter will contain the event name. Other parameters
-# depend on the event type
+# Параметр `EVENT` будет содержать имя события. Другие параметры
+# зависят от типа события
 #
-# See Happy Hare README for full list of event strings, but a quick ref is:
+# См. Happy Hare README для полного списка строк событий, но быстрая справка:
 #
-# Events:
-#   "restart"              Called when Happy Hare starts / restarts
-#       Parameters: None
+# События:
+#   "restart"              Вызывается при запуске / перезапуске Happy Hare
+#       Параметры: Нет
 #
-#   "gate_map_changed"    Called when the MMU gate_map (containing information
-#                         about the filament type, color, availability and
-#                         spoolId) is updated
-#       Parameters: GATE  The gate that is updated or -1 if all updated
+#   "gate_map_changed"    Вызывается при обновлении карты гейтов MMU (содержащей информацию
+#                         о типе филамента, цвете, доступности и
+#                         spoolId)
+#       Параметры: GATE  Гейт, который обновлён, или -1, если обновлены все
 #
-#   "servo_down"          Called when MMU servo (if fitted) grips filament
-#       Parameters: None
+#   "servo_down"          Вызывается, когда сервопривод MMU (если установлен) захватывает филамент
+#       Параметры: Нет
 #
-#   "filament_cut"        Called when filament is cut
-#       Parameters: None
+#   "filament_cut"        Вызывается, когда филамент обрезан
+#       Параметры: Нет
 #
-# The reference logic here updates counters and drives optional LED's
+# Логика по умолчанию здесь обновляет счётчики и управляет опциональными LED
 #
 [gcode_macro _MMU_EVENT]
-description: Called when certain MMU actions occur
+description: Вызывается при возникновении определённых действий MMU
 gcode:
     {% set event = params.EVENT|string %}
 ```
 
 <br>
 
-## ![#f03c15](resources/f03c15.png) ![#c5f015](resources/c5f015.png) ![#1589F0](resources/1589F0.png) Unloading / Loading "Sequence" Macros
+## ![#f03c15](resources/f03c15.png) ![#c5f015](resources/c5f015.png) ![#1589F0](resources/1589F0.png) Макросы последовательности выгрузки / загрузки
 
-**Defined in `mmu_sequence.cfg`**
+**Определены в `mmu_sequence.cfg`**
 
-This set of macros are called during filament loading or unloading. They can be used for the insertion of logic specific to your printer setup. The ordering of these macros is as follows (if any are not defined they are skipped):
+Этот набор макросов вызывается во время загрузки или выгрузки филамента. Они могут быть использованы для вставки логики, специфичной для вашей настройки принтера. Порядок этих макросов следующий (если какие-либо не определены, они пропускаются):
 
 ```text
-Unloading sequence...
-  _MMU_PRE_UNLOAD             Called before starting the unload
-    'form_tip_macro'          User defined macro for tip forming
-  _MMU_POST_FORM_TIP          Called immediately after tip forming
-    (_MMU_UNLOAD_SEQUENCE)    Advanced: Optionally called based on 'gcode_unload_sequence'
-  _MMU_POST_UNLOAD            Called after unload completes
+Последовательность выгрузки...
+  _MMU_PRE_UNLOAD             Вызывается перед началом выгрузки
+    'form_tip_macro'          Пользовательский макрос для формирования кончика
+  _MMU_POST_FORM_TIP          Вызывается сразу после формирования кончика
+    (_MMU_UNLOAD_SEQUENCE)    Расширенно: Опционально вызывается на основе 'gcode_unload_sequence'
+  _MMU_POST_UNLOAD            Вызывается после завершения выгрузки
 
-Loading sequence...
-  _MMU_PRE_LOAD               Called before starting the load
-    (_MMU_LOAD_SEQUENCE)      Advanced: Optionally called based on 'gcode_load_sequence'
-  _MMU_POST_LOAD              Called after the load is complete
+Последовательность загрузки...
+  _MMU_PRE_LOAD               Вызывается перед началом загрузки
+    (_MMU_LOAD_SEQUENCE)      Расширенно: Опционально вызывается на основе 'gcode_load_sequence'
+  _MMU_POST_LOAD              Вызывается после завершения загрузки
 ```
 
-If changing a tool the unload sequence will be immediately followed by the load sequence. Note that Happy Hare has some built in functionality to minimize the logic necessary in these macros:
+При смене инструмента последовательность выгрузки будет немедленно сопровождаться последовательностью загрузки. Обратите внимание, что Happy Hare имеет встроенную функциональность для минимизации логики, необходимой в этих макросах:
 
-- Happy Hare separately implements z-hop moves on toolchange (including EndlessSpool) specified with the 'z_hop_height_toolchange' parameter as well as on errors and print cancellation with 'z_hop_error' parameter.
-- Toolhead will be correctly placed prior to resuming the print although the logic will only be expecting to correct z_hop height and will be slow if horizonal moves are necessary
-- Pressure advance will automatically be restored after tip forming
-- M220 & M221 overrides will be retained after a toolchange
-- If configured, Spoolman will be notified of toolchange
-- Should an error occur causing a pause, the extruder temperature will be saved and restored on MMU_UNLOCK or resume
+- Happy Hare отдельно реализует перемещения z-hop при смене инструмента (включая EndlessSpool), указанные параметром 'z_hop_height_toolchange', а также при ошибках и отмене печати с параметром 'z_hop_error'.
+- Тулхед будет правильно размещён перед возобновлением печати, хотя логика будет ожидать только коррекции высоты z-hop и будет медленной, если необходимы горизонтальные перемещения
+- Pressure advance будет автоматически восстановлен после формирования кончика
+- Переопределения M220 и M221 будут сохранены после смены инструмента
+- Если настроено, Spoolman будет уведомлён о смене инструмента
+- Если возникает ошибка, вызывающая паузу, температура экструдера будет сохранена и восстановлена при MMU_UNLOCK или возобновлении
 
-Leveraging the basic callbacks is usually sufficient for customization, however if you really want to do something unusual you can enable the gcode loading/unloading sequences by setting the following in 'mmu_parameters.cfg'
+Использование базовых обратных вызовов обычно достаточно для кастомизации, однако если вы действительно хотите сделать что-то необычное, вы можете включить последовательности загрузки/выгрузки gcode, установив следующее в 'mmu_parameters.cfg'
 
 ```yaml
 gcode_load_sequence: 1
 gcode_unload_sequence: 1
 ```
 
-This is quite advanced and you will need to understand the Happy Hare state machine before embarking on changes. Read [Custom Load/Unload Sequences](Custom-Load-Unload-Sequences) for more details.
+Это довольно продвинуто, и вам нужно будет понять машину состояний Happy Hare, прежде чем приступать к изменениям. Прочитайте [Пользовательские последовательности загрузки/выгрузки](Custom-Load-Unload-Sequences) для подробностей.
 
 <br>
 
-## ![#f03c15](resources/f03c15.png) ![#c5f015](resources/c5f015.png) ![#1589F0](resources/1589F0.png) Tip Forming
+## ![#f03c15](resources/f03c15.png) ![#c5f015](resources/c5f015.png) ![#1589F0](resources/1589F0.png) Формирование кончика
 
-Tip forming is necessary to ensure the end of the filament will pass through the MMU and extruder on subsequent loads. There are two primary methods: tip-shaping and tip-cutting. They are mutually exclusive and you choose one based on your setting and point to the macro by changing `form_tip_macro` in `mmu_parameters.cfg`
+Формирование кончика необходимо для обеспечения того, чтобы конец филамента прошёл через MMU и экструдер при последующих загрузках. Существует два основных метода: формирование кончика (tip-shaping) и резка кончика (tip-cutting). Они взаимоисключающи, и вы выбираете один на основе вашей настройки, указывая на макрос изменением `form_tip_macro` в `mmu_parameters.cfg`
 
 <br>
 
 ## ![#f03c15](resources/f03c15.png) ![#c5f015](resources/c5f015.png) ![#1589F0](resources/1589F0.png) \_MMU\_FORM\_TIP
-**Defined in `form_tip.cfg`** (variables in `mmu_macro_vars.cfg`)
+**Определён в `form_tip.cfg`** (переменные в `mmu_macro_vars.cfg`)
 
-This is probably the most important aspect of getting a reliable MMU after basic calibration is complete. There is plenty written about tip forming and lots of advice in the forums.  What is important to understand here is that this macro mimics the tip forming logic from SuperSlicer (almost identical to PrusaSlicer). Read SuperSlicer documentation for hints. That said, here are a few things you should know:
+Это, вероятно, самый важный аспект получения надёжного MMU после завершения базовой калибровки. Есть много написанного о формировании кончика и много советов на форумах. Что важно понять здесь, так это то, что этот макрос имитирует логику формирования кончика из SuperSlicer (почти идентично PrusaSlicer). Прочитайте документацию SuperSlicer для подсказок. Тем не менее, вот несколько вещей, которые вы должны знать:
 
-- This macro will always be used when not printing, but you can elect to use it instead of your slicers logic by:</li>
-  - Turning OFF all tip forming logic in your slicer</li>
-  - Setting the `variable_standalone: 1` in the `T0` macro</li>
-- When tuning if is useful to pull the bowden from your extruder, load filament with the `MMU_LOAD EXTRUDER_ONLY=1` command, then call `MMU_FORM_TIP` command (and not the macro directly) or better still `MMU_UNLOAD EXTRUDER_ONLY=1`</li>
-  - The benefit of calling as described is the additional TMC current control and pressure advance restoration will occur so it exactly mimics what will occur when called automatically later</li>
-  - If calling `MMU_FORM_TIP` you will want to set `variable_final_eject: 1` so that the filament is fully ejected for inspection (MMU\_EJECT will automatically do this and therefore is recommended)
-  - Calling with `MMU_UNLOAD EXTRUDER_ONLY=1` will also report on the final parking position of the filament</li>
-- Before you start tweaking, make sure the settings accurately represent the geometry of your extruder. The defaults are for my Voron Clockwork 2 extruder with Voron Revo hotend with 0.4mm tip</li>
-- Lastly there is a setting called `parking_distance` which, if set, will determine the final resting place measured from the nozzle. This should be a postive number!</li>
+- Этот макрос всегда будет использоваться, когда не печатает, но вы можете выбрать его вместо логики вашего слайсера:
+  - Отключив ВСЮ логику формирования кончика в вашем слайсере
+  - Установив `variable_standalone: 1` в макросе `T0`
+- При настройке полезно отсоединить боуден от вашего экструдера, загрузить филамент командой `MMU_LOAD EXTRUDER_ONLY=1`, затем вызвать команду `MMU_FORM_TIP` (а не макрос напрямую) или, что лучше, `MMU_UNLOAD EXTRUDER_ONLY=1`
+  - Преимущество вызова, как описано, в том, что дополнительный контроль тока TMC и восстановление pressure advance произойдут, так что это точно имитирует то, что произойдёт при автоматическом вызове позже
+  - При вызове `MMU_FORM_TIP` вы захотите установить `variable_final_eject: 1`, чтобы филамент был полностью выгружен для инспекции (MMU\_EJECT автоматически сделает это и поэтому рекомендуется)
+  - Вызов с `MMU_UNLOAD EXTRUDER_ONLY=1` также сообщит о финальной позиции парковки филамента
+- Перед тем как начать подкручивать, убедитесь, что настройки точно отражают геометрию вашего экструдера. Значения по умолчанию для моего экструдера Voron Clockwork 2 с хотендом Voron Revo с кончиком 0.4 мм
+- Наконец, есть настройка под названием `parking_distance`, которая, если установлена, определит финальное место отдыха, измеренное от сопла. Это должно быть положительное число!
 
-Here are the default values for tip forming.  These are the exact values I used for non PLA filaments (PLA seems to like skinny dip):
+Вот значения по умолчанию для формирования кончика. Это точные значения, которые я использовал для филаментов, отличных от PLA (PLA, кажется, любит skinnydip):
 
 ```yaml
 # FORM_TIP ----------------------------------------------------------------
@@ -304,80 +304,80 @@ Here are the default values for tip forming.  These are the exact values I used 
 # ██╔══╝  ██║   ██║██╔══██╗██║╚██╔╝██║       ██║   ██║██╔═══╝ 
 # ██║     ╚██████╔╝██║  ██║██║ ╚═╝ ██║       ██║   ██║██║     
 # ╚═╝      ╚═════╝ ╚═╝  ╚═╝╚═╝     ╚═╝       ╚═╝   ╚═╝╚═╝     
-# Don't need to configure if using tip cutting
+# Не нужно настраивать, если используете резку кончика
 #   (base/mmu_form_tip.cfg)
 #
 [gcode_macro _MMU_FORM_TIP_VARS]
-description: Happy Hare tip forming macro configuration variables
-gcode: # Leave empty
+description: Happy Hare переменные конфигурации макроса формирования кончика
+gcode: # Оставьте пустым
 
-# Step 1 - Ramming
-# Ramming is the initial squeeze of filament prior to cooling moves and is
-# described in terms of total volume and progression of squeeze intensity
-# printing/standalone. This can be separately controlled when printing or
-# standalone
-variable_ramming_volume            : 0          ; Volume in mm^3, 0 = disabled (optionally let slicer do it)
-variable_ramming_volume_standalone : 0          ; Volume in mm^3, 0 = disabled
+# Шаг 1 - Ramming
+# Ramming — это начальное сжатие филамента перед ходами охлаждения и
+# описывается в терминах общего объёма и прогрессии интенсивности сжатия
+# печать/автономно. Это может контролироваться отдельно при печати или
+# автономно
+variable_ramming_volume            : 0          ; Объём в мм^3, 0 = отключено (опционально пусть слайсер делает это)
+variable_ramming_volume_standalone : 0          ; Объём в мм^3, 0 = отключено
 
-# Optionally set for temperature change (reduction). The wait will occur
-# before nozzle separation if 'use_fast_skinnydip: False' else after cooling
-# moves. Temperature will be restored after tip creation is complete
-variable_toolchange_temp        : 0             ; 0 = don't change temp, else temp to set
-variable_toolchange_fan_assist  : False         ; Whether to use part cooling fan for quicker temp change
-variable_toolchange_fan_speed   : 50            ; Fan speed % if using fan_assist enabled
+# Опционально установите для изменения температуры (снижения). Ожидание произойдёт
+# перед разделением сопла, если 'use_fast_skinnydip: False', иначе после
+# ходов охлаждения. Температура будет восстановлена после завершения создания кончика
+variable_toolchange_temp        : 0             ; 0 = не менять температуру, иначе температура для установки
+variable_toolchange_fan_assist  : False         ; Использовать ли вентилятор охлаждения детали для более быстрой смены температуры
+variable_toolchange_fan_speed   : 50            ; Скорость вентилятора % если включён fan_assist
 
-# Step 2 - Nozzle Separation
-# The filament is then quickly separated from the meltzone by a fast movement
-# before then slowing to travel the remaining distance to cooling tube. The
-# initial fast movement should be as fast as extruder can comfortably perform.
-# A good starting point# for slower move is unloading_speed_start/cooling_moves.
-# Too fast a slower movement can lead to excessively long tips or hairs
-variable_unloading_speed_start  : 80            ; Speed in mm/s for initial fast movement
-variable_unloading_speed        : 18            ; Speed in mm/s for slow move to cooling zone
+# Шаг 2 - Разделение сопла
+# Филамент затем быстро отделяется от зоны плавления быстрым перемещением
+# перед замедлением для прохождения оставшегося расстояния до охлаждающей трубки.
+# Начальное быстрое перемещение должно быть таким быстрым, как экструдер может комфортно выполнять.
+# Хорошая отправная точка для более медленного перемещения — unloading_speed_start/cooling_moves.
+# Слишком быстрое или слишком медленное перемещение может привести к чрезмерно длинным кончикам или волоскам
+variable_unloading_speed_start  : 80            ; Скорость в мм/с для начального быстрого перемещения
+variable_unloading_speed        : 18            ; Скорость в мм/с для медленного перемещения к зоне охлаждения
 
-# Step 3 - Cooling Moves
-# The cooling move allows the filament to harden while constantly moving back
-# and forth in the cooling tube portion of the extruder to prevent a bulbous
-# tip forming. The cooling tube position is measured from the internal nozzle
-# to just past the top of the heater block (often it is beneficial to add a
-# couple of mm to ensure the tip is in the cooling section. The cooling tube
-# length is then the distance from here to top of heatsink (this is the length
-# length of the cooling moves). The final cooling move is a fast movement to
-# break the string formed.
-variable_cooling_tube_position  : 35            ; Start of cooling tube. DragonST:35, DragonHF:30, Mosquito:30, Revo:35, RapidoHF:27
-variable_cooling_tube_length    : 10            ; Movement length. DragonST:15, DragonHF:10, Mosquito:20, Revo:10, RapidoHF:10
-variable_initial_cooling_speed  : 10            ; Inital slow movement (mm/s) to solidify tip and cool string if formed
-variable_final_cooling_speed    : 50            ; Fast movement (mm/s) Too fast: tip deformation on eject, Too Slow: long string/no seperation
-variable_cooling_moves          : 4             ; Number of back and forth cooling moves to make (2-4 is a good start)
+# Шаг 3 - Ходы охлаждения
+# Ход охлаждения позволяет филаменту затвердеть при постоянном перемещении назад
+# и вперёд в части охлаждающей трубки экструдера для предотвращения образования
+# bulbous кончика. Позиция охлаждающей трубки измеряется от внутреннего сопла
+# до чуть выше верха нагревательного блока (часто полезно добавить пару
+# мм, чтобы убедиться, что кончик находится в секции охлаждения). Длина
+# охлаждающей трубки — это расстояние отсюда до верха радиатора (это длина
+# ходов охлаждения). Финальный ход охлаждения — быстрое перемещение для
+# разрыва образовавшейся нити.
+variable_cooling_tube_position  : 35            ; Начало охлаждающей трубки. DragonST:35, DragonHF:30, Mosquito:30, Revo:35, RapidoHF:27
+variable_cooling_tube_length    : 10            ; Длина перемещения. DragonST:15, DragonHF:10, Mosquito:20, Revo:10, RapidoHF:10
+variable_initial_cooling_speed  : 10            ; Начальное медленное перемещение (мм/с) для затвердевания кончика и охлаждения нити, если образовалась
+variable_final_cooling_speed    : 50            ; Быстрое перемещение (мм/с). Слишком быстро: деформация кончика при выталкивании, слишком медленно: длинная нить/нет разделения
+variable_cooling_moves          : 4             ; Количество возвратно-поступательных ходов охлаждения (2-4 — хорошее начало)
 
-# Step 4 - Skinnydip
-# Skinnydip is an advanced final move that may have benefit with some
-# material like PLA to burn off persistent very fine hairs. To work the
-# depth of insertion is critical (start with it disabled and tune last)
-# For reference the internal nozzle would be at a distance of
-# cooling_tube_position + cooling_tube_length, the top of the heater
-# block would be cooling_tube_length away.
-variable_use_skinnydip          : True          ; True = enable skinnydip, False = skinnydip move disabled
-variable_skinnydip_distance     : 30            ; Distance to reinsert filament into hotend starting from end of cooling tube
-variable_dip_insertion_speed    : 30            ; Medium/Slow insertion speed mm/s - Just long enough to melt the fine hairs, too slow will pull up molten filament
-variable_dip_extraction_speed   : 70            ; Speed mm/s - Around 2x Insertion speed to prevents forming new hairs
-variable_melt_zone_pause        : 0             ; Pause if melt zone in ms. Default 0
-variable_cooling_zone_pause     : 0             ; Pause if cooling zone after dip in ms. Default 0
-variable_use_fast_skinnydip     : False         ; False = Skip the toolhead temp change wait during skinnydip move
+# Шаг 4 - Skinnydip
+# Skinnydip — это продвинутый финальный ход, который может иметь пользу с некоторыми
+# материалами, такими как PLA, для сжигания стойких очень тонких волосков. Для работы
+# глубина погружения критична (начните с отключения и настройте в последнюю очередь)
+# Для справки внутреннее сопло будет на расстоянии
+# cooling_tube_position + cooling_tube_length, верх нагревательного
+# блока будет на расстоянии cooling_tube_length.
+variable_use_skinnydip          : True          ; True = включить skinnydip, False = ход skinnydip отключён
+variable_skinnydip_distance     : 30            ; Расстояние для повторного вставления филамента в хотенд, начиная с конца охлаждающей трубки
+variable_dip_insertion_speed    : 30            ; Средняя/медленная скорость вставления мм/с — достаточно долго, чтобы расплавить тонкие волоски, слишком медленно — поднимет расплавленный филамент
+variable_dip_extraction_speed   : 70            ; Скорость мм/с — около 2x скорости вставления для предотвращения образования новых волосков
+variable_melt_zone_pause        : 0             ; Пауза в зоне плавления в мс. По умолчанию 0
+variable_cooling_zone_pause     : 0             ; Пауза в зоне охлаждения после погружения в мс. По умолчанию 0
+variable_use_fast_skinnydip     : False         ; False = Пропустить ожидание смены температуры тулхеда во время хода skinnydip
 
-# Step 5 - Parking
-# Park filament ready to eject
-variable_parking_distance       : 0             ; Position mm to park the filament at end of tip forming, 0 = leave where filament ends up after tip forming
-variable_extruder_eject_speed   : 25            ; Speed mm/s used for parking_distance (and final_eject when testing)
+# Шаг 5 - Парковка
+# Парковка филамента, готового к выталкиванию
+variable_parking_distance       : 0             ; Позиция мм для парковки филамента в конце формирования кончика, 0 = оставить там, где филамент окажется после формирования кончика
+variable_extruder_eject_speed   : 25            ; Скорость мм/с, используемая для parking_distance (и final_eject при тестировании)
 ```
 
 ## ![#f03c15](resources/f03c15.png) ![#c5f015](resources/c5f015.png) ![#1589F0](resources/1589F0.png) \_MMU\_CUT\_TIP
 
-**Defined in `cut_tip.cfg`** (variables in `mmu_macro_vars.cfg`)
+**Определён в `cut_tip.cfg`** (переменные в `mmu_macro_vars.cfg`)
 
-To elminate the need to spend time tuning the tip forming procedure (you never wanted to understand fluid dynamics, right?!) you can opt to cut filament at the toolhead. The filametrix cutter bundled with ERCFv2 is an example of this. Note that Happy Hare can only have one tip creation macro defined. You can switch from the default tip forming to this tip cutting macro by setting `form_tip_macro: _MMU_CUT_TIP` in `mmu_parameters.cfg` to point to this macro instead.
+Чтобы исключить необходимость тратить время на настройку процедуры формирования кончика (вы ведь не хотели понимать гидродинамику, верно?!) вы можете выбрать резку филамента на тулхеде. Резак filametrix, поставляемый с ERCFv2, является примером этого. Обратите внимание, что Happy Hare может иметь только один определённый макрос создания кончика. Вы можете переключиться с формирования кончика по умолчанию на этот макрос резки кончика, установив `form_tip_macro: _MMU_CUT_TIP` в `mmu_parameters.cfg`, чтобы указать на этот макрос вместо.
 
-Here are the default values for tip cutting with explanation:
+Вот значения по умолчанию для резки кончика с пояснениями:
 
 ```yaml
 # CUT_TIP -----------------------------------------------------------------
@@ -387,84 +387,84 @@ Here are the default values for tip cutting with explanation:
 # ██║     ██║   ██║   ██║          ██║   ██║██╔═══╝ 
 # ╚██████╗╚██████╔╝   ██║          ██║   ██║██║     
 #  ╚═════╝ ╚═════╝    ╚═╝          ╚═╝   ╚═╝╚═╝     
-# Don't need to configure if using tip forming
+# Не нужно настраивать, если используете формирование кончика
 #   (base/mmu_cut_tip.cfg)
 #
 [gcode_macro _MMU_CUT_TIP_VARS]
-description: Happy Hare toolhead tip cutting macro configuration variables
-gcode: # Leave empty
+description: Happy Hare переменные конфигурации макроса резки кончика тулхеда
+gcode: # Оставьте пустым
 
-# Whether the toolhead tip cutting macro will return toolhead to initial
-# position (usually wipetower) after the cut is complete. If using parking
-# logic you may want to disable this and set 'park_after_form_tip: True'
-variable_restore_position       : True          ; True = return to initial position, False = don't return
+# Вернёт ли макрос резки кончика тулхеда тулхед в исходную
+# позицию (обычно башня протирки) после завершения резки. Если используете парковку
+# логику, вы можете захотеть отключить это и установить 'park_after_form_tip: True'
+variable_restore_position       : True          ; True = вернуться в исходную позицию, False = не возвращаться
 
-# Distance from the internal nozzle tip to the cutting blade. This dimension
-# is based on your toolhead and should not be used for tuning
-# Note: If you have a toolhead sensor this variable can be automatically determined!
-# Read https://github.com/moggieuk/Happy-Hare/wiki/Blobing-and-Stringing
-variable_blade_pos              : 37.5          ; Distance in mm from internal nozzle tip
+# Расстояние от кончика внутреннего сопла до режущего лезвия. Это измерение
+# основано на вашем тулхеде и не должно использоваться для настройки
+# Примечание: Если у вас есть сенсор тулхеда, эта переменная может быть автоматически определена!
+# Прочитайте https://github.com/moggieuk/Happy-Hare/wiki/Blobbing-and-Stringing
+variable_blade_pos              : 37.5          ; Расстояние в мм от кончика внутреннего сопла
 
-# Distance to retract prior to making the cut, this reduces wasted filament
-# (left behind in extruder) but might cause clog if set too large and/or if
-# there are gaps in the hotend assembly.  This must be less than 'blade_pos'
-variable_retract_length         : 32.5          ; (5mm less than 'blade_pos' is a good starting point)
+# Расстояние для ретракции перед выполнением резки, это уменьшает отходы филамента
+# (оставленные в экструдере), но может вызвать засор, если установлено слишком большим и/или
+# если есть зазоры в сборке хотенда. Это должно быть меньше, чем 'blade_pos'
+variable_retract_length         : 32.5          ; (на 5 мм меньше, чем 'blade_pos' — хорошая отправная точка)
 
-# Whether to perform a simple tip forming move after the initial retraction
-# Enabling this adds some time to the cutting but gives some additional cooling
-# time of molten filament and avoids potential clogging on some hotends
-variable_simple_tip_forming     : 1             ; True = Perform simple tip forming, False = skip
+# Выполнять ли простое формирование кончика после начальной ретракции
+# Включение этого добавляет немного времени к резке, но даёт дополнительное время
+# охлаждения расплавленного филамента и предотвращает потенциальное засорение на некоторых хотендах
+variable_simple_tip_forming     : 1             ; True = Выполнить простое формирование кончика, False = пропустить
 
-# This should be the position of the toolhead where the cutter arm just
-# lightly touches the depressor pin
-variable_pin_loc_xy             : 13, 213       ; x,y coordinates of depressor pin
+# Это должна быть позиция тулхеда, где рычаг резака только
+# слегка касается штифта-депрессора
+variable_pin_loc_xy             : 13, 213       ; координаты x,y штифта-депрессора
 
-# This distance is added to 'pin_loc_x' to determine the starting position
-# and to create a small safety distance that aids in generating momentum
-variable_pin_park_x_dist        : 5.0           ; Distance in mm
+# Это расстояние добавляется к 'pin_loc_x' для определения начальной позиции
+# и создания небольшого безопасного расстояния, которое помогает создать импульс
+variable_pin_park_x_dist        : 5.0           ; Расстояние в мм
 
-# Position of the toolhead when the cutter is fully compressed. Should leave
-# a small headroom (should be a bit larger than 0, or whatever xmin is) to
-# avoid banging the toolhead or gantry
-variable_pin_loc_x_compressed   : 0.5           ; x coordinate
+# Позиция тулхеда, когда резак полностью сжат. Должна оставлять
+# небольшой запас (должна быть немного больше 0, или whatever xmin) для
+# предотвращения ударов тулхеда или портала
+variable_pin_loc_x_compressed   : 0.5           ; координата x
 
-# Retract length and speed after the cut so that the cutter blade doesn't
-# get stuck on return to origin position
-variable_rip_length             : 1             ; Distance in mm to retract to aid lever decompression (>= 0)
-variable_rip_speed              : 3             ; Speed mm/s
+# Длина и скорость ретракции после резки, чтобы лезвие резака не
+# застряло при возврате в исходную позицию
+variable_rip_length             : 1             ; Расстояние в мм для ретракции для помощи декомпрессии рычага (>= 0)
+variable_rip_speed              : 3             ; Скорость мм/с
 
-# Pushback of the remaining tip from the cold end into the hotend. This does
-# not have to push back all the way, just sufficient to ensure filament
-# fragment stays in hot end. Cannot be larger than 'retract_length'
-variable_pushback_length        : 5             ; Distance in mm
-variable_pushback_dwell_time    : 0             ; Time in ms to dwell after the pushback
+# Pushback оставшегося кончика из холодной части в горячую. Это не
+# должно проталкивать до конца, просто достаточно, чтобы убедиться, что фрагмент
+# филамента остаётся в хотенде. Не может быть больше, чем 'retract_length'
+variable_pushback_length        : 5             ; Расстояние в мм
+variable_pushback_dwell_time    : 0             ; Время в мс для ожидания после pushback
 
-# Speed related settings for tip cutting
-# Note that if the cut speed is too fast, the steppers can lose steps.
-# Therefore, for a cut:
-# - We first make a fast move to accumulate some momentum and get the cut
-#   blade to the initial contact with the filament
-# - We then make a slow move for the actual cut to happen
-variable_travel_speed           : 200           ; Speed mm/s
-variable_cut_fast_move_speed    : 32            ; Speed mm/s
-variable_cut_slow_move_speed    : 8             ; Speed mm/s
-variable_evacuate_speed         : 150           ; Speed mm/s
-variable_cut_dwell_time         : 50            ; Time in ms to dwell at the cut point
-variable_cut_fast_move_fraction : 1.0           ; Fraction of the move that uses fast move
-variable_extruder_move_speed    : 25            ; Speed mm/s for all extruder movement
+# Настройки скорости для резки кончика
+# Обратите внимание, что если скорость резки слишком быстрая, шаговые двигатели могут потерять шаги.
+# Поэтому для резки:
+# - Сначала делаем быстрое перемещение для накопления импульса и доведения лезвия
+#   до начального контакта с филаментом
+# - Затем делаем медленное перемещение для фактической резки
+variable_travel_speed           : 200           ; Скорость мм/с
+variable_cut_fast_move_speed    : 32            ; Скорость мм/с
+variable_cut_slow_move_speed    : 8             ; Скорость мм/с
+variable_evacuate_speed         : 150           ; Скорость мм/с
+variable_cut_dwell_time         : 50            ; Время в мс для ожидания в точке резки
+variable_cut_fast_move_fraction : 1.0           ; Доля перемещения, использующая быстрое перемещение
+variable_extruder_move_speed    : 25            ; Скорость мм/с для всех перемещений экструдера
 
-# Safety margin for fast vs slow travel. When traveling to the pin location
-# we make a safer but longer move if we are closer to the pin than this
-# specified margin. Usually setting these to the size of the toolhead
-# (plus a small margin) should be good enough
-variable_safe_margin_xy         : 30, 30        ; Approx toolhead width +5mm, height +5mm)
+# Запас безопасности для быстрого vs медленного перемещения. При перемещении к позиции штифта
+# мы делаем более безопасное, но более длинное перемещение, если мы ближе к штифту, чем этот
+# указанный запас. Обычно установка этих значений на размер тулхеда
+# (плюс небольшой запас) должна быть достаточной
+variable_safe_margin_xy         : 30, 30        ; Примерно ширина тулхеда +5 мм, высота +5 мм)
 
-# If gantry servo option is installed, enable the servo and set up and down
-# angle positions
-variable_gantry_servo_enabled   : False         ; True = enabled, False = disabled
-variable_gantry_servo_down_angle: 55            ; Angle for when pin is deployed
-variable_gantry_servo_up_angle  : 180           ; Angle for when pin is retracted
+# Если установлен вариант сервопривода портала, включите сервопривод и установите позиции
+# угла вверх и вниз
+variable_gantry_servo_enabled   : False         ; True = включено, False = отключено
+variable_gantry_servo_down_angle: 55            ; Угол для когда штифт развёрнут
+variable_gantry_servo_up_angle  : 180           ; Угол для когда штифт убран
 ```
 
 > [!NOTE]  
-> The `output_park_pos` variable is used to pass the resultant position of the filament back to Happy Hare and in this reference macro it is set dynamically.
+> Переменная `output_park_pos` используется для передачи результирующей позиции филамента обратно в Happy Hare, и в этом справочном макросе она устанавливается динамически.

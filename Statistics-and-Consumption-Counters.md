@@ -1,141 +1,141 @@
-#### Page Sections:
+#### Разделы страницы:
 
-- [Swap Timings](#---swap-timings)
-- [Gate Statistics](#---gate-statistics)
-- [Consumption Counters](#---consumption-counters)
+- [Время замены](#---время-замены)
+- [Статистика гейтов](#---статистика-гейтов)
+- [Счётчики потребления](#---счётчики-потребления)
 
-Happy Hare records tool change statistics including things like the number of swaps, the number of errors/pauses as well as detailed timing for each step of the process. These statistics are independently recorded for the current print as well as all time totals (since last reset). In addition there is a simple "consumption counting" framework that can be used to remind you to change consumables like filament cutting blade or servo arm. It can even pause the print if critical counts are hit.
+Happy Hare записывает статистику смены инструмента, включая такие вещи, как количество замен, количество ошибок/пауз, а также детальное время для каждого шага процесса. Эта статистика записывается независимо для текущей печати, а также для общих итогов за всё время (с последнего сброса). Кроме того, существует простая структура «подсчёта потребления», которая может быть использована для напоминания о замене расходных материалов, таких как лезвие резака филамента или рычаг сервопривода. Она может даже приостановить печать, если достигнуты критические значения.
 
-## ![#f03c15](resources/f03c15.png) ![#c5f015](resources/c5f015.png) ![#1589F0](resources/1589F0.png) Swap Timings
+## ![#f03c15](resources/f03c15.png) ![#c5f015](resources/c5f015.png) ![#1589F0](resources/1589F0.png) Время замены
 
-### Viewing Statistics
+### Просмотр статистики
 
-Statics can be viewed at anytime with the `MMU_STATS` command:
+Статистику можно просмотреть в любое время с помощью команды `MMU_STATS`:
 ```
 +------------+-----------------------+--------------------------+----------+
-| 1895(1230) |       unloading       |         loading          | complete |
-|   swaps    | pre  |    -    | post | pre  |    -    |   post  |   swap   |
+| 1895(1230) |       выгрузка        |         загрузка         | завершено |
+|   замены   | пред |    -    | пост | пред |    -    |   пост  |  замена  |
 +------------+------+---------+------+------+---------+---------+----------+
-|     total  | 0:47 | 6:54:24 | 0:02 | 0:02 | 5:35:31 | 6:40:30 | 20:05:52 |
-|      └ avg | 0:00 |    0:13 | 0:00 | 0:00 |    0:10 |    0:12 |     0:35 |
-|  this job  | 0:36 | 4:26:51 | 0:01 | 0:01 | 3:34:34 | 4:34:54 | 13:22:01 |
-|      └ avg | 0:00 |    0:12 | 0:00 | 0:00 |    0:10 |    0:13 |     0:38 |
-|       last | 0:00 |    0:12 | 0:00 | 0:00 |    0:10 |    0:17 |     0:42 |
+|     всего  | 0:47 | 6:54:24 | 0:02 | 0:02 | 5:35:31 | 6:40:30 | 20:05:52 |
+|      └ средн| 0:00 |    0:13 | 0:00 | 0:00 |    0:10 |    0:12 |     0:35 |
+|  эта задача| 0:36 | 4:26:51 | 0:01 | 0:01 | 3:34:34 | 4:34:54 | 13:22:01 |
+|      └ средн| 0:00 |    0:12 | 0:00 | 0:00 |    0:10 |    0:13 |     0:38 |
+|  последняя | 0:00 |    0:12 | 0:00 | 0:00 |    0:10 |    0:17 |     0:42 |
 +------------+------+---------+------+------+---------+---------+----------+
 
-11:43:27 spent paused over 10 pauses (All time)
-8:15:38 spent paused over 3 pauses (This job)
-Number of swaps since last incident: 105 (Record: 1111)
+11:43:27 потрачено на паузу за 10 пауз (Всё время)
+8:15:38 потрачено на паузу за 3 паузы (Эта задача)
+Количество замен с последнего инцидента: 105 (Рекорд: 1111)
 ```
 
-This example is taken during a print and you can see the timing of each phase of the tool change process. These phases match the "sequence macros" described [here](Macro-Customization) and can be useful for debugging and optimization. The total time the MMU is in a paused (error) state is also tracked together will a "fun" metric of how many tool changes since the last incident including your record!
+Этот пример взят во время печати, и вы можете видеть время каждой фазы процесса смены инструмента. Эти фазы соответствуют «макросам последовательности», описанным [здесь](Macro-Customization), и могут быть полезны для отладки и оптимизации. Общее время, в течение которого MMU находится в состоянии паузы (ошибки), также отслеживается вместе с «забавной» метрикой количества смен инструмента с последнего инцидента, включая ваш рекорд!
 
-You can customize which rows and columns are displayed via configuration in `mmu_parameters.cfg`.  This allows you to shrink the size of the table and can be useful to ensure it fits on say a KlipperScreen popup:
+Вы можете настроить, какие строки и столбцы отображаются, через конфигурацию в `mmu_parameters.cfg`. Это позволяет уменьшить размер таблицы и может быть полезно для обеспечения её размещения, например, во всплывающем окне KlipperScreen:
 
 ```yaml
-# Comma separated list of desired columns
-# Options: pre_unload, unload, post_unload, pre_load, load, post_load, total
+# Разделённый запятыми список желаемых столбцов
+# Опции: pre_unload, unload, post_unload, pre_load, load, post_load, total
 console_stat_columns: pre_unload, unload, post_unload, pre_load, load, post_load, total
 
-# Comma seperated list of rows. The order determines the order in which they're shown.
-# Options: total, total_average, job, job_average, last
+# Разделённый запятыми список строк. Порядок определяет порядок их отображения.
+# Опции: total, total_average, job, job_average, last
 console_stat_rows: total, total_average, job, job_average, last
 
-# Always display the full statistics table
-console_always_output_full: 1   # 1 = Show full table, 0 = Only show totals out of print
+# Всегда отображать полную таблицу статистики
+console_always_output_full: 1   # 1 = Показывать полную таблицу, 0 = Показывать только итоги вне печати
 ```
 
-`MMU_STATS TOTAL=1` will display the totals but you can also force the totals to always be displayed by this setting in `mmu_parameters.cfg`
+`MMU_STATS TOTAL=1` отобразит итоги, но вы также можете принудительно всегда отображать итоги с помощью этой настройки в `mmu_parameters.cfg`
 
 ```yaml
 console_always_output_full: 1
 ```
 
-As well as on demand display there is an option which, if enabled, will dump a table of statistics after each tool change. This defaults to enabled but can be disabled by setting to `0`:
+Помимо отображения по запросу, есть опция, которая, если включена, будет выводить таблицу статистики после каждой смены инструмента. По умолчанию это включено, но может быть отключено установкой в `0`:
 
 ```yaml
-log_statistics: 1      # 1 to log statistics on every toolchange (default), 0 to disable (but still recorded)
+log_statistics: 1      # 1 для логирования статистики при каждой смене инструмента (по умолчанию), 0 для отключения (но всё равно записывается)
 ```
 
-### Statistics Storage
+### Хранение статистики
 
-Happy Hare stores all statics in the defined `[save_variables]` file, typically `mmu_vars.cfg` so that they are persisted on roboot/restart.
+Happy Hare хранит всю статистику в определённом файле `[save_variables]`, обычно `mmu_vars.cfg`, чтобы они сохранялись при перезагрузке/перезапуске.
 
 > [!CAUTION]  
-> Although `mmu_vars.cfg` can be edited directly be careful you don't corrupt it because then Happy Hare may fail to start
+> Хотя `mmu_vars.cfg` можно редактировать напрямую, будьте осторожны, чтобы не повредить его, иначе Happy Hare может не запуститься
 
 <br>
 
-## ![#f03c15](resources/f03c15.png) ![#c5f015](resources/c5f015.png) ![#1589F0](resources/1589F0.png) Gate Statistics
+## ![#f03c15](resources/f03c15.png) ![#c5f015](resources/c5f015.png) ![#1589F0](resources/1589F0.png) Статистика гейтов
 
-Happy Hare also records information about the quality of operation of each gate. If an encoder is fitted this includes a measurement of filament slippage, or times the servo failed to catch/grip the filament. To see the raw details run:
+Happy Hare также записывает информацию о качестве работы каждого гейта. Если установлен энкодер, это включает измерение проскальзывания филамента или случаев, когда сервопривод не смог поймать/захватить филамент. Для просмотра подробных деталей выполните:
 
 > MMU_STATS DETAIL=1
 
-Because that is a lot of information, it is heuristically summarized as an assessment with fun ways to visualize:
+Поскольку это много информации, она эвристически суммируется как оценка с забавными способами визуализации:
 <img src="Statistics-and-Consumption-Counters/gate_statistics.png" width="70%"><br>
-Visualization is controlled by this setting in `mmu_parameters.cfg`:
+Визуализация контролируется этой настройкой в `mmu_parameters.cfg`:
 
 ```yaml
-# How you'd want to see the state of the gates and how they're performing
-#   string     - poor, good, perfect, etc..
-#   percentage - rate of success
-#   emoticon   - fun sad to happy faces (python3 only)
+# Как вы хотите видеть состояние гейтов и их производительность
+#   string     — poor, good, perfect и т.д.
+#   percentage — процент успеха
+#   emoticon   — забавные грустные до счастливых лиц (только python3)
 console_gate_stat: emoticon
 ```
 
 > [!NOTE]  
 >
-> - The purpose of this this is to draw your attention to a gate that might be misbehaving. This might be due to poor calibration, slippage caused but too much friction to moving too fast. You will have to deep dive to find the source but the comparison with other gates is useful
-> - Don't be obsessed with always wanting a perfect score. The summary will slowly trend back to good after a problem is addressed - you don't need to reset
-> - The `mmu.log` will record the verbose information even if you opt to just display the summary in the console
+> - Цель этого — привлечь ваше внимание к гейту, который может работать неправильно. Это может быть связано с плохой калибровкой, проскальзыванием, вызванным слишком большим трением или слишком быстрым движением. Вам придётся глубоко погрузиться, чтобы найти источник, но сравнение с другими гейтами полезно
+> - Не зацикливайтесь на желании всегда иметь идеальный счёт. Суммарная оценка будет медленно возвращаться к хорошей после решения проблемы — вам не нужно сбрасывать
+> - `mmu.log` будет записывать подробную информацию, даже если вы выберете только отображение сводки в консоли
 
 <br>
 
-## ![#f03c15](resources/f03c15.png) ![#c5f015](resources/c5f015.png) ![#1589F0](resources/1589F0.png) Consumption Counters
+## ![#f03c15](resources/f03c15.png) ![#c5f015](resources/c5f015.png) ![#1589F0](resources/1589F0.png) Счётчики потребления
 
-The `MMU_STATS` command has a dual purpose of providing a mechanism for simple counting and warning. The purpose is to track consumables on your particular MMU and warning (optionally pause) when the count is reached. This is best illustrated with an example:
+Команда `MMU_STATS` имеет двойное назначение — предоставление механизма для простого подсчёта и предупреждения. Цель — отслеживать расходные материалы на вашем конкретном MMU и предупреждать (опционально приостанавливать) при достижении счётчика. Это лучше всего проиллюстрировано на примере:
 
-Suppose you have fitted a filament cutter that has a blade that dulls (and ideally needs replacing) after 4000 cuts.
+Предположим, вы установили резак филамента, лезвие которого тупится (и в идеале нуждается в замене) после 4000 резов.
 
-### To Setup:
+### Для настройки:
 
-> MMU_STATS COUNTER=cutter_blade LIMIT=4000 WARNING="You may need to replace your cutting blade" PAUSE=0
+> MMU_STATS COUNTER=cutter_blade LIMIT=4000 WARNING="Возможно, вам нужно заменить режущее лезвие" PAUSE=0
 
-It is harmless for this to be specified multiple times because it doesn't reset so you could include in a macro if you wanted. You can also optionally specify `PAUSE=1` to the setup command. This will turn the warning into an MMU pause/error. Whilst this is not the default it could be useful if you need to take proactive action such as emptying a purge tray for example.
+Это безвредно указывать несколько раз, потому что это не сбрасывает, поэтому вы можете включить в макрос, если хотите. Вы также можете опционально указать `PAUSE=1` в команде настройки. Это превратит предупреждение в паузу/ошибку MMU. Хотя это не по умолчанию, это может быть полезно, если вам нужно предпринять proactive действия, например, опустошить лоток продувки.
 
 > [!NOTE]  
-> `LIMIT=-1` turns off limit checking. It can also be used on existing counters to temporarily turn off the limit.
+> `LIMIT=-1` отключает проверку лимита. Это также может быть использовано на существующих счётчиках для временного отключения лимита.
 
-### Counting:
+### Подсчёт:
 
 > MMU_STATS COUNTER=cutter_blade INCR=1
 
-Typically you would add this into a macro that is called when the consumable is used. Can be any increment not just 1. When the LIMIT is exceeded this would generate a message:
+Обычно вы добавляли бы это в макрос, который вызывается при использовании расходного материала. Может быть любым инкрементом, не только 1. Когда LIMIT превышен, это сгенерирует сообщение:
 
 ```yaml
-Warning: Count cutter_blade (4001) above limit 4000 : You may need to replace your cutting blade
+Warning: Count cutter_blade (4001) above limit 4000 : Возможно, вам нужно заменить режущее лезвие
 ```
 
-### Resetting:
+### Сброс:
 
 > MMU_STATS COUNTER=cutter_blade RESET=1
 
-Will only reset just the "cutter_blade" count to 0.
+Сбросит только счётчик «cutter_blade» на 0.
 
-### Viewing Stats:
+### Просмотр статистики:
 
 > MMU_STATS SHOWCOUNTS=1
 
 ```yaml
-Consumption counters:
-Count cutter_blade: 568 (limit 4000)
+Счётчики потребления:
+Счётчик cutter_blade: 568 (лимит 4000)
 ```
 
-### Deleting Counters:
-Counters are persisted until explicitly deleted. To delete:
+### Удаление счётчиков:
+Счётчики сохраняются до явного удаления. Для удаления:
 
 > MMU_STATS COUNTER=cutter_blade DELETE=1
 
 > [!NOTE]  
-> Happy Hare will likely be adding preset counters (depending MMU type and options) in the future
+> Happy Hare, вероятно, будет добавлять предустановленные счётчики (в зависимости от типа и опций MMU) в будущем

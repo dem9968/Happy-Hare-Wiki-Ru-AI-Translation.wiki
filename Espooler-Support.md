@@ -1,38 +1,38 @@
-#### Using Previous Versions of Happy Hare?
+#### Используете предыдущие версии Happy Hare?
 
-- [v3.4.1 and earlier](v341-Espooler-Support)
+- [v3.4.1 и более ранние](v341-Espooler-Support)
 
 
-#### Page Sections:
+#### Разделы страницы:
 
-- [Hardware Config](#---hardware-config)
-- [Parameter Config](#---parameter-config)
-- [Option Setup](#---option-setup)
-  - [Rewind/Respool](#-rewind-respool-setup)
-  - [Forward Load Assist](#-forward-load-assist-setup)
-  - [In-Print Assist](#-basic-in-print-assist-operation)
-  - [Intelligent in-print Assist](#-intelli-assist-trigger-based-assist-operation)
-    - [Extruder Movement Trigger](#-option-1-extruder-movement-burst-operation)
-    - [Sensor Trigger](#-option-2-sensor-based-burst-operation)
-- [MMU_ESPOOLER Command](#---mmu_espooler-command)
-- [Espooler UI](#---espooler-ui)
+- [Настройка оборудования](#---настройка-оборудования)
+- [Настройка параметров](#---настройка-параметров)
+- [Настройка опций](#---настройка-опций)
+  - [Перемотка/намотка](#-настройка-перемоткинамотки)
+  - [Помощь при загрузке вперёд](#-настройка-помощи-при-загрузке-вперёд)
+  - [Помощь во время печати](#-базовая-работа-помощи-во-время-печати)
+  - [Интеллектуальная помощь во время печати](#-интеллектуальная-помощь-на-основе-триггеров)
+    - [Триггер перемещения экструдера](#-опция-1-импульсная-работа-при-перемещении-экструдера)
+    - [Триггер сенсора](#-опция-2-импульсная-работа-на-основе-сенсора)
+- [Команда MMU_ESPOOLER](#---команда-mmu_espooler)
+- [UI Espooler](#---ui-espooler)
 
-Happy Hare can optionally drive a DC "espooler" for each gate. Typically this will be a DC20 (e.g. in the Box Turtle design). The primary value of this is to respool the filament when it unloads, however it can also be used to assist movement when loading or even relieve friction when printing.
+Happy Hare может опционально управлять DC «espooler» для каждого гейта. Обычно это будет DC20 (например, в конструкции Box Turtle). Основная ценность этого — перемотка филамента на катушку при выгрузке, однако он также может быть использован для помощи при загрузке или даже снижения трения при печати.
 
 <p align="center"><img src="Espooler-Support/espooler.png" alt='Espooler' width='40%'></p>
 
 <br>
 
-## ![#f03c15](resources/f03c15.png) ![#c5f015](resources/c5f015.png) ![#1589F0](resources/1589F0.png) Hardware Config
+## ![#f03c15](resources/f03c15.png) ![#c5f015](resources/c5f015.png) ![#1589F0](resources/1589F0.png) Настройка оборудования
 
-If you need to control an espooler, you will need to ensure that `mmu_hardware.cfg` and `mmu.cfg` are setup correctly. On a fresh installation this should be added automatically but you can add manually if missing:
+Если вам нужно управлять espooler, вам нужно убедиться, что `mmu_hardware.cfg` и `mmu.cfg` настроены правильно. При новой установке это должно быть добавлено автоматически, но вы можете добавить вручную, если отсутствует:
 
 ### `mmu_hardware.cfg`
 
-Add this section to your `mmu_hardware.cfg` file. The commented lines can be left commented and are there to remind you of some advanced configuration options. Note that the choice of pwm/digital motor control, hardware/software pwm, scaling, etc. are applied to all gates because the assumption is that configuration will be consistent. It is recommended that you leave the pin aliases and define the actual pins in the pins alias section in `mmu.cfg`
+Добавьте этот раздел в ваш файл `mmu_hardware.cfg`. Закомментированные строки можно оставить закомментированными, они там, чтобы напомнить вам о некоторых расширенных опциях конфигурации. Обратите внимание, что выбор pwm/digital управления мотором, hardware/software pwm, масштабирование и т.д. применяются ко всем гейтам, потому что предполагается, что конфигурация будет одинаковой. Рекомендуется оставить псевдонимы пинов и определить фактические пины в секции псевдонимов пинов в `mmu.cfg`
 
 ```yaml
-# ESPOOLER (OPTIONAL) -------------------------------------------------------------------------------------------------
+# ESPOOLER (ОПЦИОНАЛЬНО) -------------------------------------------------------------------------------------------------
 # ███████╗███████╗██████╗  ██████╗  ██████╗ ██╗     ███████╗██████╗
 # ██╔════╝██╔════╝██╔══██╗██╔═══██╗██╔═══██╗██║     ██╔════╝██╔══██╗
 # █████╗  ███████╗██████╔╝██║   ██║██║   ██║██║     █████╗  ██████╔╝
@@ -40,23 +40,23 @@ Add this section to your `mmu_hardware.cfg` file. The commented lines can be lef
 # ███████╗███████║██║     ╚██████╔╝╚██████╔╝███████╗███████╗██║  ██║
 # ╚══════╝╚══════╝╚═╝      ╚═════╝  ╚═════╝ ╚══════╝╚══════╝╚═╝  ╚═╝
 #
-# An espooler controls DC motors (typically N20) that are able to rewind a filament spool and optionally provide
-# forward assist to overcome spooler rotation friction. This should define pins for each of the gates on your mmu
-# starting with '_0'. 
-# An empty pin can be deleted, commented or simply left blank. If you mcu has a separate "enable" pin
+# Espooler управляет DC моторами (обычно N20), которые способны перематывать катушку филамента и опционально обеспечивать
+# помощь вперёд для преодоления трения вращения катушки. Это должно определить пины для каждого из гейтов на вашем mmu
+# начиная с '_0'. 
+# Пустой пин может быть удалён, закомментирован или просто оставлен пустым. Если ваш mcu имеет отдельный пин «enable»
 #
 [mmu_espooler mmu_espooler]
-pwm: 1                                          # 1=PWM control (typical), 0=digital on/off control
-#hardware_pwm: 0                                # See klipper doc
-#cycle_time: 0.100                              # See klipper doc
-scale: 1                                        # Scales the PWM output range
-#value: 0                                       # See klipper doc
-#shutdown_value: 0                              # See klipper doc
+pwm: 1                                          # 1=PWM управление (типичное), 0=digital вкл/выкл управление
+#hardware_pwm: 0                                # См. документацию klipper
+#cycle_time: 0.100                              # См. документацию klipper
+scale: 1                                        # Масштабирует диапазон выхода PWM
+#value: 0                                       # См. документацию klipper
+#shutdown_value: 0                              # См. документацию klipper
 
-respool_motor_pin_0: mmu:MMU_ESPOOLER_RWD_0     # PWM (or digital) pin for rewind/respool movement
-assist_motor_pin_0: mmu:MMU_ESPOOLER_FWD_0      # PWM (or digital) pin for forward motor movement
-enable_motor_pin_0: mmu:MMU_ESPOOLER_EN_0       # Digital output for Afc mcu
-assist_trigger_pin_0: mmu:MMU_ESPOOLER_TRIG_0   # Trigger pin for sensing need to assist during print
+respool_motor_pin_0: mmu:MMU_ESPOOLER_RWD_0     # PWM (или digital) пин для перемотки/намотки
+assist_motor_pin_0: mmu:MMU_ESPOOLER_FWD_0      # PWM (или digital) пин для движения мотора вперёд
+enable_motor_pin_0: mmu:MMU_ESPOOLER_EN_0       # Digital выход для Afc mcu
+assist_trigger_pin_0: mmu:MMU_ESPOOLER_TRIG_0   # Триггерный пин для определения необходимости помощи во время печати
 
 respool_motor_pin_1: mmu:MMU_ESPOOLER_RWD_1
 assist_motor_pin_1: mmu:MMU_ESPOOLER_FWD_1
@@ -74,9 +74,9 @@ enable_motor_pin_3: mmu:MMU_ESPOOLER_EN_3
 assist_trigger_pin_3: mmu:MMU_ESPOOLER_TRIG_3
 ```
 
-### `mmu.cfg` (pin alias file):
+### `mmu.cfg` (файл псевдонимов пинов):
 
-Define your pins here. Typically you will either be using just the `_RWD` pins to implement respooling or both `_RWD` and `_FWD` if you have the ability to drive in a forward (extrude) direction. Optionally some MCUs require the setup of an enable pin (e.g. Afc Lite board). The `_TRIG` pins are for an optional tension based feedback sensor See [Sensor Trigger](#-option-2-sensor-based-burst-operation).
+Определите ваши пины здесь. Обычно вы будете использовать только пины `_RWD` для реализации перемотки или оба `_RWD` и `_FWD`, если у вас есть возможность управлять в направлении вперёд (экструзия). Опционально некоторые MCU требуют настройки пина enable (например, плата Afc Lite). Пины `_TRIG` предназначены для опционального сенсора обратной связи на основе натяжения. См. [Триггер сенсора](#-опция-2-импульсная-работа-на-основе-сенсора).
 
 ```yaml
     MMU_ESPOOLER_RWD_0=,
@@ -101,18 +101,18 @@ Define your pins here. Typically you will either be using just the `_RWD` pins t
 ```
 
 > [!NOTE]  
-> - If you were using the previous macro based respooler then you might need to remove old pin aliases
+> - Если вы использовали предыдущий espooler на основе макросов, вам может потребоваться удалить старые псевдонимы пинов
 
 <br>
 
-## ![#f03c15](resources/f03c15.png) ![#c5f015](resources/c5f015.png) ![#1589F0](resources/1589F0.png) Parameter Config
+## ![#f03c15](resources/f03c15.png) ![#c5f015](resources/c5f015.png) ![#1589F0](resources/1589F0.png) Настройка параметров
 
 ### `mmu_parameters.cfg`
 
-The upgrade process should have added the following section to your `mmu_parameters.cfg` but if not, you can add by hand:
+Процесс обновления должен был добавить следующий раздел в ваш `mmu_parameters.cfg`, но если нет, вы можете добавить вручную:
 
 ```yaml
-# ESpooler control -----------------------------------------------------------------------------------------------------
+# Управление ESpooler -----------------------------------------------------------------------------------------------------
 # ███████╗███████╗██████╗  ██████╗  ██████╗ ██╗     ███████╗██████╗ 
 # ██╔════╝██╔════╝██╔══██╗██╔═══██╗██╔═══██╗██║     ██╔════╝██╔══██╗
 # █████╗  ███████╗██████╔╝██║   ██║██║   ██║██║     █████╗  ██████╔╝
@@ -120,112 +120,112 @@ The upgrade process should have added the following section to your `mmu_paramet
 # ███████╗███████║██║     ╚██████╔╝╚██████╔╝███████╗███████╗██║  ██║
 # ╚══════╝╚══════╝╚═╝      ╚═════╝  ╚═════╝ ╚══════╝╚══════╝╚═╝  ╚═╝
 #                                                                  
-# If your MMU has a dc motor (often N20) controlled respooler/assist then how it operates can be controlled with these
-# settings. Typically the espooler will be controlled with PWM signal. This will be at the maximum at speeds equal or
-# above 'espooler.max_stepper_speed'. The PWM signal will scale downwards towards 0 for slower speeds. The falloff being
-# controlled by the 'espooler_speed_exponent' setting according to this formula and allows for non-linear characteristics
-# the DC motor (0.5 is a good starting value).
+# Если ваш MMU имеет DC мотор (часто N20) с управляемой перемоткой/помощью, то как он работает, может контролироваться этими
+# настройками. Обычно espooler будет управляться сигналом PWM. Это будет на максимуме при скоростях, равных или
+# выше 'espooler.max_stepper_speed'. Сигнал PWM будет масштабироваться вниз к 0 для более низких скоростей. Спад
+# контролируется настройкой 'espooler_speed_exponent' согласно этой формуле и позволяет нелинейные характеристики
+# DC мотора (0.5 — хорошее начальное значение).
 # 
 #     espooler_pwm = (stepper_speed / espooler_max_stepper_speed) ^ {espooler_speed_exponent}
 #
-# Regardless of h/w configuration you can enable/disable actions with the 'espooler_operations' list. E.g. remove 'play' to
-# turn off operation while printing. Options are:
+# Независимо от конфигурации h/w вы можете включить/отключить действия с помощью списка 'espooler_operations'. Например, удалите 'play' для
+# отключения работы во время печати. Опции:
 #
-#    rewind - when filament is being unloaded under MMU control (aka respool)
-#    assist - when filament is being loaded under MMU control (% of "rewind" speed but with minimum of "print" power)
-#    print  - while printing. Generally set 'espooler_printing_power' to a low percentage just to allow motor to be turned
-#             freely or set to 0 to enable/allow "burst" assist movements
+#    rewind - когда филамент выгружается под управлением MMU (он же respool)
+#    assist - когда филамент загружается под управлением MMU (% от скорости "rewind", но с минимумом мощности "print")
+#    print  - во время печати. Обычно установите 'espooler_printing_power' на низкий процент, просто чтобы позволить мотору свободно вращаться
+#             или установите на 0 для включения/разрешения импульсных движений помощи
 #
-# If using a digitally controlled espooler motor (not PWM) then you should turn off the "print" mode and set
-# 'espooler_min_stepper_speed' to prevent "over movement"
+# Если используется цифровой управляемый мотор espooler (не PWM), то вам нужно отключить режим "print" и установить
+# 'espooler_min_stepper_speed' для предотвращения «чрезмерного перемещения»
 #
-espooler_min_distance: 30                       # Individual stepper movements less than this distance will not active espooler
-espooler_max_stepper_speed: 300                 # Gear stepper speed at which espooler will be at maximum power
-espooler_min_stepper_speed: 0                   # Gear stepper speed at which espooler will become inactive (useful for non PWM control)
-espooler_speed_exponent: 0.5                    # Controls non-linear espooler power relative to stepper speed (see notes)
-espooler_assist_reduced_speed: 50               # Control the % of the rewind speed that is applied to assisting load (want rewind to be faster)
-espooler_printing_power: 0                      # If >0, fixes the % of PWM power while printing. 0=allows burst movement
-espooler_operations: rewind, assist, print      # List of operational modes (allows disabling even if h/w is configured)
+espooler_min_distance: 30                       # Отдельные перемещения шагового двигателя меньше этого расстояния не активируют espooler
+espooler_max_stepper_speed: 300                 # Скорость шагового двигателя шестерни, при которой espooler будет на максимальной мощности
+espooler_min_stepper_speed: 0                   # Скорость шагового двигателя шестерни, при которой espooler станет неактивным (полезно для управления не PWM)
+espooler_speed_exponent: 0.5                    # Контролирует нелинейную мощность espooler относительно скорости шагового двигателя (см. заметки)
+espooler_assist_reduced_speed: 50               # Контролирует % от скорости перемотки, которая применяется для помощи при загрузке (перемотка должна быть быстрее)
+espooler_printing_power: 0                      # Если >0, фиксирует % мощности PWM во время печати. 0=разрешает импульсное движение
+espooler_operations: rewind, assist, print      # Список режимов работы (позволяет отключение, даже если h/w настроен)
 #
-# The following burst configuration is used to control the small rotation in the ASSIST direction optionally used
-# when in 'print' operation is enabled, 'espooler_printing_power: 0' and is triggered (tension switch or extruder movement).
-# It can also be used to loosen filament with 'MMU_ESPOOLER COMMAND=assist BURST=1'
+# Следующая конфигурация импульсов используется для управления небольшим вращением в направлении ПОМОЩИ, опционально используемым
+# когда включён режим 'print', 'espooler_printing_power: 0' и срабатывает (переключатель натяжения или перемещение экструдера).
+# Он также может быть использован для ослабления филамента с помощью 'MMU_ESPOOLER COMMAND=assist BURST=1'
 #
-espooler_assist_extruder_move_length: 100       # Distance (mm) extruder needs to move between each assist burst
-espooler_assist_burst_power: 100                # The % power of the burst move
-espooler_assist_burst_duration: 0.4             # The duration of the burst move is seconds
-espooler_assist_burst_trigger: 0                # If trigger assist switch is fitted 0=disable, 1=enable
-espooler_assist_burst_trigger_max: 3            # If trigger assist switch is fitted this limits the max number of back-to-back advances
+espooler_assist_extruder_move_length: 100       # Расстояние (мм), которое экструдер должен переместить между каждым импульсом помощи
+espooler_assist_burst_power: 100                # % мощности импульсного перемещения
+espooler_assist_burst_duration: 0.4             # Длительность импульсного перемещения в секундах
+espooler_assist_burst_trigger: 0                # Если установлен триггерный переключатель помощи, 0=отключить, 1=включить
+espooler_assist_burst_trigger_max: 3            # Если установлен триггерный переключатель помощи, это ограничивает максимальное количество последовательных продвижений
 #
-# The following burst configuration is used to control the small rotation in the REWIND direction optionally used
-# when running running the filament drying cycle. The goal is to rotate the spool 60-90 degrees. It can also be
-# used to tighten the filament with 'MMU_ESPOOLER COMMAND=rewind BURST=1'
+# Следующая конфигурация импульсов используется для управления небольшим вращением в направлении ПЕРЕМОТКИ, опционально используемым
+# при запуске цикла сушки филамента. Цель — повернуть катушку на 60-90 градусов. Он также может быть
+# использован для затягивания филамента с помощью 'MMU_ESPOOLER COMMAND=rewind BURST=1'
 #
-espooler_rewind_burst_power: 100                # The % power of the rewind burst move
-espooler_rewind_burst_duration: 0.4             # The duration of the rewind burst move is seconds
+espooler_rewind_burst_power: 100                # % мощности импульсного перемещения перемотки
+espooler_rewind_burst_duration: 0.4             # Длительность импульсного перемещения перемотки в секундах
 ```
 
-The supplied defaults are generally a good starting point. Note that unused options are ignored so it is advised to leave them in place (upgrade will likely reinstall them anyway). For example, if you don't have "assist" motors configured in the hardware, the `espooler_operations` "assist" and "print" will be ignored -- this option is most useful if you wanted to turn OFF the functionality even if the hardware is configured.
+Значения по умолчанию обычно являются хорошей отправной точкой. Обратите внимание, что неиспользуемые опции игнорируются, поэтому рекомендуется оставить их на месте (обновление, вероятно, переустановит их в любом случае). Например, если у вас нет моторов «assist», настроенных в оборудовании, «assist» и «print» в `espooler_operations` будут проигнорированы — эта опция наиболее полезна, если вы хотите ОТКЛЮЧИТЬ функциональность, даже если оборудование настроено.
 
-Most of the settings are self explanatory but a couple of worth further explanation:
+Большинство настроек очевидны, но несколько заслуживают дополнительного объяснения:
 
 #### `espooler_speed_exponent`
 
-This adjusts the speed conversion ratio meaning the profile of how the DC motor speed is adjusted over the speed range of the MMU gear (filament drive) stepper.
+Это корректирует коэффициент преобразования скорости, то есть профиль того, как скорость DC мотора регулируется в диапазоне скорости шагового двигателя шестерни MMU (привода филамента).
 
-For the following examples, let's assume `espooler_max_stepper_speed = 50`<br>
-And remember actual eSpooler pwm speed values are between 0.0 (off) and 1.0 (full speed) inclusive
+Для следующих примеров предположим `espooler_max_stepper_speed = 50`<br>
+И помните, что фактические значения скорости PWM eSpooler находятся между 0.0 (выкл) и 1.0 (полная скорость) включительно
 
-The formula looks like this:<br>
+Формула выглядит так:<br>
 
 ```yaml
     (stepper_speed / espooler_max_stepper_speed) ^ espooler_speed_exponent
 ```
 
 ```text
-  So with 'stepper_speed_exponent' of 1 you would have a linear ratio:
-    With a stepper speed of 50mm/s, the eSpooler would run at full speed (1.0 PWM)
-      Calculated as (50/50)^1
-    With a stepper speed of 25mm/s, the eSpooler would run at half speed (0.5 PWM)
-      Calculated as (25/50)^1
+  Таким образом, с 'stepper_speed_exponent' равным 1 вы получите линейное соотношение:
+    При скорости шагового двигателя 50 мм/с, eSpooler будет работать на полной скорости (1.0 PWM)
+      Рассчитано как (50/50)^1
+    При скорости шагового двигателя 25 мм/с, eSpooler будет работать на половине скорости (0.5 PWM)
+      Рассчитано как (25/50)^1
 
-  But with 'stepper_speed_exponent' of 0.2 would have a non-linear ratio:
-    With stepper speed of 50mm/s, the eSpooler would still run at full speed (1.0 PWM)
-      Calculated as (50/50)^0.2
-    With a stepper speed of 25mm/s, the eSpooler would run at a greater than half speed (0.87 PWM)
-      Calculated as (25/50)^0.2
+  Но с 'stepper_speed_exponent' равным 0.2 вы получите нелинейное соотношение:
+    При скорости шагового двигателя 50 мм/с, eSpooler всё равно будет работать на полной скорости (1.0 PWM)
+      Рассчитано как (50/50)^0.2
+    При скорости шагового двигателя 25 мм/с, eSpooler будет работать на скорости больше половины (0.87 PWM)
+      Рассчитано как (25/50)^0.2
 ```
 
-Note that the PWM signal range is scaled by the h/w configuration `scale` if set (see klipper doc).
+Обратите внимание, что диапазон сигнала PWM масштабируется настройкой `scale` оборудования, если установлена (см. документацию klipper).
 
 #### `espooler_min_stepper_speed`
 
-This defines the stepper speed at which the espooler will start. It is generally most useful with digital controlled DC motors when you want to set a threshold below which the espooler doesn't run.
+Это определяет скорость шагового двигателя, при которой espooler начнёт работу. Обычно это наиболее полезно с цифровыми управляемыми DC моторами, когда вы хотите установить порог, ниже которого espooler не работает.
 
 #### `espooler_assist_reduced_speed`
 
-This is a percentage of the calculated "rewind" speed. While you want the espooler to over-rewind to keep the filament tight, you DON'T want it to over-unwind when loading. Thus a 50% setting will run the loading "assist" at 50% of the "rewind" speed. Note that this speed will never drop below the "in-print" power.
+Это процент от рассчитанной скорости «перемотки». Хотя вы хотите, чтобы espooler перематывал, чтобы держать филамент натянутым, вы НЕ хотите, чтобы он разматывал при загрузке. Таким образом, настройка 50% будет запускать «помощь» при загрузке на 50% от скорости «перемотки». Обратите внимание, что эта скорость никогда не опустится ниже мощности «во время печати».
 
-#### `espooler_printer_power`
+#### `espooler_printing_power`
 
-This is a % of the maximum power (max pwm signal) that is applied to the espooler motor while printing. This should not be large enough to spin the spool but rather acts as "releasing the braking effort" so there is less strain pulling from the spool while printing. It is recommended that you exclude "print" from `espooler_operations` initially until you determine that it is causing too much of a braking effect. You might also want to look at one of the intelligent "burst" modes.
+Это % от максимальной мощности (максимальный сигнал pwm), который применяется к мотору espooler во время печати. Это не должно быть достаточно большим, чтобы вращать катушку, а скорее действует как «отпускание тормозного усилия», чтобы было меньше напряжения при вытягивании с катушки во время печати. Рекомендуется исключить «print» из `espooler_operations` изначально, пока вы не определите, что это вызывает слишком большой тормозной эффект. Вы также можете посмотреть на один из интеллектуальных режимов «импульсов».
 
-#### `espooler_assist_extruder_move_length` and `espooler_assist_burst_*`
+#### `espooler_assist_extruder_move_length` и `espooler_assist_burst_*`
 
-These control the "Intelli-Assist" options for in-print operation discussed in detail later.
+Они контролируют опции «Intelli-Assist» для работы во время печати, подробно обсуждаемые позже.
 
 > [!TIP]  
 >
-> - As with most Happy Hare `mmu_parameters` you can change these settings at any time without re-starting klipper with the `MMU_TEST_CONFIG var=value` command. Remember that parameters changed this way are only valid until the next restart.
+> - Как и с большинством `mmu_parameters` Happy Hare, вы можете изменить эти настройки в любое время без перезапуска klipper с помощью команды `MMU_TEST_CONFIG var=value`. Помните, что параметры, изменённые таким образом, действительны только до следующего перезапуска.
 
 <br>
 
-## ![#f03c15](resources/f03c15.png) ![#c5f015](resources/c5f015.png) ![#1589F0](resources/1589F0.png) Option Setup
+## ![#f03c15](resources/f03c15.png) ![#c5f015](resources/c5f015.png) ![#1589F0](resources/1589F0.png) Настройка опций
 
-### ![rgb](resources/rgb.png) Rewind (Respool) Setup
+### ![rgb](resources/rgb.png) Настройка перемотки (намотки)
 
-1. Ensure you have pins defined for `respool_motor_pin_*` and `enable_motor_pin_*` if you mcu board requires it.
-2. Ensure that these parameters are correctly defined and tuned:
+1. Убедитесь, что у вас определены пины для `respool_motor_pin_*` и `enable_motor_pin_*`, если ваша плата mcu требует этого.
+2. Убедитесь, что эти параметры правильно определены и настроены:
 
 ```yaml
 espooler_min_distance:
@@ -234,211 +234,211 @@ espooler_min_stepper_speed:
 espooler_speed_exponent:
 ```
 
-3. Then make sure that `rewind` appears in the list of operations:
+3. Затем убедитесь, что `rewind` присутствует в списке операций:
 
 ```yaml
 espooler_operations: rewind
 ```
 
-4. Test with:
+4. Протестируйте с помощью:
 
 ```yaml
 MMU_ESPOOLER GATE=0 OPERATION=rewind
 MMU_ESPOOLER GATE=0 OPERATION=off
 ```
 
-### ![rgb](resources/rgb.png) Forward (Load Assist) Setup
+### ![rgb](resources/rgb.png) Настройка помощи при загрузке вперёд
 
-1. Ensure you have pins defined for `assist_motor_pin_*` and `enable_motor_pin_*` if you mcu board requires it.
-2. Ensure that parameters specified for "respool" above are correctly defined and tuned (even if not using respool) then add the percentage of the defined rewind speed to use for forward motion:
+1. Убедитесь, что у вас определены пины для `assist_motor_pin_*` и `enable_motor_pin_*`, если ваша плата mcu требует этого.
+2. Убедитесь, что параметры, указанные для «перемотки» выше, правильно определены и настроены (даже если не используете перемотку), затем добавьте процент от определённой скорости перемотки для использования при движении вперёд:
 
 ```yaml
 espooler_assist_reduced_speed:
 ```
 
-3. Then make sure that `assist` appears in the list of operations:
+3. Затем убедитесь, что `assist` присутствует в списке операций:
 
 ```yaml
 espooler_operations: assist
 ```
 
-4. Test with:
+4. Протестируйте с помощью:
 
 ```yaml
 MMU_ESPOOLER GATE=0 OPERATION=assist
 MMU_ESPOOLER GATE=0 OPERATION=off
 ```
 
-### ![rgb](resources/rgb.png) Basic In-print Assist Operation
+### ![rgb](resources/rgb.png) Базовая работа помощи во время печати
 
-1. Ensure you have pins defined for `assist_motor_pin_*` and `enable_motor_pin_*` if you mcu board requires it.
-2. Ensure that parameters specified for "respool" above are correctly defined and tuned (even if not using respool) then add the percentage of  the defined rewind speed to use for in-print motion.  This should typically be a very small amount so that it "lifts the brakes" off the DC motor but not enough to allow it to turn uncontrollably:
+1. Убедитесь, что у вас определены пины для `assist_motor_pin_*` и `enable_motor_pin_*`, если ваша плата mcu требует этого.
+2. Убедитесь, что параметры, указанные для «перемотки» выше, правильно определены и настроены (даже если не используете перемотку), затем добавьте процент от определённой скорости перемотки для использования при движении во время печати. Это обычно должно быть очень маленькое значение, чтобы «отпустить тормоза» DC мотора, но недостаточно, чтобы позволить ему вращаться бесконтрольно:
 ```yaml
 
 espooler_printing_power: 5
 ```
 
-3. Then make sure that `print` appears in the list of operations:
+3. Затем убедитесь, что `print` присутствует в списке операций:
 
 ```yaml
 espooler_operations: print
 ```
 
-4. Test with:
+4. Протестируйте с помощью:
 
 ```yaml
-MMU_ESPOOLER GATE=0 OPERATION=print             # set to in-print assist mode
+MMU_ESPOOLER GATE=0 OPERATION=print             # установить в режим помощи во время печати
 MMU_ESPOOLER GATE=0 OPERATION=off
 ```
 
-### ![rgb](resources/rgb.png) Intelli-Assist (Trigger based Assist) Operation
+### ![rgb](resources/rgb.png) Работа Intelli-Assist (помощь на основе триггеров)
 
-If you set the `espooler_printing_power: 0` then the burst-mode kicks into play. This waits for a trigger before advancing the espooler in a burst operation.
+Если вы установите `espooler_printing_power: 0`, то вступает в действие импульсный режим. Он ожидает триггер перед продвижением espooler в импульсной операции.
 
-#### ![r](resources/r.png) Option 1: Extruder movement "burst" operation
+#### ![r](resources/r.png) Опция 1: Импульсная работа при перемещении экструдера
 
-This option setups up a watchdog on extruder movement so that every `espooler_assist_extruder_move_length` of extruder movement it will run the espooler at `espooler_assist_burst_power` % power for `espooler_assist_burst_duration` seconds.
+Эта опция настраивает сторожевой таймер на перемещение экструдера, так что каждые `espooler_assist_extruder_move_length` перемещения экструдера он будет запускать espooler на `espooler_assist_burst_power` % мощности в течение `espooler_assist_burst_duration` секунд.
 
-1. Ensure all the setup for basic in-print assist
-2. Set espooler_printing_power to 0 to enable burst mode:
+1. Убедитесь, что вся настройка для базовой помощи во время печати выполнена
+2. Установите espooler_printing_power на 0 для включения импульсного режима:
 
 ```yaml
 espooler_printing_power: 0
 ```
 
-3. Define the % of motor power (equates to PWM from 0 to 1) and duration in seconds for the motor burst. E.g:
+3. Определите % мощности мотора (соответствует PWM от 0 до 1) и длительность в секундах для импульса мотора. Например:
 
 ```yaml
 espooler_assist_burst_power: 80
 espooler_assist_burst_duration: 0.5
 ```
 
-4. Test with:
+4. Протестируйте с помощью:
 
 ```yaml
-MMU_ESPOOLER GATE=0 OPERATION=print POWER=0     # set to intelli-assist mode
-MMU_ESPOOLER OPERATION=burst                    # trigger a burst
+MMU_ESPOOLER GATE=0 OPERATION=print POWER=0     # установить в режим intelli-assist
+MMU_ESPOOLER OPERATION=burst                    # запустить импульс
 ```
 
-You should see the jump to burst operation and then falling back to 0% but in burst mode.
+Вы должны увидеть скачок к импульсной операции, а затем возврат к 0%, но в импульсном режиме.
 
-#### ![r](resources/r.png) Option 2: Sensor based "burst" operation
+#### ![r](resources/r.png) Опция 2: Импульсная работа на основе сенсора
 
-As a more reliable alternative to extruder movement triggering the espooler assist, Happy Hare can accept a sensor input. This is by far the best method and overcomes variability by introducing closed loop feedback: when the sensor detects tension on the filament it "bursts" the espooler into action thus relieving tension and providing intelligent assist. If the filament is not under tension the espooler will be inactive. This both prolongs the life of the espooler DC motor but also means that problematic unspooling is eliminated. Mods to popular MMU's/AFC's like Box Turtle are in the works...
+Как более надёжная альтернатива триггеру перемещения экструдера для помощи espooler, Happy Hare может принимать входной сигнал сенсора. Это, безусловно, лучший метод и преодолевает изменчивость путём введения обратной связи с замкнутым контуром: когда сенсор обнаруживает натяжение на филаменте, он «импульсно» запускает espooler в действие, снимая натяжение и обеспечивая интеллектуальную помощь. Если филамент не под натяжением, espooler будет неактивен. Это как продлевает жизнь DC мотора espooler, так и означает, что проблемное разматывание устранено. Модификации для популярных MMU/AFC, таких как Box Turtle, в процессе разработки...
 
-1. Ensure all the setup for basic in-print assist
-2. Ensure you have pins defined for `assist_trigger_pin_*`. These would be standard input pins setup as you would for a microswitch sensor.
-3. Set espooler_printing_power to 0 to enable burst mode:
+1. Убедитесь, что вся настройка для базовой помощи во время печати выполнена
+2. Убедитесь, что у вас определены пины для `assist_trigger_pin_*`. Это будут стандартные входные пины, настроенные так же, как для сенсора микропереключателя.
+3. Установите espooler_printing_power на 0 для включения импульсного режима:
 
 ```yaml
 espooler_printing_power: 0
 ```
 
-4. Define the % of motor power (equates to a PWM from 0 to 1) and duration in seconds for the motor burst. E.g:
+4. Определите % мощности мотора (соответствует PWM от 0 до 1) и длительность в секундах для импульса мотора. Например:
 
 ```yaml
 espooler_assist_burst_power: 80
 espooler_assist_burst_duration: 0.5
 ```
 
-5. Ensure that the burst trigger option is enabled and you set the maximum number of back-to-back bursts that are allowed (this is to prevent a stuck trigger sensor from ruining your print):
+5. Убедитесь, что опция импульсного триггера включена, и вы установили максимальное количество последовательных импульсов, которые разрешены (это для предотвращения застрявшего триггерного сенсора, который может испортить вашу печать):
 
 ```yaml
 espooler_assist_burst_trigger: 1
 espooler_assist_burst_trigger_max: 3 
 ```
 
-6. Test with:
+6. Протестируйте с помощью:
 
 ```yaml
-MMU_ESPOOLER GATE=0 OPERATION=print POWER=0     # set to intelli-assist mode
-MMU_ESPOOLER OPERATION=burst                    # trigger a burst
-MMU_ESPOOLER ALLOFF=1                           # reset intelli-assist mode
+MMU_ESPOOLER GATE=0 OPERATION=print POWER=0     # установить в режим intelli-assist
+MMU_ESPOOLER OPERATION=burst                    # запустить импульс
+MMU_ESPOOLER ALLOFF=1                           # сбросить режим intelli-assist
 ```
 
-You should see the jump to burst operation and then falling back to 0% but in burst trigger mode.
+Вы должны увидеть скачок к импульсной операции, а затем возврат к 0%, но в режиме импульсного триггера.
 
 <br>
 
-## ![#f03c15](resources/f03c15.png) ![#c5f015](resources/c5f015.png) ![#1589F0](resources/1589F0.png) MMU_ESPOOLER Command
+## ![#f03c15](resources/f03c15.png) ![#c5f015](resources/c5f015.png) ![#1589F0](resources/1589F0.png) Команда MMU_ESPOOLER
 
-The `MMU_ESPOOLER` command is ideal for testing but may have application elsewhere where you want direct control of the motors.
+Команда `MMU_ESPOOLER` идеальна для тестирования, но может иметь применение в других местах, где вы хотите прямой контроль над моторами.
 
-### Syntax
+### Синтаксис
 
 ```yaml
 > MMU_ESPOOLER  HELP=1 
 
-MMU_ESPOOLER: Direct control of espooler or display of current status
-└ ALLOFF    = [0|1] Quick way to turn all espoolers off
-└ TRIGGER   = [0|1] Fire in-print trigger for testing
-└ BURST     = [0|1] Jog in direction of OPERATION (assist|rewind) using configured burst duration and power
-└ DURATION  = [0-10] Override duration of PWM signal (seconds) for burst operations
-└ GATE      = g Specify gate to operate on (defaults to current gate)
-└ LOOSEN    = [0|1] Quick way to loosen filament on spool
-└ OPERATION = [assist|off|print|rewind] Set espooler operation mode
-└ POWER     = [0-100] Override default % power to apply to espooler motor
-└ QUIET     = [0|1] Used to suppress console/log output
-└ RESET     = [0|1] Turn of in-print assist
-└ TIGHTEN   = [0|1] Quick way to tighten filament on spool
-└ (no parameters for status report)
+MMU_ESPOOLER: Прямое управление espooler или отображение текущего статуса
+└ ALLOFF    = [0|1] Быстрый способ выключить все espooler
+└ TRIGGER   = [0|1] Запуск триггера во время печати для тестирования
+└ BURST     = [0|1] Перемещение в направлении OPERATION (assist|rewind) с использованием настроенной длительности и мощности импульса
+└ DURATION  = [0-10] Переопределение длительности сигнала PWM (секунды) для импульсных операций
+└ GATE      = g Укажите гейт для работы (по умолчанию текущий гейт)
+└ LOOSEN    = [0|1] Быстрый способ ослабить филамент на катушке
+└ OPERATION = [assist|off|print|rewind] Установка режима работы espooler
+└ POWER     = [0-100] Переопределение % мощности по умолчанию для применения к мотору espooler
+└ QUIET     = [0|1] Используется для подавления вывода в консоль/лог
+└ RESET     = [0|1] Отключение помощи во время печати
+└ TIGHTEN   = [0|1] Быстрый способ затянуть филамент на катушке
+└ (без параметров для отчёта о статусе)
 ```
 
-### Examples
+### Примеры
 
 ```yaml
-# This turns on the espooler in the rewind (retract) direction at 50% power/speed for gate 0.
+# Это включает espooler в направлении перемотки (втягивания) на 50% мощности/скорости для гейта 0.
 MMU_ESPOOLER GATE=0 OPERATION="rewind" POWER=50
 
-# This will turn off the epooler for gate 0
+# Это выключит espooler для гейта 0
 MMU_ESPOOLER GATE=0 OPERATION="off"
 
-# This will energise the gate 2 espooler ready for printing at the default configured power level.. perhaps useful when purging out of print
+# Это активирует espooler гейта 2, готовый к печати на уровне мощности по умолчанию.. возможно полезно при продувке вне печати
 MMU_ESPOOLER GATE=2 OPERATION="print"
 
-# Without options this will give a status of all espooler motors
+# Без опций это даст статус всех моторов espooler
 MMU_ESPOOLER
 ```
 
-### Burst operation
+### Импульсная работа
 
-Typically burst operation is automatic based on configuration but you can test/experiment directly with the `MMU_ESPOOLER` command. The gate, power and duration will default to the current gate, configured power and duration if not specified. Note that if the espooler for the given gate is not in a "print" mode, the burst request will be ignored. So to completely test standalone you will need to first put one of the espoolers into "in-print" mode, then the burst can be sent.
+Обычно импульсная работа автоматическая на основе конфигурации, но вы можете протестировать/экспериментировать напрямую с командой `MMU_ESPOOLER`. Гейт, мощность и длительность по умолчанию будут текущим гейтом, настроенной мощностью и длительностью, если не указаны. Обратите внимание, что если espooler для данного гейта не в режиме «print», запрос импульса будет проигнорирован. Так что для полного тестирования автономно вам нужно сначала перевести один из espooler в режим «во время печати», затем импульс может быть отправлен.
 
 ```yaml
 MMU_ESPOOLER GATE=0 OPERATION=print POWER=0
-MMU_ESPOOLER OPERATION=burst                        # configured power/duration
-MMU_ESPOOLER OPERATION=burst POWER=50 DURATION=0.8  # custom power/duration
+MMU_ESPOOLER OPERATION=burst                        # настроенные мощность/длительность
+MMU_ESPOOLER OPERATION=burst POWER=50 DURATION=0.8  # пользовательские мощность/длительность
 ```
 
 > [!TIP]  
 >
-> - `MMU_ESPOOLER ALLOFF=1` will quickly turn off ALL espoolers
+> - `MMU_ESPOOLER ALLOFF=1` быстро выключит ВСЕ espooler
 
 
 <br>
 
-## ![#f03c15](resources/f03c15.png) ![#c5f015](resources/c5f015.png) ![#1589F0](resources/1589F0.png) Espooler UI
+## ![#f03c15](resources/f03c15.png) ![#c5f015](resources/c5f015.png) ![#1589F0](resources/1589F0.png) UI Espooler
 
-The Mainsail and Fluidd support will render the operation of the espooler motor in their UIs with an arrow on the spool.
+Поддержка Mainsail и Fluidd отобразит работу мотора espooler в их UI со стрелкой на катушке.
 <table>
   <tr>
     <td>
       <img src="Espooler-Support/assist2.png" alt='Assisting' width='80%'><br>
-      Assisting gate/lane 0 (load and in-print)
+      Помощь гейту/линии 0 (загрузка и во время печати)
     </td>
     <td>
       <img src="Espooler-Support/rewind2.png" alt='Respooling' width='80%'><br>
-      Rewinding gate/lane 4 (respooling)
+      Перемотка гейта/линии 4 (перемотка на катушку)
     </td>
   </tr>
 </table>
 
-Don't forget you can get a quick summary with this command without options (remember that klipper can't run until the current command is complete):
+Не забудьте, что вы можете получить краткую сводку с помощью этой команды без опций (помните, что klipper не может запуститься, пока текущая команда не завершена):
 
 ```yaml
 MMU_ESPOOLER
 0 : off     (0%)
-1 : print   (0%) [assist for 0.8s at 80% power on trigger, max 3 bursts]
+1 : print   (0%) [помощь на 0.8s при 80% мощности по триггеру, макс. 3 импульса]
 2 : off     (0%)
 3 : off     (0%)
 ```

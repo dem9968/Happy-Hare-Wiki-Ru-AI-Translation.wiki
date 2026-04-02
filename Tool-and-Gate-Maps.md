@@ -1,23 +1,23 @@
-#### Page Sections:
+#### Разделы страницы:
 
-- [Gate Map](#---gate-map) - The filaments currently loaded in the MMU
-- [Slicer Tool Map](#---slicer-tool-map) - What the slicer defines for each tool of the current print
-- [Tool to Gate Map](#---tool-to-gate-ttg-mapping) - The mapping of `Tx` tool numbers to gates
-  - [Automatic Tool to Gate (TTG) Mapping](#---automatic-tool-to-gate-ttg-mapping) - The automated mapping of tools to gates
+- [Карта гейтов](#---карта-гейтов) — Филаменты, в данный момент загруженные в MMU
+- [Карта инструментов слайсера](#---карта-инструментов-слайсера) — Что слайсер определяет для каждого инструмента текущей печати
+- [Карта Tool to Gate](#---карта-tool-to-gate-ttg) — Маппинг номеров инструментов `Tx` на гейты
+  - [Автоматическое маппирование Tool to Gate (TTG)](#---автоматическое-маппирование-tool-to-gate-ttg) — Автоматическое маппирование инструментов на гейты
 
-Happy Hare maintains a set of "maps" (exposed by printer variables) that are used to keep track of filaments:
+Happy Hare поддерживает набор «карт» (предоставляемых через переменные принтера), которые используются для отслеживания филаментов:
 
 <br>
 
-## ![#f03c15](resources/f03c15.png) ![#c5f015](resources/c5f015.png) ![#1589F0](resources/1589F0.png) Gate Map
+## ![#f03c15](resources/f03c15.png) ![#c5f015](resources/c5f015.png) ![#1589F0](resources/1589F0.png) Карта гейтов
 
-**Management Command: `MMU_GATE_MAP`**<br>
+**Команда управления: `MMU_GATE_MAP`**<br>
 
-**Printer Variables:** `printer.mmu.gate_status`, `printer.mmu.gate_material`, `printer.mmu.gate_color`, `printer.mmu.gate_color_rgb`, `printer.mmu.gate_spool_id`, `printer.mmu.gate_filament_name` and `printer.mmu.gate_temperature`
+**Переменные принтера:** `printer.mmu.gate_status`, `printer.mmu.gate_material`, `printer.mmu.gate_color`, `printer.mmu.gate_color_rgb`, `printer.mmu.gate_spool_id`, `printer.mmu.gate_filament_name` и `printer.mmu.gate_temperature`
 
-Happy Hare can keep track of the type and color for each filament you have loaded in the MMU as well as the current availability. This is leveraged in KlipperScreen visualization but also has more practical purposes because this information is made available through printer variables so you can leverage in your own macros to, for example, customize pressure advance, temperature and more. The map is persisted in `mmu_vars.cfg`.
+Happy Hare может отслеживать тип и цвет для каждого филамента, загруженного в MMU, а также текущую доступность. Это используется в визуализации KlipperScreen, но также имеет более практические цели, потому что эта информация доступна через переменные принтера, поэтому вы можете использовать её в своих собственных макросах, например, для кастомизации pressure advance, температуры и многого другого. Карта сохраняется в `mmu_vars.cfg`.
 
-The gate map can be viewed with the following command with no parameters (shown without spoolman enablement):<br>
+Карту гейтов можно просмотреть с помощью следующей команды без параметров (показано без включения spoolman):<br>
 
 > MMU_GATE_MAP
 
@@ -34,24 +34,24 @@ The gate map can be viewed with the following command with no parameters (shown 
     Gate 8: Status: Spool, Material: ABS+, Color: black, Name: My Test Green, Temp: 200
 ```
 
-To change for a particular gate use a command in this form:
+Для изменения для конкретного гейта используйте команду в этой форме:
 
 > MMU_GATE_MAP GATE=8 MATERIAL=PLA COLOR=ff0000 TEMP=205 AVAILABLE=1
 
-If you remove buffered filament from a gate and want to quickly tell Happy Hare that it is loading from spool again (for slower loads) the easiest way is simply this:
+Если вы удалили буферизованный филамент из гейта и хотите быстро сообщить Happy Hare, что он снова загружается с катушки (для более медленных загрузок), самый простой способ — просто это:
 
 > MMU_GATE_MAP GATE=8 AVAILABLE=1
 
-Multiple gates can be specified for bulk updates. A very useful command is this, which will reset the availability status of all gates back to the default of "unknown":
+Можно указать несколько гейтов для пакетных обновлений. Очень полезная команда — эта, которая сбросит статус доступности всех гейтов обратно к значению по умолчанию «unknown»:
 
 > MMU_GATE_MAP GATES=0,1,2,3,4,5,6,7,8 AVAILABLE=-1
 
 > [!IMPORTANT]  
-> There is no enforcement of material names but it is recommended use all capital short names like PLA, ABS+, TPU95, PETG. The color string can be one of the [w3c standard color names](https://www.w3schools.com/tags/ref_colornames.asp) or a RRGGBB red/green/blue hex value. Because of a Klipper limitation don't add `#` to the color specification.
+> Нет принудительного контроля имён материалов, но рекомендуется использовать короткие имена заглавными буквами, такие как PLA, ABS+, TPU95, PETG. Строка цвета может быть одним из [стандартных имён цветов w3c](https://www.w3schools.com/tags/ref_colornames.asp) или шестнадцатеричным значением RRGGBB красного/зелёного/синего. Из-за ограничения Klipper не добавляйте `#` к спецификации цвета.
 
-Although Happy Hare already does this for MMU LED's, One potentially interesting built-in functionality is the exposing of filament color and RGB values suitable for directly driving LEDs.  The `gate_color_rgb` printer value will convert any color format (string name or hex spec) into truples like this: `(0.5, 0.0, 0.0)`.  You can use this to drive LED's with the Klipper led control in your macros similar to this because "bling" is important!
+Хотя Happy Hare уже делает это для LED MMU, одна потенциально интересная встроенная функциональность — предоставление цвета филамента и значений RGB, подходящих для прямого управления LED. Значение принтера `gate_color_rgb` преобразует любой формат цвета (строковое имя или hex-спецификацию) в кортежи, такие как: `(0.5, 0.0, 0.0)`. Вы можете использовать это для управления LED с управлением LED Klipper в ваших макросах, аналогично этому, потому что «блеск» важен!
 
-Here is an example snippet of a macro controlling LED's for reference:
+Вот пример фрагмента макроса, управляющего LED для справки:
 
 ```yaml
   {% set gate_color_rgb = printer['mmu']['gate_color_rgb'] %}
@@ -60,10 +60,10 @@ Here is an example snippet of a macro controlling LED's for reference:
 ```
 
 > [!NOTE]  
-> KlipperScreen Happy Hare edition, Mainsail and Fluidd all have nice editors with color picker for easy updating<br>
-> [Spoolman](Spoolman-Support) integration can also be used to automatically update colors
+> KlipperScreen Happy Hare edition, Mainsail и Fluidd все имеют хорошие редакторы с выбором цвета для лёгкого обновления<br>
+> Интеграция [Spoolman](Spoolman-Support) также может быть использована для автоматического обновления цветов
 >
-> If Spoolman is enabled then the gate map will display slightly differently showing the spoolman origin of data:
+> Если Spoolman включён, то карта гейтов будет отображаться немного иначе, показывая происхождение данных из spoolman:
 >
 > ```text
 > Gates / Filaments:
@@ -74,7 +74,7 @@ Here is an example snippet of a macro controlling LED's for reference:
 > ```
 
 > [!TIP]  
-> The initial gate map (and therefore the default after a reset `MMU_GATE_MAP RESET=1`) can also be specified in the `mmu_parameters.cfg` file by updating the follow list parameters, ensuring each is the same length as the number of gates. E.g.<br>
+> Начальная карта гейтов (и поэтому значения по умолчанию после сброса `MMU_GATE_MAP RESET=1`) также может быть указана в файле `mmu_parameters.cfg` путём обновления следующих параметров списка, убедившись, что каждый имеет ту же длину, что и количество гейтов. Например:<br>
 >
 > ```text
 > gate_status:          1,      0,      1,      2,      2,     -1,     -1,      0,      1
@@ -86,109 +86,109 @@ Here is an example snippet of a macro controlling LED's for reference:
 > gate_speed_override:  100,    100,    100,    100,    100,    100,    100,    50,     100
 > ```
 >
-> If not specified or commented out (the default) the gate map will default and reset to empty attributes. Remember this is the default/reset values.
+> Если не указано или закомментировано (по умолчанию), карта гейтов будет по умолчанию и сбрасываться на пустые атрибуты. Помните, что это значения по умолчанию/сброса.
 
 <br>
 
-## ![#f03c15](resources/f03c15.png) ![#c5f015](resources/c5f015.png) ![#1589F0](resources/1589F0.png) Slicer Tool Map
-**Management Command: `MMU_SLICER_TOOL_MAP`**
+## ![#f03c15](resources/f03c15.png) ![#c5f015](resources/c5f015.png) ![#1589F0](resources/1589F0.png) Карта инструментов слайсера
+**Команда управления: `MMU_SLICER_TOOL_MAP`**
 
-**Printer Variables:** `printer.mmu.slicer_tool_map`
+**Переменные принтера:** `printer.mmu.slicer_tool_map`
 
-The slicer tool map will typically be set up in the print start macros as documented in [Slicer Setup](Slicer-Setup) and it is only valid for the current print (i.e. each print replaces the old map). It represents what the slicer is expecting to see for each tool and is pulled from information stored in the slicer's g-code file.
+Карта инструментов слайсера обычно настраивается в макросах начала печати, как документировано в [Настройка слайсера](Slicer-Setup), и действительна только для текущей печати (т.е. каждая печать заменяет старую карту). Она представляет то, что слайсер ожидает увидеть для каждого инструмента, и берётся из информации, хранящейся в файле g-кода слайсера.
 
-Here is an example map stored in the printer variable:
+Вот пример карты, хранящейся в переменной принтера:
 
 ```yaml
    printer.mmu.slicer_tool_map.
-      initial_tool: 0                  ; Initial tool number expected to be loaded at the beginning of the print
-      referenced_tools : [0, 3]        ; List of all the tools referenced in the print (T0 and T3)
-      tools.0.color: ff0000            ; Color in RRGGBB format for T0
-      tools.0.material: ABS            ; Material type for T0
-      tools.0.temp: 240                ; Extruder temperature for T0
-      tools.0.name: eSun ABS Red       ; Filament name for T0
-      tools.0.in_use: 1                ; Tool is used in print
-      tools.3.color: 00e410            ; Color in RRGGBB format for T3
-      tools.3.material: ASA            ; Material type for T3
-      tools.3.temp: 245                ; Extruder temperature for T3
-      tools.3.name: eSun ABS+ Lt Green ; Filament name for T3
-      tools.3.in_use: 1                ; Tool is used in print
-      purge_volumes: [[100, 100, ...], [100, 100, ...]] ; NxN matrix of purge volume changing from tool X to tool Y
+      initial_tool: 0                  ; Номер начального инструмента, ожидаемый к загрузке в начале печати
+      referenced_tools : [0, 3]        ; Список всех инструментов, упомянутых в печати (T0 и T3)
+      tools.0.color: ff0000            ; Цвет в формате RRGGBB для T0
+      tools.0.material: ABS            ; Тип материала для T0
+      tools.0.temp: 240                ; Температура экструдера для T0
+      tools.0.name: eSun ABS Red       ; Имя филамента для T0
+      tools.0.in_use: 1                ; Инструмент используется в печати
+      tools.3.color: 00e410            ; Цвет в формате RRGGBB для T3
+      tools.3.material: ASA            ; Тип материала для T3
+      tools.3.temp: 245                ; Температура экструдера для T3
+      tools.3.name: eSun ABS+ Lt Green ; Имя филамента для T3
+      tools.3.in_use: 1                ; Инструмент используется в печати
+      purge_volumes: [[100, 100, ...], [100, 100, ...]] ; Матрица NxN объёма продувки при смене с инструмента X на инструмент Y
 ```
 
-The map can be displayed on the console at any time during the print by running the `MMU_SLICER_TOOL_MAP` command without any set parameters:
+Карту можно отобразить на консоли в любое время во время печати, выполнив команду `MMU_SLICER_TOOL_MAP` без установленных параметров:
 
 > MMU_SLICER_TOOL_MAP
 
 ```text
 -------- Slicer MMU Tool Summary ---------
-2 color print (Purge volume map loaded)
-T0 (Gate 0, ABS, ff0000, 240°C)
-T3 (Gate 3, ASA, 00e410, 245°C)
-Initial Tool: T0
+2 цветная печать (Карта объёма продувки загружена)
+T0 (Гейт 0, ABS, ff0000, 240°C)
+T3 (Гейт 3, ASA, 00e410, 245°C)
+Начальный инструмент: T0
 -------------------------------------------
 ```
 
-Although typical setup in the print start macro, you can manually manipulate this map with the `MMU_SLICER_TOOL_MAP` command. See [Command Reference](Command-Reference#filament-specification-tool-to-gate-map-and-endless-spool-commands) for full details.
+Хотя типичная настройка в макросе начала печати, вы можете вручную манипулировать этой картой с помощью команды `MMU_SLICER_TOOL_MAP`. См. [Справочник команд](Command-Reference#команды-спецификации-филамента-карты-tool-to-gate-и-endless-spool) для полных подробностей.
 
 > [!NOTE]  
-> The purge volume portion of the map is covered under [Tip Forming and Purging](Tip-Forming-and-Purging#---purge-volumes) and not shown here
+> Часть объёма продувки карты рассматривается в разделе [Формирование кончика и продувка](Tip-Forming-and-Purging#---объёмы-продувки) и не показана здесь
 
 <br>
 
-## ![#f03c15](resources/f03c15.png) ![#c5f015](resources/c5f015.png) ![#1589F0](resources/1589F0.png) Tool to Gate (TTG) Mapping
+## ![#f03c15](resources/f03c15.png) ![#c5f015](resources/c5f015.png) ![#1589F0](resources/1589F0.png) Маппирование Tool to Gate (TTG)
 
-**Management Command: `MMU_TTG_MAP`**<br>
+**Команда управления: `MMU_TTG_MAP`**<br>
 
-**Printer Variables:** `printer.mmu.ttg_map`, `printer.mmu.endless_spool_groups`
+**Переменные принтера:** `printer.mmu.ttg_map`, `printer.mmu.endless_spool_groups`
 
-When changing a tool with the `Tx` command the MMU will by default select the filament at the gate (spool) of the same number. The mapping built into this _Happy Hare_ driver allows you to modify that.
+При смене инструмента командой `Tx` MMU по умолчанию выберет филамент на гейте (катушке) с тем же номером. Маппинг, встроенный в этот драйвер _Happy Hare_, позволяет вам изменить это.
 
-There are a few use cases for this feature, for example:
+Есть несколько вариантов использования для этой функции, например:
 <ul>
-  <li>You have loaded your filaments differently than you sliced gcode file... No problem, just issue the appropriate remapping commands prior to printing</li>
-  <li>Some of "tools" don't have filament and you want to mark them as empty to avoid selection or remap then to an alternative filament</li>
-  <li>EndlessSpool - when a filament runs out on one gate (spool) then next in the sequence is automatically mapped to the original tool. It will therefore continue to print on subsequent tool changes. You can also replace the spool and update the map to indicate availability mid print</li>
-  <li>Turning a colored print into a monochromatic one... Remap ALL the tools to a single gate</li>
-  <li>With `automap` explained next choose the best matching gate!
+  <li>Вы загрузили ваши филаменты иначе, чем ваш файл g-кода слайсера... Нет проблем, просто выдайте соответствующие команды перемаппинга перед печатью</li>
+  <li>Некоторые «инструменты» не имеют филамента, и вы хотите отметить их как пустые, чтобы избежать выбора, или перемаппить их на альтернативный филамент</li>
+  <li>EndlessSpool — когда филамент заканчивается на одном гейте (катушке), следующий в последовательности автоматически маппируется на оригинальный инструмент. Поэтому он продолжит печать при последующих сменах инструмента. Вы также можете заменить катушку и обновить карту, чтобы указать доступность в середине печати</li>
+  <li>Превращение цветной печати в монохромную... Перемаппьте ВСЕ инструменты на один гейт</li>
+  <li>С `automap`, объяснённым далее, выберите наилучший подходящий гейт!
 </ul>
 
-Conceptually you can visualize this feature:
+Концептуально вы можете визуализировать эту функцию:
 
 <p align="center"><img src="Tool-and-Gate-Maps/visual_ttg.png" width="70%">
 
-In this example, the slicer is set up for 4 tools "extruders" with red/green/blue/black colors but you have loaded your 8 gate MMU in a different order. The TTG map defines this relationship and saves your from either reconfiguring your slicer or reloading your MMU. In addition, because there are two spools of the black PLA filament loaded an EndlessSpool group can be established so when gate 7 runs out, printing continues from gate 3 automatically!
+В этом примере слайсер настроен на 4 инструмента «экструдера» с цветами красный/зелёный/синий/чёрный, но вы загрузили ваш 8-гейтовый MMU в другом порядке. Карта TTG определяет это отношение и избавляет вас от необходимости перенастраивать слайсер или перезагружать MMU. Кроме того, потому что есть две катушки чёрного PLA филамента, загружена группа EndlessSpool, так что когда гейт 7 закончится, печать продолжится с гейта 3 автоматически!
 
-To view the current detailed mapping you can use either `MMU_STATUS DETAIL=1` or `MMU_REMAP_TTG` with no parameters
+Для просмотра текущего детального маппинга вы можете использовать либо `MMU_STATUS DETAIL=1`, либо `MMU_REMAP_TTG` без параметров
 
-The TTG map is controlled with the `MMU_REMAP_TTG` command although the graphical user interface with [KlipperScreen - Happy Hare Edition](https://github.com/moggieuk/KlipperScreen-Happy-Hare-Edition) makes this trivial (as well as editing EndlessSpool groups):
+Картой TTG можно управлять с помощью команды `MMU_REMAP_TTG`, хотя графический пользовательский интерфейс с [KlipperScreen - Happy Hare Edition](https://github.com/moggieuk/KlipperScreen-Happy-Hare-Edition) делает это тривиальным (а также редактирование групп EndlessSpool):
 
 <p align="center"><img src="Tool-and-Gate-Maps/klipperscreen_mmu_toolmap.png" width="50%"></p>
 
-Similarly with Mainsail or Fluidd:
+Аналогично с Mainsail или Fluidd:
 <p align="center"><img src="Tool-and-Gate-Maps/mainsail_edit_ttg_map.png" width="60%"></p>
 
-For console example, to remap T0 to Gate #8, issue:
+Для примера в консоли, для перемаппинга T0 на Гейт #8, выполните:
 
 > MMU_REMAP_TTG TOOL=0 GATE=8
 
-This will cause both T0 and the original T8 tools to pull filament from gate #8. If you wanted to then change T8 to pull from gate #0 (i.e. complete the swap of the two tools) you would issue:
+Это заставит как инструменты T0, так и оригинальный T8 тянуть филамент из гейта #8. Если вы захотите затем изменить T8, чтобы тянуть из гейта #0 (т.е. завершить обмен двух инструментов), вы выполните:
 
 > MMU_REMAP_TTG TOOL=8 GATE=0
 
-You can also use this command to mark the availability of a gate. E.g.
+Вы также можете использовать эту команду для отметки доступности гейта. Например,
 
 > MMU_REMAP_TTG TOOL=1 GATE=1 AVAILABILE=1
 
-Would ensure T0 is mapped to gate #1 but more importantly mark the gate as available. You might do this mid print after reloading a spool for example.
+Убедится, что T0 маппирован на гейт #1, но что более важно, отметит гейт как доступный. Вы можете сделать это в середине печати после перезагрузки катушки, например.
 
-It is possible to specify an entirely new map in a single command as such:
+Можно указать полностью новую карту одной командой, например:
 
 > MMU_REMAP_TTG MAP=8,7,6,5,4,3,2,1,0
 
-Which would reverse tool to gate mapping for a 9 gate MMU!
+Что перевернёт маппинг инструмента на гейт для 9-гейтового MMU!
 
-An example of how to interpret a TTG map (this example has EndlessSpool disabled). Here tools T0, T1, T2 and T7 are mapped to respective gates, T3, T4 and T5 are all mapped to gate #3, tools T6 and T8 have their gates swapped. This also tells you that gates #1 and #2 have filament available in the buffer rather than fresh on the the spool (this controls how fast Happy Hare will load the filament). T7 (gate #7) is currently empty/unavailable and the remaining gates have filament that is not yet buffered.
+Пример того, как интерпретировать карту TTG (этот пример имеет отключённый EndlessSpool). Здесь инструменты T0, T1, T2 и T7 маппированы на соответствующие гейты, T3, T4 и T5 все маппированы на гейт #3, инструменты T6 и T8 поменяли гейты местами. Это также говорит вам, что гейты #1 и #2 имеют филамент, доступный в буфере, а не свежий на катушке (это контролирует, как быстро Happy Hare загрузит филамент). T7 (гейт #7) в данный момент пуст/недоступен, а оставшиеся гейты имеют филамент, который ещё не буферизован.
 
 ```text
     T0 -> Gate #0(S)
@@ -213,42 +213,42 @@ An example of how to interpret a TTG map (this example has EndlessSpool disabled
     Gate #8(S) -> T6, Material: ABS, Color: black, Status: Available
 ```
 
-The lower paragraph of the status is the gate centric view showing the mapping back to tools as well as the configured filament material type and color which is explained later in this guide.<br>
+Нижний абзац статуса — это вид, центрированный на гейтах, показывающий маппинг обратно на инструменты, а также настроенный тип материала филамента и цвет, что объясняется позже в этом руководстве.<br>
 
 
 > [!TIP]  
-> The initial TTG map (and therefore the default after a reset `MMU_TTG_MAP RESET=1`) can also be specified in a similar form to other "gate map attributes" in the `mmu_parameters.cfg` file by updating the `tool_to_gate_map` list, ensuring it is the same length as the number of gates. E.g.<br>
+> Начальная карта TTG (и поэтому значения по умолчанию после сброса `MMU_TTG_MAP RESET=1`) также может быть указана в аналогичной форме другим «атрибутам карты гейтов» в файле `mmu_parameters.cfg` путём обновления списка `tool_to_gate_map`, убедившись, что он имеет ту же длину, что и количество гейтов. Например:<br>
 >
 > ```yaml
 > tool_to_gate_map = 0, 1, 2, 3, 7, 6, 5, 4"
 > ```
 >
-> If not specified the gate map will default to a "pass-through" mapping with each tool mapped to their respective gate. Further there is an option to automatically reset the TTG map at the end of every print to prevent confusion on the next print
+> Если не указано, карта гейтов будет по умолчанию «сквозным» маппингом с каждым инструментом, маппированным на их соответствующий гейт. Кроме того, есть опция автоматического сброса карты TTG в конце каждой печати для предотвращения путаницы на следующей печати
 >
-> Default EndlessSpool groups can be setup in a similar way with the `endless_spool_groups` parameter. See `mmu_parameters.cfg` for full details
+> Группы EndlessSpool по умолчанию могут быть настроены аналогичным образом с параметром `endless_spool_groups`. См. `mmu_parameters.cfg` для полных подробностей
 
 <br>
 
-## ![#f03c15](resources/f03c15.png) ![#c5f015](resources/c5f015.png) ![#1589F0](resources/1589F0.png) Automatic Tool to Gate (TTG) Mapping
+## ![#f03c15](resources/f03c15.png) ![#c5f015](resources/c5f015.png) ![#1589F0](resources/1589F0.png) Автоматическое маппирование Tool to Gate (TTG)
 
-Automatic TTG mapping is a feature that can be enabled in the `mmu_macro_vars.cfg` file. When enabled, the [MMU_START_SETUP](Slicer-Setup#1-mmu_start_setup) macro will automatically map tools to gates based on a strategy that you define. Modify variable `variable_automap_strategy` in the `[gcode_macro _MMU_SOFTWARE_VARS]` section. The strategy can be one of the following:
+Автоматическое маппирование TTG — это функция, которую можно включить в файле `mmu_macro_vars.cfg`. При включении макрос [MMU_START_SETUP](Slicer-Setup#1-mmu_start_setup) будет автоматически маппировать инструменты на гейты на основе стратегии, которую вы определяете. Измените переменную `variable_automap_strategy` в разделе `[gcode_macro _MMU_SOFTWARE_VARS]`. Стратегия может быть одной из следующих:
 
-- `none` No automapping with occur (the default)
-- `filament_name` The tool will be mapped one or more gates based on the filament name.
-- `material` The tool will be mapped to one or more gates based on the filament material type. This can be useful if you have multiple spools of the same color but different material and don't care which one is used.
-- `color` The tool will be mapped to one or more gates based on the filament color. In this case HH will try to exactly match the desired color on a gate that matches its material.
-<!-- COOPER : For each of the modes described above, if multiple gates match then an endless spool will be created. -->
-- `closest_color` The tool will be mapped to the gate with the closest color match. This can be useful if you have a lot of spools of the same material and you want HH to select the closest color match without having you to remap the tools manually. When using this strategy the automapping feature will display a color match status in the console.
-- _`spool_id` [FUTURE] The tool will be exactly mapped based on the spool_id [_when slicers pass spool id_]_
+- `none` Автоматическое маппирование не произойдёт (по умолчанию)
+- `filament_name` Инструмент будет маппирован на один или несколько гейтов на основе имени филамента.
+- `material` Инструмент будет маппирован на один или несколько гейтов на основе типа материала филамента. Это может быть полезно, если у вас есть несколько катушек одного цвета, но разного материала, и вам не важно, какая используется.
+- `color` Инструмент будет маппирован на один или несколько гейтов на основе цвета филамента. В этом случае HH попытается точно сопоставить желаемый цвет на гейте, который соответствует его материалу.
+<!-- COOPER : Для каждого из режимов, описанных выше, если несколько гейтов совпадают, то будет создан endless spool. -->
+- `closest_color` Инструмент будет маппирован на гейт с ближайшим совпадением цвета. Это может быть полезно, если у вас много катушек одного материала, и вы хотите, чтобы HH выбрал ближайшее совпадение цвета без необходимости ручного перемаппинга инструментов. При использовании этой стратегии функция автомаппинга отобразит статус совпадения цвета в консоли.
+- _`spool_id` [БУДУЩЕЕ] Инструмент будет точно маппирован на основе spool_id [_когда слайсеры передают spool id_]_
 
-When your slicer and MMU are fully configured, the 4-color print illustration above (in the TTG mapping section) can have the gate association and EndlessSpool groups set automatically using the strategy of "color" or "closest_color".  Pretty cool, right?!
+Когда ваш слайсер и MMU полностью настроены, иллюстрация 4-цветной печати выше (в разделе маппинга TTG) может иметь ассоциацию гейтов и группы EndlessSpool, установленные автоматически с использованием стратегии «color» или «closest_color». Довольно круто, верно?!
 
 > [!NOTE]  
->For those of your that are interested, this automated mapping can be called (**after the slicer tool map is loaded**) with a command of the form:
+>Для тех, кому это интересно, это автоматическое маппирование может быть вызвано (**после загрузки карты инструментов слайсера**) командой вида:
 > > MMU_SLICER_TOOL_MAP TOOL=1 AUTOMAP=name<br>
->This example with decide the best gate mapping of tool T1 to a gate based on the filament name
+>Этот пример решит наилучший маппинг гейта для инструмента T1 на гейт на основе имени филамента
 >
 > > MMU_SLICER_TOOL_MAP TOOL=6 AUTOMAP=closest_color<br>
-This example with decide the best gate mapping of tool T6 to a gate based on the closest available color match
+Этот пример решит наилучший маппинг гейта для инструмента T6 на гейт на основе ближайшего доступного совпадения цвета
 
-Of course you can also use `MMU_TTG_MAP` to manually choose the mapping
+Конечно, вы также можете использовать `MMU_TTG_MAP` для ручного выбора маппинга
