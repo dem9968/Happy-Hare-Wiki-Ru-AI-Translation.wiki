@@ -1,119 +1,119 @@
-# 3MS Quickstart
+# Быстрый старт 3MS
 
-**Page Sections:**
+**Разделы страницы:**
 
-- [Cloning Happy Hare Repo](#---cloning-happy-hare-repo)
-- [Running Installer](#---running-installer)
-- [Configuration](#---configuration)
+- [Клонирование репозитория Happy Hare](#---клонирование-репозитория-happy-hare)
+- [Запуск установщика](#---запуск-установщика)
+- [Конфигурация](#---конфигурация)
 
-This quickstart guide explains how to install Happy Hare firmware for use with the [3MS](https://github.com/3DCoded/3MS) modular multimaterial system. 
+Это руководство по быстрому старту объясняет, как установить прошивку Happy Hare для использования с модульной мультиматериальной системой [3MS](https://github.com/3DCoded/3MS). 
 
-## ![#f03c15](resources/f03c15.png) ![#c5f015](resources/c5f015.png) ![#1589F0](resources/1589F0.png) Cloning Happy Hare Repo
+## ![#f03c15](resources/f03c15.png) ![#c5f015](resources/c5f015.png) ![#1589F0](resources/1589F0.png) Клонирование репозитория Happy Hare
 
-First, download the Happy Hare repository onto your Raspberry Pi using the `git` tool. Log into your Raspberry Pi via SSH (PuTTy on Windows):
+Сначала загрузите репозиторий Happy Hare на ваш Raspberry Pi с помощью инструмента `git`. Войдите на ваш Raspberry Pi через SSH (PuTTy на Windows):
 
 ```text
 ssh pi@klippy.local
 ```
 
 > [!NOTE]
-> Replace `klippy.local` with your Raspberry Pi's hostname. If you use a different username than `pi`, replace `pi` with your custom username.
+> Замените `klippy.local` на hostname вашего Raspberry Pi. Если вы используете другое имя пользователя вместо `pi`, замените `pi` на ваше пользовательское имя.
 
-Now, clone the Happy Hare repository onto your Raspberry Pi:
+Теперь склонируйте репозиторий Happy Hare на ваш Raspberry Pi:
 
 > [!IMPORTANT]
-> K1 series users (K1, K1C, K1 Max, etc.) should instead perform the following steps (thank you **@trandanhlam**!):
+> Пользователи серии K1 (K1, K1C, K1 Max и т.д.) должны вместо этого выполнить следующие шаги (спасибо **@trandanhlam**!):
 >
-> 1. Upgrade Klipper using [this guide]( https://github.com/K1-Klipper/installer_script_k1_and_max
+> 1. Обновите Klipper, используя [это руководство]( https://github.com/K1-Klipper/installer_script_k1_and_max
 ) .
-> 2. Upgrade Klipper Firmware using [this guide](https://github.com/cryoz/k1_mcu_flasher) and [this firmware](https://github.com/pellcorp/klipper/tree/master/fw/K1) .
+> 2. Обновите прошивку Klipper, используя [это руководство](https://github.com/cryoz/k1_mcu_flasher) и [эту прошивку](https://github.com/pellcorp/klipper/tree/master/fw/K1) .
 
 ```text
 cd ~
 git clone https://github.com/moggieuk/Happy-Hare.git
 ```
 
-Happy Hare is now downloaded onto your Raspberry Pi. The next step is installing it.
+Happy Hare теперь загружен на ваш Raspberry Pi. Следующий шаг — установка.
 
-## ![#f03c15](resources/f03c15.png) ![#c5f015](resources/c5f015.png) ![#1589F0](resources/1589F0.png) Running Installer
+## ![#f03c15](resources/f03c15.png) ![#c5f015](resources/c5f015.png) ![#1589F0](resources/1589F0.png) Запуск установщика
 
-To install Happy Hare firmware, run the following commands on your Raspberry Pi through SSH:
+Для установки прошивки Happy Hare выполните следующие команды на вашем Raspberry Pi через SSH:
 
 ```text
 cd ~/Happy-Hare
 ./install.sh -i
 ```
 
-This will open the interactive installer. You will be presented by several options, each of which are explained below.
+Это откроет интерактивный установщик. Вам будет представлено несколько опций, каждая из которых объяснена ниже.
 
-### 1. MMU Type
+### 1. Тип MMU
 
-This is the type of MMU you are setting up. In this case, it is a 3MS. Find it in the list, and type the number located next to it.
+Это тип MMU, который вы настраиваете. В данном случае это 3MS. Найдите его в списке и введите номер, указанный рядом с ним.
 
-<img width="386" alt="Screenshot 2024-11-07 at 5 56 31 PM" src="https://github.com/user-attachments/assets/c37ef647-cf1d-4649-b9b4-b64341cf01f0">
+<img width="386" alt="Screenshot 2024-11-07 at 5 56 31 PM" src="https://github.com/user-attachments/assets/c37ef647-cf1d-4649-b9b4-b64341cf01f0">
 
-### 2. Number of Gates
+### 2. Количество гейтов
 
-The installer will then ask for the number of gates you have. This corresponds to how many filament units you have set up on your 3MS. Type the number and press enter.
+Затем установщик спросит количество гейтов. Это соответствует количеству филаментных блоков, настроенных на вашем 3MS. Введите номер и нажмите Enter.
 
 > [!NOTE]
-> In the screenshot below, three filament units are present, so the number `3` is entered.
+> На скриншоте ниже присутствуют три филаментных блока, поэтому вводится число `3`.
 
-<img width="389" alt="Screenshot 2024-11-07 at 5 59 20 PM" src="https://github.com/user-attachments/assets/ff437c53-152e-4fb7-8e3e-22876569673b">
+<img width="389" alt="Screenshot 2024-11-07 at 5 59 20 PM" src="https://github.com/user-attachments/assets/ff437c53-152e-4fb7-8e3e-22876569673b">
 
-### 3. Control Board
+### 3. Контрольная плата
 
-Next, the installer will ask which controller you are using. If your controller is in the list, type the number next to its name in the list, and press enter. If not, press the number next to `Not in list / Unknown`. 
+Далее установщик спросит, какую контрольную плату вы используете. Если ваша плата есть в списке, введите номер рядом с её названием и нажмите Enter. Если нет, нажмите номер рядом с `Not in list / Unknown`. 
 
-<img width="304" alt="Screenshot 2024-11-07 at 6 02 14 PM" src="https://github.com/user-attachments/assets/8a38becd-926d-4940-a25f-987172d0b435">
+<img width="304" alt="Screenshot 2024-11-07 at 6 02 14 PM" src="https://github.com/user-attachments/assets/8a38becd-926d-4940-a25f-987172d0b435">
 
-### 4. Serial Port
+### 4. Последовательный порт
 
-The installer will attempt to locate the serial port of your selected control board. If the displayed port is correct, type `y` and press enter. If not, type `n` and press enter.
+Установщик попытается найти последовательный порт вашей выбранной контрольной платы. Если отображаемый порт правильный, введите `y` и нажмите Enter. Если нет, введите `n` и нажмите Enter.
 
-<img width="577" alt="Screenshot 2024-11-07 at 6 07 30 PM" src="https://github.com/user-attachments/assets/1af43a57-4905-44fa-901b-c4502d877717">
+<img width="577" alt="Screenshot 2024-11-07 at 6 07 30 PM" src="https://github.com/user-attachments/assets/1af43a57-4905-44fa-901b-c4502d877717">
 
 > [!TIP]
-> If you're unsure about the serial port, open a new SSH window, unplug your controller board, and run:
+> Если вы не уверены в последовательном порте, откройте новое окно SSH, отключите контрольную плату и выполните:
 >
 > ```text
 > ls /dev/serial/by-id
 > ```
 >
-> Next, plug in your controller board, and re-run the command. The newly added line is your controller's serial address.
+> Затем подключите контрольную плату и выполните команду снова. Новая строка — это серийный адрес вашей контрольной платы.
 
-### 5. LEDs
+### 5. LED
 
-Choose whether or not you want LEDs enabled for your 3MS.
+Выберите, хотите ли вы включить LED для вашего 3MS.
 
-<img width="433" alt="Screenshot 2024-11-07 at 6 10 05 PM" src="https://github.com/user-attachments/assets/dbaf5aa6-fcad-48c1-8d04-81b599f90a98">
+<img width="433" alt="Screenshot 2024-11-07 at 6 10 05 PM" src="https://github.com/user-attachments/assets/dbaf5aa6-fcad-48c1-8d04-81b599f90a98">
 
 ### 6. EndlessSpool
 
-Choose whether or not you want Endless Spool to be enabled. This let Happy Hare automatically load another spool if your current spool runs out.
+Выберите, хотите ли вы включить Endless Spool. Это позволит Happy Hare автоматически загружать другую катушку, если текущая катушка закончится.
 
-<img width="753" alt="Screenshot 2024-11-07 at 6 11 08 PM" src="https://github.com/user-attachments/assets/5be79a54-e869-4871-b6eb-cc0b2a8afaa7">
+<img width="753" alt="Screenshot 2024-11-07 at 6 11 08 PM" src="https://github.com/user-attachments/assets/5be79a54-e869-4871-b6eb-cc0b2a8afaa7">
 
 ### 7. printer.cfg
 
-This is usually set to `y` on new Happy Hare installations, and `n` on existing ones.
+Обычно устанавливается на `y` при новых установках Happy Hare и на `n` при существующих.
 
-<img width="641" alt="Screenshot 2024-11-07 at 6 11 56 PM" src="https://github.com/user-attachments/assets/20cc31a1-5452-4390-b01c-5414408dacb0">
+<img width="641" alt="Screenshot 2024-11-07 at 6 11 56 PM" src="https://github.com/user-attachments/assets/20cc31a1-5452-4390-b01c-5414408dacb0">
 
 ---
-🎉 Happy Hare is successfully installed! If you selected one of the default control boards, you don't need to follow the rest of this guide. You can continue with configuration and calibrations [here](https://3ms.3dcoded.xyz/instructions/).
+🎉 Happy Hare успешно установлен! Если вы выбрали одну из стандартных контрольных плат, вам не нужно следовать остальной части этого руководства. Вы можете продолжить с конфигурацией и калибровками [здесь](https://3ms.3dcoded.xyz/instructions/).
 <p>
-If you selected `Not in list / Unknown`, read on.
+Если вы выбрали `Not in list / Unknown`, читайте далее.
 
-## ![#f03c15](resources/f03c15.png) ![#c5f015](resources/c5f015.png) ![#1589F0](resources/1589F0.png) Configuration
+## ![#f03c15](resources/f03c15.png) ![#c5f015](resources/c5f015.png) ![#1589F0](resources/1589F0.png) Конфигурация
 
-If you aren't using one of the default Happy Hare provided control boards, you will have to create a 3MS-specific configuration for your control board.
+Если вы не используете одну из стандартных контрольных плат, предоставляемых Happy Hare, вам нужно будет создать специфичную для 3MS конфигурацию для вашей контрольной платы.
 
-### Controller Configuration
+### Конфигурация контроллера
 
-Instructions have been moved to the [3MS Configuration Generator](https://link.3dcoded.xyz/configgenerator/)
+Инструкции были перемещены в [Генератор конфигурации 3MS](https://link.3dcoded.xyz/configgenerator/)
 
 <br>
 
 > [!NOTE]  
-> You can continue with configuration and calibrations [here](https://3ms.3dcoded.xyz/instructions/)
+> Вы можете продолжить с конфигурацией и калибровками [здесь](https://3ms.3dcoded.xyz/instructions/)

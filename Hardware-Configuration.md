@@ -1,51 +1,51 @@
-#### Page Sections:
+#### Разделы страницы:
 
-- [Klipper Config](Hardware-Configuration#step-1-validate-your-hardware-configuration)
-- [Endstops](Hardware-Configuration#step-2-check-endstops--optional-sensors)
-- [Motor Movement](Hardware-Configuration#step-3-check-motor-movement-and-direction)
-- [Encoder](Hardware-Configuration#step-4-check-encoder-if-fitted)
-- [Other Sensors](Hardware-Configuration#step-5-check-other-sensors-if-fitted)
-- [Servo](Hardware-Configuration#step-6-check-servo)
+- [Конфигурация Klipper](Hardware-Configuration#шаг-1-проверка-конфигурации-оборудования)
+- [Концевики](Hardware-Configuration#шаг-2-проверка-концевиков--опциональных-сенсоров)
+- [Перемещение двигателей](Hardware-Configuration#шаг-3-проверка-перемещения-и-направления-двигателей)
+- [Энкодер](Hardware-Configuration#шаг-4-проверка-энкодера-если-установлен)
+- [Другие сенсоры](Hardware-Configuration#шаг-5-проверка-других-сенсоров-если-установлены)
+- [Сервопривод](Hardware-Configuration#шаг-6-проверка-сервопривода)
 
-## ![#f03c15](resources/f03c15.png) ![#c5f015](resources/c5f015.png) ![#1589F0](resources/1589F0.png) Hardware configuration (mmu\_hardware.cfg explained)
+## ![#f03c15](resources/f03c15.png) ![#c5f015](resources/c5f015.png) ![#1589F0](resources/1589F0.png) Настройка оборудования (объяснение mmu\_hardware.cfg)
 
-This will vary slightly depending on your particular brand of MMU but the steps are essentially the same with some being dependent on hardware configuration.
+Это будет немного отличаться в зависимости от вашего конкретного бренда MMU, но шаги по сути одинаковы, некоторые зависят от конфигурации оборудования.
 
-The Klipper configuration files for Happy Hare are modular and where to find them is discussed in the [Configuration Reference](Configuration-Reference). Also be sure to consult the [Configuring mmu\_hardware.cfg](Configuring-mmu_hardware.cfg) page for details about each and every parameter.
-
-<br>
-
-## Step 1. Validate you hardware configuration
-
-### a) MCU and Pin Validation (mmu.cfg)
-
-The `mmu.cfg` file is part of the hardware configuration but defines aliases for all of the pins used in `mmu_hardware.cfg`. The benefit of this is that configuration frameworks like [Klippain](https://github.com/Frix-x/klippain) can more easily incorporate. It is also in keeping with an organized modular layout.
+Файлы конфигурации Klipper для Happy Hare модульные, а где их найти обсуждается в [Справочнике конфигурации](Configuration-Reference). Также обязательно обратитесь к странице [Настройка mmu\_hardware.cfg](Configuring-mmu_hardware.cfg) для подробностей о каждом параметре.
 
 <br>
 
-### b) Hardware Configuration (mmu\_hardware.cfg):
+## Шаг 1. Проверка конфигурации оборудования
 
-This can be daunting but the interactive installer will make the process easier for common mcu's designed for a MMU (e.g. ERCF EASY-BRD, Burrows ERB, etc) and perform most of the setup for you. A few tweaks remain and include the setting of endstop options, optional extruder "touch" homing as the usual pin invert checking, etc.
+### a) MCU и валидация пинов (mmu.cfg)
 
-Endstop setup and options can be found in [Movement and Homing](Movement-and-Homing).
+Файл `mmu.cfg` является частью конфигурации оборудования, но определяет псевдонимы для всех пинов, используемых в `mmu_hardware.cfg`. Преимущество этого в том, что фреймворки конфигурации, такие как [Klippain](https://github.com/Frix-x/klippain), могут легче интегрироваться. Это также соответствует организованной модульной структуре.
 
-Note that all sensors can be setup with a simple section in `mmu_hardware.cfg`. This ensures things are setup correctly and only requires you to supply the pins. There is no need to comment out if not used, you can leave the pin empty or reference an empty alias. In those cases the sensor will be ignored
+<br>
+
+### b) Конфигурация оборудования (mmu\_hardware.cfg):
+
+Это может показаться daunting, но интерактивный установщик облегчит процесс для распространённых MCU, предназначенных для MMU (например, ERCF EASY-BRD, Burrows ERB и т.д.) и выполнит большую часть настройки за вас. Остаётся несколько корректировок, включая настройку опций концевиков, опциональный «touch» хоуминг экструдера и обычную проверку инверсии пинов и т.д.
+
+Настройка и опции концевиков можно найти в [Перемещение и хоуминг](Movement-and-Homing).
+
+Обратите внимание, что все сенсоры можно настроить с помощью простого раздела в `mmu_hardware.cfg`. Это гарантирует правильную настройку и требует только указания пинов. Нет необходимости комментировать, если не используется — можно оставить пин пустым или сослаться на пустой псевдоним. В этих случаях сенсор будет проигнорирован
 
 ```yaml
 # FILAMENT SENSORS ---------------------------------------------------------------------------------------------------------
-# Define the pins for optional sensors in the filament path. All but the pre-gate sensors will be automatically setup as
-# both endstops (for homing) and sensors for visibility purposes.
+# Определение пинов для опциональных сенсоров на пути филамента. Все, кроме сенсоров перед гейтом, будут автоматически настроены как
+# концевики (для хоуминга) и сенсоры для видимости.
 #
-# 'pre_gate_switch_pin_X' .. 'mmu_pre_gate_X` sensor detects filament at entry to MMU. X=gate number (0..N)
-# 'gate_switch_pin'       .. 'mmu_gate' sensor detects filament at the gate of the MMU
-# 'toolhead_switch_pin'   .. 'toolhead' sensor detects filament after extruder entry
-# 'extruder_switch_pin'   .. 'extruder' sensor detects filament just before the extruder entry
+# 'pre_gate_switch_pin_X' .. 'mmu_pre_gate_X` сенсор определяет филамент на входе в MMU. X=номер гейта (0..N)
+# 'gate_switch_pin'       .. 'mmu_gate' сенсор определяет филамент у гейта MMU
+# 'toolhead_switch_pin'   .. 'toolhead' сенсор определяет филамент после входа в экструдер
+# 'extruder_switch_pin'   .. 'extruder' сенсор определяет филамент непосредственно перед входом в экструдер
 #
-# Sync motor feedback will typically have a tension switch (more important) or both tension and compression
-# 'sync_feedback_tension_pin'     .. pin for switch activated when filament is under tension
-# 'sync_feedback_compression_pin' .. pin for switch activated when filament is under compression
+# Обратная связь синхронного двигателя обычно будет иметь сенсор натяжения (более важный) или и натяжения, и сжатия
+# 'sync_feedback_tension_pin'     .. пин для переключателя, активируемого при натяжении филамента
+# 'sync_feedback_compression_pin' .. пин для переключателя, активируемого при сжатии филамента
 #
-# Simply define pins for any sensor you want to enable, if pin is not set (or the alias is empty) it will be ignored (can also comment out)
+# Просто определите пины для любого сенсора, который хотите включить, если пин не установлен (или псевдоним пуст), он будет проигнорирован (можно также закомментировать)
 #
 [mmu_sensors]
 pre_gate_switch_pin_0: ^mmu:MMU_PRE_GATE_0
@@ -63,120 +63,120 @@ sync_feedback_compression_pin:
 
 <br>
 
-### c) Variables file (mmu\_vars.cfg):
+### c) Файл переменных (mmu\_vars.cfg):
 
-This is the file where Happy Hare stores all calibration settings and state. It is pointed to by this section at the top of `mmu_macro_vars.cfg`:
+Это файл, где Happy Hare хранит все настройки калибровки и состояние. На него указывает этот раздел вверху `mmu_macro_vars.cfg`:
 
 ```yaml
 [save_variables]
 filename: /home/pi/printer_data/config/mmu/mmu_vars.cfg
 ```
 
-Klipper can only have one `save_variables` file and so if you are already using one you can simply comment out the lines above and Happy Hare will append into your existing "variables" file.
+Klipper может иметь только один файл `save_variables`, и если вы уже используете один, можно просто закомментировать строки выше, и Happy Hare добавит в ваш существующий файл «variables».
 
-If all other pin's and setup look correct *RESTART KLIPPER* and proceed to step 2.
+Если все остальные пины и настройка выглядят правильно *ПЕРЕЗАПУСТИТЕ KLIPPER* и перейдите к шагу 2.
 
 <br>
 
-## Step 2. Check endstops & Optional sensors
+## Шаг 2. Проверка концевиков и опциональных сенсоров
 
-Verify that the necessary endstops are working and the polarity is correct. The recommended procedure is:
+Убедитесь, что необходимые концевики работают и полярность правильная. Рекомендуемая процедура:
 
 ```yaml
 MMU_MOTORS_OFF
-  # remove filament from ERCF and extruder, move selector to center of travel
+  # удалить филамент из ERCF и экструдера, переместить селектор в центр хода
 QUERY_ENDSTOPS
-  # or use the visual query in Mainsail or Fluidd
+  # или использовать визуальный запрос в Mainsail или Fluidd
 ```
 
-Validate that you can see:
+Убедитесь, что вы видите:
 
 ```yaml
-mmu_sel_home:open (Essential)
-toolhead:open (Optional if you have a toolhead sensor)
+mmu_sel_home:open (Обязательно)
+toolhead:open (Опционально, если у вас есть сенсор тулхеда)
 ```
 
-Then manually press and hold the selector microswitch and rerun `QUERY_ENDSTOPS`.<br>
-Validate that you can see `mmu_sel_home:TRIGGERED` in the list.<br>
-If you have toolhead sensor, feed filament into the extruder past the switch and rerun `QUERY_ENDSTOPS`.<br>
-Validate that you can see `toolhead:TRIGGERED` in the list.
+Затем вручную нажмите и удерживайте микропереключатель селектора и повторно выполните `QUERY_ENDSTOPS`.<br>
+Убедитесь, что вы видите `mmu_sel_home:TRIGGERED` в списке.<br>
+Если у вас есть сенсор тулхеда, подайте филамент в экструдер мимо переключателя и повторно выполните `QUERY_ENDSTOPS`.<br>
+Убедитесь, что вы видите `toolhead:TRIGGERED` в списке.
 
-If either of these don't change state then the pin assigned to the endstop is incorrect.  If the state is inverted (i.e. endstop transitions to `open` when pressed) the add/remove the `!` on the respective endstop pin either in the `[stepper_mmu_selector]` block for selector endstop or in `[filament_switch_sensor toolhead_sensor]` block for toolhead sensor.
+Если какой-либо из них не меняет состояние, значит пин, назначенный концевику, неверен. Если состояние инвертировано (т.е. концевик переходит в `open` при нажатии), добавьте/удалите `!` на соответствующем пине концевика либо в блоке `[stepper_mmu_selector]` для концевика селектора, либо в блоке `[filament_switch_sensor toolhead_sensor]` для сенсора тулхеда.
 
-Other endstops like "touch" operation are advanced and are not cover by this inital setup.
+Другие концевики, такие как операция «touch», являются продвинутыми и не покрываются этой первоначальной настройкой.
 
 <br>
 
-## Step 3. Check motor movement and direction
+## Шаг 3. Проверка перемещения и направления двигателей
 
-Once pins are correct it is important to verify direction.  It is not possible for the installer to ensure this because it depends on the actual stepper wiring.  The recommended procedure is:
+Как только пины будут правильными, важно проверить направление. Установщик не может гарантировать это, потому что это зависит от фактической разводки шаговых двигателей. Рекомендуемая процедура:
 
 ```yaml
 MMU_MOTORS_OFF
-  # move selector to the center of travel
+  # переместить селектор в центр хода
 MMU_HOME
-  # verify that the selector moves to the left towards the home position
+  # убедиться, что селектор перемещается влево к позиции хоуминга
 ```
 
-If the selector doesn't move or moves the wrong way open up `mmu_hardware.cfg`, find the section `[stepper_mmu_selector]`:<br>
-If selector doesn't move it is likely that the pin configuration for `step_pin` and/or `enable_pin` are incorrect. Verify the pin names and prefix the pin with `!` to invert the signal. E.g.
+Если селектор не перемещается или перемещается неправильно, откройте `mmu_hardware.cfg`, найдите раздел `[stepper_mmu_selector]`:<br>
+Если селектор не перемещается, вероятно, конфигурация пинов для `step_pin` и/или `enable_pin` неверна. Проверьте имена пинов и добавьте префикс `!` для инверсии сигнала. Например:
 
 ```yaml
 enable_pin: !mmu:MMU_SEL_ENABLE
-  # or
+  # или
 enable_pin: mmu:MMU_SEL_ENABLE
 ```
 
-If the selector moves the wrong way the `dir_pin` is inverted. Either add or remove the `!` prefix:
+Если селектор перемещается неправильно, `dir_pin` инвертирован. Добавьте или удалите префикс `!`:
 
 ```yaml
 dir_pin: !mmu:MMU_SEL_DIR
-  # or
+  # или
 dir_pin: mmu:MMU_SEL_DIR
 ```
 
-Now repeat the exercise with the gear stepper:
+Теперь повторите упражнение с шаговым двигателем шестерни:
 
 ```yaml
 MMU_MOTORS_OFF
-  # remove any filament from your MMU
+  # удалить любой филамент из вашего MMU
 MMU_TEST_MOVE MOVE=100 SPEED=50
-  # verify that the gear stepper would pull filament towards the extruder
+  # убедиться, что шаговый двигатель шестерни будет тянуть филамент к экструдеру
 MMU_TEST_MOVE MOVE=-100 SPEED=50
-  # verify that the gear stepper is push filament away from the extruder
+  # убедиться, что шаговый двигатель шестерни будет толкать филамент от экструдера
 ```
 
-If the gear stepper doesn't move or moves the wrong way open up `mmu_hardware.cfg`, find the section `[stepper_mmu_gear]`:<br>
-If gear doesn't move it is likely that the pin configuration for `step_pin` and/or `enable_pin` are incorrect. Verify the pin names and prefix the pin with `!` to invert the signal. E.g.
+Если шаговый двигатель шестерни не перемещается или перемещается неправильно, откройте `mmu_hardware.cfg`, найдите раздел `[stepper_mmu_gear]`:<br>
+Если шестерня не перемещается, вероятно, конфигурация пинов для `step_pin` и/или `enable_pin` неверна. Проверьте имена пинов и добавьте префикс `!` для инверсии сигнала. Например:
 
 ```yaml
 enable_pin: !mmu:MMU_GEAR_ENABLE
-  # or
+  # или
 enable_pin: mmu:MMU_GEAR_ENABLE
 ```
 
-If the gear moves the wrong way the `dir_pin` is inverted. Either add or remove the `!` prefix:
+Если шестерня перемещается неправильно, `dir_pin` инвертирован. Добавьте или удалите префикс `!`:
 
 ```yaml
 dir_pin: !mmu:MMU_GEAR_DIR
-  # or
+  # или
 dir_pin: mmu:MMU_GEAR_DIR
 ```
 
 <br>
 
-## Step 4. Check Encoder (if fitted)
+## Шаг 4. Проверка энкодера (если установлен)
 
-If you have an encoder based design like the ERCF, need to check that it is wired correctly. Run the command `MMU_ENCODER` and note the position displayed.
+Если у вас конструкция на основе энкодера, такая как ERCF, необходимо проверить правильность подключения. Выполните команду `MMU_ENCODER` и запишите отображаемую позицию.
 
 ```yaml
 MMU_ENCODER
 Encoder position: 23.4
 ```
 
-Insert some filament (from either side) and pull backwards and forwards.  You should see the LED flashing.  Rerun `MMU_ENCODER` and validate the position displayed has increased (note that the encoder is not direction aware so it will always increase in reading)
+Вставьте филамент (с любой стороны) и потяните вперёд-назад. Вы должны видеть мигание LED. Повторно выполните `MMU_ENCODER` и убедитесь, что отображаемая позиция увеличилась (обратите внимание, что энкодер не определяет направление, поэтому показание всегда будет увеличиваться)
 
-If the encoder position does not change, validate the `encoder_pin` is correct. It shouldn't matter if it has a `!` (inverted) or not, but it might require a `^` (pull up resister) to function.
+Если позиция энкодера не меняется, убедитесь, что `encoder_pin` правильный. Не должно иметь значения, есть ли `!` (инверсия) или нет, но может потребоваться `^` (подтягивающий резистор) для работы.
 
 ```yaml
 [mmu_encoder mmu_encoder]
@@ -185,35 +185,35 @@ encoder_pin: ^mmu:MMU_ENCODER
 
 <br>
 
-## Step 5. Check other sensors (if fitted)
+## Шаг 5. Проверка других сенсоров (если установлены)
 
-Other sensors are generally filament sensors and act on a switch. The easiest way to check these is to run something similar to the following for each sensor/switch.
+Другие сенсоры обычно являются сенсорами филамента и срабатывают от переключателя. Самый простой способ проверить их — выполнить что-то похожее на следующее для каждого сенсора/переключателя.
 
 ```yaml
 QUERY_FILAMENT_SENSOR SENSOR=mmu_gate_sensor
 Filament Sensor mmu_gate_sensor: filament not detected
 ```
 
-Activate the sensor with a piece of filament and run again:
+Активируйте сенсор филаментом и выполните повторно:
 
 ```yaml
 QUERY_FILAMENT_SENSOR SENSOR=mmu_gate_sensor
 Filament Sensor mmu_gate_sensor: filament detected
 ```
 
-Note that frequently endstops / filament sensors that are wired normally open (NO) require `^` (pull up resister) to correctly function.
+Обратите внимание, что часто концевики / сенсоры филамента, подключённые нормально разомкнутыми (NO), требуют `^` (подтягивающий резистор) для правильной работы.
 
 <br>
 
-## Step 6. Check Servo
+## Шаг 6. Проверка сервопривода
 
-Ok, last sanity check.  Check that the servo you have fitted is operational. Run this simple command.  The servo should waggle somewhere short of the configured 'up' and 'down' positions.  Don't worry yet about calibration. That comes next.
+Хорошо, последняя проверка работоспособности. Проверьте, что установленный сервопривод работает. Выполните эту простую команду. Сервопривод должен покачиваться где-то недалеко от настроенных позиций «вверх» и «вниз». Пока не беспокойтесь о калибровке. Это будет следующим.
 
 ```yaml
 MMU_TEST_BUZZ_MOTOR MOTOR=servo
 ```
 
-You can also try:
+Вы также можете попробовать:
 
 ```yaml
 MMU_SERVO POS=down
@@ -222,10 +222,10 @@ MMU_SERVO POS=up
 
 <br>
 
-### More essential config setup:
+### Дополнительная настройка конфигурации:
 
-Hardware Configuration
+Настройка оборудования
 
-- [Endstops, Movement and Homing](Movement-and-Homing)
-- [Happy Hare Parameters](Happy-Hare-Parameters)
-- [Macro Configuration](Macro-Configuration)
+- [Концевики, перемещение и хоуминг](Movement-and-Homing)
+- [Параметры Happy Hare](Happy-Hare-Parameters)
+- [Настройка макросов](Macro-Configuration)

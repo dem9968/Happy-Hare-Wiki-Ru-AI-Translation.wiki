@@ -1,8 +1,8 @@
-## ![#f03c15](resources/f03c15.png) ![#c5f015](resources/c5f015.png) ![#1589F0](resources/1589F0.png) State Persistence
+## ![#f03c15](resources/f03c15.png) ![#c5f015](resources/c5f015.png) ![#1589F0](resources/1589F0.png) Сохранение состояния
 
-Essentially the state of everything from the EndlessSpool groups to the filament position and gate selection can be persisted across restarts (selector homing is not even necessary)! The implication of using this big time saver is that you must be aware that if you modify your MMU whilst it is off-line you may need to correct the state prior to printing by using `MMU_RECOVER` command or perhaps homing the selector with `MMU_HOME`. Note that Happy Hare will automatically recover if it detects that state doesn't match that reported by sensors (one reason why optional sensors like extruder entry are useful). In addition, if you have a Type-A MMU with selector you can opt to automatically home on startup by setting `home_on_startup: 1` in `mmu_parameters.cfg`.
+По сути, состояние всего — от групп EndlessSpool до позиции филамента и выбора гейта — может сохраняться между перезапусками (хоуминг селектора даже не обязателен)! Следствием использования этого большого помощника является то, что вы должны знать: если вы модифицируете свой MMU, пока он выключен, вам может потребоваться скорректировать состояние перед печатью с помощью команды `MMU_RECOVER` или, возможно, выполнить хоуминг селектора с `MMU_HOME`. Обратите внимание, что Happy Hare автоматически восстановит состояние, если обнаружит, что состояние не соответствует данным сенсоров (одна из причин, почему опциональные сенсоры, такие как вход экструдера, полезны). Кроме того, если у вас MMU типа A с селектором, вы можете автоматически выполнять хоуминг при запуске, установив `home_on_startup: 1` в `mmu_parameters.cfg`.
 
-Here is an example startup state:
+Вот пример состояния при запуске:
 
 ```text
 2:18 AM (\_/)
@@ -15,23 +15,23 @@ Here is an example startup state:
 2:18 AM MMU [T2] >>> [En] >>>>>>> [Ex] >> [Ts] >> [Nz] LOADED (@0.0 mm)
 ```
 
-Aside from showing that I was up too late writing this doc, this indicates how I left my MMU the day prior... Filaments are loaded in gates 0, 1, 2, 6 & 8; Gate #2 is selected; and the filament is fully loaded. If you are astute, you can see I have remapped T4 to be on gate #2 because previously I had loaded these spools incorrectly and this saved me from regenerating g-code. Gate #6 contains filament that has never been loaded and thus it is still on the `S` spool. The filaments in other gates has been previously loaded and unloaded and therefore are available from the `B` buffer. The buffer/spool distinction effects loading speed. (This status was generated on startup by setting `log_startup_status: 1` in mmu_parameters.cfg. It can also be generated anytime with the `MMU_STATUS` command).
+Помимо того, что это показывает, что я засиделся слишком поздно, writing this doc, это указывает, как я оставил свой MMU накануне... Филаменты загружены в гейты 0, 1, 2, 6 и 8; Выбран гейт #2; и филамент полностью загружен. Если вы наблюдательны, вы можете видеть, что я переназначил T4 на гейт #2, потому что ранее я загрузил эти катушки неправильно, и это избавило меня от перегенерации g-code. Гейт #6 содержит филамент, который никогда не загружался, и поэтому он всё ещё на катушке `S`. Филаменты в других гейтах были ранее загружены и выгружены и поэтому доступны из буфера `B`. Различие буфер/катушка влияет на скорость загрузки. (Этот статус был сгенерирован при запуске путём установки `log_startup_status: 1` в mmu_parameters.cfg. Он также может быть сгенерирован в любое время командой `MMU_STATUS`).
 
-If you ever want to reset specific state the following commands are available:
+Если вы когда-либо захотите сбросить конкретное состояние, доступны следующие команды:
 
-`MMU_RESET` - Reset all persisted state back to default/unknown except for print stats and per-gate health stats<br>
-`MMU_STATS RESET=1` - Reset print stats and per-gate health stats back to 0<br>
-`MMU_TTG_MAP RESET=1` - Reset just the tool-to-gate mapping<br>
-`MMU_ENDLESS_SPOOL RESET=1` - Reset just the endless spool groups back to default<br>
-`MMU_GATE_MAP RESET=1` - Reset information about the filament type, color and availability<br>
-`MMU_RECOVER` - Automatically discover or manually reset filament position, selected gate, selected tool, filament availability (lots of options)
+`MMU_RESET` — Сбросить всё сохранённое состояние к значениям по умолчанию/неизвестным, кроме статистики печати и статистики здоровья по гейтам<br>
+`MMU_STATS RESET=1` — Сбросить статистику печати и статистику здоровья по гейтам на 0<br>
+`MMU_TTG_MAP RESET=1` — Сбросить только маппинг tool-to-gate<br>
+`MMUENDLESS_SPOOL RESET=1` — Сбросить только группы endless spool на значения по умолчанию<br>
+`MMU_GATE_MAP RESET=1` — Сбросить информацию о типе филамента, цвете и доступности<br>
+`MMU_RECOVER` — Автоматически обнаружить или вручную сбросить позицию филамента, выбранный гейт, выбранный инструмент, доступность филамента (много опций)
 
-Needless to say, other operations can update specific state
+Излишне говорить, что другие операции могут обновлять конкретное состояние
 
 > [!NOTE]
 > <ul>
->   <li>Closely relevant to the usefulness of this functionality is the `MMU_CHECK_GATE` command that will examine current, all or selection of gates for presence of filament</li>
->   <li>In the graphic depictions of filament state the `*` indicates presence ('B' and 'S' represent whether the filament is buffered or pulling straight from the spool), '?' unknown and ' ' or '.' the lack of filament</li>
->   <li>With tool-to-gate mapping it is entirely possible to have multiple tools mapped to the same gate (for example to force a multi-color print to be monotone) and therefore some gates can be made inaccessible until map is reset</li>
->   <li>The default value for `gate_status`, `tool_to_gate_map` and `endless_spool_groups` can be set in `mmu_parameters.cfg`.  If not set the default will be, Tx maps to Gate#x, the status of each gate is unknown and each tool is in its own endless spool group (i.e. not part of a group)</li>
+>   <li>Тесно связанная с полезностью этой функциональности — команда `MMU_CHECK_GATE`, которая проверит текущий, все или выбор гейтов на наличие филамента</li>
+>   <li>На графических изображениях состояния филамента `*` указывает наличие ('B' и 'S' представляют, буферизирован ли филамент или тянется напрямую с катушки), '?' — неизвестно и ' ' или '.' — отсутствие филамента</li>
+>   <li>С маппингом tool-to-gate вполне возможно иметь несколько инструментов, назначенных на один гейт (например, чтобы заставить многоцветную печать быть однотонной), и поэтому некоторые гейты могут стать недоступными до сброса карты</li>
+>   <li>Значение по умолчанию для `gate_status`, `tool_to_gate_map` и `endless_spool_groups` можно установить в `mmu_parameters.cfg`. Если не установлено, по умолчанию Tx будет соответствовать Gate#x, статус каждого гейта будет неизвестен, и каждый инструмент будет в своей собственной группе endless spool (т.е. не в группе)</li>
 > </ul>

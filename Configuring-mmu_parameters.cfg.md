@@ -1,387 +1,387 @@
-#### Page Sections:
+#### Разделы страницы:
 
-- [MMU Vendor, Type and Size](#---mmu-vendor-type-and-size)
-- [Hardware Limits](#---hardware-limits)
-- [Servo Configuration](#---selector-servo)
-- [Logging](#---logging)
-- [Speeds and Accelaration](#---speeds-and-accelaration)
-- [Gate Loading and Unloading](#---gate-loading-and-unloading)
-- [Bowden Loading and Unloading](#---bowden-loading-and-unloading)
-- [Extruder Homing](#---extruder-homing)
-- [Toolhead Loading and Unloading](#---toolhead-loading-and-unloading)
-- [Tip Forming and Cutting](#---tip-forming-and-cutting)
-- [Gear/Extruder Synchronization](#---gearextruder-synchronization)
-- [Filament Management Options](#---filament-management-options)
-- [Statistics Formatting](#---statistics-formatting-cosmetic)
-- [Miscellaneous](#---miscellaneous)
-- [Macro Naming](#---macro-naming)
-- [Statically defined "reset" defaults](#---statically-defined-reset-defaults)
-- ["Other" MMU CAD Dimensions](#---other-mmu-cad-dimensions)
+- [Производитель, тип и размер MMU](#---производитель-тип-и-размер-mmu)
+- [Аппаратные ограничения](#---аппаратные-ограничения)
+- [Настройка сервопривода](#---селекторный-сервопривод)
+- [Логирование](#---логирование)
+- [Скорости и ускорения](#---скорости-и-ускорения)
+- [Загрузка и выгрузка гейта](#---загрузка-и-выгрузка-гейта)
+- [Загрузка и выгрузка боудена](#---загрузка-и-выгрузка-боудена)
+- [Хоуминг экструдера](#---хоуминг-экструдера)
+- [Загрузка и выгрузка тулхеда](#---загрузка-и-выгрузка-тулхеда)
+- [Формирование и резка кончика](#---формирование-и-резка-кончика)
+- [Синхронизация шестерни/экструдера](#---синхронизация-шестерниэкструдера)
+- [Опции управления филаментом](#---управление-филаментом)
+- [Форматирование статистики](#---форматирование-статистики-косметика)
+- [Разное](#---разное)
+- [Именование макросов](#---именование-макросов)
+- [Статически определённые значения по умолчанию «сброса»](#---статически-определённые-значения-по-умолчанию-сброса)
+- [CAD размеры MMU «Другой»](#---cad-размеры-mmu-другой)
 
-This file contains the Happy Hare main configuration parameters for the Klipper module. Here is where we'll setup and adjust the hardware configuration of your particular MMU, the various parameters that control the hardware and lots of other neat stuff. Let's dig in.
+Этот файл содержит основные параметры конфигурации Happy Hare для модуля Klipper. Здесь мы настроим и скорректируем конфигурацию оборудования вашего конкретного MMU, различные параметры, управляющие оборудованием, и множество других полезных вещей. Давайте погрузимся.
 
-Just a note that macro configuration is discussed in [Configuring mmu_macro_vars.cfg](Configuring-mmu_macro_vars.cfg).
+Просто заметка, что конфигурация макросов обсуждается в [Настройка mmu_macro_vars.cfg](Configuring-mmu_macro_vars.cfg).
 
 > [!Note]  
-> Most of these settings will be set up when running the Happy Hare install script (`./install.sh -i`). Most likely, you'll just need to tweak these settings.
+> Большинство этих настроек будут установлены при запуске скрипта установки Happy Hare (`./install.sh -i`). Скорее всего, вам нужно будет только подкорректировать эти настройки.
 
 <br>
 
-## ![#f03c15](resources/f03c15.png) ![#c5f015](resources/c5f015.png) ![#1589F0](resources/1589F0.png) MMU Vendor, Type and Size
+## ![#f03c15](resources/f03c15.png) ![#c5f015](resources/c5f015.png) ![#1589F0](resources/1589F0.png) Производитель, тип и размер MMU
 
-`happy_hare_version` just helps the developers keep track of which version you're using and provides some error checking.  
+`happy_hare_version` просто помогает разработчикам отслеживать, какую версию вы используете, и обеспечивает некоторую проверку ошибок.  
 
-The vendor and version config are important to define the capabilities of the MMU and basic CAD dimensions. These can all be overridden with the `cad` parameters detailed in the documentation but the vendor setting saves time.  
+Конфигурация производителя и версии важны для определения возможностей MMU и базовых CAD-размеров. Всё это можно переопределить с помощью параметров `cad`, подробно описанных в документации, но настройка производителя экономит время.  
 
-The following is a basic description of the main types of MMU supported by Happy Hare.
+Ниже приведено базовое описание основных типов MMU, поддерживаемых Happy Hare.
 
 - ERCF
--- 1.1 original ERCF design. For the various mods typically in use, add "s" suffix for Springy, "b" for Binky, "t" for Triple-Decky. For example, "1.1sb" for v1.1 with Springy mod and Binky encoder.
--- 2.0 denotes community ERCFv2.
--- 2.5 denotes the new community ERCFv3.
+-- 1.1 оригинальная конструкция ERCF. Для различных модов, обычно используемых, добавьте суффикс «s» для Springy, «b» для Binky, «t» для Triple-Decky. Например, «1.1sb» для v1.1 с модом Springy и энкодером Binky.
+-- 2.0 обозначает community ERCFv2.
+-- 2.5 обозначает новую community ERCFv3.
 
 - Tradrack
--- 1.0 add "e" if an encoder is fitted.
+-- 1.0 добавьте «e», если установлен энкодер.
 - Prusa
--- Coming soon (use Other for now).
+-- Скоро (пока используйте Other).
 - Other
--- Generic setup that will require further customization of 'cad' parameters. See the [CAD Dimensions](#---other-mmu-cad-dimensions) section for more help.
+-- Общая настройка, которая потребует дополнительной кастомизации параметров 'cad'. См. раздел [CAD Размеры](#---cad-размеры-mmu-другой) для дополнительной помощи.
 
-`mmu_vendor` This is where you'll put your MMU vendor. ERCF, Tradrack, Other.  
+`mmu_vendor` Здесь вы укажете производителя вашего MMU. ERCF, Tradrack, Other.  
 
-`mmu_version` This is the version of your MMU. I.e. 2.0 for ERCF 2.0, or 1.0 for Tradrack 1.0.  
+`mmu_version` Это версия вашего MMU. Например, 2.0 для ERCF 2.0 или 1.0 для Tradrack 1.0.  
 
-`mmu_num_gates` This is where you tell Happy Hare how many gates are in your MMU.  
-
-<br>
-
-## ![#f03c15](resources/f03c15.png) ![#c5f015](resources/c5f015.png) ![#1589F0](resources/1589F0.png) Hardware limits
-
- This section defines the physical limits of your MMU. These settings are respected regardless of individual speed settings configured later on in the config file.
-
-`gear_max_velocity` This sets the maximum speed the MMU will feed filament. The `gear` is what engages with the filament to make it move, and the `gear stepper` is what powers it. Thus, setting this to 300 will ensure your MMU doesn't ever try to push faster than 300mm/s.  
-
-`gear_max_accel` This is the never exceed acceleration for the gear motor. Setting this too high can lead to the gear stepper losing steps and causing the filament to get stuck halfway in the bowden tube. Be careful here.  
-
-`selector_max_velocity` This is the never exceed speed of the selector cart. Since this doesn't have to move very far, a reasonable speed is good. It doesn't have to be lightning fast.  
-
-`selector_max_accel` This is never exceed acceleration of the selector cart. It's ok to set this at a reasonable level as well. Usually about 2-3 times the selector maximum velocity.
+`mmu_num_gates` Здесь вы указываете Happy Hare, сколько гейтов в вашем MMU.  
 
 <br>
 
-## ![#f03c15](resources/f03c15.png) ![#c5f015](resources/c5f015.png) ![#1589F0](resources/1589F0.png) Selector Servo
+## ![#f03c15](resources/f03c15.png) ![#c5f015](resources/c5f015.png) ![#1589F0](resources/1589F0.png) Аппаратные ограничения
 
-This sets the angle of the servo in three named positions.
+ Эта секция определяет физические ограничения вашего MMU. Эти настройки соблюдаются независимо от индивидуальных настроек скорости, настроенных позже в файле конфигурации.
 
-- up   = tool is selected, and filament is allowed to freely move through gate.
-- down = to grip filament.
-- move = ready the servo for selector movement (optional - defaults to up).  
+`gear_max_velocity` Это устанавливает максимальную скорость, с которой MMU будет подавать филамент. `gear` — это то, что взаимодействует с филаментом для его перемещения, а `gear stepper` — это то, что обеспечивает его мощность. Таким образом, установка этого на 300 гарантирует, что ваш MMU никогда не попытается толкать быстрее 300 мм/с.  
 
-For Happy Hare V2.4 and on, these positions are only for initial setup. They are replaced with calibrated servo positions in `mmu_vars.cfg`
+`gear_max_accel` Это никогда не превышаемое ускорение для мотора шестерни. Установка слишком высокого значения может привести к потере шагов шаговым двигателем шестерни и застреванию филамента на полпути в боуден-трубке. Будьте осторожны здесь.  
 
-*Note that leaving the servo active when down can stress the electronics and is not recommended. Trust me. You'll let the magic smoke out of your servo or control board.*
+`selector_max_velocity` Это никогда не превышаемая скорость тележки селектора. Поскольку ей не нужно перемещаться очень далеко, разумная скорость — это хорошо. Ей не нужно быть молниеносно быстрой.  
 
-`servo_up_angle` This sets the servo position in the up position. This is sometimes used to release the filament trap so the filament can move smoothly through the filament block. Of course, if your MMU synchronizes the gear movement with the extruder, the up position is rarely used. However, if your extruder does all the work of pulling the filament during a print, you'll want to make sure this is set properly.
-
-`servo_down_angle` This is the position which engages the filament drive gears. This position should be set well. You don't want to overshoot, or the servo will bounce back after engaging. You also don't want to undershoot, or the gears won't fully engage. The goal is to make the servo move into position perfectly, then the arm stays there when the servo command ends.
-
-`servo_move_angle` This is the position used to clear the servo arm out of the way and allow the selector to move freely.
-
-`servo_duration` This is the duration of PWM burst sent to servo which automatically turns off after the timer expires. Setting `servo_active_down` set to 1 (*don't, seriously, just don't*) will essentially set this value to infinity.
-
-`servo_dwell` This is the minimum time allowed for the servo to complete a movement before Happy Hare can move the servo again. It gives the servo time to get where it's going before being told to move somewhere else. Half a second or so is fine here.
-
-`servo_active_down` __NO!__ Don't use this unless you have a __very__ robust servo and servo power supply. We're talking high end RC servos and a separate PSU. A $20 servo and buck converter won't suffice. Plus, if the servo positions are set up well, and the MMU is built and designed well, it's usually not necessary.
-
-`servo_buzz_gear_on_down` This wiggles the gear motor to help the gears engage while the servo is moving into the down position. It keeps the gears from being aligned toot to tooth and stalling the servo. Usually, 3-5 wiggles are enough. You can do more though. If wiggles are your thing. No judgement.
+`selector_max_accel` Это никогда не превышаемое ускорение тележки селектора. В порядке установить это на разумном уровне. Обычно около 2-3 раз от максимальной скорости селектора.
 
 <br>
 
-## ![#f03c15](resources/f03c15.png) ![#c5f015](resources/c5f015.png) ![#1589F0](resources/1589F0.png) Logging
+## ![#f03c15](resources/f03c15.png) ![#c5f015](resources/c5f015.png) ![#1589F0](resources/1589F0.png) Селекторный сервопривод
 
-This controls how much information Happy Hare saves in the logs. Most likely, if you ask for help, one of the team will ask for a log file. Here, you can control what goes into the console log (`log_level)` and log file (`log_file_level`).
-`log_level` and `log_file_level` can be set to one of the following.
+Это устанавливает угол сервопривода в трёх именованных позициях.
 
-- 0 = essential
-- 1 = info
-- 2 = debug
-- 3 = trace
-- 4 = stepper moves  
+- up   = инструмент выбран, и филаменту разрешено свободно перемещаться через гейт.
+- down = для захвата филамента.
+- move = подготовить сервопривод для перемещения селектора (опционально — по умолчанию up).  
 
-Generally, you can keep console logging to a minimal while still sending debug output to the mmu.log file. Increasing the console log level is only really useful during initial setup to save having to constantly open the log file.
+Для Happy Hare V2.4 и выше эти позиции только для начальной настройки. Они заменяются откалиброванными позициями сервопривода в `mmu_vars.cfg`
 
-`log_level` sets the amount of information sent to the console.
-`log_file_level` sets the amount of information saved in the log file. This can also be set to -1 to disable log file completely.
+*Обратите внимание, что оставление сервопривода активным при down может нагрузить электронику и не рекомендуется. Поверьте мне. Вы выпустите волшебный дым из вашего сервопривода или контрольной платы.*
 
-`log_statistics` set to `1` will log statistics to the console on every tool change. Set to `0` will disable output to the console, but still records to the log file.
+`servo_up_angle` Это устанавливает позицию сервопривода в положении up. Иногда это используется для освобождения ловушки филамента, чтобы филамент мог плавно перемещаться через блок филамента. Конечно, если ваш MMU синхронизирует перемещение шестерни с экструдером, позиция up редко используется. Однако, если ваш экструдер выполняет всю работу по вытягиванию филамента во время печати, вы захотите убедиться, что это правильно настроено.
 
-`log_visual` set to `1` will output a visual representation of the filament progress during a tool change to the console.
+`servo_down_angle` Это позиция, которая задействует шестерни привода филамента. Эта позиция должна быть хорошо настроена. Вы не хотите переборщить, иначе сервопривод отскочит обратно после задействования. Вы также не хотите недоборщить, иначе шестерни не полностью задействуются. Цель — заставить сервопривод идеально переместиться в позицию, затем рычаг остаётся там, когда команда сервопривода завершается.
+
+`servo_move_angle` Это позиция, используемая для уборки рычага сервопривода в сторону и позволяющая селектору свободно перемещаться.
+
+`servo_duration` Это длительность PWM-импульса, отправляемого сервоприводу, который автоматически отключается после истечения таймера. Установка `servo_active_down` в 1 (*не надо, серьёзно, просто не надо*) по сути установит это значение на бесконечность.
+
+`servo_dwell` Это минимальное время, разрешённое сервоприводу для завершения перемещения, прежде чем Happy Hare сможет снова переместить сервопривод. Это даёт сервоприводу время добраться туда, куда ему нужно, прежде чем ему скажут переместиться куда-то ещё. Полсекунды или около того — нормально здесь.
+
+`servo_active_down` __НЕТ!__ Не используйте это, если у вас нет __очень__ надёжного сервопривода и источника питания сервопривода. Мы говорим о высококлассных RC-сервоприводах и отдельном БП. Сервопривод за $20 и понижающий преобразователь не подойдут. Кроме того, если позиции сервопривода хорошо настроены, и MMU хорошо спроектирован и собран, это обычно не нужно.
+
+`servo_buzz_gear_on_down` Это подёргивает мотор шестерни, чтобы помочь шестерням задействоваться, пока сервопривод перемещается в позицию down. Это предотвращает выравнивание шестерней зуб к зубу и остановку сервопривода. Обычно 3-5 подёргиваний достаточно. Можно сделать и больше. Если подёргивания — ваша вещь. Без осуждения.
+
+<br>
+
+## ![#f03c15](resources/f03c15.png) ![#c5f015](resources/c5f015.png) ![#1589F0](resources/1589F0.png) Логирование
+
+Это контролирует, сколько информации Happy Hare сохраняет в логах. Скорее всего, если вы попросите помощи, кто-то из команды попросит файл лога. Здесь вы можете контролировать, что попадает в лог консоли (`log_level`) и файл лога (`log_file_level`).
+`log_level` и `log_file_level` могут быть установлены на одно из следующих.
+
+- 0 = основное
+- 1 = информация
+- 2 = отладка
+- 3 = трассировка
+- 4 = перемещения шаговых двигателей  
+
+Обычно вы можете вести логирование консоли на минимуме, продолжая отправлять вывод отладки в файл mmu.log. Увеличение уровня лога консоли действительно полезно только во время начальной настройки, чтобы не приходилось постоянно открывать файл лога.
+
+`log_level` устанавливает количество информации, отправляемой в консоль.
+`log_file_level` устанавливает количество информации, сохраняемой в файле лога. Это также может быть установлено на -1 для полного отключения файла лога.
+
+`log_statistics` установка в `1` будет логировать статистику в консоль при каждой смене инструмента. Установка в `0` отключит вывод в консоль, но всё равно будет записывать в файл лога.
+
+`log_visual` установка в `1` будет выводить визуальное представление прогресса филамента во время смены инструмента в консоль.
 <p align=center><img src="Configuring-mmu_parameters/visual_tool_change.png" alt=""></p>  
 
-`log_startup_status` set to `1` will log tool to gate status on startup.
+`log_startup_status` установка в `1` будет логировать статус tool-to-gate при запуске.
 
-- 1 = summary (default)
-- 2 = full
-- 0 = disable
+- 1 = сводка (по умолчанию)
+- 2 = полный
+- 0 = отключить
 
 <br>
 
-## ![#f03c15](resources/f03c15.png) ![#c5f015](resources/c5f015.png) ![#1589F0](resources/1589F0.png) Speeds and Accelaration
+## ![#f03c15](resources/f03c15.png) ![#c5f015](resources/c5f015.png) ![#1589F0](resources/1589F0.png) Скорости и ускорения
 
-Here is where you'll define the MMU movement speeds, accelerations, and distances. Similar to adjusting the speeds and acceleration in your printer, these will dramatically affect the way your MMU performs.
+Здесь вы определе скорости перемещения MMU, ускорения и расстояния. Аналогично настройке скоростей и ускорений в вашем принтере, это dramatically повлияет на то, как работает ваш MMU.
 
-Let's discuss the differences between the MMU and the printer. The MMU has very long moves compared to the printer. Loading a bowden tube takes single moves in several hundred millimeters if not more than a meter. The typical print move is less than a millimeter. This basically boils down to missing a step on a print move usually is imperceptible or a very mild layer shift. One step in a typical printer move is about 0.2mm. If the printer stalls for one step, you likely won't hear it and only see the result as a minor layer issue. If you've heard a printer stall, it rattles like a diesel engine. This results in large layer shifts because the printer looses steps on several dozen moves, resulting in the bap-bap-bap-bap sound. Now, on the MMU, where one move is very long in comparison, if it looses steps, the sound is more like a high pitched whistle while the motor armature can't synch up with the pulsing magnetic field. Usually this looks like the motor starting to move, then stopping and whistling during the main part of the move, then trying to "catch up" as the controller decelerates the pulses. So, if you hear that long whistle move, that's the MMU gear stepper loosing steps on a single move. Time to adjust your speeds and accelerations.
+Давайте обсудим различия между MMU и принтером. У MMU очень длинные перемещения по сравнению с принтером. Загрузка боуден-трубки занимает одиночные перемещения в несколько сотен миллиметров, если не более метра. Типичное перемещение печати — менее миллиметра. Это в основном сводится к тому, что пропуск шага при перемещении печати обычно незаметен или очень лёгкое смещение слоя. Один шаг при типичном перемещении печати — около 0.2 мм. Если принтер пропускает один шаг, вы, вероятно, не услышите это и увидите результат только как незначительную проблему слоя. Если вы слышали, как принтер пропускал, он гремит как дизельный двигатель. Это приводит к большим смещениям слоёв, потому что принтер теряет шаги на нескольких десятках перемещений, что приводит к звуку бап-бап-бап-бап. Теперь, на MMU, где одно перемещение очень длинное по сравнению, если он теряет шаги, звук больше похож на высокочастотный свист, пока якорь мотора не может синхронизироваться с пульсирующим магнитным полем. Обычно это выглядит так: мотор начинает перемещаться, затем останавливается и свистит во время основной части перемещения, затем пытается «догнать», когда контроллер замедляет импульсы. Так что, если вы слышите этот длинный свистящий звук, это шаговый двигатель шестерни MMU теряет шаги на одном перемещении. Время скорректировать ваши скорости и ускорения.
 
-Long moves are generally faster than small moves and are used for the bulk of bowden movements. There are two fast  load speeds depending on whether MMU thinks it is pulling from the buffer or from the spool. This can be determined by `MMU_STATUS` and checking for `B` or `S` in the gate output adjacent to the `Avail:` label. `B` denoting that Happy Hare thinks the filament is buffered, and `S` denoting that Happy Hare thinks the buffer is used up and pulling from the spool, through the buffer:
+Длинные перемещения обычно быстрее, чем малые перемещения, и используются для основной массы перемещений боудена. Есть две быстрые скорости загрузки в зависимости от того, считает ли MMU, что он тянет из буфера или с катушки. Это можно определить с помощью `MMU_STATUS` и проверки `B` или `S` в выводе гейта рядом с меткой `Avail:`. `B` означает, что Happy Hare считает филамент буферизированным, а `S` означает, что Happy Hare считает буфер использованным и тянет с катушки, через буфер:
 
 <p align=center><img src="Configuring-mmu_parameters/status_log.png" alt=""></p>
 
-Lower speeds and accelerations are helpful when pulling from the spool because more force is required to overcome friction. Lower speeds and accelerations prevent losing steps. 100mm/s should be relatively quiet with a NEMA14 motor, but slower is quieter.
+Более низкие скорости и ускорения полезны при вытягивании с катушки, потому что требуется больше силы для преодоления трения. Более низкие скорости и ускорения предотвращают потерю шагов. 100 мм/с должно быть относительно тихо с мотором NEMA14, но медленнее — тише.
 
-A word of caution. Typically, an encoder cannot handle much more speed than 350mm/s and remain reliable. If your MMU is working well, it's ok to push the speeds and accelerations higher, but keep in mind, too fast will cause issues as well.
+Слово предостережения. Обычно энкодер не может обрабатывать скорость намного выше 350 мм/с и оставаться надёжным. Если ваш MMU работает хорошо, можно подтолкнуть скорости и ускорения выше, но имейте в виду, что слишком быстро также вызовет проблемы.
 
-### Gear speeds and accelerations
+### Скорости и ускорения шестерни
 
-`gear_from_buffer_speed` is the normal loading speed. This is used when `B` is in `MMU_STATUS` output for the gate. Normal speeds are around 100-200mm/s, but on a well tuned MMU higher speeds are possible. Just keep in mind the upper limit.
+`gear_from_buffer_speed` — это обычная скорость загрузки. Используется, когда `B` есть в выводе `MMU_STATUS` для гейта. Обычные скорости — около 100-200 мм/с, но на хорошо настроенном MMU возможны более высокие скорости. Просто имейте в виду верхний предел.
 
-`gear_from_buffer_accel` acceleration when loading from the buffer. This can be higher as long as the stepper doesn't stall. Usually about 400mm/s^2.
+`gear_from_buffer_accel` — ускорение при загрузке из буфера. Это может быть выше, если шаговый двигатель не останавливается. Обычно около 400 мм/с^2.
 
-`gear_from_spool_speed` should be set somewhat, if not drastically, lower than your `gear_from_buffer_speed`. This is used when Happy Hare thinks the buffer is pulled tight and the filament has to come from the spool. There's likely a lot more drag here, along with the inertia of spinning up the weight of the spool. Therefore, you'll want to pull slowly here. Typically 50-80mm/s.
+`gear_from_spool_speed` должно быть установлено несколько, если не drastically, ниже, чем ваш `gear_from_buffer_speed`. Используется, когда Happy Hare считает, что буфер натянут и филамент должен идти с катушки. Здесь, вероятно, гораздо больше сопротивления, наряду с инерцией раскрутки веса катушки. Поэтому вы захотите тянуть медленно. Обычно 50-80 мм/с.
 
-`gear_from_spool_accel` is the acceleration when pulling from the spool. This can be set pretty low because it takes time to overcome the rotational inertia of a full spool. Typically 80mm/s^2 or lower.
+`gear_from_spool_accel` — это ускорение при вытягивании с катушки. Это может быть установлено довольно низко, потому что требуется время для преодоления вращательной инерции полной катушки. Обычно 80 мм/с^2 или ниже.
 
-`gear_short_move_speed` is the speed the gear stepper will move for "short" moves, which are like those when retracting out of the extruder. These are typically mid-range speeds. Something like 80mm/s is a good starting point.
+`gear_short_move_speed` — это скорость, с которой шаговый двигатель шестерни будет перемещаться для «коротких» перемещений, которые похожи на те при ретракции из экструдера. Обычно это скорости среднего диапазона. Что-то вроде 80 мм/с — хорошая отправная точка.
 
-`gear_short_move_accel` acceleration for short gear moves. Typically, this doesn't have to yank on a heavy spool and is a buffered move, so it can be set higher. Generally in the range of 500mm/s^2.
+`gear_short_move_accel` — ускорение для коротких перемещений шестерни. Обычно этому не нужно дёргать тяжёлую катушку, и это буферизованное перемещение, поэтому можно установить выше. Обычно в диапазоне 500 мм/с^2.
 
-`gear_short_move_threshold` is the upper limit of a short move. Anything under this length is considered a short move. About 50-70mm is a good starting point.
+`gear_short_move_threshold` — это верхний предел короткого перемещения. Всё ниже этой длины считается коротким перемещением. Около 50-70 мм — хорошая отправная точка.
 
-`gear_homing_speed` is the speed used for homing moves of the gear stepper. I.E. finding the extruder gears when using collision homing or finding the extruder switch if available.
+`gear_homing_speed` — это скорость, используемая для перемещений хоуминга шагового двигателя шестерни. Например, поиск шестерён экструдера при использовании collision homing или поиск переключателя экструдера, если доступен.
 
-The following are the Happy Hare controlled extruder moves. When gear to extruder sync is enabled, they will also affect the gear stepper.
+Следующие — перемещения экструдера, контролируемые Happy Hare. Когда синхронизация шестерни с экструдером включена, они также повлияют на шаговый двигатель шестерни.
 
-`extruder_load_speed`: is the loading move speed inside extruder from the homing position to the melt zone. Typically about 20mm/s.
+`extruder_load_speed`: скорость перемещения загрузки внутри экструдера от позиции хоуминга до зоны плавления. Обычно около 20 мм/с.
 
-`extruder_unload_speed`: unload move speed inside the extruder.  The initial move from the melt zone is 50% of this speed. Generally about 15mm/s.
+`extruder_unload_speed`: скорость перемещения выгрузки внутри экструдера. Начальное перемещение от зоны плавления — 50% от этой скорости. Обычно около 15 мм/с.
 
-`extruder_sync_load_speed` speed of synchronized extruder load moves. About 20mm/s.
+`extruder_sync_load_speed` — скорость синхронизированных перемещений загрузки экструдера. Около 20 мм/с.
 
-`extruder_sync_unload_speed` speed of synchronized extruder unload moves, also about 20mm/s.
+`extruder_sync_unload_speed` — скорость синхронизированных перемещений выгрузки экструдера, также около 20 мм/с.
 
-`extruder_homing_speed` speed of extruder only homing moves when the gear stepper isn't asked to help. One example is from the extruder gears to the toolhead sensor.
+`extruder_homing_speed` — скорость перемещений хоуминга только экструдера, когда шаговый двигатель шестерни не задействован для помощи. Один пример — от шестерён экструдера к сенсору тулхеда.
 
-### Selector speeds and accelerations.
+### Скорости и ускорения селектора.
 
-Acceleration is defined by physical MMU limits set above and passed to selector stepper driver, so they're not set here.
+Ускорение определяется физическими ограничениями MMU, установленными выше, и передаётся драйверу шагового двигателя селектора, поэтому они не устанавливаются здесь.
 
-`selector_move_speed` is the selector speed when not homing or using touch. This is highly dependent on how smooth your selector moves. It can be as fast as you like if the MMU can operate at those speeds. However, the move is typically short for an MMU move, so slower speeds won't waste a lot of time and will increase reliability substantially. This is typically in the 200mm/s range.
+`selector_move_speed` — это скорость селектора при не-хоуминге или использовании touch. Это сильно зависит от того, насколько плавно перемещается ваш селектор. Это может быть так быстро, как вам нравится, если MMU может работать на этих скоростях. Однако перемещение обычно короткое для перемещения MMU, поэтому более медленные скорости не потратят много времени и значительно увеличат надёжность. Обычно это в диапазоне 200 мм/с.
 
-`selector_homing_speed` is the initial selector homing move speed when not using touch sensing. This should be low enough to get reliable homing position. About 60mm/s is a good starting point.
+`selector_homing_speed` — это начальная скорость перемещения хоуминга селектора при не использовании сенсорного определения. Это должно быть достаточно низким для получения надёжной позиции хоуминга. Около 60 мм/с — хорошая отправная точка.
 
-`selector_touch_speed` is the speed of all touch selector moves if stallguard is configured.
+`selector_touch_speed` — это скорость всех перемещений touch селектора, если настроен stallguard.
 
-Selector touch (stallguard) allows touch movement which can detect a blocked filament path and try to recover automatically. It is difficult to set up correctly.
+Селекторный touch (stallguard) позволяет перемещение touch, которое может обнаружить заблокированный путь филамента и попытаться автоматически восстановиться. Это сложно правильно настроить.
 
-`selector_touch_enabled` 1=enabled, 0=disabled
-
-<br>
-
-## ![#f03c15](resources/f03c15.png) ![#c5f015](resources/c5f015.png) ![#1589F0](resources/1589F0.png) Gate Loading and Unloading
-
-These settings control loading and unloading filament at the gate. The primary options are an end stop switch at the gate (TradRack) or an encoder (ERCF).  You can have a gate sensor for loading and parking and still use the encoder for other move verification.  
-The `encoder` method, due to the nature of its operation will overshoot a little. This is not a problem in practice because the overshoot will simply be compensated for in the subsequent fast bowden move.
-
-`gate_homing_endstop` is the gate end stop name. Possible names are:
-
-- `encoder` detects filament position using movement of the encoder. This forces the use of the encoder for filament parking.
-- `mmu_gate` detects filament using a gate end stop.
-
-`gate_homing_max` is the maximum distance moved to home to the gate. 70mm is default.
-
-`gate_unload_buffer` reduces the fast unload by this distance so the filament doesn't overshoot when parking. 50mm is default.
-
-`gate_load_retries` is the number of times MMU will attempt to grab the filament on initial load (max 5).
-
-`gate_parking_distance` is the filament parking position in the gate, i.e.  the distance back from gate end stop or encoder.
-
-`gate_endstop_to_encoder`is the distance between gate end stop and encoder. Only active if both are fitted. This number is positive if the end stop is after the encoder.
-
-`gate_autoload` only applied if you have pre-gate sensors installed, this allow the autoload feature to be explicitly disabled. This is useful if the pregate sensor it placed a long way from the gear. In these cases the `MMU_PRELOAD` command can be manually called to achieve the same results. See also `bypass_autoload`.
+`selector_touch_enabled` 1=включено, 0=отключено
 
 <br>
 
-## ![#f03c15](resources/f03c15.png) ![#c5f015](resources/c5f015.png) ![#1589F0](resources/1589F0.png) Bowden Loading and Unloading
+## ![#f03c15](resources/f03c15.png) ![#c5f015](resources/c5f015.png) ![#1589F0](resources/1589F0.png) Загрузка и выгрузка гейта
 
-In addition to different bowden loading speeds for buffer and non-buffered filament, detecting missed steps caused by "jerking" on a heavy spool is possible. If bowden correction is enabled the driver with "believe" the encoder reading and make correction moves bringing the filament within the `bowden_allowable_load_delta` of the end bowden position. This does require a reliable encoder and is not recommended for very high speed loading, >350mm/s.
+Эти настройки контролируют загрузку и выгрузку филамента у гейта. Основные опции — концевой переключатель у гейта (TradRack) или энкодер (ERCF). У вас может быть сенсор гейта для загрузки и парковки, и всё ещё использовать энкодер для другой проверки перемещений.  
+Метод `энкодера`, из-за природы его работы, будет немного overshoot. Это не проблема на практике, потому что overshoot будет просто компенсирован в последующем быстром перемещении боудена.
 
-`bowden_apply_correction`: 1=enable, 0=disabled. Encoder required.
+`gate_homing_endstop` — это имя концевика гейта. Возможные имена:
 
-`bowden_allowable_load_delta` How close the correction moves will attempt to get to target. Encoder required. 20mm is default.
+- `encoder` определяет позицию филамента с использованием перемещения энкодера. Это принудительно использует энкодер для парковки филамента.
+- `mmu_gate` определяет филамент с использованием концевика гейта.
 
-`bowden_pre_unload_test` This test verifies the filament is free of the extruder before fast bowden movement to reduce possibility of grinding filament. 1 to check for bowden movement before full pull (slower), 0 don't check (faster). Requires Encoder.
+`gate_homing_max` — это максимальное расстояние перемещения для хоуминга к гейту. 70 мм — по умолчанию.
 
-`bowden_pre_unload_error_tolerance`ADVANCED: If pre-unload test is enabled, this controls the detection of a successful bowden pre-unload test and represents the fraction of allowable mismatch between actual movement and that seen by encoder. Setting to 50% tolerance usually works well. Increasing will make test more tolerant. Value of 100% essentially disables error detection.
+`gate_unload_buffer` — уменьшает быструю выгрузку на это расстояние, чтобы филамент не overshoot при парковке. 50 мм — по умолчанию.
 
-<br>
+`gate_load_retries` — это количество попыток MMU захватить филамент при начальной загрузке (макс. 5).
 
-## ![#f03c15](resources/f03c15.png) ![#c5f015](resources/c5f015.png) ![#1589F0](resources/1589F0.png) Extruder Homing
+`gate_parking_distance` — это позиция парковки филамента в гейте, т.е. расстояние назад от концевика гейта или энкодера.
 
-Happy Hare needs a reference "homing point" close to the extruder to accurately complete loading the toolhead. This homing operation takes place after the fast bowden load and should leave the filament just shy of the homing point. If using a toolhead sensor, initial extruder homing is unnecessary (but can be forced) because homing occurs inside the extruder for optimum accuracy.
+`gate_endstop_to_encoder` — это расстояние между концевиком гейта и энкодером. Активно только если оба установлены. Это число положительное, если концевик после энкодера.
 
-In addition to an entry sensor just before the extruder gears, it is possible for Happy Hare to "feel" for the extruder gear entry by colliding with it. Because this method is not completely deterministic, you might have to find the sweet spot for your setup by adjusting TMC current reduction. Also, touch (stallguard) sensing is possible to configure, but unfortunately doesn't work well with some external MCUs. Reduced current during collision detection can also prevent unnecessary filament griding.
-
-`extruder_homing_max`: is the maximum distance to move the filament after the  homing point reference to home the filament to the extruder sensor or gears.
-
-`extruder_homing_endstop` sets the extruder end stop in use. Possible names:
-
-- `collision` detects the collision with the extruder gear by monitoring encoder movement (Requires encoder).
-- `mmu_gear_touch` uses touch detection when the gear stepper hits the extruder (Requires stallguard).
-- `extruder` uses the "filament entry" end stop configured.
-- `none` doesn't attempt to home. Only possible if lacking all sensor options (not recommended).  
-
-Note: `extruder_homing_endstop` will be ignored if a toolhead sensor is available unless `extruder_force_homing: 1`
-
-`extruder_collision_homing_current` percentage of gear stepper current (10%-100%) used when homing to extruder using collision detection (100 to disable).
-
-`extruder_force_homing` In the absence of a toolhead sensor Happy Hare will automatically default to extruder entrance detection regardless of this setting, however if you have a toolhead sensor you can still force the additional (unnecessary) step of initially homing to extruder entrance then home to the toolhead sensor. 1=enable, 0=disable.
+`gate_autoload` применяется только если у вас установлены сенсоры перед гейтом, это позволяет явно отключить функцию автозагрузки. Это полезно, если прегейтовый сенсор размещён далеко от шестерни. В этих случаях команда `MMU_PRELOAD` может быть вызвана вручную для достижения тех же результатов. См. также `bypass_autoload`.
 
 <br>
 
-## ![#f03c15](resources/f03c15.png) ![#c5f015](resources/c5f015.png) ![#1589F0](resources/1589F0.png) Toolhead Loading and Unloading
+## ![#f03c15](resources/f03c15.png) ![#c5f015](resources/c5f015.png) ![#1589F0](resources/1589F0.png) Загрузка и выгрузка боудена
 
-It is possible to define highly customized loading and unloading sequences, however, unless you have a specialized setup it is probably easier to opt for the built-in toolhead loading and unloading sequence which already offers a high degree of customization. If you need even more control then edit the `_MMU_LOAD_SEQUENCE` and `_MMU_UNLOAD_SEQUENCE` macros in `mmu_sequence.cfg` - but be careful!
+В дополнение к различным скоростям загрузки боудена для буферизованного и небуферизованного филамента, возможно обнаружение пропущенных шагов, вызванных «дёрганием» тяжёлой катушки. Если коррекция боудена включена, драйвер будет «верить» показанию энкодера и выполнять корректирующие перемещения, приближая филамент в пределах `bowden_allowable_load_delta` от конечной позиции боудена. Это требует надёжного энкодера и не рекомендуется для очень высокоскоростной загрузки, >350 мм/с.
 
-An MMU must have a known point at the end of the bowden from which it can precisely load the extruder. Generally this will either be the extruder entrance (which is controlled with settings above) or by homing to toolhead sensor. If you have toolhead sensor it is past the extruder gear and the driver needs to know the max distance (from end of bowden move) to attempt homing
+`bowden_apply_correction`: 1=включить, 0=отключить. Требуется энкодер.
+
+`bowden_allowable_load_delta` — насколько близко корректирующие перемещения будут пытаться приблизиться к цели. Требуется энкодер. 20 мм — по умолчанию.
+
+`bowden_pre_unload_test` — этот тест проверяет, что филамент свободен от экструдера перед быстрым перемещением боудена, чтобы уменьшить вероятность перетирания филамента. 1 для проверки перемещения боудена перед полным вытягиванием (медленнее), 0 не проверять (быстрее). Требуется энкодер.
+
+`bowden_pre_unload_error_tolerance` — РАСШИРЕННО: Если тест предварительной выгрузки включён, это контролирует обнаружение успешного теста предварительной выгрузки боудена и представляет долю допустимого несоответствия между фактическим перемещением и тем, что видит энкодер. Установка на 50% допуска обычно работает хорошо. Увеличение сделает тест более толерантным. Значение 100% по сути отключает обнаружение ошибок.
+
+<br>
+
+## ![#f03c15](resources/f03c15.png) ![#c5f015](resources/c5f015.png) ![#1589F0](resources/1589F0.png) Хоуминг экструдера
+
+Happy Hare нужна опорная «точка хоуминга» рядом с экструдером для точного завершения загрузки тулхеда. Эта операция хоуминга происходит после быстрой загрузки боудена и должна оставить филамент чуть до точки хоуминга. Если используется сенсор тулхеда, начальный хоуминг экструдера не нужен (но может быть принудителен), потому что хоуминг происходит внутри экструдера для оптимальной точности.
+
+В дополнение к сенсору входа непосредственно перед шестернями экструдера, Happy Hare может «ощущать» вход шестерни экструдера путём столкновения с ним. Поскольку этот метод не полностью детерминирован, вам, возможно, придётся найти sweet spot для вашей настройки путём корректировки снижения тока TMC. Также возможно настроить сенсорное определение (stallguard), но, к сожалению, оно не работает хорошо с некоторыми внешними MCU. Снижение тока во время обнаружения столкновения также может предотвратить ненужное перетирание филамента.
+
+`extruder_homing_max`: это максимальное расстояние перемещения филамента после опорной точки хоуминга для хоуминга филамента к сенсору или шестерням экструдера.
+
+`extruder_homing_endstop` устанавливает используемый концевик экструдера. Возможные имена:
+
+- `collision` определяет столкновение с шестернёй экструдера путём мониторинга перемещения энкодера (требуется энкодер).
+- `mmu_gear_touch` использует определение touch, когда шаговый двигатель шестерни касается экструдера (требуется stallguard).
+- `extruder` использует настроенный концевик «входа филамента».
+- `none` не пытается выполнить хоуминг. Возможно только при отсутствии всех опций сенсоров (не рекомендуется).  
+
+Примечание: `extruder_homing_endstop` будет проигнорирован, если доступен сенсор тулхеда, если только `extruder_force_homing: 1`
+
+`extruder_collision_homing_current` — процент тока шагового двигателя шестерни (10%-100%), используемый при хоуминге к экструдеру с использованием обнаружения столкновения (100 для отключения).
+
+`extruder_force_homing` — При отсутствии сенсора тулхеда Happy Hare автоматически по умолчанию будет использовать обнаружение входа экструдера независимо от этой настройки, однако, если у вас есть сенсор тулхеда, вы всё равно можете принудительно добавить дополнительный (ненужный) шаг начального хоуминга к входу экструдера, затем хоуминг к сенсору тулхеда. 1=включить, 0=отключить.
+
+<br>
+
+## ![#f03c15](resources/f03c15.png) ![#c5f015](resources/c5f015.png) ![#1589F0](resources/1589F0.png) Загрузка и выгрузка тулхеда
+
+Возможно определить высоко кастомизированные последовательности загрузки и выгрузки, однако, если у вас нет специализированной настройки, вероятно, проще выбрать встроенную последовательность загрузки и выгрузки тулхеда, которая уже предлагает высокую степень кастомизации. Если вам нужно ещё больше контроля, отредактируйте макросы `_MMU_LOAD_SEQUENCE` и `_MMU_UNLOAD_SEQUENCE` в `mmu_sequence.cfg` — но будьте осторожны!
+
+MMU должен иметь известную точку в конце боудена, от которой он может точно загрузить экструдер. Обычно это будет либо вход экструдера (который контролируется настройками выше), либо хоуминг к сенсору тулхеда. Если у вас есть сенсор тулхеда, он находится за шестернями экструдера, и драйверу нужно знать максимальное расстояние (от конца перемещения боудена), которое он попытается выполнить для хоуминга
 
 ```yaml
-toolhead_homing_max: 40			# Maximum distance to advance in order to attempt to home to defined homing endstop
+toolhead_homing_max: 40			# Максимальное расстояние для продвижения, чтобы попытаться выполнить хоуминг к определённому концевику хоуминга
 ```
 
 > [!IMPORTANT]  
-> UPDATE: Since v2.6.0 there is now automation to help set up these dimensions. Maybe worth reading [Blobbing and Stringing](Blobbing-and-Stringing) now at least to understand the measurements better
+> ОБНОВЛЕНИЕ: Начиная с v2.6.0 теперь есть автоматизация для помощи в настройке этих размеров. Возможно, стоит прочитать [Натекание и паутина](Blobbing-and-Stringing) сейчас, хотя бы для лучшего понимания измерений
 
 > [!NOTE]  
-> These next three settings are based on the physical dimensions of your toolhead. Once a homing position is determined, Happy Hare needs to know the final move distance to the nozzle. This is accomplished by the following variables and the extruder and toolhead switches, if present. There is **ONLY ONE** correct value for **YOUR SETUP**. If you have issues with oozing, use `toolhead_ooze_reduction` to control excessive oozing on load. Don't tweak the measurements in the following variables. They are directly tied to the physical distances in your toolhead. See [Happy Hare Parameter Overview](Happy-Hare-Parameters#---toolhead-loading--unloading) for a table of proposed values for common configurations. If you end up using something that isn't in the table, please create a pull request with your working numbers so others may benefit from your knowledge.
+> Эти три следующие настройки основаны на физических размерах вашего тулхеда. После определения позиции хоуминга Happy Hare нужно знать расстояние финального перемещения к соплу. Это достигается следующими переменными и переключателями экструдера и тулхеда, если присутствуют. Существует **ТОЛЬКО ОДНО** правильное значение для **ВАШЕЙ НАСТРОЙКИ**. Если у вас проблемы с подтёками, используйте `toolhead_ooze_reduction` для контроля избыточных подтёков при загрузке. Не корректируйте измерения в следующих переменных. Они напрямую связаны с физическими расстояниями в вашем тулхеде. См. [Обзор параметров Happy Hare](Happy-Hare-Parameters#---загрузка--выгрузка-тулхеда) для таблицы предложенных значений для распространённых конфигураций. Если вы в конечном итоге используете что-то, чего нет в таблице, пожалуйста, создайте pull request с вашими рабочими числами, чтобы другие могли извлечь пользу из ваших знаний.
 
 <p align="center"><img src="Happy-Hare-Parameters/extruder_dimensions.png" alt='Extruder Dimensions' width='60%'></p>
 
-These are usually measured in CAD, which is the easiest route. The internal nozzle tip is the best place to measure from, based on several users' experience. The internal nozzle tip is the bottom of the internal "cone" just before the final nozzle opening. Other measurement places are intuitive.
+Обычно это измеряется в CAD, что является самым простым путём. Внутренний кончик сопла — лучшее место для измерения, исходя из опыта нескольких пользователей. Внутренний кончик сопла — это дно внутреннего «конуса» непосредственно перед финальным отверстием сопла. Другие места измерения интуитивны.
 
-However, they can be measured directly. To measure directly, use a piece of filament about three times the length of your toolhead filament path. Do this with a new, unused nozzle (Sorry Revo owners, I know that's $40) with the nozzle cold. Each variable will have a description of how to obtain the measurement.
+Однако их можно измерить напрямую. Для прямого измерения используйте кусок филамента примерно в три раза длиннее пути филамента вашего тулхеда. Сделайте это с новым, неиспользованным соплом (Извините владельцы Revo, я знаю, это $40) при холодном сопле. Каждая переменная будет иметь описание того, как получить измерение.
 
-Measure by running the filament piece into the extruder gears and just start the filament into the gears. The goal is to get the filament centered in the gears. Make a sharpie mark at the top of your toolhead (the ECAS fitting, or wherever is convenient and reproducible). Then, push the filament until it bottoms out in the nozzle. Make another sharpie mark. Pull the filament out and measure the distance between the two. This is your `toolhead_extruder_to_nozzle` distance.
+Измерьте, запустив кусок филамента в шестерни экструдера и только начав филамент в шестерни. Цель — центрировать филамент в шестернях. Сделайте отметку маркером на вершине вашего тулхеда (фитинг ECAS или где угодно удобно и воспроизводимо). Затем протолкните филамент до упора в сопло. Сделайте ещё одну отметку маркером. Вытащите филамент и измерьте расстояние между ними. Это ваше расстояние `toolhead_extruder_to_nozzle`.
 
-`toolhead_extruder_to_nozzle`:  Measured distance from extruder gears (entrance) to nozzle.  
-Measure by running the filament piece into the extruder gears and just start the filament into the gears. The goal is to get the filament centered in the gears. Make a sharpie mark at the top of your toolhead (the ECAS fitting, or wherever is convenient and reproducible). Then, push the filament until it bottoms out in the nozzle. Make another sharpie mark. Pull the filament out and measure the distance between the two. This is your `toolhead_extruder_to_nozzle` distance.
+`toolhead_extruder_to_nozzle`: Измеренное расстояние от шестерён экструдера (входа) до сопла.  
+Измерьте, запустив кусок филамента в шестерни экструдера и только начав филамент в шестерни. Цель — центрировать филамент в шестернях. Сделайте отметку маркером на вершине вашего тулхеда (фитинг ECAS или где угодно удобно и воспроизводимо). Затем протолкните филамент до упора в сопло. Сделайте ещё одну отметку маркером. Вытащите филамент и измерьте расстояние между ними. Это ваше расстояние `toolhead_extruder_to_nozzle`.
 
-`toolhead_sensor_to_nozzle` Measured distance from toolhead sensor (below the extruder gears) to nozzle. Ignored if not fitted.
-Measure by inserting the filament until the switch triggers. The easiest way to monitor the switch is through Happy Hare's version of KlipperScreen. The "extrude" menu has the switch status for extruder and toolhead sensors on that screen. When the switch just trips, make the first mark. Push the filament through until it bottoms out in the nozzle. Make your second mark. Measure the distance between marks. This is your `toolhead_sensor_to_nozzle` distance.
+`toolhead_sensor_to_nozzle` Измеренное расстояние от сенсора тулхеда (ниже шестерён экструдера) до сопла. Игнорируется, если не установлен.
+Измерьте, вставив филамент до срабатывания переключателя. Самый простой способ мониторить переключатель — через версию KlipperScreen от Happy Hare. Меню «экструзия» имеет статус переключателя для сенсоров экструдера и тулхеда на этом экране. Когда переключатель только срабатывает, сделайте первую отметку. Протолкните филамент до упора в сопло. Сделайте вторую отметку. Измерьте расстояние между отметками. Это ваше расстояние `toolhead_sensor_to_nozzle`.
 
-`toolhead_entry_to_extruder` Measured distance from extruder "entry" sensor to extruder gears. Ignored if not fitted.  
-Measure by inserting the filament until the entry sensor triggers. Make your first mark. Then push the filament in until it touches the extruder gears. Make your second mark. Measure this distance and add about a millimeter to account for the filament not being exactly centered on the gears. This distance is your `toolhead_entry_to_extruder` distance.
+`toolhead_entry_to_extruder` Измеренное расстояние от сенсора «входа» экструдера до шестерён экструдера. Игнорируется, если не установлен.  
+Измерьте, вставив филамент до срабатывания сенсора входа. Сделайте первую отметку. Затем протолкните филамент до касания шестерён экструдера. Сделайте вторую отметку. Измерьте это расстояние и добавьте около миллиметра для учёта того, что филамент не точно центрирован на шестернях. Это расстояние — ваше расстояние `toolhead_entry_to_extruder`.
 
-### Toolhead loading and unloading tuning
+### Настройка загрузки и выгрузки тулхеда
 
-`toolhead_ooze_reduction` is a tuning setting that should start at 0. It represents how much Happy Hare reduces the extruder loading distance to prevent excessive ooze. It is important to tune this parameter and **NOT** the dimensions above which are shared by unloading logic. If you experience blobs on your purge tower, increase this value a millimeter or so at a time. If you experience gaps, decrease this value a millimeter or so at a time. If you're already at 0 and still get gaps, then perhaps `toolhead_extruder_to_nozzle` is a bit short. Ideally, you want Happy Hare to load the extruder just to the point filament will not ooze for a few seconds. During a print, the tool will move to the purge location in a couple seconds. So, the toolhead needs to not ooze for that time. However, if you do a standalone tool load and wait a minute or so and get oozing after 30 seconds, that's probably OK.
+`toolhead_ooze_reduction` — это настройка тюнинга, которая должна начинаться с 0. Она представляет, насколько Happy Hare уменьшает расстояние загрузки экструдера для предотвращения избыточных подтёков. Важно настроить этот параметр и **НЕ** размеры выше, которые используются логикой выгрузки. Если вы испытываете капли на вашей башне продувки, увеличьте это значение на миллиметр или около того за раз. Если вы испытываете пробелы, уменьшите это значение на миллиметр или около того за раз. Если вы уже на 0 и всё ещё получаете пробелы, то, возможно, `toolhead_extruder_to_nozzle` немного короткое. В идеале вы хотите, чтобы Happy Hare загружал экструдер ровно до точки, где филамент не будет подтекать несколько секунд. Во время печати инструмент переместится к позиции продувки за пару секунд. Так что тулхед не должен подтекать это время. Однако, если вы выполняете автономную загрузку инструмента и ждёте минуту или около того и получаете подтёки через 30 секунд, это, вероятно, нормально.
 
-`toolhead_ooze_reduction` Reduction in extruder loading length to fine tune ooze. (default: 0mm)
+`toolhead_ooze_reduction` — Уменьшение длины загрузки экструдера для точной настройки подтёков. (по умолчанию: 0 мм)
 
-`toolhead_unload_safety_margin` Distance added to the extruder unload movement to ensure filament is free of extruder. This adds some degree of tolerance to slightly incorrect configuration or extruder slippage. However, don't use as an excuse for incorrect toolhead settings.
+`toolhead_unload_safety_margin` — Расстояние, добавляемое к перемещению выгрузки экструдера для обеспечения свободы филамента от экструдера. Это добавляет некоторую степень толерантности к слегка неправильной конфигурации или проскальзыванию экструдера. Однако не используйте это как оправдание для неправильных настроек тулхеда.
 
-`toolhead_post_load_tighten` If enabled and not synchronizing gear and extruder this will add a move that will tighten the filament after a load. Without this option you may experience a "false" clog detection immediately after the tool change if you have a long bowden and/or large internal diameter because of the initial slack in the filament. Disable if you don't have this problem and want to save a second or two on loading times and extra servo movement.
+`toolhead_post_load_tighten` — Если включено и не синхронизирует шестерню и экструдер, это добавит перемещение, которое затянет филамент после загрузки. Без этой опции вы можете испытать «ложное» обнаружение засора сразу после смены инструмента, если у вас длинный боуден и/или большой внутренний диаметр из-за начальной слабости филамента. Отключите, если у вас нет этой проблемы и вы хотите сэкономить секунду или две на времени загрузки и дополнительном перемещении сервопривода.
 
-`toolhead_move_error_tolerance` ADVANCED: Controls the detection of successful extruder load and unload movement. Also represents the fraction of allowable mismatch between actual extruder movement and that seen by encoder. Setting to 100% tolerance effectively turns off checking. Some designs of extruder have a short move distance that may not be picked up by encoder and cause false errors. This allows masking of those errors. However, the error often indicates that your extruder load speed is too high, or the friction is too high on the filament.  In that case masking the error is not a good idea. Try reducing friction and lowering speed first!
-
-<br>
-
-## ![#f03c15](resources/f03c15.png) ![#c5f015](resources/c5f015.png) ![#1589F0](resources/1589F0.png) Tip Forming and Cutting
-
- Tip forming or tip cutting responsibility is *typically* split between the slicer while printing and a standalone macro while not printing. However, it gets to be quite a chore keeping track of two different tuning setups for what basically amounts to the same thing. Therefore, it's recommended to set `force_form_tip_standalone: 1`.
-This will always do the standalone sequence, even during a print.  It saves from tuning in two separate locations and trying to keep both sets of parameters current with each other. So, unless you're a 12th level ERCF Wizard (why are you here then?), you'll be far better off just letting Happy Hare handle the tip forming or cutting routines. You'll also want to remove all tip forming settings in your slicer as shown here.
-
- When Happy Hare is asked to form a tip, it will run one of the two macros below, depending on your configuration:
-
-- `_MMU_FORM_TIP` default tip forming similar to popular slicers like Superslicer and Prusaslicer
-- `_MMU_CUT_TIP` for Filametrix (ERCFv2) style toolhead filament cutting system
-
-Additional notes:
-
-- Often it is useful to increase the extruder current for the rapid movement to ensure high torque and no skipped steps during tip forming or cutting moves, since they are pretty fast for an extruder.
-- If opting for slicer tip forming, you must configure where the slicer leaves the filament in the extruder using `slicer_tip_park_pos` since there is no way for Happy Hare to determine this automatically. This setting can be ignored if all tip forming is performed by Happy Hare.
-
-`force_form_tip_standalone` tells Happy Hare to do all the tip forming or cutting. **YOU MUST TURN OFF ALL SLICER TIP FORMING!** Seriously, turn everything off. Ramming is something you'll likely have to set the *time* to zero for each and every filament. For a thorough tutorial on teaching your slicer that Happy Hare is, indeed, the boss of it, see this [document](Toolchange-Movement).
-
-`form_tip_macro` tells Happy Hare whether to use the `_MMU_CUT_TIP` or `_MMU_FORM_TIP` process. Set based on your hardware config. If you have the ERF, Filametrix, or something similar, opt for `_MMU_CUT_TIP`.
-
-`extruder_form_tip_current` increases extruder current during tip forming moves. Usually setting this to 100% works well.
-
-`slicer_tip_park_pos` tells Happy Hare where the end of the filament is when done with forming or cutting *if you use the slicer*. (Eww...)
+`toolhead_move_error_tolerance` — РАСШИРЕННО: Контролирует обнаружение успешного перемещения загрузки и выгрузки экструдера. Также представляет долю допустимого несоответствия между фактическим перемещением экструдера и тем, что видит энкодер. Установка на 100% допуска эффективно отключает проверку. Некоторые конструкции экструдера имеют короткое расстояние перемещения, которое может не быть захвачено энкодером и вызвать ложные ошибки. Это позволяет маскировать эти ошибки. Однако ошибка часто указывает на то, что скорость загрузки экструдера слишком высока или трение на филаменте слишком велико. В этом случае маскировка ошибки — не хорошая идея. Попробуйте сначала уменьшить трение и снизить скорость!
 
 <br>
 
-## ![#f03c15](resources/f03c15.png) ![#c5f015](resources/c5f015.png) ![#1589F0](resources/1589F0.png) Gear/Extruder Synchronization
+## ![#f03c15](resources/f03c15.png) ![#c5f015](resources/c5f015.png) ![#1589F0](resources/1589F0.png) Формирование и резка кончика
 
-The following variables control extruder and gear stepper synchronization. If your MMU is equipped with TMC drivers, the current of the gear and extruder motors can be controlled to optimize performance. This can be useful to control gear stepper temperature when printing with synchronized motor It's usually not necessary to use full current for the gear stepper during printing. Happy Hare lets you reduce the current when printing but keep it at 100% during loading and unloading moves. The benefit is that you can use the gear stepper to "assist" the extruder to overcome long distances from the spool to the MMU. Another benefit, is that you can increase your gear stepper current more than normal during loading and unloading moves to make it faster and more reliable.  Since loading and unloading don't take a lot of time, the gear stepper won't build up a lot of heat if you run it at (for example) 125% of rated current during a load or unload move. Then, when printing, Happy Hare backs the current down and the gear stepper stays nice and cool. Best of both worlds huh? **If you do exceed your stepper's rated current for loading and unloading, keep a close eye on the stepper temperature during the first several load and unload cycles.** Once they get too hot, the lose most of their power and never get it back. So, be careful with that. 
+Ответственность за формирование или резку кончика *обычно* разделена между слайсером во время печати и автономным макросом вне печати. Однако это становится довольно утомительным — отслеживать две разные настройки тюнинга для по сути одного и того же. Поэтому рекомендуется установить `force_form_tip_standalone: 1`.
+Это всегда будет выполнять автономную последовательность, даже во время печати. Это избавляет от тюнинга в двух отдельных местах и попытки поддерживать оба набора параметров актуальными друг с другом. Так что, если вы не 12-й уровень волшебника ERCF (зачем вы тогда здесь?), вам будет гораздо лучше просто позволить Happy Hare обрабатывать процедуры формирования или резки кончика. Вы также захотите удалить все настройки формирования кончика в вашем слайсере, как показано здесь.
 
-`sync_to_extruder` tells Happy Hare to synchronize the gear stepper to the extruder. 1=sync, 0=don't sync. NSYNC=some weird boy band or something.
+ Когда Happy Hare просят сформировать кончик, он запустит один из двух макросов ниже, в зависимости от вашей конфигурации:
 
-`sync_gear_current` This is the amount of current to use when the gear stepper is synched to the extruder during a print. Keep in mind that it is based on the current set in `run_current` of the gear stepper section of `mmu_hardware.cfg`. So, if you have a 1.2A capable motor, but run it at 1.5A, and set this to 0.5, you'll get 0.75A of current...**not** 0.6A.
+- `_MMU_FORM_TIP` формирование кончика по умолчанию, похожее на популярные слайсеры, такие как SuperSlicer и PrusaSlicer
+- `_MMU_CUT_TIP` для системы резки филамента тулхеда в стиле Filametrix (ERCFv2)
 
-`sync_form_tip` tells Happy hare to synchronize the motors during tip forming or cutting. 
+Дополнительные заметки:
 
-Optionally, a "compression and expansion" sensor can be used. These are placed in the bowden path from MMU to extruder and sense how much the filament is compressed or extended. In theory, this ensures the two motors are kept in sync as viewed by the filament. The signal feedback state can be binary supplied by one or two switches, i.e.: -1 (expanded) and 1 (compressed) or proportional between -1.0 and 1.0. A popular example is the [Annex Engineering Belay](https://github.com/Annex-Engineering/Belay). Using a filament condition sensor requires configuring it in [mmu_sensors] settings.
+- Часто полезно увеличить ток экструдера для быстрого перемещения, чтобы обеспечить высокий крутящий момент и отсутствие пропущенных шагов во время перемещений формирования или резки кончика, поскольку они довольно быстрые для экструдера.
+- Если выбрано формирование кончика слайсером, вы должны настроить, где слайсер оставляет филамент в экструдере, используя `slicer_tip_park_pos`, поскольку нет способа для Happy Hare определить это автоматически. Эту настройку можно игнорировать, если всё формирование кончика выполняется Happy Hare.
 
-`sync_feedback_enable` 0 = Turn off (even with fitted sensor), 1 = Turn on when printing.
+`force_form_tip_standalone` говорит Happy Hare выполнять всё формирование или резку кончика. **ВЫ ДОЛЖНЫ ОТКЛЮЧИТЬ ВСЁ ФОРМИРОВАНИЕ КОНЧИКА В СЛАЙСЕРЕ!** Серьёзно, отключите всё. Ramming — это то, для чего вам, вероятно, придётся установить *время* на ноль для каждого филамента. Для подробного руководства по обучению вашего слайсера тому, что Happy Hare, действительно, главный, см. этот [документ](Toolchange-Movement).
 
-`sync_multiplier_high` tells Happy Hare the maximum factor to apply to gear stepper `rotation_distance`.
+`form_tip_macro` говорит Happy Hare, использовать ли процесс `_MMU_CUT_TIP` или `_MMU_FORM_TIP`. Установите на основе вашей конфигурации оборудования. Если у вас ERF, Filametrix или что-то подобное, выберите `_MMU_CUT_TIP`.
 
-`sync_multipler_low`tells Happy Hare the minimum factor to apply during printing. Usually ±5% is good for these.
+`extruder_form_tip_current` — увеличивает ток экструдера во время перемещений формирования кончика. Обычно установка этого на 100% работает хорошо.
+
+`slicer_tip_park_pos` говорит Happy Hare, где находится конец филамента после завершения формирования или резки *если вы используете слайсер*. (Фу...)
 
 <br>
 
-## ![#f03c15](resources/f03c15.png) ![#c5f015](resources/c5f015.png) ![#1589F0](resources/1589F0.png) Filament Management Options
+## ![#f03c15](resources/f03c15.png) ![#c5f015](resources/c5f015.png) ![#1589F0](resources/1589F0.png) Синхронизация шестерни/экструдера
 
-This section deals with the various filament handling and management options.
+Следующие переменные контролируют синхронизацию шаговых двигателей экструдера и шестерни. Если ваш MMU оснащён драйверами TMC, ток моторов шестерни и экструдера может контролироваться для оптимизации производительности. Это может быть полезно для контроля температуры шагового двигателя шестерни при печати с синхронизированным мотором. Обычно не нужно использовать полный ток для шагового двигателя шестерни во время печати. Happy Hare позволяет снизить ток во время печати, но сохранить его на 100% во время перемещений загрузки и выгрузки. Преимущество в том, что вы можете использовать шаговый двигатель шестерни для «помощи» экструдеру для преодоления длинных расстояний от катушки до MMU. Ещё одно преимущество — вы можете увеличить ток шагового двигателя шестерни больше, чем обычно, во время перемещений загрузки и выгрузки, чтобы сделать это быстрее и надёжнее. Поскольку загрузка и выгрузка не занимают много времени, шаговый двигатель шестерни не накопит много тепла, если вы запустите его на (например) 125% от номинального тока во время перемещения загрузки или выгрузки. Затем, во время печати, Happy Hare снижает ток, и шаговый двигатель шестерни остаётся nice и cool. Лучшее из обоих миров, да? **Если вы превышаете номинальный ток вашего шагового двигателя для загрузки и выгрузки, внимательно следите за температурой шагового двигателя во время первых нескольких циклов загрузки и выгрузки.** Как только они становятся слишком горячими, они теряют большую часть своей мощности и никогда не возвращают её. Так что будьте осторожны с этим. 
 
-- Clog detection is available when encoder is fitted and it can detect when filament is not moving and pause the print.
-- EndlessSpool feature allows detection of runout on one spool and the automatic mapping of tool to an alternative gate (spool). Set to '1', this feature requires clog detection or gate sensor or pre-gate sensors. EndlessSpool functionality can optionally be extended to attempt to load an empty gate with `endless_spool_on_load`.
-- Spoolman support will use the SpoolId configured with the gate to load filament details and color from spoolman.
+`sync_to_extruder` говорит Happy Hare синхронизировать шаговый двигатель шестерни с экструдером. 1=синхронизация, 0=не синхронизировать. NSYNC=какая-то странная бой-бенд или что-то.
 
-`encoder_clog_detection_enabled` tells Happy Hare to enable clog detection and what type to use. 0 = disable, 1 = static length clog detection, 2 = automatic length clog detection.
+`sync_gear_current` — это количество тока, используемое, когда шаговый двигатель шестерни синхронизирован с экструдером во время печати. Имейте в виду, что это основано на токе, установленном в `run_current` раздела шагового двигателя шестерни в `mmu_hardware.cfg`. Так что, если у вас мотор на 1.2A, но вы запускаете его на 1.5A, и устанавливаете это на 0.5, вы получите 0.75A тока...**не** 0.6A.
 
-`endless_spool_enabled` tells Happy Hare to use endless spool logic. If enabled (set to 1) Happy Hare will try to determine when the filament has run out, usually with a pre-gate sensor. When it detects a runout, it unloads the remaining filament, selects the next one in line, and loads it, then continues printing. Be warned though, that your buffer solution must be able to handle the free end of the filament (the end of the spool) when ejected. If your buffer doesn't have solid walls, it's possible for the filament to get jammed in adjacent lanes and cause issues with the print later on. So, be careful with endless spool until you're confident in its operation.
+`sync_form_tip` говорит Happy Hare синхронизировать моторы во время формирования или резки кончика. 
 
-`endless_spool_on_load` tells Happy Hare to look for the next spool if there is no filament in the current tool. For instance, if you forgot to replenish the original spool after a print and start another, there is no filament in the original gate. So, if enabled, Happy Hare will move to the next gate marked for endless spool and load it. 0 = don't apply endless spool on load, 1 = run endless spool if gate is empty.
+Опционально может быть использован сенсор «сжатия и расширения». Они размещаются на пути боудена от MMU к экструдеру и определяют, насколько сжат или растянут филамент. Теоретически это гарантирует, что два мотора остаются синхронизированными, как видно по филаменту. Состояние обратной связи сигнала может быть бинарным, предоставляемым одним или двумя переключателями, т.е.: -1 (расширен) и 1 (сжат) или пропорциональным между -1.0 и 1.0. Популярный пример — [Annex Engineering Belay](https://github.com/Annex-Engineering/Belay). Использование сенсора состояния филамента требует его настройки в параметрах [mmu_sensors].
 
-`endless_spool_final_eject` is the extra unload distance Happy Hare will push the filament on runout to prevent accidentally reloading the small amount of leftover filament.
+`sync_feedback_enable` 0 = Отключить (даже с установленным сенсором), 1 = Включить при печати.
 
-`endless_spool_eject_gate` normally endless spool will unload the filament remains into the current gate (`-1`), however it is possible to designate a specific gate (which of course but be kept unloaded) as the "waste gate". If this is configured only runout sensors after the gate will operational and filament will be unloaded only into the waste gate. This is useful if you have a very compact rotary style buffer where unloading of filament can run into the neighboring gate.
+`sync_multiplier_high` говорит Happy Hare максимальный коэффициент для применения к `rotation_distance` шагового двигателя шестерни.
 
-`spoolman_support` Controls the level of Spoolman integration: `off` = disable spoolman support, `readonly` = just activate active spool and pull filament attributes from spoolman, `push` = enable spoolman with gate attributes like color being read from spoolman and gate associated pushed for visualization, `pull` = enable spoolman but pull sync mmu gate map from spoolman db. This is a complex option, so be sure to read [Spoolman Support](Spoolman-Support) for more details, but here is a quick summary table:
+`sync_multiplier_low` говорит Happy Hare минимальный коэффициент для применения во время печати. Обычно ±5% — хорошо для этих.
 
-  | spoolman_support | Activate/Deactive Spool? | Fetch filament attributes from spoolman | Filament gate assignment shown in spoolman db? | Filament gate assignment pulled from spoolman |
+<br>
+
+## ![#f03c15](resources/f03c15.png) ![#c5f015](resources/c5f015.png) ![#1589F0](resources/1589F0.png) Управление филаментом
+
+Эта секция касается различных опций управления филаментом.
+
+- Обнаружение засора доступно при установленном энкодере и может определить, когда филамент не перемещается, и приостановить печать.
+- Функция EndlessSpool позволяет обнаруживать окончание на одной катушке и автоматическое маппирование инструмента на альтернативный гейт (катушку). Установите на '1', эта функция требует обнаружения засора или сенсора гейта или сенсоров перед гейтом. Функциональность EndlessSpool может быть опционально расширена для попытки загрузки пустого гейта с помощью `endless_spool_on_load`.
+- Поддержка Spoolman будет использовать SpoolId, настроенный с гейтом, для загрузки деталей филамента и цвета из spoolman.
+
+`encoder_clog_detection_enabled` говорит Happy Hare включить обнаружение засора и какой тип использовать. 0 = отключить, 1 = статическая длина обнаружения засора, 2 = автоматическая длина обнаружения засора.
+
+`endless_spool_enabled` говорит Happy Hare использовать логику endless spool. Если включено (установлено на 1), Happy Hare попытается определить, когда филамент закончился, обычно с сенсором перед гейтом. Когда он обнаруживает окончание, он выгружает оставшийся филамент, выбирает следующий в очереди и загружает его, затем продолжает печать. Однако имейте в виду, что ваше решение буфера должно быть способно обрабатывать свободный конец филамента (конец катушки) при выгрузке. Если ваш буфер не имеет сплошных стенок, возможно, что филамент застрянет в соседних линиях и вызовет проблемы с печатью позже. Так что будьте осторожны с endless spool, пока не будете уверены в его работе.
+
+`endless_spool_on_load` говорит Happy Hare искать следующую катушку, если нет филамента в текущем инструменте. Например, если вы забыли пополнить оригинальную катушку после печати и начинаете другую, нет филамента в оригинальном гейте. Так что, если включено, Happy Hare перейдёт к следующему гейту, отмеченному для endless spool, и загрузит его. 0 = не применять endless spool при загрузке, 1 = запускать endless spool, если гейт пуст.
+
+`endless_spool_final_eject` — это дополнительное расстояние выгрузки, которое Happy Hare протолкнет филамент при окончании, чтобы предотвратить случайную перезагрузку небольшого количества оставшегося филамента.
+
+`endless_spool_eject_gate` — обычно endless spool выгружает остатки филамента в текущий гейт (`-1`), однако можно назначить конкретный гейт (который, конечно, должен оставаться незагруженным) как «гейт отходов». Если это настроено, только сенсоры окончания после гейта будут работать, и филамент будет выгружаться только в гейт отходов. Это полезно, если у вас очень компактный буфер вращательного типа, где выгрузка филамента может попасть в соседний гейт.
+
+`spoolman_support` — Управляет уровнем интеграции Spoolman: `off` = отключить поддержку spoolman, `readonly` = только активировать активную катушку и извлекать атрибуты филамента из spoolman, `push` = включить spoolman с атрибутами гейта, такими как цвет, читаемыми из spoolman и назначением гейта, отправляемым для визуализации, `pull` = включить spoolman, но синхронизировать карту гейтов mmu из базы данных spoolman. Это сложная опция, поэтому обязательно прочитайте [Поддержка Spoolman](Spoolman-Support) для подробностей, но вот краткая сводная таблица:
+
+  | spoolman_support | Активация/деактивация катушки? | Извлечение атрибутов филамента из spoolman | Назначение гейта филамента показано в базе данных spoolman? | Назначение гейта филамента извлекается из spoolman |
   | -------- | --- | --- | --- | --- |
-  | off      | no  | no  | no  | no  |
-  | readonly | yes | yes | no  | no  |
-  | push     | yes | yes | yes | no  |
-  | pull     | yes | yes | yes | yes |
+  | off      | нет | нет | нет | нет |
+  | readonly | да  | да  | нет | нет |
+  | push     | да  | да  | да  | нет |
+  | pull     | да  | да  | да  | да  |
 
-`pending_spool_id_timeout` Seconds after which this pending spool_id (set with rfid) is voided.
+`pending_spool_id_timeout` — Секунды, после которых этот ожидающий spool_id (установленный с rfid) аннулируется.
 
-`endless_spool_groups` Default Endless Spool groups, discussed later on.
+`endless_spool_groups` — Группы Endless Spool по умолчанию, обсуждаются позже.
 
-`t_macro_color` Controls the way the filament color is displayed in Mainsail and Fluidd. See [Mainsail/Fluidd Integration](Mainsail-Fluidd-Integration)
+`t_macro_color` — Управляет тем, как цвет филамента отображается в Mainsail и Fluidd. См. [Интеграция Mainsail/Fluidd](Mainsail-Fluidd-Integration)
 
 <br>
 
-## ![#f03c15](resources/f03c15.png) ![#c5f015](resources/c5f015.png) ![#1589F0](resources/1589F0.png) Statistics Formatting (Cosmetic)
+## ![#f03c15](resources/f03c15.png) ![#c5f015](resources/c5f015.png) ![#1589F0](resources/1589F0.png) Форматирование статистики (косметика)
 
-These parameters determine how data is shown in the console. This table shows a lot of data, and probably more than you'd want to see. Below you can enable/disable options to your needs.
+Эти параметры определяют, как данные отображаются в консоли. Эта таблица показывает много данных и, вероятно, больше, чем вы хотели бы видеть. Ниже вы можете включить/отключить опции по вашим потребностям.
 <p align=center><img src="Configuring-mmu_parameters/mmu_statistics.png"></p>
 
-This output only formats when using Python 3.
+Этот вывод форматирует только при использовании Python 3.
 
-`console_stat_columns` is a comma separated list of:
+`console_stat_columns` — это разделённый запятыми список:
 
 - pre_unload
 - unload
@@ -391,7 +391,7 @@ This output only formats when using Python 3.
 - post_load
 - total
 
-`console_stat_rows` is a comma separated list of rows. The list order determines the display order. Options are:
+`console_stat_rows` — это разделённый запятыми список строк. Порядок списка определяет порядок отображения. Опции:
 
 - total
 - total_average
@@ -399,117 +399,99 @@ This output only formats when using Python 3.
 - job_average
 - last
 
-`console_gate_stat` selects the type of display for the state of the gates and how they're performing:
+`console_gate_stat` выбирает тип отображения состояния гейтов и их производительности:
 
-- string     - poor, good, perfect, etc..
-- percentage - rate of success
-- emoticon   - fun sad to happy faces (python3 only)
+- string     — poor, good, perfect и т.д.
+- percentage — процент успеха
+- emoticon   — забавные грустные до счастливых лиц (только python3)
 
-`console_always_output_full` selects whether or not to show the full table. 1 = Show full table, 0 = Only show totals out of print
-
-<br>
-
-## ![#f03c15](resources/f03c15.png) ![#c5f015](resources/c5f015.png) ![#1589F0](resources/1589F0.png) Blob and Stringing Control
-
-`z_hop_height_toolchange` tells Happy Hare how high to move the extruder for a tool change. This is **only during printing** and does not affect stand alone tool changes.
-
-`z_hop_height_error` the z hop height Happy Hare moves the extruder on a pause or error to avoid making a blob on the print **only during printing**.
-
-`z_hop_speed` the speed of z hop moves initiated by Happy Hare.
-
-`z_hop_ramp` if the toolhead is configured to z\_hop above then this is the horizonal distance that will be travelled during the hop. The direction is automatic and the move can can help break strings. Note that you should increase `z_hop_speed` to your travel speed if using this option.
-
-`toolchange_retract` immediately before the z\_hop and immediately after the reciprical restoration of z-height this amount of retraction or un-retraction will be applied. When loading the extruder, the filament will be loaded just short of the nozzle so this distance can be employed to prevent blobs by immediately depressuring the nozzle when pausing or repressuring at the point of resuming print.
-
-`toolchange_retract_speed` to speed of the retract movement in mm/s. Usually you want this as fast as your extruder can handle. The default is 20mm/s.
-
-`toolchange_unretract_speed` to speed of the un-retract movement in mm/s. Defaults to the retract speed.
+`console_always_output_full` выбирает, показывать ли полную таблицу. 1 = Показывать полную таблицу, 0 = Показывать только итоги вне печати
 
 <br>
 
-## ![#f03c15](resources/f03c15.png) ![#c5f015](resources/c5f015.png) ![#1589F0](resources/1589F0.png) Miscellaneous
+## ![#f03c15](resources/f03c15.png) ![#c5f015](resources/c5f015.png) ![#1589F0](resources/1589F0.png) Разное
 
-The following variables are configurable based on your needs, but rarely need messing with.
-`extruder` the toolhead extruder which corelates with the MMU. This will be the name given in Klipper's `printer.cfg` "Extruder" section. Typically, it's just called `extruder`.
+Следующие переменные настраиваются по вашим потребностям, но редко требуют вмешательства.
+`extruder` — экструдер тулхеда, который коррелирует с MMU. Это будет имя, данное в разделе «Extruder» Klipper в `printer.cfg`. Обычно это просто называется `extruder`.
 
-`timeout_pause` is the idle time out in seconds used when in MMU pause state. If you aren't planning on being right in front of your printer during a 27-hour print, you'll probably want to set this pretty high in case you want to sleep or eat or take care of other biological functions. Typically, 72000 (20 hours) is a good number.
+`timeout_pause` — это таймаут простоя в секундах, используемый при нахождении в состоянии паузы MMU. Если вы не планируете быть прямо перед вашим принтером во время 27-часовой печати, вы, вероятно, захотите установить это довольно высоко на случай, если вы захотите поспать или поесть или заняться другими биологическими функциями. Обычно 72000 (20 часов) — хорошее число.
 
-`disable_heater` is the delay in seconds when Happy Hare turns off the hotend after a pause is initiated. 600 seconds is a good starting number. Don't set it too high because you don't want to make charcoal out of your filament.
+`disable_heater` — это задержка в секундах, когда Happy Hare отключает хотенд после инициации паузы. 600 секунд — хорошее начальное число. Не устанавливайте это слишком высоко, потому что вы не хотите сделать уголь из вашего филамента.
 
-`default_extruder_temp` is the baseline temperature for performing swaps and forming tips outside of a print. You'll want this slightly higer than Klipper's `min_extrude_temp` to prevent pauses based on the extruder not being hot enough.
+`default_extruder_temp` — это базовая температура для выполнения замен и формирования кончиков вне печати. Вы захотите это немного выше, чем `min_extrude_temp` Klipper, чтобы предотвратить паузы на основе того, что экструдер недостаточно горячий.
 
-`extruder_temp_variance`gives Happy Hare some tolerance when waiting for extruder temperature.  The number set is the ± variance in degrees. I.e. 2 will allow ±2. This allows Happy Hare to kick into action when the extruder is close, but not fully settled on it's target temperature.
+`extruder_temp_variance` даёт Happy Hare некоторый допуск при ожидании температуры экструдера. Установленное число — это ± допуск в градусах. Например, 2 позволит ±2. Это позволяет Happy Hare начать действие, когда экструдер близок, но ещё не полностью стабилизировался на целевой температуре.
 
-`autotune_rotation_distance` Allows Happy Hare to read the encoder (if fitted) and extruder information to automatically calibrate gates. Since gate 0 is the "gold standard" by which other gates are adjusted, it doesn't work for gate 0. 1 = calibrated automatically on first load and tuned on subsequent loads, 0 = disabled, then manual calibration is necessary.
+`autotune_rotation_distance` — Позволяет Happy Hare считывать информацию энкодера (если установлен) и экструдера для автоматической калибровки гейтов. Поскольку гейт 0 — это «золотой стандарт», по которому корректируются другие гейты, это не работает для гейта 0. 1 = калибруется автоматически при первой загрузке и настраивается при последующих загрузках, 0 = отключено, тогда необходима ручная калибровка.
 
-`autotune_bowden_length` When using gate 0, this Allows Happy Hare to deduce through actual length of homing operations whether the bowden length is optimal and tune if necessary. Note that bowden length is only determined on gate 0 - the one where you calibrated the gear with manual verification. Other gates use `autotune_rotation_distance` function to tune the rotation_distance. 1 = tuned automatically, 0 = disabled, once set the bowden length will not change.
+`autotune_bowden_length` — При использовании гейта 0 это позволяет Happy Hare вывести через фактическую длину операций хоуминга, оптимальна ли длина боудена, и настроить при необходимости. Обратите внимание, что длина боудена определяется только на гейте 0 — том, где вы откалибровали шестерню с ручной проверкой. Другие гейты используют функцию `autotune_rotation_distance` для настройки rotation_distance. 1 = настраивается автоматически, 0 = отключено, после установки длина боудена не изменится.
 
 > [!TIP]  
-> A great option for MMU's with variable gate ratios (i.e. potential for drive variations between gates) is to initially enable both these `autotune` options and then disable them after a week of successful printing to lock down optimal calibration!
+> Отличная опция для MMU с переменными соотношениями гейтов (т.е. потенциалом для вариаций привода между гейтами) — изначально включить обе эти опции `autotune` и затем отключить их после недели успешной печати для фиксации оптимальной калибровки!
 
-`home_on_startup` Useful on Type-A MMU's like ERCF and Tradrack that have a selector. 1 = will force homing of selector on startup (but only if the MMU is unloaded). 0 = don't home (default)
+`home_on_startup` — Полезно для MMU типа A, таких как ERCF и Tradrack, которые имеют селектор. 1 = принудительно выполнит хоуминг селектора при запуске (но только если MMU выгружен). 0 = не выполнять хоуминг (по умолчанию)
 
-`strict_filament_recovery` If enabled with an MMU with toolhead sensor, this set to true (1) will use filament position recovery if the filament becomes trapped in the space after extruder but before sensor.
+`strict_filament_recovery` — Если включено для MMU с сенсором тулхеда, установка в true (1) будет использовать восстановление позиции филамента, если филамент застрял в пространстве после экструдера, но до сенсора.
 
-`filament_recovery_on_pause` tells Happy Hare to try and figure out where the filament is when a pause occurs. 1 = Run a quick check to determine current filament position on pause/error, 0 = disable.
+`filament_recovery_on_pause` — говорит Happy Hare попытаться определить, где находится филамент при возникновении паузы. 1 = Запустить быструю проверку для определения текущей позиции филамента при паузе/ошибке, 0 = отключить.
 
-`retry_tool_change_on_error` tells Happy Hare to automatically retry a failed tool change if enabled (1). If enabled Happy Hare will perform the equivalent of `MMU_RECOVER` + `Tx` (where x is the tool number) commands which usually is all that is necessary to recover. Enabling this can mask problems with your MMU that might need sorted out before enabling.
+`retry_tool_change_on_error` — говорит Happy Hare автоматически повторить неудачную смену инструмента, если включено (1). Если включено, Happy Hare выполнит эквивалент команд `MMU_RECOVER` + `Tx` (где x — номер инструмента), что обычно всё, что необходимо для восстановления. Включение этого может маскировать проблемы с вашим MMU, которые могут потребовать решения перед включением.
 
-`bypass_autoload` only applied if you have an extruder (entry) sensor installed, this allow the autoload feature to be explicitly enabled/disabled. This works only on the bypass "gate" and will automatically load the extruder when a filament is offered up to the extruder (similar to the way Prusa printers work).
+`bypass_autoload` — применяется только если у вас установлен сенсор экструдера (входа), это позволяет явно включить/отключить функцию автозагрузки. Это работает только на гейте «обхода» и будет автоматически загружать экструдер, когда филамент предлагается экструдеру (аналогично тому, как работают принтеры Prusa).
 
-`print_start_detection` allows Happy Hare to automatically detect start and end of print and call `MMU_PRINT_START` and `MMU_PRINT_END`. Disable (0) if you want to include in your own macros.
+`print_start_detection` — позволяет Happy Hare автоматически обнаруживать начало и конец печати и вызывать `MMU_PRINT_START` и `MMU_PRINT_END`. Отключите (0), если хотите включить в ваши собственные макросы.
 
-`show_error_dialog` allows Happy Hare to use the (relatively new) capability to show popup windows in Mainsail and KlipperScreen. 1 = show pop-up dialog in addition to console message, 0 = show error in console.
+`show_error_dialog` — позволяет Happy Hare использовать (относительно новую) возможность показа всплывающих окон в Mainsail и KlipperScreen. 1 = показывать всплывающее диалоговое окно в дополнение к сообщению консоли, 0 = показывать ошибку в консоли.
 
-`encoder_move_validation` allows Happy Hare to use encoder information to validate gear moves, ensuring they are within the given tolerances. 1 = validate move distances are within given tolerance (slower but more safe), 0 = disable validation for many moves (eliminates slight pause between moves but less safe).
+`encoder_move_validation` — позволяет Happy Hare использовать информацию энкодера для валидации перемещений шестерни, гарантируя, что они находятся в заданных допусках. 1 = валидировать расстояния перемещений в заданных допусках (медленнее, но безопаснее), 0 = отключить валидацию для многих перемещений (устраняет небольшую паузу между перемещениями, но менее безопасно).
 
-`gcode_load_sequence` is VERY ADVANCED and should not be messed with unless you know what you're doing. 1=enabled, 0=internal logic (default).
+`gcode_load_sequence` — это ОЧЕНЬ РАСШИРЕННО и не должно трогаться, если вы не знаете, что делаете. 1=включено, 0=внутренняя логика (по умолчанию).
 
-`gcode_unload_sequence` is also VERY ADVANCED. 1=enabled, 0=internal logic (default).
-
-<br>
-
-## ![#f03c15](resources/f03c15.png) ![#c5f015](resources/c5f015.png) ![#1589F0](resources/1589F0.png) Macro Naming
-
-> [!WARNING]  
-> Only set these if you are comfortable with writing your own klipper macros
-
-`pause_macro` defines what macro to call when an MMU error occurs. The error must put the printer in paused state. Other macros are detailed in `mmu_sequence.cfg`
-
-`pause_macro`is the macro or command to call when Happy Hare pauses the print. Typically `PAUSE`.
-
-`action_changed_macro` is the macro or command called when the printer action changes (printer.mmu.action changes) Default is `_MMU_ACTION_CHANGED`.
-
-`print_state_changed_macro` is the macro or command called when the print state (printer.mmu.print_state) changes. Default is `_MMU_PRINT_STATE_CHANGED`.
-
-`pre_unload_macro` is the macro or command called just before the unload sequence. Default is `_MMU_PRE_UNLOAD`.
-
-`post_form_tip_macro` is the macro or command called just after foring or cutting the tip. Default is `_MMU_POST_FORM_TIP`.
-
-`post_unload_macro` is the macro or command called after completion of an unload sequence. Default is `_MMU_POST_UNLOAD`.
-
-`pre_load_macro` is the macro or command called just prior to the loading sequence. Default is `_MMU_PRE_LOAD`.
-
-`post_load_macro` is the macro or command called after the loading sequence completes. Default is `_MMU_POST_LOAD`.
-
-`unload_sequence_macro` is a **VERY ADVANCED** option to call an an alternate unload sequence based on `gcode_unload_sequence`. Default is `_MMU_UNLOAD_SEQUENCE`
-
-`load_sequence_macro` similar to above. **VERY ADVANCED**. Default is `_MMU_LOAD_SEQUENCE`.
-
-`preload_attempts` how many "grabbing" attempts are made to pick up the filament with preload feature.
+`gcode_unload_sequence` — это также ОЧЕНЬ РАСШИРЕННО. 1=включено, 0=внутренняя логика (по умолчанию).
 
 <br>
 
-## ![#f03c15](resources/f03c15.png) ![#c5f015](resources/c5f015.png) ![#1589F0](resources/1589F0.png) Statically defined "reset" defaults
+## ![#f03c15](resources/f03c15.png) ![#c5f015](resources/c5f015.png) ![#1589F0](resources/1589F0.png) Именование макросов
 
 > [!WARNING]  
-> Advanced Parameters<br>
-> More than likely you'll leave everything from here on out commented out in your config. They are usually set in other places using calibration commands like `MMU_GATE_MAP`, `MMU_TTG_MAP`, `MMU_ENDLESS_SPOOL`, etc. We'll not get too deep here as it isn't really necessary for a first configuration and startup. However, if you want to delve into this more, look at the [Command Reference](Command-Reference).
+> Устанавливайте это, только если вы комфортно пишете собственные макросы klipper
 
-### Examples...
-#### Setting default MMU Gate Map:
+`pause_macro` определяет, какой макрос вызывать при возникновении ошибки MMU. Ошибка должна перевести принтер в состояние паузы. Другие макросы подробно описаны в `mmu_sequence.cfg`
+
+`pause_macro` — это макрос или команда для вызова, когда Happy Hare приостанавливает печать. Обычно `PAUSE`.
+
+`action_changed_macro` — это макрос или команда, вызываемая при изменении действия принтера (printer.mmu.action меняется). По умолчанию `_MMU_ACTION_CHANGED`.
+
+`print_state_changed_macro` — это макрос или команда, вызываемая при изменении состояния печати (printer.mmu.print_state). По умолчанию `_MMU_PRINT_STATE_CHANGED`.
+
+`pre_unload_macro` — это макрос или команда, вызываемая непосредственно перед последовательностью выгрузки. По умолчанию `_MMU_PRE_UNLOAD`.
+
+`post_form_tip_macro` — это макрос или команда, вызываемая сразу после формирования или резки кончика. По умолчанию `_MMU_POST_FORM_TIP`.
+
+`post_unload_macro` — это макрос или команда, вызываемая после завершения последовательности выгрузки. По умолчанию `_MMU_POST_UNLOAD`.
+
+`pre_load_macro` — это макрос или команда, вызываемая непосредственно перед последовательностью загрузки. По умолчанию `_MMU_PRE_LOAD`.
+
+`post_load_macro` — это макрос или команда, вызываемая после завершения последовательности загрузки. По умолчанию `_MMU_POST_LOAD`.
+
+`unload_sequence_macro` — это **ОЧЕНЬ РАСШИРЕННАЯ** опция для вызова альтернативной последовательности выгрузки на основе `gcode_unload_sequence`. По умолчанию `_MMU_UNLOAD_SEQUENCE`
+
+`load_sequence_macro` — аналогично выше. **ОЧЕНЬ РАСШИРЕННО**. По умолчанию `_MMU_LOAD_SEQUENCE`.
+
+`preload_attempts` — сколько попыток «захвата» выполняется для подбора филамента с функцией предварительной загрузки.
+
+<br>
+
+## ![#f03c15](resources/f03c15.png) ![#c5f015](resources/c5f015.png) ![#1589F0](resources/1589F0.png) Статически определённые значения по умолчанию «сброса»
+
+> [!WARNING]  
+> Расширенные параметры<br>
+> Скорее всего, вы оставите всё отсюда и далее закомментированным в вашей конфигурации. Обычно они устанавливаются в других местах с помощью команд калибровки, таких как `MMU_GATE_MAP`, `MMU_TTG_MAP`, `MMU_ENDLESS_SPOOL` и т.д. Мы не будем углубляться здесь, так как это не действительно необходимо для первой конфигурации и запуска. Однако, если вы хотите погрузиться в это глубже, посмотрите на [Справочник команд](Command-Reference).
+
+### Примеры...
+#### Установка карты гейтов MMU по умолчанию:
 ```yml
-# Gate:               #0      #1      #2      #3      #4      #5      #6      #7      #8
+# Гейт:              #0      #1      #2      #3      #4      #5      #6      #7      #8
 gate_material:        PLA,    ABS,    ABS,    ABS+,   PLA,    PLA,    PETG,   TPU,    ABS
 gate_color:           red,    black,  yellow, green,  blue,   indigo, ffffff, grey,   black
 gate_spool_id:        3,      2,      1,      4,      5,      6,      7,      -1,     9
@@ -517,39 +499,39 @@ gate_status:          1,      0,      1,      2,      2,     -1,     -1,      0,
 gate_speed_override:  100,    100,    100,    100,    100,    100,    100,    50,     100
 ```
 
-#### Defining EndlessSpool Groups:
+#### Определение групп EndlessSpool:
 ```yml
 endless_spool_groups: 0,      1,      2,      1,      0,      0,      3,      4,      1
 ```
   
-#### Setting default Tool to Gate Map:
+#### Установка карты Tool to Gate по умолчанию:
 ```yml
-# Tool:               T0      T1      T2      T3      T4      T5      T6      T7      T8
+# Инструмент:        T0      T1      T2      T3      T4      T5      T6      T7      T8
 tool_to_gate_map:     0,      1,      2,      3,      4,      5,      6,      7,      8
 ```
 
 <br>
 
-## ![#f03c15](resources/f03c15.png) ![#c5f015](resources/c5f015.png) ![#1589F0](resources/1589F0.png) "Other" MMU CAD Dimensions
+## ![#f03c15](resources/f03c15.png) ![#c5f015](resources/c5f015.png) ![#1589F0](resources/1589F0.png) CAD размеры MMU «Другой»
 
-Normally all these settings are set internally based on your choice of 'mmu_vendor' and 'mmu_version', but they can be overridden by uncommenting and defining here. If you have selected a vendor of "Other" you must set these else you will get arbitary ERCFv1.1 defaults.
+Обычно все эти настройки устанавливаются внутренне на основе вашего выбора 'mmu_vendor' и 'mmu_version', но они могут быть переопределены раскомментированием и определением здесь. Если вы выбрали производителя «Other», вы должны установить это, иначе получите произвольные значения по умолчанию ERCFv1.1.
 
-`cad_gate0_pos` is the approximate distance from end stop to the first gate. Used for rough calibration only and is overwritten during the gate position calibration process.
+`cad_gate0_pos` — это приблизительное расстояние от концевика до первого гейта. Используется только для грубой калибровки и перезаписывается во время процесса калибровки позиции гейта.
 
-`cad_gate_width` is the width of each gate. Likely measured with a caliper or from CAD. Enter the millimeter width of the gates you're using.
+`cad_gate_width` — это ширина каждого гейта. Вероятно, измеряется штангенциркулем или из CAD. Введите ширину гейтов в миллиметрах, которые вы используете.
 
-`cad_bypass_offset` this is the distance from limit of travel (selector completely to the end opposite the homing endstop) back to the bypass position.
+`cad_bypass_offset` — это расстояние от предела перемещения (селектор полностью до конца, противоположного концевику хоуминга) обратно к позиции обхода.
 
-`cad_last_gate_offset` is the distance from limit of travel back to last gate.
+`cad_last_gate_offset` — это расстояние от предела перемещения обратно к последнему гейту.
 
-`cad_selector_tolerance` is the allowed extra selector movement.
+`cad_selector_tolerance` — это допустимое дополнительное перемещение селектора.
 
-`encoder_default_resolution`is the approximate resolution in millimeters of a single encoder "count".  This is not used for measurement and is overwritten in the encoder calibration process.
+`encoder_default_resolution` — это приблизительное разрешение в миллиметрах одного «счёта» энкодера. Это не используется для измерения и перезаписывается в процессе калибровки энкодера.
 
 <br>
 
 ---
 
-Whew. That was a lot. Like...A LOT. So much to learn here. Don't worry, the more you use the MMU, the mor familiar with these parameters and how they interact with each other you'll become.
+Фух. Это было много. Как... ОЧЕНЬ много. Так многому нужно научиться здесь. Не волнуйтесь, чем больше вы используете MMU, тем более знакомыми с этими параметрами и тем, как они взаимодействуют друг с другом, вы станете.
 
 <p align="center"><img src="Configuring-mmu_parameters/all_good.gif"></p>

@@ -1,92 +1,92 @@
-# QuattroBox Quickstart
+# Быстрый старт QuattroBox
 
-**Page Sections:**
+**Разделы страницы:**
 
-- [Cloning Happy Hare Repo](#---cloning-happy-hare-repo)
-- [Running Installer](#---running-installer)
-- [Configuration](#---configuration)
+- [Клонирование репозитория Happy Hare](#---клонирование-репозитория-happy-hare)
+- [Запуск установщика](#---запуск-установщика)
+- [Конфигурация](#---конфигурация)
 
-This quickstart guide explains how to install Happy Hare firmware for use with the [Quattrobox](https://github.com/Batalhoti/QuattroBox) modular multimaterial system. 
+Это руководство по быстрому старту объясняет, как установить прошивку Happy Hare для использования с модульной мультиматериальной системой [Quattrobox](https://github.com/Batalhoti/QuattroBox). 
 
-## ![#f03c15](resources/f03c15.png) ![#c5f015](resources/c5f015.png) ![#1589F0](resources/1589F0.png) Cloning Happy Hare Repo
+## ![#f03c15](resources/f03c15.png) ![#c5f015](resources/c5f015.png) ![#1589F0](resources/1589F0.png) Клонирование репозитория Happy Hare
 
-First, download the Happy Hare repository onto your Raspberry Pi using the `git` tool. Log into your Raspberry Pi via SSH (PuTTy on Windows):
+Сначала загрузите репозиторий Happy Hare на ваш Raspberry Pi с помощью инструмента `git`. Войдите на ваш Raspberry Pi через SSH (PuTTy на Windows):
 
 ```text
 ssh pi@klippy.local
 ```
 
 > [!NOTE]
-> Replace `klippy.local` with your Raspberry Pi's hostname. If you use a different username than `pi`, replace `pi` with your custom username.
+> Замените `klippy.local` на hostname вашего Raspberry Pi. Если вы используете другое имя пользователя вместо `pi`, замените `pi` на ваше пользовательское имя.
 
-Now, clone the Happy Hare repository onto your Raspberry Pi:
+Теперь склонируйте репозиторий Happy Hare на ваш Raspberry Pi:
 
 ```text
 cd ~
 git clone https://github.com/moggieuk/Happy-Hare.git
 ```
 
-Happy Hare is now downloaded onto your Raspberry Pi. The next step is installing it.
+Happy Hare теперь загружен на ваш Raspberry Pi. Следующий шаг — установка.
 
-## ![#f03c15](resources/f03c15.png) ![#c5f015](resources/c5f015.png) ![#1589F0](resources/1589F0.png) Running Installer
+## ![#f03c15](resources/f03c15.png) ![#c5f015](resources/c5f015.png) ![#1589F0](resources/1589F0.png) Запуск установщика
 
-To install Happy Hare firmware, run the following commands on your Raspberry Pi through SSH:
+Для установки прошивки Happy Hare выполните следующие команды на вашем Raspberry Pi через SSH:
 
 ```text
 cd ~/Happy-Hare
 ./install.sh -i
 ```
 
-This will open the interactive installer. You will be presented by several options, each of which are explained below.
+Это откроет интерактивный установщик. Вам будет представлено несколько опций, каждая из которых объяснена ниже.
 
-### 1. MMU Type
+### 1. Тип MMU
 
-This is the type of MMU you are setting up. In this case, it is a QuattroBox. Find it in the list, and type the number located next to it.
+Это тип MMU, который вы настраиваете. В данном случае это QuattroBox. Найдите его в списке и введите номер, указанный рядом с ним.
 
 <p align="left"><img src="Quick-Start-QuattroBox/quattrobox_questions.png"></p>
 
-### 2. Number of Gates
+### 2. Количество гейтов
 
-The installer will then ask for the number of gates you have. This corresponds to how many filament units you have set up on your QuattroBox. Type the number and press enter.
+Затем установщик спросит количество гейтов. Это соответствует количеству филаментных блоков, настроенных на вашем QuattroBox. Введите номер и нажмите Enter.
 
 > [!NOTE]
-> In the screenshot below, four lanes are present, so the number `4` is entered.
+> На скриншоте ниже присутствуют четыре линии, поэтому вводится число `4`.
 
 <p align="left"><img src="Quick-Start-QuattroBox/quattrobox_gates.png"></p>
 
-### 3. Control Board
+### 3. Контрольная плата
 
-Next, the installer will ask which controller you are using. If your controller is in the list, type the number next to its name in the list, and press enter. The typical board used with Quattrobox is the MMB board. If not, press the number next to `Not in list / Unknown`.
+Далее установщик спросит, какую контрольную плату вы используете. Если ваша плата есть в списке, введите номер рядом с её названием и нажмите Enter. Типичная плата, используемая с Quattrobox — плата MMB. Если нет, нажмите номер рядом с `Not in list / Unknown`.
 
 <p align="left"><img src="Quick-Start-QuattroBox/quattrobox_mcu.png"></p>
 
-### 4. LEDs
+### 4. LED
 
-Choose whether or not you want LEDs enabled for your Quattrobox.
+Выберите, хотите ли вы включить LED для вашего Quattrobox.
 
 <p align="left"><img src="Quick-Start-QuattroBox/quattrobox_led.png"></p>
 
 ### 5. EndlessSpool
 
-Choose whether or not you want Endless Spool to be enabled. This let Happy Hare automatically load another spool if your current spool runs out.
+Выберите, хотите ли вы включить Endless Spool. Это позволит Happy Hare автоматически загружать другую катушку, если текущая катушка закончится.
 
 <p align="left"><img src="Quick-Start-QuattroBox/quattrobox_endless.png"></p>
 
 ### 6. `printer.cfg`
 
-This is usually set to `y` on new Happy Hare installations, and `n` on existing ones.
+Обычно устанавливается на `y` при новых установках Happy Hare и на `n` при существующих.
 
 <p align="left"><img src="Quick-Start-QuattroBox/quattrobox_include.png"></p>
 
 ---
 
-🎉 Happy Hare is successfully installed!
+🎉 Happy Hare успешно установлен!
 
-## ![#f03c15](resources/f03c15.png) ![#c5f015](resources/c5f015.png) ![#1589F0](resources/1589F0.png) Configuration
+## ![#f03c15](resources/f03c15.png) ![#c5f015](resources/c5f015.png) ![#1589F0](resources/1589F0.png) Конфигурация
 
 ### `mmu.cfg`
 
-Review the pin aliases in your `mmu/base/mmu.cfg`, you need to add some pins for the buttons to work. If you are using an MMB, you can copy the following configuration:
+Проверьте псевдонимы пинов в вашем `mmu/base/mmu.cfg`, вам нужно добавить несколько пинов для работы кнопок. Если вы используете MMB, вы можете скопировать следующую конфигурацию:
 
 ```yaml
 EJECT_BUTTON_0=PC15,
@@ -96,16 +96,16 @@ EJECT_BUTTON_3=PB12,
 ```
 
 > [!NOTE]
-> If these pins are applied in `MMU_POST_GEAR`, they must be deleted
+> Если эти пины применяются в `MMU_POST_GEAR`, их необходимо удалить
 
-If you are using another board, set the correct pins
+Если вы используете другую плату, установите правильные пины
 
 ### `mmu_hardware.cfg`
 
-Review the generated `mmu/base/mmu_hardware.cfg` to ensure things like:
+Проверьте сгенерированный `mmu/base/mmu_hardware.cfg`, чтобы убедиться в следующем:
 
-- Stepper direction pins are correct, inverting if necessary (adding/removing `!` as necessary).
-  - If you are using a Nema 14 stepper, you need to change the `run_current` and `gear_ratio`
+- Пины направления шаговых двигателей правильные, инвертируйте при необходимости (добавляя/удаляя `!` по необходимости).
+  - Если вы используете шаговый двигатель Nema 14, вам нужно изменить `run_current` и `gear_ratio`
 
     ```yaml
     [tmc2209 stepper_mmu_gear]
@@ -115,8 +115,8 @@ Review the generated `mmu/base/mmu_hardware.cfg` to ensure things like:
     gear_ratio: 50:10
     ```
 
-- Configure LEDs
-  - By default, the LEDs are configured with `Quattro` as the logo and `Box` as the status.
+- Настройте LED
+  - По умолчанию LED настроены с `Quattro` в качестве логотипа и `Box` в качестве статуса.
 
     ```yaml
     [mmu_leds]
@@ -127,7 +127,7 @@ Review the generated `mmu/base/mmu_hardware.cfg` to ensure things like:
     frame_rate: 24
     ```
 
-  - We have the option to set the entire `QuattroBox` as status as well, like this:
+  - У нас есть возможность установить весь `QuattroBox` как статус, вот так:
 
     ```yaml
     [mmu_leds]
@@ -138,12 +138,12 @@ Review the generated `mmu/base/mmu_hardware.cfg` to ensure things like:
     frame_rate: 24
     ```
 
-### Eject Buttons
+### Кнопки извлечения
 
-Add the button include in your `printer.cfg`
+Добавьте включение кнопок в ваш `printer.cfg`
 
  >[include mmu/addons/mmu_eject_buttons.cfg]
 
 ---
 
-(Quick start guide based on the 3MS template by 3DCoded)
+(Руководство по быстрому старту основано на шаблоне 3MS от 3DCoded)

@@ -1,36 +1,36 @@
-Whilst this section isn't strictly essential it provides supplemental context to hardware setup and particular on endstop options in the filament path.
+Хотя этот раздел не является строго обязательным, он предоставляет дополнительный контекст к настройке оборудования, в частности к опциям концевиков на пути филамента.
 
-## ![#f03c15](resources/f03c15.png) ![#c5f015](resources/c5f015.png) ![#1589F0](resources/1589F0.png) Endstops and MMU Movement and Homing
+## ![#f03c15](resources/f03c15.png) ![#c5f015](resources/c5f015.png) ![#1589F0](resources/1589F0.png) Концевики, перемещение и хоуминг MMU
 
-Happy Hare implements the MMU control as a "second toolhead" known as the MMU toolhead. The X-axis represents the selector movement and the Y-axis the filament movement until Klipper takes over the control of the extruder as normal. It offers some sophisticated stepper synching and homing options which add additional parameters to the regular klipper stepper definition.
+Happy Hare реализует управление MMU как «второй тулхед», известный как MMU toolhead. Ось X представляет перемещение селектора, а ось Y — перемещение филамента, пока Klipper не берёт на себя управление экструдером как обычно. Он предлагает некоторые продвинутые опции синхронизации шаговых двигателей и хоуминга, которые добавляют дополнительные параметры к обычному определению шагового двигателя Klipper.
 
-### Multiple Endstops on MMU Steppers
+### Несколько концевиков на шаговых двигателях MMU
 
-In a nutshell, all steppers (MMU selector, MMU gear) defined in Happy Hare can have muliple endstops defined. Firstly the default endstop can be defined in the normal way by setting `endstop_pin`.  This would then become the default endstop and can be referenced in gcode as "default".  However it is better to give the endstop a vanity name by adding a new `endstop_name` parameter. This is the name that will appear when listing endstops (e.g. in the Mainsail interface or with `QUERY_ENDSTOPS`). Happy Hare uses a naming convention of `mmu_` so anticipated names are: `mmu_gear_touch`, `mmu_ext_touch`, `mmu_sel_home`, `mmu_sel_touch`, `toolhead`, `mmu_gate`, `extruder`
+В двух словах, все шаговые двигатели (селектор MMU, шестерня MMU), определённые в Happy Hare, могут иметь несколько концевиков. Во-первых, концевик по умолчанию может быть определён обычным способом путём установки `endstop_pin`. Это станет концевиком по умолчанию и может быть указано в gcode как «default». Однако лучше дать концевику собственное имя, добавив новый параметр `endstop_name`. Это имя будет отображаться при перечислении концевиков (например, в интерфейсе Mainsail или с помощью `QUERY_ENDSTOPS`). Happy Hare использует соглашение об именовании `mmu_`, поэтому ожидаемые имена: `mmu_gear_touch`, `mmu_ext_touch`, `mmu_sel_home`, `mmu_sel_touch`, `toolhead`, `mmu_gate`, `extruder`
 
-These would represent touch endstop on gear, touch on extruder, physical selector home, selector touch endstop, toolhead sensor, sensor at the gate and sensor just prior to extruder entrance. In Happy Hare, "touch" refers to stallguard based sensing feedback from the TMC driver (if available).
+Они будут представлять: концевик касания на шестерне, касание на экструдере, физический хоуминг селектора, концевик касания селектора, сенсор тулхеда, сенсор у гейта и сенсор непосредственно перед входом в экструдер. В Happy Hare «touch» относится к обратной связи определения касания на основе stallguard от драйвера TMC (если доступен).
 
-In addition the default endstop which is only set on the selector in the out-of-the-box configuration you can specify a list of "extra" endstops each with a customized name.  These extra endstops can be switched in and out as needed. E.g.
+В дополнение к концевику по умолчанию, который установлен только на селекторе в конфигурации из коробки, вы можете указать список «дополнительных» концевиков, каждый с собственным именем. Эти дополнительные концевики могут включаться и отключаться по мере необходимости. Например:
 
 ```yaml
 extra_endstop_pins: tmc2209_extruder:virtual_endstop, TEST_PIN
 extra_endstop_names: mmu_ext_touch, my_test_endstop
 ```
 
-Defines two (non-default) endstops, the first is a virtual "touch" one leveraging stallguard and the second an example of a test switch.
+Определяет два (не по умолчанию) концевика, первый — виртуальный «touch», использующий stallguard, и второй — пример тестового переключателя.
 
 > [!IMPORTANT]  
-> If equipped with a toolhead sensor, gate sensor or extruder sensor, endstops will automatically be created with the name `toolhead`, `mmu_gate`,  `extruder` respectively.
+> Если установлен сенсор тулхеда, гейта или экструдера, концевики будут автоматически созданы с именами `toolhead`, `mmu_gate`, `extruder` соответственно.
 
-### Endstop on the Extruder!
+### Концевик на экструдере!
 
-Happy Hare will automatically enhance Klipper to provide endstop(s) on the extruder stepper.  While this might not seem it has value, it can be used to sense pressure on the filament (like hitting the nozzle when loading).  Unless you have a sophisticated load cell attached to your nozzle the most likely configuration would be to define a TMC stallguard endstop. You can do this by adding `endstop_pin` to the extruder definition -- don't worry it won't confuse Klipper!
+Happy Hare автоматически расширит Klipper для обеспечения концевика(ов) на шаговом двигателе экструдера. Хотя это может показаться не имеющим ценности, это может использоваться для определения давления на филамент (например, при попадании в сопло при загрузке). Если у вас нет сложного датчика нагрузки, подключённого к вашему соплу, наиболее вероятная конфигурация — определить концевик stallguard TMC. Вы можете сделать это, добавив `endstop_pin` к определению экструдера — не волнуйтесь, это не запутает Klipper!
 
-Ok, so you can define lots of endstops. Why? and what next... Let's discuss syncing and homing moves first and then bring it all together with an example.
+Хорошо, вы можете определить много концевиков. Зачем? и что дальше... Давайте сначала обсудим синхронизацию и перемещения хоуминга, а затем объединим всё это примером.
 
-### True stallguard based selector homing
+### Истинный хоуминг селектора на основе stallguard
 
-The extra endstop `mmu_selector_touch` described in the `mmu_hardware.cfg` file is designed for "touch" movement where the selector can feel for filament blocking a gate and automatically take recovery action. However, you might be wondering if it is possible to perform true stallguard homing on the selector?  It certainly is but you need to adjust part of the config for the selector stepper: instead of making `mmu_sel_touch` an extra endstop, make it the default like so (note it is very important to add the `homing_retract_dist: 0`):
+Дополнительный концевик `mmu_selector_touch`, описанный в файле `mmu_hardware.cfg`, предназначен для перемещения «touch», при котором селектор может определить филамент, блокирующий гейт, и автоматически выполнить действие восстановления. Однако вы можете задаться вопросом, возможен ли истинный хоуминг stallguard на селекторе? Определённо возможен, но вам нужно скорректировать часть конфигурации для шагового двигателя селектора: вместо того чтобы делать `mmu_sel_touch` дополнительным концевиком, сделайте его концевиком по умолчанию следующим образом (обратите внимание, очень важно добавить `homing_retract_dist: 0`):
 
 ```yaml
 [stepper_mmu_selector]
@@ -40,55 +40,55 @@ endstop_name: mmu_sel_touch
 homing_retract_dist: 0
 ```
 
-This will not only define `mmu_sel_touch` as a named endstop for "touch" movement but will also make it the default endstop for homing operation.  With this configuration there is no need to have an microswitch or `mmu_sel_home` endstop defined. Personally I like the reliability of a mechanical homing endstop because it requires no tuning.
+Это не только определит `mmu_sel_touch` как именованный концевик для перемещения «touch», но и сделает его концевиком по умолчанию для операции хоуминга. При такой конфигурации нет необходимости иметь микропереключатель или концевик `mmu_sel_home`. Лично мне нравится надёжность механического концевика хоуминга, потому что он не требует настройки.
 
-### Stepper syncing
+### Синхронизация шаговых двигателей
 
-The MMU gear stepper(s) defined by Happy Hare not only enables multiple endstops but also can act as both a filament driver (gear) stepper an extruder stepper. This dual personality allows its motion queue to be synced with other extruder steppers or, but also manipulated manually as a separately controlled stepper.  The gear stepper can be synchronized to the extruder when in a print and when in this mode it follow all extruder kinematics including pressure advance.  It is also possible for the extruder to be synchronised with the gear stepper for loading and unloading operations. In this mode the extruder will follow the kinematics of the gear stepper and can participate in homing moves.
+Шаговый двигатель(и) шестерни MMU, определённые Happy Hare, не только позволяют использовать несколько концевиков, но также могут действовать как шаговый двигатель драйвера филамента (шестерня) и шаговый двигатель экструдера. Эта двойственность позволяет синхронизировать очередь его перемещений с другими шаговыми двигателями экструдера или управлять вручную как отдельно управляемым шаговым двигателем. Шаговый двигатель шестерни может быть синхронизирован с экструдером при печати, и в этом режиме он следует всей кинематике экструдера, включая pressure advance. Также возможно синхронизировать экструдер с шаговым двигателем шестерни для операций загрузки и выгрузки. В этом режиме экструдер будет следовать кинематике шагового двигателя шестерни и может участвовать в перемещениях хоуминга.
 
-Happy have provides two test moves commands `MMU_TEST_MOVE`, `MMU_TEST_HOMING_MOVE` (and two similar commands designed for embedded gcode use). For example:
+Happy Hare предоставляет две команды тестового перемещения `MMU_TEST_MOVE`, `MMU_TEST_HOMING_MOVE` (и две аналогичные команды, предназначенные для встроенного использования в gcode). Например:
 
 > MMU\_TEST\_MOVE MOVE=100 SPEED=10 MOTOR="gear+extruder"
 
-This will advance both the MMU gear and extruder steppers in sync but +100mm at 10mm/s. If only `gear` was specified the move would only involve the gear stepper and  obviously not be synchronized. Several `MOTOR` combinations can be specified with this move and are summarized here:
+Это продвинет одновременно шаговые двигатели шестерни MMU и экструдера синхронно на +100 мм при 10 мм/с. Если указано только `gear`, перемещение будет затрагивать только шаговый двигатель шестерни и, очевидно, не будет синхронизировано. Несколько комбинаций `MOTOR` могут быть указаны с этим перемещением и обобщены здесь:
 <ul>
-  <li>gear - the default to move just the gear stepper (technically this is the Y-axis of the MMU toolhead)</li>
-  <li>gear+extruder - move the gear but synchronize the extruder to it (the extruder is added to the rail supporting the Y-axis of the MMU toolhead)</li>
-  <li>extruder - move the extruder only but with the mmu toolhead kinematics meaning klipper will know nothing about this movement (the extruder is the sole stepper on the Y-axis of the MMU toolhead)</li>
-  <li>synced - move the extruder but synchronize the gear stepper to it (same as would occur in print if synchronized printing is enabled)</li>
-  <li>both - (legacy) moves move the gear stepper and the extruder together but subject to their own kinematics and move queues</li>
+  <li>gear — по умолчанию для перемещения только шагового двигателя шестерни (технически это ось Y тулхеда MMU)</li>
+  <li>gear+extruder — переместить шестерню, но синхронизировать с ней экструдер (экструдер добавляется к рейке, поддерживающей ось Y тулхеда MMU)</li>
+  <li>extruder — переместить только экструдер, но с кинематикой тулхеда MMU, что означает, что Klipper ничего не будет знать об этом перемещении (экструдер — единственный шаговый двигатель на оси Y тулхеда MMU)</li>
+  <li>synced — переместить экструдер, но синхронизировать с ним шаговый двигатель шестерни (то же, что происходит при печати, если включена синхронизированная печать)</li>
+  <li>both — (устаревшее) перемещает шаговый двигатель шестерни и экструдер вместе, но подчиняясь их собственной кинематике и очередям перемещений</li>
 </ul>
 
-### Homing moves
+### Перемещения хоуминга
 
-Similarly it is possible to specify a homing move:
+Аналогично, можно указать перемещение хоуминга:
 
 > MMU\_TEST\_HOMING\_MOVE MOVE=100 SPEED=10 MOTOR="gear+extruder" ENDSTOP=mmu\_ext\_touch STOP\_ON\_ENDSTOP=1
 
-This would home the filament using synchronized motors to the nozzle using stallguard! Cool hey?!?
+Это выполнит хоуминг филамента с использованием синхронизированных двигателей к соплу с помощью stallguard! Круто, да?!?
 
 > [!NOTE]  
-> Homing moves can also be done in the reverse direction (and by therefore reversing the endstop switch) by specifying `STOP_ON_ENDSTOP=-1`. This should be familiar if you have ever used the Klipper `MANUAL_STEPPER` command.<br>If you are at all curious (and I know you will be after reading this) you can "dump" out the Happy Hare MMU toolhead with the command `_MMU_DUMP_TOOLHEAD`. I'll leave it to you to figure out the results.
+> Перемещения хоуминга также могут выполняться в обратном направлении (и, следовательно, с изменением переключателя концевика) путём указания `STOP_ON_ENDSTOP=-1`. Это должно быть знакомо, если вы когда-либо использовали команду Klipper `MANUAL_STEPPER`.<br>Если вам хоть немного любопытно (а я знаю, что будет после прочтения этого), вы можете «вывести» тулхед Happy Hare MMU командой `_MMU_DUMP_TOOLHEAD`. Оставляю вам разобраться в результатах самостоятельно.
 
 <br>
 
-For quick reference here are the two test MMU move commands:
+Для быстрой справки вот две команды тестового перемещения MMU:
 
-  | Command | Description | Parameters |
+  | Команда | Описание | Параметры |
   | ------- | ----------- | ---------- |
-  | `MMU_TEST_MOVE` | Simple test move the MMU gear stepper | `MOVE=..[100]` Length of gear move in mm <br>`SPEED=..` (defaults to speed defined to type of motor/homing combination) Stepper move speed <br>`ACCEL=..` (defaults to min accel defined on steppers employed in move) Motor acceleration <br>`MOTOR=[gear\|extruder\|gear+extruder\|synced\|both]` (default: gear) The motor or motor combination to employ. gear+extruder commands the gear stepper and links extruder to movement, extruder+gear commands the extruder stepper and links gear to movement |
-  | `MMU_TEST_HOMING_MOVE` | Testing homing move of filament using multiple stepper combinations specifying endstop and direction of homing move | `MOVE=..[100]` Length of gear move in mm <br>`SPEED=..` (defaults to speed defined to type of motor/homing combination) Stepper move speed <br>`ACCEL=..` Motor acceleration (defaults to min accel defined on steppers employed in homing move) <br>`MOTOR=[gear\|extruder\|gear+extruder\|synced\|both]` (default: gear) The motor or motor combination to employ. gear+extruder commands the gear stepper and links extruder to movement, extruder+gear commands the extruder stepper and links gear to movement. This is important for homing because the endstop must be on the commanded stepper <br>`ENDSTOP=..` Symbolic name of endstop to home to as defined in mmu\_hardware.cfg. Must be defined on the primary stepper <br>`STOP_ON_ENDSTOP=[1\|-1]` (default 1) The direction of homing move. 1 is in the normal direction with endstop firing, -1 is in the reverse direction waiting for endstop to release. Note that virtual (touch) endstops can only be homed in a forward direction |
+  | `MMU_TEST_MOVE` | Простое тестовое перемещение шагового двигателя шестерни MMU | `MOVE=..[100]` Длина перемещения шестерни в мм <br>`SPEED=..` (по умолчанию — скорость, определённая для типа комбинации мотор/хоуминг) Скорость перемещения шагового двигателя <br>`ACCEL=..` (по умолчанию — минимальное ускорение, определённое на шаговых двигателях, используемых в перемещении) Ускорение двигателя <br>`MOTOR=[gear\|extruder\|gear+extruder\|synced\|both]` (по умолчанию: gear) Используемый мотор или комбинация моторов. gear+extruder командует шаговым двигателем шестерни и связывает экструдер с перемещением, extruder+gear командует шаговым двигателем экструдера и связывает шестерню с перемещением |
+  | `MMU_TEST_HOMING_MOVE` | Тестовое перемещение хоуминга филамента с использованием нескольких комбинаций шаговых двигателей с указанием концевика и направления перемещения хоуминга | `MOVE=..[100]` Длина перемещения шестерни в мм <br>`SPEED=..` (по умолчанию — скорость, определённая для типа комбинации мотор/хоуминг) Скорость перемещения шагового двигателя <br>`ACCEL=..` Ускорение двигателя (по умолчанию — минимальное ускорение, определённое на шаговых двигателях, используемых в перемещении хоуминга) <br>`MOTOR=[gear\|extruder\|gear+extruder\|synced\|both]` (по умолчанию: gear) Используемый мотор или комбинация моторов. gear+extruder командует шаговым двигателем шестерни и связывает экструдер с перемещением, extruder+gear командует шаговым двигателем экструдера и связывает шестерню с перемещением. Это важно для хоуминга, потому что концевик должен быть на управляемом шаговом двигателе <br>`ENDSTOP=..` Символическое имя концевика для хоуминга, как определено в mmu\_hardware.cfg. Должен быть определён на основном шаговом двигателе <br>`STOP_ON_ENDSTOP=[1\|-1]` (по умолчанию 1) Направление перемещения хоуминга. 1 — в нормальном направлении при срабатывании концевика, -1 — в обратном направлении, ожидая отпускания концевика. Обратите внимание, что виртуальные (touch) концевики могут выполнять хоуминг только в прямом направлении |
 
-### What's the point?
+### В чём смысл?
 
-Hopefully you can see some of the coordinated movements that are possible that are highly useful for an MMU setup.  For example, I'm current loading filament with an incredibly fast bowden load using the gear stepper followed by a synchronized homing move of the extruder and gear, homing to the nozzle using `mmu_ext_touch` (stallguard) endstop. It requires zero knowledge of extruder dimensions and no physical switches! It also has lots of uses for custom setups with filament cutters or other purging mechanisms.
-Although this advanced functionality is already being used internally in Happy Hare. You will need to use the manual gcode commands or customize the loading and unloading gcode sequences with the provided `_MMU_STEP_MOVE` and `_MMU_STEP_HOMING_MOVE` to do highly imaginatively things - let me know how you get on.
+Надеюсь, вы видите некоторые из скоординированных перемещений, которые возможны и очень полезны для настройки MMU. Например, я в настоящее время загружаю филамент с невероятно быстрой загрузкой боудена с помощью шагового двигателя шестерни, за которой следует синхронизированное перемещение хоуминга экструдера и шестерни, выполняя хоуминг к соплу с помощью концевика `mmu_ext_touch` (stallguard). Это не требует никаких знаний размеров экструдера и никаких физических переключателей! Это также имеет множество применений для пользовательских настроек с резаками филамента или другими механизмами продувки.
+Хотя эта расширенная функциональность уже используется внутри Happy Hare, вам нужно будет использовать ручные команды gcode или настроить последовательности загрузки и выгрузки gcode с помощью предоставленных `_MMU_STEP_MOVE` и `_MMU_STEP_HOMING_MOVE` для выполнения креативных вещей — дайте мне знать, как у вас получится.
 
 <br>
 
-### More essential config setup:
+### Дополнительная настройка конфигурации:
 
-- [Hardware Configuration](Hardware-Configuration)
-  - Endstops, Movement and Homing
-- [Happy Hare Parameters](Happy-Hare-Parameters)
-- [Macro Configuration](Macro-Configuration)
+- [Настройка оборудования](Hardware-Configuration)
+  - Концевики, перемещение и хоуминг
+- [Параметры Happy Hare](Happy-Hare-Parameters)
+- [Настройка макросов](Macro-Configuration)

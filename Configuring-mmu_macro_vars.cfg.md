@@ -1,4 +1,4 @@
-#### Page Sections:
+#### Разделы страницы:
 
 - [save\_variables](#---save_variables)
 - [\_MMU\_SOFTWARE\_VARS](#---_mmu_software_vars)
@@ -8,254 +8,254 @@
 - [\_MMU\_CUT\_TIP\_VARS](#---_mmu_cut_tip_vars)
 - [\_MMU\_FORM\_TIP\_VARS](#---_mmu_form_tip_vars)
 - [\_MMU\_CLIENT\_VARS](#---_mmu_client_vars)
-- [Time Saving Tip](#time-saving-tip)
+- [Совет по экономии времени](#совет-по-экономии-времени)
 
-This is where you'll likely spend most of your time tuning the MMU. The bulk of what the MMU does is controlled here. So, grab a cup of coffee, get ready, and let's dive in!
+Здесь вы, вероятно, проведёте большую часть своего времени, настраивая MMU. Основная часть того, что делает MMU, контролируется здесь. Так что берите чашку кофе, готовьтесь, и давайте погрузимся!
 
 <br>
 
 ## ![#f03c15](resources/f03c15.png) ![#c5f015](resources/c5f015.png) ![#1589F0](resources/1589F0.png) save\_variables
 
 `filename: /home/pi/printer_data/config/mmu/mmu_vars.cfg`
-This is where Happy Hare saves all the variables and status information (remember, it's a state machine) for the operation of the MMU. You'll likely keep the default unless you have a super modified klipper install, in which case you probably have that all figured out anyway.
+Здесь Happy Hare сохраняет все переменные и информацию о статусе (помните, это машина состояний) для работы MMU. Вы, вероятно, оставите значение по умолчанию, если у вас нет супер-модифицированной установки klipper, в этом случае вы, вероятно, уже всё figured out.
 
 <br>
 
 ## ![#f03c15](resources/f03c15.png) ![#c5f015](resources/c5f015.png) ![#1589F0](resources/1589F0.png) \_MMU\_SOFTWARE\_VARS
 
-This section controls the behavior of the start up and finalization of a print through Happy Hare. In the [Slicer Setup](Slicer-Setup) page, the operation and setup of the proper macro calls are explained in great detail. Since setting up the slicer is outside the scope of this document, be sure to read up there and get a good understanding of things before you edit this section.
+Эта секция контролирует поведение запуска и завершения печати через Happy Hare. На странице [Настройка слайсера](Slicer-Setup) работа и настройка правильных вызовов макросов объяснены в деталях. Поскольку настройка слайсера выходит за рамки этого документа, обязательно прочитайте там и хорошо разберитесь, прежде чем редактировать эту секцию.
 
-`variable_user_pre_initialize_extension`  This is called by `_MMU_START_SETUP` assuming you use the recommended Happy Hare start macros. You can use this extension to do a conditional home, set the printer LED status, or to put the printer into a certain state at the initiation of the print.
+`variable_user_pre_initialize_extension`  Вызывается `_MMU_START_SETUP` при условии, что вы используете рекомендуемые макросы запуска Happy Hare. Вы можете использовать это расширение для условного хоуминга, установки статуса LED принтера или перевода принтера в определённое состояние при инициализации печати.
 
-`variable_home_mmu` tells Happy Hare if you want to include a homing move at the beginning of your print. Most likely `True` unless you call a homing move in your `START_PRINT` macro, in which case, set it to `False` to avoid unnecessary homing moves.
+`variable_home_mmu` говорит Happy Hare, хотите ли вы включить перемещение хоуминга в начале вашей печати. Скорее всего `True`, если только вы не вызываете перемещение хоуминга в вашем макросе `START_PRINT`, в этом случае установите `False`, чтобы избежать ненужных перемещений хоуминга.
 
-`variable_check_gates`  when set to `True` tells Happy Hare to check each gate used in the print for filament. This is helpful to make sure everything is ready. If you're certain you can print and you've loaded everything correctly, you can save a few seconds at the beginning of the print by turning it off. However, it's not a huge time savings and probably better to just leave on. Plus, it's pretty cool to watch. Usually `True`.
+`variable_check_gates`  при установке в `True` говорит Happy Hare проверить каждый гейт, используемый в печати, на наличие филамента. Это полезно, чтобы убедиться, что всё готово. Если вы уверены, что можете печатать и загрузили всё правильно, вы можете сэкономить несколько секунд в начале печати, отключив это. Однако это не огромная экономия времени и, вероятно, лучше просто оставить включённым. К тому же, это довольно круто наблюдать. Обычно `True`.
 
-`variable_load_initial_tool`  set to `True` will automatically load the first tool in the print before the print starts. If your Slicer doesn't explicitly call the first tool, it will error if set to `False` because the tool isn't loaded. If the first tool is already loaded, then it just happily skips the load sequence. So, there's no drawback to leaving it on. Usually `True`.
+`variable_load_initial_tool`  установка в `True` автоматически загрузит первый инструмент в печати до начала печати. Если ваш слайсер явно не вызывает первый инструмент, он выдаст ошибку при `False`, потому что инструмент не загружен. Если первый инструмент уже загружен, он просто радостно пропустит последовательность загрузки. Так что нет недостатков в том, чтобы оставить это включённым. Обычно `True`.
 
-`variable_automap_strategy` This is an advanced feature to automatically set up tool to gate map when starting print. It is complex and fully explained in [Tool and Gate Maps](Tool-and-Gate-Maps.md#---automatic-tool-to-gate-ttg-mapping). Leave it at "none" until you are an expert user :-)
+`variable_automap_strategy` Это расширенная функция для автоматической настройки карты tool-to-gate при запуске печати. Это сложно и полностью объяснено в [Карты инструментов и гейтов](Tool-and-Gate-Maps.md#---автоматическое-маппирование-tool-to-gate-ttg). Оставьте на «none», пока не станете экспертом :-)
 
-`variable_eject_tool` tells Happy Hare whether or not to eject the filament back to the buffer at the end of the print. If set to `False` the filament will remain loaded. This one is up to your preference. Usually `True`.
+`variable_eject_tool` говорит Happy Hare, извлекать ли филамент обратно в буфер в конце печати. Если установлено `False`, филамент останется загруженным. Это на ваше усмотрение. Обычно `True`.
 
-`variable_reset_ttg` tells Happy Hare whether to reset the tool to gate map at the end of the print. Typically, the tool to gate map is not changed unless you switch filament colors or change the endless spool settings. Leaving this one `False` will save you from having to redo the tool to gate map on every print.  See [Gate Map](Tool-and-Gate-Maps#---gate-map) for explaination on how to map the gates. Usually `False`.
+`variable_reset_ttg` говорит Happy Hare, сбрасывать ли карту tool-to-gate в конце печати. Обычно карта tool-to-gate не меняется, если только вы не переключаете цвета филамента или не меняете настройки endless spool. Оставив это `False`, вы избавите себя от необходимости перенастраивать карту tool-to-gate на каждой печати. См. [Карта гейтов](Tool-and-Gate-Maps#---карта-гейтов) для объяснения, как маппировать гейты. Обычно `False`.
 
-`variable_dump_stats` Tells Happy hare to display a popup on KlipperScreen and output in the console of the stats at the end of the print. It will look something like this:
+`variable_dump_stats` Говорит Happy Hare отобразить всплывающее окно на KlipperScreen и вывести в консоль статистику в конце печати. Это будет выглядеть примерно так:
 <p align="center"><img src="Configuring-mmu_macro_vars/mmu_statistics.png"></p>
 
-That last part, `Record: 56` is good for bragging rights on Discord. Beware though, at the time of this writing, people are saying 1100+ swaps without issue! Amazing!
+Последняя часть, `Record: 56` — это хорошо для прав хвастаться в Discord. Однако имейте в виду, на момент написания люди говорят о 1100+ заменах без проблем! Удивительно!
 
-For more detailed info [Statistics and Consumption Counters](Statistics-and-Consumption-Counters).
+Для более подробной информации [Статистика и счётчики потребления](Statistics-and-Consumption-Counters).
 
 <br>
 
 ## ![#f03c15](resources/f03c15.png) ![#c5f015](resources/c5f015.png) ![#1589F0](resources/1589F0.png) \_MMU\_STATE\_VARS
 
-This section allows you to extend the functionality of Happy Hare with custom commands made after an action is performed, the state of the MMU has changed, or the gate map has changed. A good explaination of what all this means can be found on the [Macro Customization](Macro-Customization) page.
+Эта секция позволяет расширить функциональность Happy Hare с помощью пользовательских команд, выполняемых после выполнения действия, изменения состояния MMU или изменения карты гейтов. Хорошее объяснение того, что всё это значит, можно найти на странице [Кастомизация макросов](Macro-Customization).
 
-`variable_user_action_changed_extension` runs a command or macro after Happy Hare executes an action.
+`variable_user_action_changed_extension` запускает команду или макрос после выполнения действия Happy Hare.
 
-`variable_user_print_state_changed_extension ` runs a command or macro after Happy Hare changes the MMU state.
+`variable_user_print_state_changed_extension` запускает команду или макрос после изменения Happy Hare состояния MMU.
 
-`variable_user_mmu_event_extension` runs a command or macro after a specific MMU event (e.g. the gate status is changed, or filament has been cut)
+`variable_user_mmu_event_extension` запускает команду или макрос после конкретного события MMU (например, статус гейта изменён или филамент обрезан)
 
-`variable_servo_down_limit` sets the maintence interval for servo down movement. In some MMU designs like ERCF, this servo movement can cause ware and this will generate a warning after the count is reached. Set to `-1` to disable.
+`variable_servo_down_limit` устанавливает интервал обслуживания для перемещения сервопривода вниз. В некоторых конструкциях MMU, таких как ERCF, это перемещение сервопривода может вызывать износ, и это сгенерирует предупреждение после достижения счётчика. Установите `-1` для отключения.
 
-`variable_cutter_blade_limit` sets the maintence intervale for filament cutting. If using a filament cutter this will count the cuts and issue maintenance warning when the limit is reached. Set to `-1` to disable.
+`variable_cutter_blade_limit` устанавливает интервал обслуживания для резки филамента. Если используется резак филамента, это будет считать разрезы и выдавать предупреждение о техническом обслуживании при достижении лимита. Установите `-1` для отключения.
 
-As an example, if you have the [Klipper LED Effect module](https://github.com/julianschill/klipper-led_effect) installed and a custom status created that flashes all the LEDs in the printer three times, you could make the printer flash the lights after every action by Happy Hare by:
+В качестве примера, если у вас установлен [модуль Klipper LED Effect](https://github.com/julianschill/klipper-led_effect) и создан пользовательский статус, который мигает всеми LED принтера три раза, вы можете заставить принтер мигать огнями после каждого действия Happy Hare:
 `variable_user_action_changed_extension: STATUS_FLASH3`
-(Don't do this unless you want anyone watching to have a siezure though. Just saying.)
+(Не делайте этого, если не хотите, чтобы у наблюдающего случился приступ. Просто говорю.)
 
 <br>
 
 ## ![#f03c15](resources/f03c15.png) ![#c5f015](resources/c5f015.png) ![#1589F0](resources/1589F0.png) \_MMU\_LED\_VARS
 
-This section controls the MMU LEDs. This does not affect any of the printer LEDs controlled by the Klipper LED Effect module](https://github.com/julianschill/klipper-led_effect)
+Эта секция управляет LED MMU. Это не влияет на любые LED принтера, управляемые модулем Klipper LED Effect](https://github.com/julianschill/klipper-led_effect)
 
-`variable_led_enable` allows Happy Hare to use the MMU leds. `True` if you have LEDs on the MMU.
+`variable_led_enable` позволяет Happy Hare использовать LED MMU. `True`, если у вас есть LED на MMU.
 
-`variable_led_animation_enable` controls if Happy Hare uses the installed "klipper-led_effects" module for animation. If set to `False` only static LEDs will be used which can be used to reduce strain on mcu's if a user runs into overload contitions like "Timer too Close" errors. This is automatically forced to false if the klipper module is not found.
+`variable_led_animation_enable` контролирует, использует ли Happy Hare установленный модуль «klipper-led_effects» для анимации. Если установлено `False`, будут использоваться только статические LED, что может быть использовано для снижения нагрузки на MCU, если пользователь сталкивается с условиями перегрузки, такими как ошибки «Timer too Close». Это автоматически принудительно устанавливается в false, если модуль klipper не найден.
 
-`variable_default_exit_effect` sets the status of the MMU exit LEDs. Choose between:  
+`variable_default_exit_effect` устанавливает статус exit LED MMU. Выберите между:  
 
-- `off` Turns exit LEDs off.
-- `gate_status` Sets the exit LEDs based on the status of the gate. Orange for no filament, Green for filament at the gate.
-- `filament_color` sets the LED color to the color of the filament in the gate map.
-- `slicer_color` sets the LED color to the color the slicer passed in to Klipper. (This can be different than the gate map color, especialy if your filament color in the slicer isn't set correctly, or you haven't mapped your gates.)
+- `off` Выключает exit LED.
+- `gate_status` Устанавливает exit LED на основе статуса гейта. Оранжевый для отсутствия филамента, зелёный для филамента у гейта.
+- `filament_color` устанавливает цвет LED на цвет филамента в карте гейтов.
+- `slicer_color` устанавливает цвет LED на цвет, переданный слайсером в Klipper. (Это может отличаться от цвета карты гейтов, особенно если цвет филамента в слайсере установлен неправильно или вы не маппировали гейты.)
 
-`variable_default_entry_effect` sets the entry LEDs similar to above.
+`variable_default_entry_effect` устанавливает entry LED аналогично выше.
 
-`variable_default_status_effect`  defines the default status of the LEDs when not affected by other events. Similar options to above.
+`variable_default_status_effect`  определяет статус LED по умолчанию, когда не затронуты другими событиями. Аналогичные опции выше.
 
-`variable_white_light` defines the RGB color for white.
+`variable_white_light` определяет цвет RGB для белого.
 
-`variable_black_light` defines the color used for black filament.
+`variable_black_light` определяет цвет, используемый для чёрного филамента.
 
-`variable_empty_light` defines the color used for an empty gate.
+`variable_empty_light` определяет цвет, используемый для пустого гейта.
 
 <br>
 
 ## ![#f03c15](resources/f03c15.png) ![#c5f015](resources/c5f015.png) ![#1589F0](resources/1589F0.png) \_MMU\_SEQUENCE\_VARS
 
-These control the movement of the toolhead during a tool change. For a detailed explanation refer to [Toolhead Movement](Toolhead-Movement) page.
+Они контролируют перемещение тулхеда во время смены инструмента. Для подробного объяснения обратитесь к странице [Перемещение тулхеда](Toolchange-Movement).
 
-`variable_enable_park_printing` list of operations requiring parking movement when printing. List includes: "toolchange, load, unload, runout, complete, pause, cancel"
+`variable_enable_park_printing` список операций, требующих перемещения парковки при печати. Список включает: «toolchange, load, unload, runout, complete, pause, cancel»
 
-`variable_enable_park_standalone` list of operations requiring parking movement when not printing. List includes: "toolchange, load, unload, pause, cancel"
+`variable_enable_park_standalone` список операций, требующих перемещения парковки вне печати. Список включает: «toolchange, load, unload, pause, cancel»
 
-`variable_enable_park_disabled` list of operations requiring parking movement when MMU is disabled (`MMU ENABLE=0`). List includes: "pause, cancel"
+`variable_enable_park_disabled` список операций, требующих перемещения парковки, когда MMU отключён (`MMU ENABLE=0`). Список включает: «pause, cancel»
 
-`variable_min_toolchange_z` the absolute minimum height for toolchange moves during print. This prevents scraping the bed if no z-hop is specified
+`variable_min_toolchange_z` абсолютная минимальная высота для перемещений смены инструмента во время печати. Это предотвращает скрежетание о стол, если не указан z-hop
 
-`variable_park_toolchange` park location, retraction and z-hop specification for toolchange operations (toolchange, load, unload).
+`variable_park_toolchange` местоположение парковки, ретракция и спецификация z-hop для операций смены инструмента (toolchange, load, unload).
 
-`variable_park_runout` park location, retraction and z-hop specification for runout toolchange operation (runout). This is separate from regular toolchange to allow for configuration where slicer is in control during a print, but Happy Hare controls during a runout.
+`variable_park_runout` местоположение парковки, ретракция и спецификация z-hop для операции смены инструмента при окончании (runout). Это отдельно от обычной смены инструмента, чтобы позволить конфигурацию, где слайсер контролирует во время печати, но Happy Hare контролирует во время окончания.
 
-`variable_park_pause` park location, retraction and z-hop specification for pause operation (pause) including MMU errors.
+`variable_park_pause` местоположение парковки, ретракция и спецификация z-hop для операции паузы (pause), включая ошибки MMU.
 
-`variable_park_cancel` park location, retraction and z-hop specification for when canceling a print with CANCEL_PRINT (cancel).
+`variable_park_cancel` местоположение парковки, ретракция и спецификация z-hop при отмене печати с CANCEL_PRINT (cancel).
 
-`variable_park_complete` park location, retraction and z-hop specification for when print completes (complete).
-
-> [!NOTE]
->
-> All "park" specifications are a list of 5 parameters: Xcoord, Ycoord, Z-hop, Z-hop-ramp, retraction<br>
-> Coordinates of -1,-1 mean no movement. Z-hop of 0 means no Z-hop. Z-hop-ramp is the horizontal movement during Z-hop and can help break stringing.<br>
-> Thus `-1,-1,0,0,0` does nothing. See [Toolhead Movement](Toolhead-Movement)
-
-`variable_pre_unload_position` optional move to location before executing the unload sequence
-
-`variable_post_form_tip_position` optional move to location after tip forming logic
-
-`variable_pre_load_position` optional move to location before executing the load sequence
+`variable_park_complete` местоположение парковки, ретракция и спецификация z-hop при завершении печати (complete).
 
 > [!NOTE]
 >
-> All "position" specifications are a list of 3 parameters: Xcoord, Ycoord, Z-hop.<br>
-> Coordinates of -1,-1 mean no movement. Z-hop can only increase the Z-hop preceeding "park", i.e. the max of the two is applied thus potentially resetting the toolchange/movement plane.<br>
-> Thus `-1,-,1,0` does nothing. See [Toolhead Movement](Toolhead-Movement)
+> Все спецификации «park» — это список из 5 параметров: Xcoord, Ycoord, Z-hop, Z-hop-ramp, ретракция<br>
+> Координаты -1,-1 означают отсутствие перемещения. Z-hop 0 означает отсутствие z-hop. Z-hop-ramp — это горизонтальное перемещение во время z-hop и может помочь разорвать паутину.<br>
+> Таким образом `-1,-1,0,0,0` ничего не делает. См. [Перемещение тулхеда](Toolchange-Movement)
 
-`variable_restore_xy_pos` after the toolchange is complete this controls where the x,y position is restored to. "last" is the default and will return the toolhead to the exact location prior to the toolchange operation. "next" can be used effectively to reduce print artifacts to advance the toolhead to the next g-code print postion before lowering (this option requires the Happy Hare moonraker module to be enabled). Finally "none" will result in the restoration of z-height but the x,y move will be left to the next g-code instruction. Therefore the difference between "next" and "none" is the z-heigh that the toolhead will move at and the exact point the un-retraction occurs -- "next" drop and un-retract onto the next print position, "none" will drop and un-retract where the toolhead ends up after toolchange. 
+`variable_pre_unload_position` опциональное перемещение к местоположению перед выполнением последовательности выгрузки
 
-`variable_travel_speed` tells Happy Hare how fast to move in and out of the tool head parking position.
+`variable_post_form_tip_position` опциональное перемещение к местоположению после логики формирования кончика
 
-`variable_lift_speed` tells Happy Hare how fast to move Z during a Z hop.
+`variable_pre_load_position` опциональное перемещение к местоположению перед выполнением последовательности загрузки
 
-`variable_auto_home` tells Happy Hare to automatically home, if necessary. This only homes the X and Y axes so the sequence macros can park the toolhead. It's called, if necessary, at toolhead load or unload.
+> [!NOTE]
+>
+> Все спецификации «position» — это список из 3 параметров: Xcoord, Ycoord, Z-hop.<br>
+> Координаты -1,-1 означают отсутствие перемещения. Z-hop может только увеличить z-hop, предшествующий «park», т.е. применяется максимум из двух, потенциально сбрасывая плоскость смены инструмента/перемещения.<br>
+> Таким образом `-1,-1,0` ничего не делает. См. [Перемещение тулхеда](Toolchange-Movement)
 
-`variable_user_park_move_macro_macro` runs this command instead of the default straight line "G1 X Y (to `variable_park_*` postion)" move. This is useful if you need to add some special logic like operating a servo to lower a silicon pad or moving is a "L" pattern. This macro will be supplied the expected final x,y coordinates and configured speed like this: `YOUR_MOVE_MACRO X=<x_coord> Y=<y_coord> F=<speed>`
+`variable_restore_xy_pos` после завершения смены инструмента это контролирует, куда восстанавливается позиция x,y. «last» — значение по умолчанию и вернёт тулхед в точное местоположение до операции смены инструмента. «next» может быть использовано для эффективного снижения артефактов печати для продвижения тулхеда к следующей позиции печати g-code перед опусканием (эта опция требует включения модуля moonraker Happy Hare). Наконец, «none» приведёт к восстановлению высоты z, но перемещение x,y будет оставлено следующей инструкции g-code. Поэтому разница между «next» и «none» — это высота z, на которой будет перемещаться тулхед, и точная точка, где происходит отмена ретракции — «next» опускает и отменяет ретракцию на следующую позицию печати, «none» опустит и отменит ретракцию там, где окажется тулхед после смены инструмента. 
 
-`variable_retract` immediately before the z\_hop and immediately after the reciprical restoration of z-height this amount of retraction or un-retraction will be applied. When loading the extruder, the filament will be loaded just short of the nozzle so this distance can be employed to prevent blobs by immediately depressuring the nozzle when pausing or repressuring at the point of resuming print.
+`variable_travel_speed` говорит Happy Hare, как быстро перемещаться в и из позиции парковки тулхеда.
 
-`variable_retract_speed` to speed of the retract movement in mm/s. Usually you want this as fast as your extruder can handle. The default is 25mm/s.
+`variable_lift_speed` говорит Happy Hare, как быстро перемещать Z во время z-hop.
 
-`variable_unretract_speed` to speed of the un-retract movement in mm/s. Defaults to the retract speed.
+`variable_auto_home` говорит Happy Hare автоматически выполнять хоуминг, если необходимо. Это выполняет хоуминг только осей X и Y, чтобы макросы последовательности могли припарковать тулхед. Вызывается, если необходимо, при загрузке или выгрузке тулхеда.
 
-`variable_timelapse` if `True` Happy Hare will trigger a snapshot from a camera after a tool change successfully loads.
+`variable_user_park_move_macro` запускает эту команду вместо перемещения по прямой «G1 X Y (к позиции `variable_park_*`)» по умолчанию. Это полезно, если вам нужно добавить специальную логику, такую как управление сервоприводом для опускания силиконовой прокладки или перемещение по L-образной траектории. Этому макросу будут переданы ожидаемые финальные координаты x,y и настроенная скорость следующим образом: `YOUR_MOVE_MACRO X=<x_coord> Y=<y_coord> F=<speed>`
 
-The following are similar to `_MMU_STATE_VARS` and allow user customization/extension of the base Happy Hare tool loading and unloading events.
+`variable_retract` непосредственно перед z\_hop и сразу после взаимного восстановления высоты z будет применена эта величина ретракции или отмены ретракции. При загрузке экструдера филамент будет загружен чуть раньше сопла, поэтому это расстояние может быть использовано для предотвращения натеканий путём немедленного сброса давления из сопла при паузе или восстановления давления в точке возобновления печати.
 
-`variable_user_mmu_error_extension` runs a command or macro when a MMU error occurs after the default pause logic.
+`variable_retract_speed` скорость перемещения ретракции в мм/с. Обычно вы хотите это так быстро, как ваш экструдер может обработать. По умолчанию 25 мм/с.
 
-`variable_user_pre_unload_extension` runs a command or macro after Happy Hare executes pre-unload logic.
+`variable_unretract_speed` скорость перемещения отмены ретракции в мм/с. По умолчанию соответствует скорости ретракции.
 
-`variable_user_post_form_tip_extension` runs a command or macro immediately after the cut tip operation. 
+`variable_timelapse` если `True`, Happy Hare вызовет снимок с камеры после успешной загрузки смены инструмента.
 
-`variable_user_post_unload_extension` runs a command or macro after Happy Hare executes post-unload logic.
+Следующие аналогичны `_MMU_STATE_VARS` и позволяют пользовательскую настройку/расширение базовых событий загрузки и выгрузки инструмента Happy Hare.
 
-`variable_user_pre_load_extension` runs a command or macro after Happy Hare executes pre-load logic.
+`variable_user_mmu_error_extension` запускает команду или макрос при возникновении ошибки MMU после логики паузы по умолчанию.
 
-`variable_user_post_load_extension` runs a command or macro after Happy Hare executes post-load logic. This would be a good place to add a nozzle brushing macro, but, just be sure the tool head doesn't crash into the print when running. E.g. `variable_user_post_load_extension: CLEAN_NOZZLE`
+`variable_user_pre_unload_extension` запускает команду или макрос после выполнения Happy Hare логики предварительной выгрузки.
+
+`variable_user_post_form_tip_extension` запускает команду или макрос сразу после операции резки кончика. 
+
+`variable_user_post_unload_extension` запускает команду или макрос после выполнения Happy Hare логики пост-выгрузки.
+
+`variable_user_pre_load_extension` запускает команду или макрос после выполнения Happy Hare логики предварительной загрузки.
+
+`variable_user_post_load_extension` запускает команду или макрос после выполнения Happy Hare логики пост-загрузки. Это хорошее место для добавления макроса чистки сопла, но убедитесь, что тулхед не врезается в печать при выполнении. Например: `variable_user_post_load_extension: CLEAN_NOZZLE`
 
 <br>
 
 ## ![#f03c15](resources/f03c15.png) ![#c5f015](resources/c5f015.png) ![#1589F0](resources/1589F0.png) \_MMU\_CUT\_TIP\_VARS
 
-These are all the variables which control the tip cutting procedure. There's quite a few, but most of them are pretty self-explanatory.
+Это все переменные, контролирующие процедуру резки кончика. Их довольно много, но большинство из них довольно очевидны.
 
-`variable_restore_position` When set to `True` the toolhead will return to the initial position it was at before the cut tip procedure started. This is typically at the purge location. If turned off, it will move to the next position after completing the tip cut.  
-With this left to true, the toolhead will move something like:  
-Print > Purge Position > Filament Cut Position > Purge Position > Park position > Swap filament > Purge position > Purge > Print  
+`variable_restore_position` При установке в `True` тулхед вернётся в исходную позицию, в которой он был до начала процедуры резки кончика. Обычно это в позиции продувки. Если отключено, он переместится к следующей позиции после завершения резки кончика.  
+При оставлении включённым тулхед будет перемещаться примерно так:  
+Печать > Позиция продувки > Позиция резки филамента > Позиция продувки > Позиция парковки > Замена филамента > Позиция продувки > Продувка > Печать  
 
-With it disabled the sequence will look like:  
-Print > Purge Position > Filament Cut Position > Park position > Swap filament > Purge position > Purge > Print  
+При отключении последовательность будет выглядеть так:  
+Печать > Позиция продувки > Позиция резки филамента > Позиция парковки > Замена филамента > Позиция продувки > Продувка > Печать  
  
-`variable_blade_pos` This is the distance from the internal nozzle tip to the filament cutting blade. Happy Hare uses this to determine how much filament is left in the hot end after the cutting procedure. This distance can be measured in CAD, [retrieved from the list Happy Hare has](Happy-Hare-Parameters#---toolhead-loading--unloading), or measured directly.  
+`variable_blade_pos` Это расстояние от внутреннего кончика сопла до лезвия резки филамента. Happy Hare использует это для определения, сколько филамента осталось в хотенде после процедуры резки. Это расстояние можно измерить в CAD, [получить из списка, который есть у Happy Hare](Happy-Hare-Parameters#---загрузка--выгрузка-тулхеда), или измерить напрямую.  
 
-To measure directly, it is suggested to install a new, never used, nozzle in your hot end. Then, with  the hot end cold, insert filament until it bottoms out on the inside of the nozzle. Lightly depress the filament cutting arm (enough to mark the filament, don't cut it completely) then take the piece of filament out and measure the distance from the tip of the filament to the mark left by the blade. That will get you very close to the correct result. 
+Для прямого измерения рекомендуется установить новое, никогда не использованное сопло в ваш хотенд. Затем, при холодном хотенде, вставьте филамент до упора внутри сопла. Слегка нажмите на рычаг резки (достаточно, чтобы отметить филамент, не разрезая полностью), затем выньте кусок филамента и измерьте расстояние от кончика филамента до отметки, оставленной лезвием. Это даст вам очень близкий к правильному результат. 
 
-`variable_retract_length` This is how far Happy Hare will retract the filament before cutting the tip off. This should be as close to the blade position as possible, while still giving a clean cut tip. Generally, about 5mm less than `variable_blade_pos` is a good starting point. This will have an impact on how much filament needs to be purged after a swap. If it is set to just trim the very tip of the filament off, then the purge will only need to clear a minimal amount of filament. Mostly what's left in the melt pool at the nozzle. If it is set conservatively, there will be more filament left to purge out after a swap. Therefore, it's worth taking some time to tune this parameter for efficient filament use.  
+`variable_retract_length` Это то, насколько Happy Hare оттянет филамент перед обрезкой кончика. Это должно быть как можно ближе к позиции лезвия, при этом обеспечивая чистый разрез. Обычно примерно на 5 мм меньше, чем `variable_blade_pos` — хорошая отправная точка. Это повлияет на то, сколько филамента нужно продуть после замены. Если установлено на обрезку самого кончика, то продувке нужно будет очистить минимальное количество филамента. В основном то, что осталось в расплавленной ванне у сопла. Если установлено консервативно, останется больше филамента для продувки после замены. Поэтому стоит потратить время на настройку этого параметра для эффективного использования филамента.  
 
-`variable_simple_tip_forming` This enables Happy Hare to perform some simple cooling moves before cutting the filament tip. If you have trouble with the filament tip sticking in the hot end after a cut, you can enable this to help.  
+`variable_simple_tip_forming` Это позволяет Happy Hare выполнять некоторые простые ходы охлаждения перед резкой кончика филамента. Если у вас проблемы с прилипанием кончика филамента в хотенде после резки, вы можете включить это для помощи.  
 
-`variable_pin_loc_xy` This is the X and Y coordinate of the depressor pin for your tip cutting device.  The cutter arm just touches the depressor pin at this location.  
+`variable_pin_loc_xy` Это координата X и Y нажимного штифта для вашего устройства резки кончика. Рычаг резака просто касается нажимного штифта в этом местоположении.  
 
-`variable_pin_park_x_dist` This position is set as a safety buffer so the toolhead will move to this location before cutting instead of directly to the depressor pin. It makes sure the tool head approaches the depressor from the correct direction. The recommended distance is about 5mm.  
+`variable_pin_park_x_dist` Эта позиция установлена как буфер безопасности, чтобы тулхед перемещался в это местоположение перед резкой вместо прямого перемещения к нажимному штифту. Это гарантирует, что тулхед подходит к нажимному штифту с правильного направления. Рекомендуемое расстояние — около 5 мм.  
 
-`variable_pin_loc_x_compressed` This is the position where the blade is fully depressed and the filament is cut. Set this one carefully. Setting it incorrectly will either lead to filament not being fully cut or causing excessive force on the filament depressor pin.  
+`variable_pin_loc_x_compressed` Это позиция, где лезвие полностью нажато и филамент обрезан. Установите это аккуратно. Неправильная установка приведёт либо к неполной резке филамента, либо к чрезмерному усилию на нажимной штифт филамента.  
 
-`variable_rip_length` and `variable_rip_speed` are the distance and speed to move the toolhead away from the depressor to ensure the cutter arm doesn't get stuck. A short and quick move is best here. Recommend something like 1mm at 5mm/s.  
+`variable_rip_length` и `variable_rip_speed` — это расстояние и скорость перемещения тулхеда от нажимного штифта, чтобы гарантировать, что рычаг резака не застрянет. Короткое и быстрое перемещение здесь лучше всего. Рекомендуется что-то вроде 1 мм при 5 мм/с.  
 
-`variable_pushback_length` After cutting the filament, Happy Hare will push the tip back into the hot end by this distance. The goal is to get the remnant tip back close to the melt pool so it stays semi liquid and doesn't clog the hot end. Set too high, this will cause oozing. Set too low, it can cause clogging. Usually about 1mm less than `variable_retract_length` is a good starting point.  
+`variable_pushback_length` После резки филамента Happy Hare протолкнет кончик обратно в хотенд на это расстояние. Цель — вернуть остаток кончика ближе к расплавленной ванне, чтобы он оставался полужидким и не засорял хотенд. Установите слишком высоко — это вызовет подтёки. Установите слишком низко — это может вызвать засорение. Обычно примерно на 1 мм меньше, чем `variable_retract_length` — хорошая отправная точка.  
 
-`variable_pushback_dwell_time` is how long Happy Hare pauses before it pulls the filament back out for the swap.  
+`variable_pushback_dwell_time` — это то, как долго Happy Hare делает паузу перед тем, как вытащить филамент обратно для замены.  
 
-The following are speeds related settings for tip cutting. If the cut speed is too fast, the steppers can lose steps and cause print problems such as layer shifts. If not fast enough, you'll add a lot of time to the filament swap.
-Here's the basic algorithm for filament cutting:
+Следующие — настройки скоростей, связанные с резкой кончика. Если скорость резки слишком высока, шаговые двигатели могут потерять шаги и вызвать проблемы печати, такие как смещение слоёв. Если недостаточно быстрая, вы добавите много времени к замене филамента.
+Вот базовый алгоритм резки филамента:
 
-- First make a fast move to build momentum put the blade in initial contact with the filament.
-- Make a slow move pushing the blade through the filament.  
+- Сначала выполнить быстрое перемещение для набора импульса, чтобы лезвие вошло в начальный контакт с филаментом.
+- Выполнить медленное перемещение, проталкивая лезвие через филамент.  
 
-`variable_travel_speed` The speed at which the toolhead moves to `variable_pin_loc_xy` + the offset `variable_pin_park_x_dist`. This is a proto-rapid move.  
+`variable_travel_speed` Скорость, с которой тулхед перемещается к `variable_pin_loc_xy` + смещение `variable_pin_park_x_dist`. Это предварительное быстрое перемещение.  
 
-`variable_cut_fast_move_speed` This is the speed at which the toolhead traverses the `variable_pin_loc_xy` distance from the position determined by `variable_pin_park_x_dist`.
+`variable_cut_fast_move_speed` Это скорость, с которой тулхед проходит расстояние `variable_pin_loc_xy` от позиции, определённой `variable_pin_park_x_dist`.
 
-`variable_cut_slow_move_speed` This determines the speed between `variable_pin_loc_xy` and `variable_pin_loc_x_compressed`. It is the slow speed with which the filament is cut.  
+`variable_cut_slow_move_speed` Это определяет скорость между `variable_pin_loc_xy` и `variable_pin_loc_x_compressed`. Это медленная скорость, с которой режется филамент.  
 
-`variable_evacuate_speed` is the fast speed which the toolhead "rips" away from the depressor pin allowing the cutting arm to "snap" back into place.  
+`variable_evacuate_speed` — это быстрая скорость, с которой тулхед «отрывается» от нажимного штифта, позволяя рычагу резака «щелкнуть» обратно на место.  
 
-`variable_cut_dwell_time` is how long the toolhead stays in the `variable_pin_loc_x_compressed` position.  
+`variable_cut_dwell_time` — это то, как долго тулхед остаётся в позиции `variable_pin_loc_x_compressed`.  
 
-`variable_cut_fast_move_fraction` is how much of the rip movement is done at `variable_cut_fast_move_speed` vs. `variable_cut_slow_move_speed` upon ripping away from the depressor pin.  
+`variable_cut_fast_move_fraction` — это то, какая часть перемещения отрыва выполняется на `variable_cut_fast_move_speed` против `variable_cut_slow_move_speed` при отрыве от нажимного штифта.  
 
-`variable_extruder_move_speed` is how fast Happy Hare makes extruder movements during filament cutting.  
+`variable_extruder_move_speed` — это то, как быстро Happy Hare выполняет перемещения экструдера во время резки филамента.  
 
-`variable_safe_margin_xy` is a "box" around the depressor pin which the toolhead will make slower moves. Setting this to the size of your toolhead plus a couple millimeters is good. This is a comma separated tuple. (For example: 30,30) 
+`variable_safe_margin_xy` — это «коробка» вокруг нажимного штифта, внутри которой тулхед будет выполнять более медленные перемещения. Установка этого на размер вашего тулхеда плюс пара миллиметров — хорошо. Это кортеж, разделённый запятыми. (Например: 30,30) 
 
-`variable_gantry_servo_enabled` tells Happy Hare whether your depressor pin has a servo which moves the pin out of the way while printing. If it is a fixed pin, set to `False`.  
+`variable_gantry_servo_enabled` говорит Happy Hare, есть ли у вашего нажимного штифта сервопривод, который убирает штифт во время печати. Если это фиксированный штифт, установите `False`.  
 
-`variable_gantry_servo_down_angle` is the down, or in use, position of the depressor pin servo.  
+`variable_gantry_servo_down_angle` — это нижняя, или рабочая, позиция сервопривода нажимного штифта.  
 
-`variable_gantry_servo_up_angle` is the retracted position of the depressor pin servo.
+`variable_gantry_servo_up_angle` — это убранная позиция сервопривода нажимного штифта.
 
 <br>
 
 ## ![#f03c15](resources/f03c15.png) ![#c5f015](resources/c5f015.png) ![#1589F0](resources/1589F0.png) \_MMU\_FORM\_TIP\_VARS
 
-These are all the parameters which control Happy Hare's implementation of tip forming. Most of these are similar to the parameters which most slicers use for tip forming. Indeed, it is up to you to determine whether to use Happy Hare or the slicer for tip forming. However, Happy Hare is set up to be convenient and more centralized than using slicer settings.  
+Это все параметры, контролирующие реализацию Happy Hare формирования кончика. Большинство из них аналогичны параметрам, которые большинство слайсеров используют для формирования кончика. Действительно, вам решать, использовать ли Happy Hare или слайсер для формирования кончика. Однако Happy Hare настроен быть удобным и более централизованным, чем использование настроек слайсера.  
 
-`variable_ramming_volume` is the amount of filament in mm^3 which is rammed into the nozzle to cool the melt pool enough to form a tip.  
+`variable_ramming_volume` — это количество филамента в мм^3, которое вдавливается в сопло для охлаждения расплавленной ванны достаточно для формирования кончика.  
 
-`variable_ramming_volume_standalone` is the same as above, but for filament swaps not in a print.  
+`variable_ramming_volume_standalone` — то же, что и выше, но для замен филамента вне печати.  
 
-`variable_toolchange_temp` is the temperature Happy Hare will set the nozzle to for a filament swap. Use zero (0) to indicate no change.  
+`variable_toolchange_temp` — это температура, которую Happy Hare установит на сопле для замены филамента. Используйте ноль (0) для обозначения отсутствия изменений.  
 
-`variable_toolchange_fan_assist` allows Happy Hare to turn on the part cooling fan to help speed nozzle cooling if `variable_toolchange_temp` is lower than printing temp.  
+`variable_toolchange_fan_assist` позволяет Happy Hare включить вентилятор охлаждения детали для ускорения охлаждения сопла, если `variable_toolchange_temp` ниже температуры печати.  
 
-`variable_toolchange_fan_speed` is how much fan Happy Hare should use to help cool the nozzle. This is a percentage parameter. So using `50` indicates 50% or half speed.  
+`variable_toolchange_fan_speed` — это то, насколько сильно Happy Hare должен использовать вентилятор для охлаждения сопла. Это параметр в процентах. Так что использование `50` указывает 50% или половину скорости.  
 
-`variable_unloading_speed_start` is the speed of the initial fast move for the tip forming procedure.  
+`variable_unloading_speed_start` — это скорость начального быстрого перемещения для процедуры формирования кончика.  
 
-`variable_unloading_speed` is the speed after `variable_unloading_speed_start` which Happy Hare uses to move the filament into the cooling zone.  
+`variable_unloading_speed` — это скорость после `variable_unloading_speed_start`, которую Happy Hare использует для перемещения филамента в зону охлаждения.  
 
-`variable_cooling_tube_position` This is the start position of the cooling tube. Recommended values are:  
+`variable_cooling_tube_position` Это начальная позиция охлаждающей трубки. Рекомендуемые значения:  
 DragonST: 35  
 DragonHF: 30  
 Mosquito: 30  
 Revo: 35  
 RapidoHF: 43  
 
-`variable_cooling_tube_length` is the length of the cooling tube. Recommended values are:  
+`variable_cooling_tube_length` — это длина охлаждающей трубки. Рекомендуемые значения:  
 DragonST: 15  
 DragonHF: 10  
 Mosquito: 20  
@@ -264,53 +264,53 @@ RapidoHF: 22
 
 <p align="center"><img src="Configuring-mmu_macro_vars/tip_forming_parameters.png" width="50%"></p>
 
-`variable_initial_cooling_speed`is the initial slow movement (mm/s) to solidify the tip and cool the string if formed.  
+`variable_initial_cooling_speed` — это начальное медленное перемещение (мм/с) для затвердевания кончика и охлаждения паутины, если образовалась.  
 
-`variable_final_cooling_speed` is the fast movement (mm/s) speed for tip forming.  If too fast, the tip will deform while ejecting. If too slow there will be long strings and no separation from the melt pool, leaving a string with a blob on the end of the string.  
+`variable_final_cooling_speed` — это скорость быстрого перемещения (мм/с) для формирования кончика. Если слишком быстро, кончик деформируется при выталкивании. Если слишком медленно, будут длинные нити и не будет разделения от расплавленной ванны, оставляя нить с каплей на конце нити.  
 
-`variable_cooling_moves` is the number of back-and-forth cooling moves to make. 2-4 cooling moves is a good place to start.  
+`variable_cooling_moves` — это количество возвратно-поступательных ходов охлаждения. 2-4 хода охлаждения — хорошее место для начала.  
 
-`variable_use_skinnydip` enables "skinny dip" movement. Skinny dip pushes the sting on the end of the filament tip back in the melt pool quickly and for a short time to melt the string off the tip. So, if you see lots of stringing on your formed tips, this may be an option.  
+`variable_use_skinnydip` включает перемещение «skinny dip». Skinny dip быстро проталкивает нить на конце кончика филамента обратно в расплавленную ванну на короткое время, чтобы расплавить нить с кончика. Так что, если вы видите много паутины на сформированных кончиках, это может быть опцией.  
 
-`variable_skinnydip_distance` is the distance to reinsert filament into hotend starting from end of cooling tube. Not enough and there will still be strings, too much and you'll pick up blobs on the end of your filament tip from the melt pool.  
+`variable_skinnydip_distance` — это расстояние для повторного вставления филамента в хотенд, начиная с конца охлаждающей трубки. Недостаточно — всё ещё будут нити, слишком много — вы поднимете капли на конце кончика филамента из расплавленной ванны.  
 
-`variable_dip_insertion_speed` is a medium to slow insertion speed, just long enough to melt the fine hairs, too slow will pull up molten filament.  
+`variable_dip_insertion_speed` — это средняя или медленная скорость вставления, достаточно долгая, чтобы расплавить тонкие волоски, слишком медленно — поднимет расплавленный филамент.  
 
-`variable_dip_extraction_speed` should be around 2x Insertion speed to prevents forming new hairs.  
+`variable_dip_extraction_speed` должна быть около 2x скорости вставления, чтобы предотвратить образование новых волосков.  
 
-`variable_melt_zone_pause` how long to pause in the melt zone during a skinny dip move.  
+`variable_melt_zone_pause` — как долго делать паузу в зоне плавления во время перемещения skinny dip.  
 
-`variable_cooling_zone_pause` is how long to pause in the cooling tube after a skinny dip move.  
+`variable_cooling_zone_pause` — это то, как долго делать паузу в охлаждающей трубке после перемещения skinny dip.  
 
-`variable_use_fast_skinnydip` tells Happy Hare to skip changing nozzle temperature during skinny dip moves.  
+`variable_use_fast_skinnydip` говорит Happy Hare пропустить изменение температуры сопла во время перемещений skinny dip.  
 
-`variable_parking_distance` is the parking position of the filament at the end of tip forming. Setting this to zero (0) will leave the filament wherever it ends up after tip forming.  
+`variable_parking_distance` — это позиция парковки филамента в конце формирования кончика. Установка этого на ноль (0) оставит филамент там, где он окажется после формирования кончика.  
 
-`variable_extruder_eject_speed` is the speed used to move the filament to  `variable_parking_distance`.
+`variable_extruder_eject_speed` — это скорость, используемая для перемещения филамента к `variable_parking_distance`.
 
 <br>
 
 ## ![#f03c15](resources/f03c15.png) ![#c5f015](resources/c5f015.png) ![#1589F0](resources/1589F0.png) \_MMU\_CLIENT\_VARS
 
-These are variables used in general print and MMU moves.  
+Это переменные, используемые в общих перемещениях печати и MMU.  
 
-`variable_retract` is the distance for retracts and un-retracts on pause. Important to note that this is NOT performed during a print or MMU error because Happy Hare will manage the retraction in that case.  This is useful for regular pauses during a print or if the MMU is disabled.
+`variable_retract` — это расстояние для ретракций и отмен ретракций при паузе. Важно отметить, что это НЕ выполняется во время печати или ошибки MMU, потому что Happy Hare будет управлять ретракцией в этом случае. Это полезно для обычных пауз во время печати или если MMU отключён.
 
-`variable_retract_speed` the speed of the above retraction movement.
+`variable_retract_speed` — скорость вышеуказанного перемещения ретракции.
 
-`variable_unretract_speed` is the speed Happy Hare will unretract.
+`variable_unretract_speed` — это скорость, с которой Happy Hare отменит ретракцию.
 
-`variable_reset_ttg_on_cancel` similar to `reset_ttg` on print end, this tell Happy Hare whether to reset the tool to gate map at the end of the print. Typically, the tool to gate map is not changed unless you switch filament colors or change the endless spool settings. Leaving this one `False` will save you from having to redo the tool to gate map on every print.  See [Gate Map](Tool-and-Gate-Maps#---gate-map) for explaination on how to map the gates. Usually `False`.
+`variable_reset_ttg_on_cancel` аналогично `reset_ttg` в конце печати, это говорит Happy Hare, сбрасывать ли карту tool-to-gate в конце печати. Обычно карта tool-to-gate не меняется, если только вы не переключаете цвета филамента или не меняете настройки endless spool. Оставив это `False`, вы избавите себя от необходимости перенастраивать карту tool-to-gate на каждой печати. См. [Карта гейтов](Tool-and-Gate-Maps#---карта-гейтов) для объяснения, как маппировать гейты. Обычно `False`.
 
-`variable_eject_tool_on_cancel` tells Happy Hare whether or not to eject the filament out of the extruder and back to the buffer when print is cancelled. If set to `False` the filament will remain loaded. This one is up to your preference.
+`variable_eject_tool_on_cancel` говорит Happy Hare, извлекать ли филамент из экструдера и обратно в буфер при отмене печати. Если установлено `False`, филамент останется загруженным. Это на ваше усмотрение.
 
-`variable_user_pause_extension` is any command or code you want executed after a base pause. For instance, you may want to change the status of the printer LEDs through the Klipper Led Effect add on, in which case you'd have something like `variable_user_pause_extension: status_pause`  
+`variable_user_pause_extension` — любая команда или код, который вы хотите выполнить после базовой паузы. Например, вы можете захотеть изменить статус LED принтера через дополнение Klipper Led Effect, в этом случае у вас будет что-то вроде `variable_user_pause_extension: status_pause`  
 
-`variable_user_resume_extension` any command or code you want executed before a base resume. Following the above, you could set the leds to the printing status, `variable_user_resume_extension: status_printing` 
+`variable_user_resume_extension` — любая команда или код, который вы хотите выполнить перед базовым возобновлением. Следуя выше, вы можете установить LED на статус печати, `variable_user_resume_extension: status_printing` 
 
-`variable_user_cancel_extension` any command or code you want executed before a base cancel. This could be useful if you want something to happen after canceling a print.
+`variable_user_cancel_extension` — любая команда или код, который вы хотите выполнить перед базовой отменой. Это может быть полезно, если вы хотите, чтобы что-то произошло после отмены печати.
 
-The following are alias macros for tool change (filament swap) commands:  
+Следующие — макросы псевдонимов для команд смены инструмента (замена филамента):  
 
 ```yaml
 [gcode_macro T0]
@@ -333,21 +333,21 @@ gcode: MMU_CHANGE_TOOL TOOL=7
 
 <br>
 
-## Time Saving Tip
+## Совет по экономии времени
 
 > [!TIP]  
-> It's worth noting, and a very useful feature, that all the macro configuration variables (in `mmu_macro_vars.cfg`) can be modified at runtime without restarting Klipper using the standard klipper variable setting command `SET_GCODE_VARIABLE`. For example, if you have Blobifier purging macro configured as a post load extension you can disable it with (making sure to pick the correct macro name and get value quoting correct):
+> Стоит отметить, и это очень полезная функция, что все переменные конфигурации макросов (в `mmu_macro_vars.cfg`) могут быть изменены во время выполнения без перезапуска Klipper с использованием стандартной команды установки переменных klipper `SET_GCODE_VARIABLE`. Например, если у вас настроен макрос продувки Blobifier как расширение пост-загрузки, вы можете отключить его с помощью (убедившись, что выбрали правильное имя макроса и правильно указали значение):
 >
 > ```yaml
 > SET_GCODE_VARIABLE MACRO=_MMU_SEQUENCE_VARS VARIABLE=user_post_load_extension VALUE="''"
 > ```
 >
-> This ability is a real time saver when experimenting.  Remember that you must manually update `mmu_macro_vars.cfg` to make changes persistent accross klipper restarts.
+> Эта возможность — реальная экономия времени при экспериментах. Помните, что вы должны вручную обновить `mmu_macro_vars.cfg`, чтобы сделать изменения постоянными между перезапусками klipper.
 
 <br>
 
 ---
 
-That about sums it up. That's a lot to take in, so take your time and drink lots of coffee. You'll get there in time!
+Это примерно подводит итог. Это много для восприятия, так что не спешите и пейте много кофе. Вы доберётесь туда со временем!
 
 <p align="center"><img src="Configuring-mmu_macro_vars/coffee_time.gif"></p>

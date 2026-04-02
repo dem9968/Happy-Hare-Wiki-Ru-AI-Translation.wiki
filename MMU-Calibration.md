@@ -1,15 +1,15 @@
-#### Page Sections:
+#### Разделы страницы:
 
-MMU/AFC's are divided into three basic classes (type [A](Conceptual-MMU#---type-a), [B](Conceptual-MMU#---type-b) & [C](Conceptual-MMU#---type-c)) as described [here](Conceptual-MMU).
+MMU/AFC делятся на три основных класса (типы [A](Conceptual-MMU#---type-a), [B](Conceptual-MMU#---type-b) и [C](Conceptual-MMU#---type-c)), как описано [здесь](Conceptual-MMU).
 
-Each type have similar but different calibration steps hence the separate guides.
+Каждый тип имеет схожие, но различные шаги калибровки, поэтому отдельные руководства.
 
 > [!NOTE]  
-> In all cases it is necessary to [calibrate the toolhead](Blobbing-and-Stringing#---calibrating-toolhead) dimensions. This not only provides highly accurate loading and unloading but also allows for automatic calculations of purge volumes, etc. If you have a `toolhead` sensor this is very automated! Alternatively the guide will aid in manual calibration or you can [review documentation](Happy-Hare-Parameters#---toolhead-loading--unloading) for user submitted values.
+> Во всех случаях необходимо [откалибровать размеры тулхеда](Blobbing-and-Stringing#---калибровка-тулхеда). Это не только обеспечивает высокоточную загрузку и выгрузку, но также позволяет автоматически рассчитывать объёмы продувки и т.д. Если у вас есть сенсор `toolhead`, это очень автоматизировано! В качестве альтернативы руководство поможет при ручной калибровке или вы можете [просмотреть документацию](Happy-Hare-Parameters#---загрузка--выгрузка-тулхеда) для значений, предоставленных пользователями.
 
 ## ![#f03c15](resources/f03c15.png) ![#c5f015](resources/c5f015.png) ![#1589F0](resources/1589F0.png) Type-A
 
-Examples of Type-A include:
+Примеры Type-A включают:
 <br>
 &bull; ERCF<br>
 &bull; Tradrack<br>
@@ -19,13 +19,13 @@ Examples of Type-A include:
 &bull; 3DChameleon<br>
 &bull; VVD<br>
 
-View [calibration steps](MMU-Calibration-TypeA) for type-A
+Смотрите [шаги калибровки](MMU-Calibration-TypeA) для типа A
 
 <br>
 
 ## ![#f03c15](resources/f03c15.png) ![#c5f015](resources/c5f015.png) ![#1589F0](resources/1589F0.png) Type-B
 
-Examples of Type-B include:
+Примеры Type-B включают:
 <br>
 &bull; QuattroBox<br>
 &bull; Box Turtle<br>
@@ -33,10 +33,10 @@ Examples of Type-B include:
 &bull; Angry Beaver<br>
 &bull; 3MS<br>
 
-View [calibration steps](MMU-Calibration-TypeB) for type-B
+Смотрите [шаги калибровки](MMU-Calibration-TypeB) для типа B
 
 <br>
 
 ## ![#f03c15](resources/f03c15.png) ![#c5f015](resources/c5f015.png) ![#1589F0](resources/1589F0.png) Type-C
 
-For calibration steps for type-C use a blend of the above
+Для шагов калибровки типа C используйте комбинацию вышеуказанных

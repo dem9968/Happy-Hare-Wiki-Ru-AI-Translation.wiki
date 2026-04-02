@@ -1,38 +1,38 @@
-#### Page Sections:
+#### Разделы страницы:
 
-- [Runout Detection](#---Runout-Detection)
-- [Optional Encoder](#---Optional-Encoder)
-- [Clog Detection](#---Clog-Detection)
-- [EndlessSpool](#---EndlessSpool)
-  - [Designated Waste Gate](#EndlessSpool-Designated-Waste-Gate-Option)
-- [Flowrate Monitoring](#---Flowrate-Monitoring)
+- [Обнаружение окончания филамента](#---обнаружение-окончания-филамента)
+- [Опциональный энкодер](#---опциональный-энкодер)
+- [Обнаружение засора](#---обнаружение-засора)
+- [EndlessSpool](#---endlessspool)
+  - [Назначенный гейт отходов](#endlessspool-назначенный-гейт-отходов)
+- [Мониторинг расхода](#---мониторинг-расхода)
 
-## ![#f03c15](resources/f03c15.png) ![#c5f015](resources/c5f015.png) ![#1589F0](resources/1589F0.png) Runout Detection
+## ![#f03c15](resources/f03c15.png) ![#c5f015](resources/c5f015.png) ![#1589F0](resources/1589F0.png) Обнаружение окончания филамента
 
-Filament runout detection will be enabled if you have suitable sensors configured. These sensors include the `mmu_gate` sensor, all `pre_gate` sensors and the encoder. When this occurs the print will pause and allow you to replace filament before proceeding. If EndlessSpool is enabled this filament replacement can be automatic. In addition if the MMU is enabled with an encoder it is able to detect clogs.
+Обнаружение окончания филамента будет включено, если у вас настроены подходящие сенсоры. К этим сенсорам относятся сенсор `mmu_gate`, все сенсоры `pre_gate` и энкодер. Когда это произойдёт, печать приостановится и позволит вам заменить филамент перед продолжением. Если EndlessSpool включён, эта замена филамента может быть автоматической. Кроме того, если MMU включён с энкодером, он способен обнаруживать засоры.
 
-The runout sensors are included in the list displayed by the `MMU_SENSORS` command:
+Сенсоры окончания включены в список, отображаемый командой `MMU_SENSORS`:
 
 ```yaml
     sync_feedback_tension: open
     toolhead: open
-    mmu_gate: open                # Runout capable
+    mmu_gate: open                # Поддерживает обнаружение окончания
     extruder: open
-    mmu_pre_gate_0: TRIGGERED     # Runout capable
-    mmu_pre_gate_1: TRIGGERED     # Runout capable
-    mmu_pre_gate_2: TRIGGERED     # Runout capable
-    mmu_pre_gate_3: open          # Runout capable
-    mmu_pre_gate_4: TRIGGERED     # Runout capable
-    mmu_pre_gate_5: open          # Runout capable
-    mmu_pre_gate_6: open          # Runout capable
-    mmu_pre_gate_7: open          # Runout capable
-    mmu_pre_gate_8: TRIGGERED     # Runout capable
+    mmu_pre_gate_0: TRIGGERED     # Поддерживает обнаружение окончания
+    mmu_pre_gate_1: TRIGGERED     # Поддерживает обнаружение окончания
+    mmu_pre_gate_2: TRIGGERED     # Поддерживает обнаружение окончания
+    mmu_pre_gate_3: open          # Поддерживает обнаружение окончания
+    mmu_pre_gate_4: TRIGGERED     # Поддерживает обнаружение окончания
+    mmu_pre_gate_5: open          # Поддерживает обнаружение окончания
+    mmu_pre_gate_6: open          # Поддерживает обнаружение окончания
+    mmu_pre_gate_7: open          # Поддерживает обнаружение окончания
+    mmu_pre_gate_8: TRIGGERED     # Поддерживает обнаружение окончания
 ```
 
 
-## ![#f03c15](resources/f03c15.png) ![#c5f015](resources/c5f015.png) ![#1589F0](resources/1589F0.png) Optional Encoder
+## ![#f03c15](resources/f03c15.png) ![#c5f015](resources/c5f015.png) ![#1589F0](resources/1589F0.png) Опциональный энкодер
 
-This is a device that measures the movement of filament and can be used for detecting and loading/unloading filament at the gate; validating that slippage is not occurring; runout and clog detection; flow rate verification and more. The following is an output of the `MMU_ENCODER` command to control and view the encoder:
+Это устройство измеряет перемещение филамента и может быть использовано для обнаружения и загрузки/выгрузкой филамента у гейта; проверки отсутствия проскальзывания; обнаружения окончания и засора; проверки расхода и многого другого. Ниже приведён вывод команды `MMU_ENCODER` для управления и просмотра энкодера:
 
 > MMU\_ENCODER
 
@@ -44,51 +44,51 @@ This is a device that measures the movement of filament and can be used for dete
     Flowrate: 0 %
 ```
 
-Normally the encoder is automatically enabled when needed and disabled when not printing. It can be explicitly disabled with:
+Обычно энкодер автоматически включается, когда это необходимо, и отключается, когда печать не идёт. Его можно явно отключить с помощью:
 
 > MMU\_ENCODER ENABLE=0
 
 <ul>
-  <li>The encoder, when calibrated, measures the movement of filament through it.  It should closely follow movement of the gear or extruder steppers but can drift over time.</li>
-  <li>If enabled the clog/runout detection length is the maximum distance the extruder is allowed to move without the encoder seeing it.
- A difference equal or greater than this value will trigger the clog/runout logic in Happy Hare</li>
-  <li>If clog detection is in `automatic` mode the `Trigger headroom` represents the distance that Happy Hare will aim to keep the clog detection from firing.  Generally around 6mm - 8mm is good starting point.</li>
-  <li>The minimum observed headroom represents how close (in mm) clog detection came to firing since the last toolchange. This is useful for tuning your detection length (manual config) or trigger headroom (automatic config)</li>
-<li>Finally the `Flowrate` will provide an averaged % value of the mismatch between extruder extrusion and measured movement. Whilst it is not possible for this to be real-time accurate it should average above 94%. If not it indicates that you may be trying too extrude too fast.</li>
+  <li>Энкодер, при калибровке, измеряет перемещение филамента через него. Он должен closely следовать за перемещением шаговых двигателей шестерни или экструдера, но может дрейфовать со временем.</li>
+  <li>Если включён, длина обнаружения засора/окончания — это максимальное расстояние, на которое экструдер может переместиться без того, чтобы энкодер это заметил.
+ Разница, равная или превышающая это значение, активирует логику засора/окончания в Happy Hare</li>
+  <li>Если обнаружение засора в режиме `automatic`, `Trigger headroom` представляет расстояние, которое Happy Hare будет стремиться поддерживать, чтобы обнаружение засора не срабатывало. Обычно около 6 мм - 8 мм — хорошая отправная точка.</li>
+  <li>Минимальный наблюдаемый запас показывает, насколько близко (в мм) обнаружение засора подошло к срабатыванию с момента последней смены инструмента. Это полезно для настройки длины обнаружения (ручная настройка) или запаса срабатывания (автоматическая настройка)</li>
+<li>Наконец, `Flowrate` предоставит усреднённое % значение несоответствия между экструзией экструдера и измеренным перемещением. Хотя это не может быть точным в реальном времени, в среднем должно быть выше 94%. Если нет, это указывает на то, что вы, возможно, пытаетесь экструрировать слишком быстро.</li>
 </ul>
 
 <br>
 
-## ![#f03c15](resources/f03c15.png) ![#c5f015](resources/c5f015.png) ![#1589F0](resources/1589F0.png) Clog Detection
+## ![#f03c15](resources/f03c15.png) ![#c5f015](resources/c5f015.png) ![#1589F0](resources/1589F0.png) Обнаружение засора
 
-This is a useful feature that may save a print if the extruder clogs because it will promptly pause the print given you the chance to unblock and resume printing.
+Это полезная функция, которая может спасти печать, если экструдер засорится, потому что она быстро приостановит печать, давая вам шанс прочистить и возобновить печать.
 
-If the MMU has an encoder it can be used to detect filament movement by comparing filament extruded to that measured. If this is ever greater than the `mmu_calibration_clog_length` (stored in `mmu_vars.cfg`) the runout/clog detection logic is triggered because it means that either the filament is not present (runout) or has stopped moving (clog).
+Если MMU имеет энкодер, его можно использовать для обнаружения перемещения филамента путём сравнения экструдированного филамента с измеренным. Если это когда-либо превысит `mmu_calibration_clog_length` (хранится в `mmu_vars.cfg`), срабатывает логика обнаружения окончания/засора, потому это означает, что либо филамент отсутствует (окончание), либо перестал двигаться (засор).
 
-If it is determined to be a clog, the printer will pause in the usual manner and require fixing followed by `RESUME` to continue. If a runout is determined and EndlessSpool is enabled the fragment of filament will be unloaded, the current tool will be remapped to the next specified gate, and printing will automatically continue.
+Если определено, что это засор, принтер приостановится обычным образом и потребует устранения, а затем `RESUME` для продолжения. Если определено окончание и EndlessSpool включён, фрагмент филамента будет выгружен, текущий инструмент будет переназначен на следующий указанный гейт, и печать автоматически продолжится.
 
-Clog detection functionality is enabled with the `encoder_clog_detection_enabled` parameter in `mmu_parameters.cfg`. Setting `encoder_clog_detection_enabled: 1` enables clog detection employing the static clog detection length. Setting `encoder_clog_detection_enabled: 2` will enable automatic adjustment of the detection length and Happy Hare will periodically update the calibration value based on what it learns about your system. Whilst this doesn't guarantee you won't get a false trigger it will continually self-tune until false triggers no longer occur. The automatic algorithm is controlled by two variables in the `[mmu_encoder]` section of `mmu_hardware.cfg`:
+Функциональность обнаружения засора включается параметром `encoder_clog_detection_enabled` в `mmu_parameters.cfg`. Установка `encoder_clog_detection_enabled: 1` включает обнаружение засора с использованием статической длины обнаружения засора. Установка `encoder_clog_detection_enabled: 2` включит автоматическую корректировку длины обнаружения, и Happy Hare будет периодически обновлять значение калибровки на основе того, что он узнаёт о вашей системе. Хотя это не гарантирует отсутствие ложных срабатываний, он будет постоянно самонастраиваться, пока ложные срабатывания не прекратятся. Автоматический алгоритм управляется двумя переменными в разделе `[mmu_encoder]` файла `mmu_hardware.cfg`:
 
 ```yaml
-desired_headroom: 5.0  # The runout headroom that Happy Hare will attempt to maintain (closest MMU comes to triggering runout)
-average_samples: 4     # The "damping" effect of last measurement. Higher value means clog_length will be reduced more slowly
+desired_headroom: 5.0  # Запас окончания, который Happy Hare будет стремиться поддерживать (насколько близко MMU подходит к срабатыванию окончания)
+average_samples: 4     # «Демпфирующий» эффект последнего измерения. Более высокое значение означает, что длина засора будет уменьшаться медленнее
 ```
 
-These default values makes the autotune logic try to maintain 5mm of "headroom" from the trigger point. If you have very fast movements defined in your custom macros or a very long bowden tube you might want to increase this a little. The `average_samples` is purely the damping of the statistical sampling. Higher values means the automatic adjustments will be slower.
+Эти значения по умолчанию заставляют логику автонастройки стремиться поддерживать 5 мм «запаса» от точки срабатывания. Если у вас очень быстрые перемещения, определённые в ваших пользовательских макросах, или очень длинная боуден-трубка, вы можете немного увеличить это. `average_samples` — это исключительно демпфирование статистической выборки. Более высокие значения означают, что автоматические корректировки будут медленнее.
 
 <br>
 
 ## ![#f03c15](resources/f03c15.png) ![#c5f015](resources/c5f015.png) ![#1589F0](resources/1589F0.png) EndlessSpool
 
-As mentioned earlier, EndlessSpool will, if configured, spring into action when a filament runs out. It effectively allows a sequence of filament spools to be used under the same tool number. This means that if a particular color runs out during a print, another spool of the same color can take over. When a runout occurs it will map the current tool to the next gate in the defined sequence (see below) and continue printing. To see the current EndlessSpool groups simply run this command with no parameters:
+Как упоминалось ранее, EndlessSpool, если настроен, активируется, когда филамент заканчивается. Это эффективно позволяет использовать последовательность катушек филамента под одним и тем же номером инструмента. Это означает, что если определённый цвет заканчивается во время печати, другая катушка того же цвета может взять на себя. Когда происходит окончание, он переназначит текущий инструмент на следующий гейт в определённой последовательности (см. ниже) и продолжит печать. Чтобы увидеть текущие группы EndlessSpool, просто выполните эту команду без параметров:
 
 > MMU\_ENDLESS\_SPOOL
 
-To enable or disable the functionality use:
+Для включения или отключения функциональности используйте:
 
 > MMU\_ENDLESS\_SPOOL ENABLE=0|1
 
-To set / change grouping you must specify a list which is the same length as the number of gates you have on your MMU where each position indicates the group membership for that gate. For example:
+Для установки / изменения группировки вы должны указать список, длина которого равна количеству гейтов на вашем MMU, где каждая позиция указывает принадлежность к группе для этого гейта. Например:
 
 > MMU\_ENDLESS\_SPOOL GROUPS=1,2,3,1,2,3,1,2,3
 
@@ -115,42 +115,42 @@ To set / change grouping you must specify a list which is the same length as the
     Gate #8(B) -> T8, Material: ABS, Color: black, Status: Buffered
 ```
 
-**Explaination:** Here three groups are defined. ES\_Group\_1 consisting of gates 0, 3 and 6; ES\_Group\_2 consisting of gates 1, 4 and 7; ES\_Group\_3 consisting of gates 2, 5 and 8. The first paragraph indicates how each tool would cycle through gates and the second paragraph is a remining of what filament is loaded into each gate.
+**Объяснение:** Здесь определены три группы. ES\_Group\_1, состоящий из гейтов 0, 3 и 6; ES\_Group\_2, состоящий из гейтов 1, 4 и 7; ES\_Group\_3, состоящий из гейтов 2, 5 и 8. Первый абзац показывает, как каждый инструмент будет циклически проходить через гейты, а второй абзац — напоминание о том, какой филамент загружен в каждый гейт.
 
-Since EndlessSpool is not something that triggers very often you can use the following to simulate the action and familiarize yourself with its action and validate it is correctly setup prior to needing it:
+Поскольку EndlessSpool — это не то, что срабатывает очень часто, вы можете использовать следующее для имитации действия и ознакомления с его работой, а также проверки правильности настройки до того, как он понадобится:
 
 > MMU\_TEST\_RUNOUT
 
-This will emulate a filament runout and force the MMU to interpret it as a true runout and not a possible clog. The MMU will then run the following sequence:
+Это эмулирует окончание филамента и заставит MMU интерпретировать это как истинное окончание, а не возможный засор. Затем MMU выполнит следующую последовательность:
 
 <ul>
-  <li>Move the toolhead up a little (defined by `z_hop_height_toolchange` & `z_hop_speed`) to avoid blobs
-  <li>Call the unloading sequence macros (defined in `mmu_sequence.cfg`). By default this will quickly move the toolhead to your defined parking area
-  <li>Perform the toolchange and map the new gate in the sequence
-  <li>Call the loading sequence macros (defined in `mmu_sequence.cfg`)
-  <li>Move the toolhead back down the final amount and resume the print
+  <li>Поднять тулхед немного (определено `z_hop_height_toolchange` и `z_hop_speed`), чтобы избежать натеканий
+  <li>Вызвать макросы последовательности выгрузки (определены в `mmu_sequence.cfg`). По умолчанию это быстро переместит тулхед в вашу определённую зону парковки
+  <li>Выполнить смену инструмента и назначить новый гейт в последовательности
+  <li>Вызвать макросы последовательности загрузки (определены в `mmu_sequence.cfg`)
+  <li>Опустить тулхед обратно на финальное расстояние и возобновить печать
 </ul>
 
-The default supplied sequence macros work well and provide lots of configuration and extension options.
+Поставляемые по умолчанию макросы последовательности работают хорошо и предоставляют множество опций конфигурации и расширения.
 
-If you ever get confused you can reset the EndlessSpool groups to the default "one gate per tool" by running:
+Если вы когда-либо запутаетесь, вы можете сбросить группы EndlessSpool на значения по умолчанию «один гейт на инструмент», выполнив:
 
 > MMU\_ENDLESS\_SPOOL RESET=1
 
 > [!TIP]  
-> Similar to Tool-to-Gate mapping, EndlessSpool is best visualized and modified using KlipperScreen Happy Hare edition.
+> Аналогично маппингу Tool-to-Gate, EndlessSpool лучше всего визуализировать и изменять с помощью KlipperScreen Happy Hare edition.
 
-### EndlessSpool Designated Waste Gate Option
+### EndlessSpool Назначенный гейт отходов
 
-When EndlessSpool activates, the remains of the filament is feed back into the respective buffer. In certain compact buffer designs this can lead to the end of the filament escaping into neighboring buffers and causes those to get tangled. While this is best solved with clear separation between buffers, this is an option to designate one gate as the "waste gate".  Then when unloading the fragment is sent to this designated gate where special measures can be taken to contain the retracted filament. This option is enabled by the `endless_spool_eject_gate` parameter in `mmu_parameters.cfg`.
+Когда EndlessSpool активируется, остатки филамента подаются обратно в соответствующий буфер. В некоторых компактных конструкциях буфера это может привести к тому, что конец филамента вырвется в соседние буферы и вызовет их запутывание. Хотя это лучше всего решается чётким разделением между буферами, есть опция назначить один гейт как «гейт отходов». Затем при выгрузке фрагмент отправляется в этот назначенный гейт, где можно принять специальные меры для содержания убранного филамента. Эта опция включается параметром `endless_spool_eject_gate` в `mmu_parameters.cfg`.
 
 > [!NOTE]  
 >
-> - It is only recommended to use this if you have a problem because one implication is that all "pre-gate" runout sensors are disabled - the end of the filament has to pass completely through the gate before runout is detected because the selector will need to be able to move to another gate.
-> - This option may be incompatible with type-B or C MMU designs
+> - Рекомендуется использовать это только если у вас есть проблема, потому что одно из последствий — все сенсоры окончания «перед гейтом» отключены — конец филамента должен полностью пройти через гейт, прежде чем будет обнаружено окончание, потому что селектору нужно будет иметь возможность переместиться к другому гейту.
+> - Эта опция может быть несовместима с конструкциями MMU типа B или C
 
 <br>
 
-## ![#f03c15](resources/f03c15.png) ![#c5f015](resources/c5f015.png) ![#1589F0](resources/1589F0.png) Flowrate Monitoring
+## ![#f03c15](resources/f03c15.png) ![#c5f015](resources/c5f015.png) ![#1589F0](resources/1589F0.png) Мониторинг расхода
 
-This experimental feature uses the measured filament movement of the encoder to assess the % flowrate being achieved. If you print too fast or with a hotend that is too cold you will get a decreased % flowrate and under extrusion problems. The encoder driver with Happy Hare updates a printer variable called `printer['mmu_encoder mmu_encoder'].flow_rate` with the % measured flowrate. Whilst it is impossible for this value to be instantaneously accurate, if it tracks below about 94% it is likely you have some under extrusion problems and should slow down your print. Note this is best monitored in the [KlipperScreen-HappyHare edition](https://github.com/moggieuk/KlipperScreen-Happy-Hare-Edition) application.
+Эта экспериментальная функция использует измеренное перемещение филамента энкодером для оценки % достигаемого расхода. Если вы печатаете слишком быстро или с хотендом, который слишком холодный, вы получите сниженный % расхода и проблемы с недоэкструзией. Драйвер энкодера с Happy Hare обновляет переменную принтера `printer['mmu_encoder mmu_encoder'].flow_rate` с измеренным % расхода. Хотя невозможно, чтобы это значение было мгновенно точным, если оно отслеживается ниже примерно 94%, вероятно, у вас есть проблемы с недоэкструзией и следует замедлить печать. Обратите внимание, что это лучше всего мониторить в приложении [KlipperScreen-HappyHare edition](https://github.com/moggieuk/KlipperScreen-Happy-Hare-Edition).

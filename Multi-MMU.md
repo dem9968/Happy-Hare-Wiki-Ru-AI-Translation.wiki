@@ -1,51 +1,51 @@
-#### Page Sections:
+#### Разделы страницы:
 
-- [Multiple MMUs](#---multiple-mmus)
-- [Setting up "touch" on multiple gear steppers](#---touch-homing-on-multiple-gear-steppers)
+- [Несколько MMU](#---несколько-mmu)
+- [Настройка «touch» на нескольких шаговых двигателях шестерни](#---настройка-touch-хоуминга-на-нескольких-шаговых-двигателях-шестерни)
 
-This page explains more complex setup of multiple MMU's and the setup of "touch" homing operation for multiple gear steppers
+На этой странице объясняется более сложная настройка нескольких MMU и настройка операции «touch» хоуминга для нескольких шаговых двигателей шестерни.
 
 > [!IMPORTANT]  
-> Multi-MMU ability only supports type-B MMU's and not type-A with a Linear Selector. E.g. you cannot operation two ERCF's as one. This limitation will be lifted in a future release.
+> Функция Multi-MMU поддерживает только MMU типа B и не поддерживает тип A с линейным селектором. Например, вы не можете использовать два ERCF как один. Это ограничение будет снято в будущем выпуске.
 
 <br>
 
-## ![#f03c15](resources/f03c15.png) ![#c5f015](resources/c5f015.png) ![#1589F0](resources/1589F0.png) Multiple MMUs
+## ![#f03c15](resources/f03c15.png) ![#c5f015](resources/c5f015.png) ![#1589F0](resources/1589F0.png) Несколько MMU
 
-Since v3.0.2 Happy Hare is able to support multiple MMU's multiplexed together to form a single unit. The most common situation is the combining of multiple type-B MMU's like Box Turtle or Night Owl together. So long as the units are fundamentally similar in operation (technically share the same `mmu_parmeters.cfg`) they can be combined.  I.e. you cannot combine an ERCF with a BoxTurtle (at lest not yet - that support is planned in the future).
+Начиная с v3.0.2 Happy Hare может поддерживать несколько MMU, мультиплексированных вместе для формирования единого блока. Наиболее распространённая ситуация — объединение нескольких MMU типа B, таких как Box Turtle или Night Owl. Пока блоки принципиально схожи в работе (технически используют один и тот же `mmu_parameters.cfg`), их можно объединить. Т.е. вы не можете объединить ERCF с BoxTurtle (по крайней мере, пока — эта поддержка планируется в будущем).
 
-To combine MMU's you would connect the bowden output from each to a combiner/splitter thus merging them together before the toolhead. You then need to make them look like a logical larger MMU by adjusting configuration as described here.
+Для объединения MMU вы подключите выход боудена от каждого к комбайнеру/сплиттеру, объединяя их вместе перед тулхедом. Затем вам нужно сделать их логически большим MMU, скорректировав конфигурацию, как описано здесь.
 
 > [!NOTE]  
-> The Happy Hare installer can only be used to setup the first MMU. You will need to augment `mmu_hardware.cfg` manually with the configuration for additional units
+> Установщик Happy Hare может быть использован только для настройки первого MMU. Вам нужно будет дополнить `mmu_hardware.cfg` вручную конфигурацией для дополнительных блоков
 
 <br>
 
-### 1. Adjust `num_gates`
+### 1. Скорректируйте `num_gates`
 
-Normally `num_gates` is an integer representing the total number of gates/lanes on your MMU. To support multiple units you simply specify a comma separated list with the number of gates in each unit. For example, if you have two Box Turtle with 4 gates each, you would specify:
+Обычно `num_gates` — это целое число, представляющее общее количество гейтов/линий на вашем MMU. Для поддержки нескольких блоков вы просто указываете список через запятую с количеством гейтов в каждом блоке. Например, если у вас два Box Turtle по 4 гейта каждый, вы укажете:
 
 ```yaml
 [mmu_machine]
 num_gates: 4,4
 ```
 
-Happy Hare will see this as a 8-gate MMU but will know it is broken into two units.
+Happy Hare увидит это как 8-гейтовый MMU, но будет знать, что он разделён на два блока.
 
 <br>
 
-### 2. Variable Bowden Lenghts
+### 2. Переменные длины боудена
 
-Since you are connecting different MMU's together the bowden length of each will be different. Therefore it is necessary to override the default and tell Happy Hare that each bowden length can be different by (uncommenting and) setting:
+Поскольку вы подключаете разные MMU вместе, длина боудена у каждого будет разной. Поэтому необходимо переопределить значение по умолчанию и указать Happy Hare, что каждая длина боудена может быть разной, раскомментировав и установив:
 ```yml
 variable_bowden_lengths: 1
 ```
 
 <br>
 
-### 3. Define extra gear steppers
+### 3. Определите дополнительные шаговые двигатели шестерни
 
-You must extend the definition of gear steppers for additional units in the same way you did for the first unit. Make sure the gate/lane numbering is contiguous.
+Вы должны расширить определение шаговых двигателей шестерни для дополнительных блоков так же, как вы сделали для первого блока. Убедитесь, что нумерация гейтов/линий непрерывна.
 
 ```yaml
 # Filament Drive Gear_4 --------------------------
@@ -59,14 +59,14 @@ enable_pin: !mmu2:MMU_GEAR_ENABLE_4
 ```
 
 > [!IMPORTANT]  
-> It is unlikely that you have spare pins on your existing MMU thus you will also need to configure the additional mcu and create aliases (`mmu2` is used in this example) or specify the additional pins directly in the config file. Aliases are recommended so you might want to add another section to `mmu.cfg` with new pins
+> Маловероятно, что у вас есть свободные пины на вашем существующем MMU, поэтому вам также нужно будет настроить дополнительный MCU и создать псевдонимы (`mmu2` используется в этом примере) или указать дополнительные пины напрямую в файле конфигурации. Псевдонимы рекомендуются, поэтому вы можете добавить ещё один раздел в `mmu.cfg` с новыми пинами
 
 <br>
 
-### 4. Update `[mmu_sensors]`
+### 4. Обновите `[mmu_sensors]`
 
-A default Happy Hare setup will define a single pin for each sensor. However in a multi-mmu setup it is possible for some sensors to be "per-unit". These include: `gate_switch_pin`, `sync_feedback_tension_pin` and `sync_feedback_compression_pin`. For these sensors you can specify a list of pins in the order of MMU units.
-<br>For example, here is a setup for 2x Box Turtle each with it's own "hub" aka gate_sensor and "turtle neck" aka sync-feedback sensors:
+Стандартная настройка Happy Hare определит один пин для каждого сенсора. Однако в multi-mmu конфигурации некоторые сенсоры могут быть «на блок». К ним относятся: `gate_switch_pin`, `sync_feedback_tension_pin` и `sync_feedback_compression_pin`. Для этих сенсоров вы можете указать список пинов в порядке блоков MMU.
+<br>Например, вот настройка для 2x Box Turtle, каждый со своим «hub» (гейт-сенсор) и «turtle neck» (сенсоры обратной связи синхронизации):
 
 ```yaml
 [mmu_sensors]
@@ -90,7 +90,7 @@ post_gear_switch_pin_5: ^mmu2:MMU_POST_GEAR_5
 post_gear_switch_pin_6: ^mmu2:MMU_POST_GEAR_6
 post_gear_switch_pin_7: ^mmu2:MMU_POST_GEAR_7
 
-# There are optionally per-unit lists:
+# Опционально списки на блок:
 gate_switch_pin: ^mmu:MMU_GATE_SENSOR, ^mmu2:MMU_GATE_SENSOR
 sync_feedback_tension_pin: ^mmu:MMU_TENSION_SENSOR, ^mmu2:MMU_TENSION_SENSOR
 sync_feedback_compression_pin: ^mmu:MMU_COMPRESSION_SENSOR, ^mmu2:MMU_COMPRESSION_SENSOR
@@ -99,17 +99,17 @@ extruder_switch_pin: ^EXTRUDER_SENSOR
 toolhead_switch_pin: ^TOOLHEAD_SENSOR
 ```
 
-Note that if your MMU setup had a `gate_sensor` AFTER the final filament combiner and not one per-MMU then simple specify a scalar value and not a list and it will be assumed to be shared.
+Обратите внимание, что если ваша настройка MMU имела `gate_sensor` ПОСЛЕ финального комбайнера филамента, а не один на MMU, просто укажите скалярное значение, а не список, и он будет считаться общим.
 
 > [!NOTE]  
-> Per unit sensor are named with a `unit_X_` prefix, so the gate sensor for unit 1 would be `unit_1_mmu_gate`<br>
-> All defined sensors can be seen in Mainsail/Fluidd UI and can be dynamically enabled/diabled. If disabled, Happy Hare will treat them as non-existent and modify behavior to work as if they were never present. This can be useful during a print to temporarily disable a troublesome sensor.
+> Сенсоры на блок именуются с префиксом `unit_X_`, поэтому сенсор гейта для блока 1 будет `unit_1_mmu_gate`<br>
+> Все определённые сенсоры можно увидеть в интерфейсе Mainsail/Fluidd и можно динамически включать/отключать. Если отключён, Happy Hare будет обрабатывать их как несуществующие и изменять поведение так, как если бы они никогда не были установлены. Это может быть полезно во время печати для временного отключения проблемного сенсора.
 
 <br>
 
-### 5. Configure LEDs
+### 5. Настройте LED
 
-LED setup is explained on the [LED Support](#Led-Support) page but essentially you have complete freedom to define a set of LEDs. Happy Hare will form "virtual chains" that are used for effects but doesn't care if they are bits of other chains, individual LEDs or care about order. In a multi-MMU setup you simply define as a single set. E.g. The following creates a virtual chain of 8 gates for "exit" LEDs using a neopixel strip for the first MMU in reverse other and then using individual LEDs on the second unit.
+Настройка LED объясняется на странице [Поддержка LED](Led-Support), но по сути у вас есть полная свобода определения набора LED. Happy Hare сформирует «виртуальные цепочки», которые используются для эффектов, но не заботится о том, являются ли они частями других цепочек, отдельными LED или о порядке. В multi-MMU настройке вы просто определяете их как единый набор. Например, следующее создаёт виртуальную цепочку из 8 гейтов для «exit» LED с использованием neopixel ленты для первого MMU в обратном порядке, а затем используя отдельные LED на втором блоке.
 
 ```yaml
 [mmu_leds]
@@ -122,9 +122,9 @@ LED setup is explained on the [LED Support](#Led-Support) page but essentially y
 
 <br>
 
-### 6. Check MMU Status
+### 6. Проверьте статус MMU
 
-Once you have correctly setup as above you should see the bootup and `MMU_STATUS` reflect the different units like so:
+После правильной настройки, как описано выше, вы должны увидеть, что запуск и `MMU_STATUS` отражают разные блоки следующим образом:
 
 ```text
 Unit : ------- 0 -------   ------- 1 -------   --- 2 ---
@@ -135,7 +135,7 @@ Selct: |\ /|------------   -----------------   --------- T0
 [T0] > (g) .......... ( ) .. [Ex ... Nz] UNLOADED 0.0mm
 ```
 
-Or another with 2x Box Turtles and 1x Night Owl:
+Или другой пример с 2x Box Turtles и 1x Night Owl:
 
 ```text
 Unit : ------- 0 -------   ------- 1 -------   --- 2 ---
@@ -148,22 +148,22 @@ Selct: ------------|\*/|   -----------------   --------- T0
 
 <br>
 
-## ![#f03c15](resources/f03c15.png) ![#c5f015](resources/c5f015.png) ![#1589F0](resources/1589F0.png) "touch" homing on multiple gear steppers
+## ![#f03c15](resources/f03c15.png) ![#c5f015](resources/c5f015.png) ![#1589F0](resources/1589F0.png) «touch» хоуминг на нескольких шаговых двигателях шестерни
 
-Happy Hare has a experimental gear "touch" homing for detection of hitting the extruder. It is possible to configure this on a type-B MMU with multiple gear steppers by extending each additional stepper motor with the necessary `DIAG` pin and `extra_endstop` setup. This is best illustrated with a TMC2209 example where the first stepper (gate 0) is configured as per the doc. Each subsequent gear stepper would require addition attributes to define the stallguard endstop with the gate number as part of the endstop name:
+Happy Hare имеет экспериментальный «touch» хоуминг шестерни для определения касания экструдера. Это можно настроить на MMU типа B с несколькими шаговыми двигателями шестерни, расширив каждый дополнительный шаговый двигатель необходимым пином `DIAG` и настройкой `extra_endstop`. Лучше всего это проиллюстрировано на примере TMC2209, где первый шаговый двигатель (гейт 0) настроен согласно документации. Каждый последующий шаговый двигатель шестерни потребует дополнительных атрибутов для определения концевика stallguard с номером гейта как частью имени концевика:
 
 ```yaml
 [tmc2209 stepper_mmu_gear]
 :
-diag_pin: ^mmu:MMU_GEAR_DIAG            # Set to MCU pin connected to TMC DIAG pin for gear stepper
-driver_SGTHRS: 60                       # 255 is most sensitive value, 0 is least sensitive
+diag_pin: ^mmu:MMU_GEAR_DIAG            # Установить на пин MCU, подключённый к пину TMC DIAG для шагового двигателя шестерни
+driver_SGTHRS: 60                       # 255 — наиболее чувствительное значение, 0 — наименее чувствительное
 
 [stepper_mmu_gear]
 :
 extra_endstop_pins: tmc2209_stepper_mmu_gear:virtual_endstop
 extra_endstop_names: mmu_gear_touch
 
-# ADDITIONAL FILAMENT DRIVE GEAR STEPPERS FOR TYPE-B MMU's ----------------------------------------
+# ДОПОЛНИТЕЛЬНЫЕ ШАГОВЫЕ ДВИГАТЕЛИ ШЕСТЕРНИ ПРИВОДА ФИЛАМЕНТА ДЛЯ MMU ТИПА B ----------------------------------------
 # Filament Drive Gear_1 --------------------------
 [tmc2209 stepper_mmu_gear_1]
 :
@@ -186,7 +186,7 @@ driver_SGTHRS: 60
 extra_endstop_pins: tmc2209_stepper_mmu_gear_2:virtual_endstop
 extra_endstop_names: mmu_gear_touch_2
 
-etc...
+и т.д...
 ```
 
-As with mutli-mmu support, Happy Hare will select the correct "touch" endstop based on the currently selected gate and thus associated stepper. I.e. a name of `mmu_gear_touch` is automatically interpreted as `mmu_gear_touch_2` if gate 2 is selected.
+Как и в поддержке multi-mmu, Happy Hare выберет правильный концевик «touch» на основе текущего выбранного гейта и, следовательно, связанного шагового двигателя. Т.е. имя `mmu_gear_touch` автоматически интерпретируется как `mmu_gear_touch_2`, если выбран гейт 2.

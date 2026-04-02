@@ -1,28 +1,28 @@
-Let's go ahead and start with walking through `mmu.cfg`. This file contains the mmu control board device location and aliases for control board pins. If you did the interactive install with one of the supported boards, this should be mostly configured for you.
+Давайте начнём с обзора `mmu.cfg`. Этот файл содержит расположение устройства контрольной платы MMU и псевдонимы для пинов контрольной платы. Если вы выполнили интерактивную установку с одной из поддерживаемых плат, это должно быть в основном настроено за вас.
 
-If you have a custom setup, enter your pins here. Don't add pin modifiers such as `!` or `^` here. Just the pin name.
+Если у вас пользовательская настройка, введите ваши пины здесь. Не добавляйте модификаторы пинов, такие как `!` или `^` сюда. Только имя пина.
 
 <br>
 
-## ![#f03c15](resources/f03c15.png) ![#c5f015](resources/c5f015.png) ![#1589F0](resources/1589F0.png) MCU Device Location
+## ![#f03c15](resources/f03c15.png) ![#c5f015](resources/c5f015.png) ![#1589F0](resources/1589F0.png) Расположение устройства MCU
 
-This is where you're going to place your device location. If you have a usb connected MMU control board like the EZBRD, you'll enter something like:  
+Здесь вы укажете расположение вашего устройства. Если у вас есть MMU контрольная плата, подключённая по USB, например EZBRD, вы введёте что-то вроде:  
 
 ![image](Configuring-mmu/serial_mcu.png)
 
-It's important to include `/dev/serial/by-id/` because Klipper and Linux need the full path name to make the connection. One way to find this info is with the new Mainsail `DEVICES` button. It's in the top right of the screen when editing a config file.
+Важно включить `/dev/serial/by-id/`, потому что Klipper и Linux нуждаются в полном пути для подключения. Один из способов найти эту информацию — с помощью новой кнопки `DEVICES` в Mainsail. Она находится в правом верхнем углу экрана при редактировании файла конфигурации.
 
 ![image](Configuring-mmu/mainsail_save_config.png)
 
-Otherwise, you'll need to ssh into the rpi and do a `ls /dev/serial/by-id/` to find your serial device (usually connected to the rpi with a USB cable). This is very similar to how you connected your main MCU to klipper in `printer.cfg`.  
+В противном случае вам нужно будет подключиться по ssh к rpi и выполнить `ls /dev/serial/by-id/` для поиска вашего серийного устройства (обычно подключённого к rpi через USB-кабель). Это очень похоже на то, как вы подключали основной MCU к klipper в `printer.cfg`.  
 
-If you use CANBUS, then you'll enter your CANBUS UUID in the same location, but the line will look something like this:  
+Если вы используете CANBUS, то вы введёте ваш CANBUS UUID в том же месте, но строка будет выглядеть примерно так:  
 
 ![image](Configuring-mmu/canbus_mcu.png)
 
-We're not going to go into retrieving the UUID, but [Esoterical has a good guide](https://canbus.esoterical.online/) if you need help. The Mainsail button will try to find the CANBUS UUID, but it doesn't work if Klipper is already flashed to it.
+Мы не будем вдаваться в получение UUID, но [у Esoterical есть хорошее руководство](https://canbus.esoterical.online/), если вам нужна помощь. Кнопка Mainsail попытается найти CANBUS UUID, но это не работает, если Klipper уже прошит на него.
 
-That's pretty much it for setting up the MMU control board. Simple, right? (Ok, I know just copying and pasting is simple and getting the correct stuff to copy and paste is the hard part. I feel for you. If you need help, I would suggest hitting up discord and asking in the `Klipper` channel).
+Это практически всё для настройки контрольной платы MMU. Просто, верно? (Хорошо, я знаю, что просто копирование и вставка — это просто, а получение правильных данных для копирования и вставки — сложная часть. Я понимаю вас. Если вам нужна помощь, я бы предложил зайти в discord и спросить в канале `Klipper`).
 
 ---
 

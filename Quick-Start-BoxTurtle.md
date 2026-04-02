@@ -1,158 +1,158 @@
-# BoxTurtle Quickstart
+# Быстрый старт BoxTurtle
 
 <p align="center"><img src="resources/tortoise-hare.png" alt='tortoise-hare' width='20%'></p>
 
-**Page Sections:**
+**Разделы страницы:**
 
-- [Cloning Happy Hare Repo](#---cloning-happy-hare-repo)
-- [Running Installer](#---running-installer)
+- [Клонирование репозитория Happy Hare](#---клонирование-репозитория-happy-hare)
+- [Запуск установщика](#---запуск-установщика)
 
-This quickstart guide explains how to install Happy Hare firmware for use with the [BoxTurtle](https://github.com/ArmoredTurtle/BoxTurtle) modular multimaterial system. 
+Это руководство по быстрому старту объясняет, как установить прошивку Happy Hare для использования с модульной мультиматериальной системой [BoxTurtle](https://github.com/ArmoredTurtle/BoxTurtle). 
 
-## ![#f03c15](resources/f03c15.png) ![#c5f015](resources/c5f015.png) ![#1589F0](resources/1589F0.png) Terminology
+## ![#f03c15](resources/f03c15.png) ![#c5f015](resources/c5f015.png) ![#1589F0](resources/1589F0.png) Терминология
 
-The terminology for BoxTurtle and HappyHare differ a bit. Terms map as follows:
+Терминология для BoxTurtle и HappyHare немного отличается. Термины сопоставляются следующим образом:
 
-| BoxTurtle Term    | Happy Hare Term |
+| Термин BoxTurtle    | Термин Happy Hare |
 | ----------------- | --------------- |
-| Lane/Leg          | Gate            |
-| Trigger           | Pre-gate sensor |
-| AFC Stepper       | Gear stepper    |
-| Load sensor       | Gear sensor     |
-| Hub sensor        | Gate sensor     |
-| Tool start sensor | Extruder sensor |
-| Tool end sensor   | Toolhead sensor |
+| Lane/Leg          | Gate (гейт)     |
+| Trigger           | Pre-gate sensor (сенсор перед гейтом) |
+| AFC Stepper       | Gear stepper (шаговый двигатель шестерни) |
+| Load sensor       | Gear sensor (сенсор шестерни) |
+| Hub sensor        | Gate sensor (сенсор гейта) |
+| Tool start sensor | Extruder sensor (сенсор экструдера) |
+| Tool end sensor   | Toolhead sensor (сенсор тулхеда) |
 
-## ![#f03c15](resources/f03c15.png) ![#c5f015](resources/c5f015.png) ![#1589F0](resources/1589F0.png) Cloning Happy Hare Repo
+## ![#f03c15](resources/f03c15.png) ![#c5f015](resources/c5f015.png) ![#1589F0](resources/1589F0.png) Клонирование репозитория Happy Hare
 
-First, download the Happy Hare repository onto your Raspberry Pi using the `git` tool. Log into your Raspberry Pi via SSH (PuTTy on Windows):
+Сначала загрузите репозиторий Happy Hare на ваш Raspberry Pi с помощью инструмента `git`. Войдите на ваш Raspberry Pi через SSH (PuTTy на Windows):
 
 ```text
 ssh pi@klippy.local
 ```
 
 > [!NOTE]
-> Replace `klippy.local` with your Raspberry Pi's hostname. If you use a different username than `pi`, replace `pi` with your custom username.
+> Замените `klippy.local` на hostname вашего Raspberry Pi. Если вы используете другое имя пользователя вместо `pi`, замените `pi` на ваше пользовательское имя.
 
-Now, clone the Happy Hare repository onto your Raspberry Pi:
+Теперь склонируйте репозиторий Happy Hare на ваш Raspberry Pi:
 
 ```text
 cd ~
 git clone https://github.com/moggieuk/Happy-Hare.git
 ```
 
-Happy Hare is now downloaded onto your Raspberry Pi. The next step is installing it.
+Happy Hare теперь загружен на ваш Raspberry Pi. Следующий шаг — установка.
 
-## ![#f03c15](resources/f03c15.png) ![#c5f015](resources/c5f015.png) ![#1589F0](resources/1589F0.png) Running Installer
+## ![#f03c15](resources/f03c15.png) ![#c5f015](resources/c5f015.png) ![#1589F0](resources/1589F0.png) Запуск установщика
 
-To install Happy Hare firmware, run the following commands on your Raspberry Pi through SSH:
+Для установки прошивки Happy Hare выполните следующие команды на вашем Raspberry Pi через SSH:
 
 ```text
 cd ~/Happy-Hare
 ./install.sh -i
 ```
 
-This will open the interactive installer. You will be presented by several options, each of which are explained below.
+Это откроет интерактивный установщик. Вам будет представлено несколько опций, каждая из которых объяснена ниже.
 
-### 1. MMU Type
+### 1. Тип MMU
 
-This is the type of MMU you are setting up. In this case, it is a BoxTurtle v1.0. Find it in the list, and type the number located next to it.
+Это тип MMU, который вы настраиваете. В данном случае это BoxTurtle v1.0. Найдите его в списке и введите номер, указанный рядом с ним.
 
-<img width="472" alt="Screenshot 2024-11-07 at 8 47 31 PM" src="https://github.com/user-attachments/assets/0fd54a7a-32ae-48c3-8508-7e4cbdea4e9a">
+<img width="472" alt="Screenshot 2024-11-07 at 8 47 31 PM" src="https://github.com/user-attachments/assets/0fd54a7a-32ae-48c3-8508-7e4cbdea4e9a">
 
-### 2. Number of Gates
+### 2. Количество гейтов
 
-The installer will then ask for the number of gates you have. This corresponds to how many filament units you have set up on your BoxTurtle. Type the number and press enter.
+Затем установщик спросит количество гейтов. Это соответствует количеству филаментных блоков, настроенных на вашем BoxTurtle. Введите номер и нажмите Enter.
 
 > [!NOTE]
-> In the screenshot below, four lanes are present, so the number `4` is entered.
+> На скриншоте ниже присутствуют четыре линии, поэтому вводится число `4`.
 
-<img width="410" alt="Screenshot 2024-11-07 at 8 51 24 PM" src="https://github.com/user-attachments/assets/203b94f1-9e71-4303-aa4b-4bddc1c12257">
+<img width="410" alt="Screenshot 2024-11-07 at 8 51 24 PM" src="https://github.com/user-attachments/assets/203b94f1-9e71-4303-aa4b-4bddc1c12257">
 
-### 3. Control Board
+### 3. Контрольная плата
 
-Next, the installer will ask which controller you are using. If your controller is in the list, type the number next to its name in the list, and press enter. Typical boards used with BoxTurtle are the MMB boards or AFC Lite. If not, press the number next to `Not in list / Unknown`. 
+Далее установщик спросит, какую контрольную плату вы используете. Если ваша плата есть в списке, введите номер рядом с её названием и нажмите Enter. Типичные платы, используемые с BoxTurtle — платы MMB или AFC Lite. Если нет, нажмите номер рядом с `Not in list / Unknown`. 
 
-<img width="410" alt="Screenshot 2024-11-07 at 8 48 11 PM" src="https://github.com/user-attachments/assets/ca9faf84-5ba3-4f87-b256-5bd7f7d3c390">
+<img width="410" alt="Screenshot 2024-11-07 at 8 48 11 PM" src="https://github.com/user-attachments/assets/ca9faf84-5ba3-4f87-b256-5bd7f7d3c390">
 
-### 4. Serial Port
+### 4. Последовательный порт
 
-The installer will attempt to locate the serial port of your selected control board. If the displayed port is correct, type `y` and press enter. If not, type `n` and press enter.
+Установщик попытается найти последовательный порт вашей выбранной контрольной платы. Если отображаемый порт правильный, введите `y` и нажмите Enter. Если нет, введите `n` и нажмите Enter.
 
 > [!TIP]
-> If you're unsure about the serial port, open a new SSH window, unplug your controller board, and run:
+> Если вы не уверены в последовательном порте, откройте новое окно SSH, отключите контрольную плату и выполните:
 >
 > ```text
 > ls /dev/serial/by-id
 > ```
 >
-> Next, plug in your controller board, and re-run the command. The newly added line is your controller's serial address.
+> Затем подключите контрольную плату и выполните команду снова. Новая строка — это серийный адрес вашей контрольной платы.
 
-<img width="577" alt="Screenshot 2024-11-07 at 6 07 30 PM" src="https://github.com/user-attachments/assets/1af43a57-4905-44fa-901b-c4502d877717">
+<img width="577" alt="Screenshot 2024-11-07 at 6 07 30 PM" src="https://github.com/user-attachments/assets/1af43a57-4905-44fa-901b-c4502d877717">
 
-### 5. LEDs
+### 5. LED
 
-Choose whether or not you want LEDs enabled for your BoxTurtle.
+Выберите, хотите ли вы включить LED для вашего BoxTurtle.
 
-<img width="433" alt="Screenshot 2024-11-07 at 6 10 05 PM" src="https://github.com/user-attachments/assets/dbaf5aa6-fcad-48c1-8d04-81b599f90a98">
+<img width="433" alt="Screenshot 2024-11-07 at 6 10 05 PM" src="https://github.com/user-attachments/assets/dbaf5aa6-fcad-48c1-8d04-81b599f90a98">
 
 ### 6. EndlessSpool
 
-Choose whether or not you want Endless Spool to be enabled. This let Happy Hare automatically load another spool if your current spool runs out.
+Выберите, хотите ли вы включить Endless Spool. Это позволит Happy Hare автоматически загружать другую катушку, если текущая катушка закончится.
 
-<img width="753" alt="Screenshot 2024-11-07 at 6 11 08 PM" src="https://github.com/user-attachments/assets/5be79a54-e869-4871-b6eb-cc0b2a8afaa7">
+<img width="753" alt="Screenshot 2024-11-07 at 6 11 08 PM" src="https://github.com/user-attachments/assets/5be79a54-e869-4871-b6eb-cc0b2a8afaa7">
 
 ### 7. `printer.cfg`
 
-This is usually set to `y` on new Happy Hare installations, and `n` on existing ones.
+Обычно устанавливается на `y` при новых установках Happy Hare и на `n` при существующих.
 
-<img width="641" alt="Screenshot 2024-11-07 at 6 11 56 PM" src="https://github.com/user-attachments/assets/20cc31a1-5452-4390-b01c-5414408dacb0">
+<img width="641" alt="Screenshot 2024-11-07 at 6 11 56 PM" src="https://github.com/user-attachments/assets/20cc31a1-5452-4390-b01c-5414408dacb0">
 
 ### 8. `mmu.cfg`
 
-Review the pin aliases in your `mmu/base/mmu.cfg` to ensure they are correct. The pin aliases for the AFC Lite board should match up with the ones used by the official AFC software. If using MMB, they may be a little different.
+Проверьте псевдонимы пинов в вашем `mmu/base/mmu.cfg`, чтобы убедиться, что они правильные. Псевдонимы пинов для платы AFC Lite должны совпадать с теми, что используются официальным ПО AFC. При использовании MMB они могут немного отличаться.
 
 ### 9. `mmu_hardware.cfg`
 
-Review the generated `mmu/base/mmu_hardware.cfg` to ensure things like:
+Проверьте сгенерированный `mmu/base/mmu_hardware.cfg`, чтобы убедиться в следующем:
 
-- Stepper direction pins are correct, inverting if necessary (adding/removing `!` as necessary).
-- Configure LEDs
-  - Standard BoxTurtle should set `chain_count: 4`
-  - Set `exit_range: 1-4`
-  - Remove `entry_range` and `status_index`
+- Пины направления шаговых двигателей правильные, инвертируйте при необходимости (добавляя/удаляя `!` по необходимости).
+- Настройте LED
+  - Стандартный BoxTurtle должен установить `chain_count: 4`
+  - Установите `exit_range: 1-4`
+  - Удалите `entry_range` и `status_index`
 
 ### 9. `mmu_parameters.cfg`
 
-There is lots to cover here but the default *should* be sufficent to get you started. If not, follow the comments in the file or review the wiki for details on the various features.
+Здесь много что рассмотреть, но значения по умолчанию *должны* быть достаточными для начала. Если нет, следуйте комментариям в файле или просмотрите wiki для подробностей о различных функциях.
 
 ### 10. ESpooler
 
-Review `mmu/base/mmu_hardware.cfg`, `[mmu_espooler mmu_espooler]` section
+Проверьте `mmu/base/mmu_hardware.cfg`, раздел `[mmu_espooler mmu_espooler]`
 
 <br>
 
-Review `mmu/base/mmu_parameters.cfg`, `# ESpooler control ----` section
+Проверьте `mmu/base/mmu_parameters.cfg`, раздел `# ESpooler control ----`
 
-- Each lane should be configured with a `rwd` pin for each gate/lane.
-- If your mcu permits you can configure a `fwd` pin for each gate/lane.
-- You can also configure an `en` pin if needed (AFC Lite boards use the enable pin).
-Depending on your hardware you may need to turn off `pwm` and `scale`.
+- Каждая линия должна быть настроена с пином `rwd` для каждого гейта/линии.
+- Если ваш MCU позволяет, вы можете настроить пин `fwd` для каждого гейта/линии.
+- Вы также можете настроить пин `en`, если необходимо (платы AFC Lite используют пин enable).
+В зависимости от вашего оборудования вам может потребоваться отключить `pwm` и `scale`.
 
-A full detailed guide for setup and use can be found in the wiki [Espooler Support](Espooler-Support) section
+Полное подробное руководство по настройке и использованию можно найти в разделе wiki [Поддержка Espooler](Espooler-Support)
 
 ### 11. Mainsail / Fluidd / KlipperScreen
 
-Make life easy on yourself and setup your favorite UI:
+Облегчите себе жизнь и настройте любимый UI:
 - [Mainsail / Fluidd](Mainsail-Fluidd-Integration)
 - [KlipperScreen](KlipperScreen)
 
-### 12. Enjoy
+### 12. Наслаждайтесь
 
-Remember there is a lot of details in the wiki (but you might have to dig). Also don't forget to join the dedicated Happy Hare forum: https://discord.gg/98TYYUf6f2
+Помните, что в wiki много деталей (но, возможно, придётся покопаться). Также не забудьте присоединиться к специализированному форуму Happy Hare: https://discord.gg/98TYYUf6f2
 
 ---
 
-🎉 Happy Hare is successfully installed!
+🎉 Happy Hare успешно установлен!
 
-(Quick start guide based on the 3MS template by 3DCoded)
+(Руководство по быстрому старту основано на шаблоне 3MS от 3DCoded)

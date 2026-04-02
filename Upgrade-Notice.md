@@ -1,6 +1,6 @@
-# Happy Hare - Upgrade Notice
+# Happy Hare — Уведомление об обновлении
 
-If you have found this page you are probably experiencing a startup message similar to:
+Если вы нашли эту страницу, вероятно, вы видите сообщение при запуске, похожее на:
 
 ```text
 Looks like you upgraded (v2.2 -> v2.3)?
@@ -9,25 +9,25 @@ Happy Hare minor version has changed which requires you to re-run
 More details: https://github.com/moggieuk/Happy-Hare/wiki/Upgrade-Notice
 ```
 
-Happy Hare version as seen in Mainsail & Fluidd UI's is in the form: `Major`.`Minor`.`Point`-`Patch`. The meaning of each number is as follows:
+Версия Happy Hare, отображаемая в интерфейсах Mainsail и Fluidd, имеет формат: `Major`.`Minor`.`Point`-`Patch`. Значение каждого числа следующее:
 
-- `Major` - Major change of functionality that requires a complete re-install
-- `Minor` - A significant change has been made that requires update to config file or installation of a new Klipper module. './install.sh' must be run and configuration should be checked afterwards
-- `Point` - Enhancement that may make a minor change to configuration files.  You will be instructed if you need to rerun './install.sh'
-- `Patch` - Routine update to address a bug that doesn't require any special treatment other than Klipper restart
+- `Major` — Крупное изменение функциональности, требующее полной переустановки
+- `Minor` — Внесены значительные изменения, требующие обновления файлов конфигурации или установки нового модуля Klipper. Необходимо запустить './install.sh' и проверить конфигурацию после этого
+- `Point` — Улучшение, которое может внести незначительные изменения в файлы конфигурации. Вам сообщат, если потребуется повторно запустить './install.sh'
+- `Patch` — Плановое обновление для исправления ошибки, не требующее особых действий, кроме перезапуска Klipper
 
-The most common is `Minor` change and to fix that you simply need to log into your RPi and run the following:
+Наиболее распространённым является изменение `Minor`, и для его исправления вам нужно просто войти в RPi и выполнить следующее:
 
 ```text
 cd ~/Happy-Hare
 ./install.sh
 ```
 
-Once run klipper should startup without the upgrade warning.
+После запуска Klipper должен запускаться без предупреждения об обновлении.
 
 > [!NOTE]  
-> Note that there are no options passed to install.sh unless you need to specify `-c` or `-k` to point to a none standard Klipper install location. Once run klipper should startup without the upgrade warning.<br>
-> HH v2.3 requires Klipper 0.12.0 or greater -- Klipper made a breaking change and v2.3 addresses that but is not backward compatible with older versions of klipper
+> Обратите внимание, что для install.sh не передаются опции, если только вам не нужно указать `-c` или `-k` для указания нестандартного расположения установки Klipper. После запуска Klipper должен запускаться без предупреждения об обновлении.<br>
+> HH v2.3 требует Klipper 0.12.0 или выше — Klipper внёс критическое изменение, и v2.3 устраняет это, но не имеет обратной совместимости со старыми версиями Klipper
 
-### Detailed Change Log
-Can be found [here](Change-Log)
+### Подробный журнал изменений
+Можно найти [здесь](Change-Log)

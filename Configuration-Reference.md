@@ -1,4 +1,4 @@
-#### Specfic Config References:
+#### Специфические справочники конфигурации:
 
 - [mmu.cfg](Configuring-mmu.cfg)
 - [mmu_hardware.cfg](Configuring-mmu_hardware.cfg)
@@ -7,9 +7,9 @@
 
 <br>
 
-## ![#f03c15](resources/f03c15.png) ![#c5f015](resources/c5f015.png) ![#1589F0](resources/1589F0.png) Location of Configuration Files
+## ![#f03c15](resources/f03c15.png) ![#c5f015](resources/c5f015.png) ![#1589F0](resources/1589F0.png) Расположение файлов конфигурации
 
-The Klipper configuration files for Happy Hare are modular and can be found in this layout in the Klipper config directory (typically `~printer_data/config/`:
+Файлы конфигурации Klipper для Happy Hare модульные и могут быть найдены в следующей структуре в директории конфигурации Klipper (обычно `~printer_data/config/`:
 
 ```yaml
 mmu/
@@ -39,38 +39,38 @@ mmu/
     mmu_erec_cutter.cfg     # READ-ONLY
 ```
 
-This makes the minimal include into your printer.cfg easy and guarantees the correct load order!
+Это делает минимальное включение в ваш printer.cfg простым и гарантирует правильный порядок загрузки!
 > [include mmu/base/\*.cfg]
 
-If you are using optional modules they should appear after the above, for example:
+Если вы используете опциональные модули, они должны появиться после вышеуказанного, например:
 > [include mmu/base/\*.cfg]<br>
 > [include mmu/optional/client\_macros.cfg]<br>
 > [include mmu/optional/menu.cfg]<br>
 > [include mmu/optional/blobifier\*.cfg]<br>
 
 > [!IMPORTANT]  
-> Some of the configuration files are marked as `READ-ONLY`. These are not designed to be edited by the user - if you desired to change the behavior outside of the built-in extensibility you should copy the logic into macros of your own name and set the options in `mmu_parameters.cfg` to point to them instead.<br>
-> The remainder of the `cfg` files are designed to be edited to allow for configuration and customization.
+> Некоторые файлы конфигурации помечены как `READ-ONLY`. Они не предназначены для редактирования пользователем — если вы хотите изменить поведение за пределами встроенной расширяемости, вы должны скопировать логику в макросы с собственным именем и установить опции в `mmu_parameters.cfg`, чтобы указывать на них вместо этого.<br>
+> Остальные файлы `cfg` предназначены для редактирования, чтобы обеспечить конфигурацию и кастомизацию.
 
-  | File | Description | Edit? |
+  | Файл | Описание | Редактирование? |
   | ---- | ----------- | ----- |
-  | `mmu_vars.cfg` | Used to persist state and certain dynamic configuration | :warning: |
-  | `mmu.cfg` | Configuration for control board (mcu) device location and aliases for control board pins | [Yes](Configuring-mmu.cfg) |
-  | `mmu_hardware.cfg` | User adjustable hardware based parameters are stored | [Yes](Configuring-mmu_hardware.cfg) |
-  | `mmu_parameters.cfg` | Main configuration parameters for the Klipper module | [Yes](Configuring-mmu_parameters.cfg) |
-  | `mmu_macro_vars.cfg` | Modular config file that controls the operation of all the supplied macros | [Yes](Configuring-mmu_macro_vars.cfg) |
-  | `mmu_software.cfg` | Contains core macros leveraged by Happy Hare | |
-  | `mmu_sequence.cfg` | Core macros for customization of loading and unload sequences | |
-  | `mmu_leds.cfg` | Core macros for controlling LEDs | |
-  | `mmu_form_tip.cfg` | Default macros for tip forming logic | |
-  | `mmu_cut_tip.cfg` | Default macros toolhead based filament cutting logic | |
-  | `mmu_state.cfg` | Default macros for handling state changes | |
-  | `mmu_menu.cfg` | Optional config for adding MMU functions to 12864 style displays | |
-  | `mmu_ercf_compat.cfg` | Optional config to retain only ERCF sytle command sytax **DEPRECATED** | |
-  | `client_macros.cfg` | Recommended but still optional set of PAUSE/RESUME/CANCEL\_PRINT macros | |
-  | `blobifier_hw.cfg` | Contains h/w setup options for Blobifier | Yes |
-  | `blobifier.cfg` | Default macros for controlling Blobifier blob purging mechanism | |
-  | `mmu_erec_cutter_hw.cfg` | Contains h/w setup options for EREC filament cutter | Yes |
-  | `mmu_erec_cutter.cfg` | Default macros for controlling ERCF filament cutter | |
+  | `mmu_vars.cfg` | Используется для сохранения состояния и определённой динамической конфигурации | :warning: |
+  | `mmu.cfg` | Конфигурация расположения устройства контрольной платы (mcu) и псевдонимы для пинов контрольной платы | [Да](Configuring-mmu.cfg) |
+  | `mmu_hardware.cfg` | Хранятся настраиваемые пользователем параметры оборудования | [Да](Configuring-mmu_hardware.cfg) |
+  | `mmu_parameters.cfg` | Основные параметры конфигурации для модуля Klipper | [Да](Configuring-mmu_parameters.cfg) |
+  | `mmu_macro_vars.cfg` | Модульный файл конфигурации, управляющий работой всех поставляемых макросов | [Да](Configuring-mmu_macro_vars.cfg) |
+  | `mmu_software.cfg` | Содержит основные макросы, используемые Happy Hare | |
+  | `mmu_sequence.cfg` | Основные макросы для кастомизации последовательностей загрузки и выгрузки | |
+  | `mmu_leds.cfg` | Основные макросы для управления LED | |
+  | `mmu_form_tip.cfg` | Макросы по умолчанию для логики формирования кончика | |
+  | `mmu_cut_tip.cfg` | Макросы по умолчанию для логики резки филамента в тулхеде | |
+  | `mmu_state.cfg` | Макросы по умолчанию для обработки изменений состояния | |
+  | `mmu_menu.cfg` | Опциональная конфигурация для добавления функций MMU на дисплеи типа 12864 | |
+  | `mmu_ercf_compat.cfg` | Опциональная конфигурация для сохранения только синтаксиса команд в стиле ERCF **УСТАРЕЛО** | |
+  | `client_macros.cfg` | Рекомендуемый, но всё ещё опциональный набор макросов PAUSE/RESUME/CANCEL\_PRINT | |
+  | `blobifier_hw.cfg` | Содержит опции настройки оборудования для Blobifier | Да |
+  | `blobifier.cfg` | Макросы по умолчанию для управления механизмом продувки Blobifier | |
+  | `mmu_erec_cutter_hw.cfg` | Содержит опции настройки оборудования для резака филамента EREC | Да |
+  | `mmu_erec_cutter.cfg` | Макросы по умолчанию для управления резаком филамента ERCF | |
 
-Now that you understand the layout and purpose of each file, you can follow the links at the top of this wiki for detailed guides on each config file...
+Теперь, когда вы понимаете структуру и назначение каждого файла, вы можете перейти по ссылкам в верхней части этой wiki для получения подробных руководств по каждому файлу конфигурации...

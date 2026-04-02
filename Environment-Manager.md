@@ -1,78 +1,78 @@
-#### Page Sections:
+#### Разделы страницы:
 
-- [Hardware Config](#---hardware-config)
-- [Parameter Config](#---parameter-config)
-  - [Drying Data Setup](#-drying-data-setup)
-- [MMU_HEATER Command](#---mmu_heater-command)
-- [Single-Heater Mode Operation](#---single-heater-mode-operation)
-- [Per-Gate Heater Mode Operation](#---per-gate-heater-mode-operation)
-- [Venting Macro](#---venting-macro)
-  - [Example macro](#-example-macro)
-- [Spool Rotation](#---spool-rotation)
-- [Printer Variables](#---printer-variables)
-- [Troubleshooting](#---troubleshooting)
+- [Настройка оборудования](#---настройка-оборудования)
+- [Настройка параметров](#---настройка-параметров)
+  - [Настройка данных сушки](#-настройка-данных-сушки)
+- [Команда MMU_HEATER](#---команда-mmu_heater)
+- [Работа в режиме одного нагревателя](#---работа-в-режиме-одного-нагревателя)
+- [Работа в режиме нагревателей на гейт](#---работа-в-режиме-нагревателей-на-гейт)
+- [Макрос вентиляции](#---макрос-вентиляции)
+  - [Пример макроса](#-пример-макроса)
+- [Вращение катушек](#---вращение-катушек)
+- [Переменные принтера](#---переменные-принтера)
+- [Диагностика](#---диагностика)
 
-Happy Hare includes an **MMU Environment Manager** that can control one heater (shared enclosure) or multiple heaters (one per gate) and provides a managed **filament drying cycle**. Drying can terminate based on a timer or (if the sensor supports it) humidity goal. During drying the manager can optionally call a **venting macro** and, if an **eSpooler** is fitted, periodically rotate spools -- converting your MMU into a formidable filament dryer!
+Happy Hare включает **Менеджер окружения MMU**, который может управлять одним нагревателем (общий корпус) или несколькими нагревателями (по одному на гейт) и предоставляет управляемый **цикл сушки филамента**. Сушка может завершаться по таймеру или (если сенсор поддерживает) по достижению цели влажности. Во время сушки менеджер может опционально вызывать **макрос вентиляции** и, если установлен **eSpooler**, периодически вращать катушки — превращая ваш MMU в мощную сушилку для филамента!
 
 <br>
 
 > [!WARNING]
-> This functionality provides the ability to keep heaters powered for a long period of time. Always exercise caution when using to ensure no malfunction occurs - you don't want your MMU to melt or anything worse!
+> Эта функциональность обеспечивает возможность поддержания нагревателей включёнными в течение длительного периода времени. Всегда соблюдайте осторожность при использовании, чтобы убедиться в отсутствии неисправностей — вы не хотите, чтобы ваш MMU расплавился или что-то хуже!
 
 <br>
 
-## ![#f03c15](resources/f03c15.png) ![#c5f015](resources/c5f015.png) ![#1589F0](resources/1589F0.png) Hardware Config
+## ![#f03c15](resources/f03c15.png) ![#c5f015](resources/c5f015.png) ![#1589F0](resources/1589F0.png) Настройка оборудования
 
-Two setups are supported:
+Поддерживаются две настройки:
 
-1. **Single-heater / shared enclosure**  
-   A single heater warms a shared chamber; a single environment sensor provides temperature (and optionally humidity).
+1. **Один нагреватель / общий корпус**  
+   Один нагреватель нагревает общую камеру; один сенсор окружения предоставляет температуру (и опционально влажность).
 
-2. **Per-gate heaters (e.g. the modular EMU MMU design)**  
-   Each gate has its own heater and environment sensor. A basic “power management” queue limits the number of simultaneously active heaters.
+2. **Нагреватели на гейт (например, модульная конструкция EMU MMU)**  
+   Каждый гейт имеет свой нагреватель и сенсор окружения. Базовая очередь «управления питанием» ограничивает количество одновременно активных нагревателей.
 
 ### `mmu_hardware.cfg`
 
-#### 1) Single-heater mode (typical)
+#### 1) Режим одного нагревателя (типичный)
 
-Configure a heater and an environment sensor:
+Настройте нагреватель и сенсор окружения:
 
 ```yml
-# Full name of environment sensor object for MMU filament storage (displays temp and humidity in UI).
-# Leave empty if sensor is not fitted. Polls for "temperature" and "humidity"
-# E.g. If you have a section like this: [temperature_sensor MMU_enclosure]
-#      Set: environment_sensor: temperature_sensor MMU_enclosure
+# Полное имя объекта сенсора окружения для хранения филамента MMU (отображает температуру и влажность в UI).
+# Оставьте пустым, если сенсор не установлен. Опрос "temperature" и "humidity"
+# Например, если у вас есть раздел: [temperature_sensor MMU_enclosure]
+#      Установите: environment_sensor: temperature_sensor MMU_enclosure
 environment_sensor: temperature_sensor mmu_environment
 
-# Full name of filament heater object. Leave empty if heater is not fitted
-# E.g. If you have a section like this: [heater_generic MMU_heater]
-#      Set: filament_heater: heater_generic MMU_heater
+# Полное имя объекта нагревателя филамента. Оставьте пустым, если нагреватель не установлен
+# Например, если у вас есть раздел: [heater_generic MMU_heater]
+#      Установите: filament_heater: heater_generic MMU_heater
 filament_heater: heater_generic mmu_heater
 ```
 
-#### 2) Per-gate heater mode (e.g. EMU design)
+#### 2) Режим нагревателей на гейт (например, конструкция EMU)
 
-Configure a list of heaters and sensors, one per gate, plus a concurrency limit:
+Настройте список нагревателей и сенсоров, по одному на гейт, плюс лимит параллелизма:
 
 ```yml
-# PER-GATE heaters and environment sensors. Some modular MMU designs have per-gate control (e.g. EMU). For this type of MMU, leave
-# 'environment_sensor' and 'filament_heater' empty and define a list of heaters and sensors here. Note the length of the list must
-# match the number of gates. Leave this settings empty if defining a single sensor/heater.
-environment_sensors:                    # Comma separated list of full environment sensor object names
-filament_heaters:                       # Comma separated list of full heater object names
-max_concurrent_heaters: 1               # Limit the number of simultaneously active heaters (power/PSU protection)
+# НАГРЕВАТЕЛИ и сенсоры окружения НА ГЕЙТ. Некоторые модульные конструкции MMU имеют управление на гейт (например, EMU). Для этого типа MMU оставьте
+# 'environment_sensor' и 'filament_heater' пустыми и определите список нагревателей и сенсоров здесь. Обратите внимание, что длина списка должна
+# соответствовать количеству гейтов. Оставьте эти настройки пустыми, если определяется один сенсор/нагреватель.
+environment_sensors:                    # Разделённый запятыми список полных имён объектов сенсоров окружения
+filament_heaters:                       # Разделённый запятыми список полных имён объектов нагревателей
+max_concurrent_heaters: 1               # Ограничение количества одновременно активных нагревателей (защита питания/БП)
 ```
 
 > [!IMPORTANT]  
-> Configure only a single heater/sensor or per-gate heater/sensor. Configuring both will result in an config error.
+> Настройте только один нагреватель/сенсор ИЛИ нагреватели/сенсоры на гейт. Настройка обоих приведёт к ошибке конфигурации.
 
 <br>
 
-## ![#f03c15](resources/f03c15.png) ![#c5f015](resources/c5f015.png) ![#1589F0](resources/1589F0.png) Parameter Config
+## ![#f03c15](resources/f03c15.png) ![#c5f015](resources/c5f015.png) ![#1589F0](resources/1589F0.png) Настройка параметров
 
 ### `mmu_parameters.cfg`
 
-The manager uses the following parameters. Defaults are generally a good starting point.
+Менеджер использует следующие параметры. Значения по умолчанию обычно являются хорошей отправной точкой.
 
 ```yaml
 # Heater / Environment Management ------------------------------------------------------------------------------------
@@ -83,98 +83,98 @@ The manager uses the following parameters. Defaults are generally a good startin
 # ██║  ██║███████╗██║  ██║   ██║   ███████╗██║  ██║
 # ╚═╝  ╚═╝╚══════╝╚═╝  ╚═╝   ╚═╝   ╚══════╝╚═╝  ╚═╝
 #
-heater_max_temp: 70                     # Absolute max heater setting to protect the MMU enclosure construction (adjust to match material)
-heater_default_dry_temp: 45             # Default drying temperature if filament type is not matched in drying_data
-heater_default_dry_time: 300            # Default drying cycle time in minutes
-heater_default_humidity: 25             # Default humidity % goal. Drying will terminate if this value is reached
-heater_vent_macro: _MMU_VENT            # Name of macro to periodicaly call during drying cycle
-heater_vent_interval: 0                 # Interval in minutes to call heater_vent_macro during drying cycle, 0=disable venting
-heater_rotate_interval: 5               # Interval in minutes to rotate filament (requires eSpooler and filament end attached to spool)
+heater_max_temp: 70                     # Абсолютный максимум настройки нагревателя для защиты конструкции корпуса MMU (настройте под материал)
+heater_default_dry_temp: 45             # Температура сушки по умолчанию, если тип филамента не найден в drying_data
+heater_default_dry_time: 300            # Время цикла сушки по умолчанию в минутах
+heater_default_humidity: 25             # Цель влажности % по умолчанию. Сушка завершится при достижении этого значения
+heater_vent_macro: _MMU_VENT            # Имя макроса для периодического вызова во время цикла сушки
+heater_vent_interval: 0                 # Интервал в минутах для вызова heater_vent_macro во время цикла сушки, 0=отключить вентиляцию
+heater_rotate_interval: 5               # Интервал в минутах для вращения филамента (требует eSpooler и прикреплённый конец филамента к катушке)
 
-# Drying data for MMU_HEATER DRY=1 command in form (material type is case insensitive):
-#   'filament_type': (temp, drying_time_mins)
+# Данные сушки для команды MMU_HEATER DRY=1 в формате (тип материала не чувствителен к регистру):
+#   'тип_филамента': (температура, время_сушки_мин)
 #
-#   (Careful with formatting of this line - reformatting will break upgrade logic)
+#   (Осторожно с форматированием этой строки — переформатирование сломает логику обновления)
 #
 drying_data: { 'pla': (45, 300), 'pla+': (55, 300), 'petg': (60, 300), 'tpu': (55, 300), 'abs': (70, 300), 'abs+': (75, 300), 'asa': (65, 300), 'nylon': (75, 600), 'pc': (75, 600), 'pva': (75, 600), 'hips': (75, 600) }
 ```
 
 > [!NOTE]  
-> - Venting and spool rotation are only active **during a drying cycle** and not just with heater activated.
-> - Venting requires the user to complete the venting macro based on the supplied template
-> - Rotation is only available if eSpooler is fitted to MMU
+> - Вентиляция и вращение катушек активны только **во время цикла сушки**, а не просто при включённом нагревателе.
+> - Вентиляция требует от пользователя завершения макроса вентиляции на основе предоставленного шаблона
+> - Вращение доступно только если eSpooler установлен на MMU
 
 <br>
 
-### ![rgb](resources/rgb.png) Drying Data Setup
+### ![rgb](resources/rgb.png) Настройка данных сушки
 
-The `drying_data` table defines recommended temperature and time per material. Keys are treated case-insensitively (internally normalized to uppercase). This table gives the drying functionality some power but also safeguards: Loaded filaments types are compared to this table and the optimum temperature and duration are calculated. In most MMU designs with shared enclosure this will pick the lowest common denominator but in advanced module designs like the EMU, per-gate heating can be different. Read more about this later.
+Таблица `drying_data` определяет рекомендуемые температуру и время для каждого материала. Ключи обрабатываются без учёта регистра (внутренне нормализуются к верхнему регистру). Эта таблица даёт функциональности сушки некоторую мощь, но также защиту: типы загруженных филаментов сравниваются с этой таблицей и рассчитываются оптимальные температура и длительность. В большинстве конструкций MMU с общим корпусом это выберет наименьший общий знаменатель, но в продвинутых модульных конструкциях, таких как EMU, нагрев на гейт может быть разным. Подробнее об этом позже.
 
-### Example `drying_data`
+### Пример `drying_data`
 
 ```yaml
 drying_data: "{'PLA': (45, 240), 'PETG': (55, 300), 'NYLON': (65, 480)}"
 ```
 
-- Values are `(temperature_C, time_minutes)`
-- Missing materials fall back to `heater_default_dry_temp` and `heater_default_dry_time`
+- Значения — `(температура_C, время_минуты)`
+- Отсутствующие материалы возвращаются к `heater_default_dry_temp` и `heater_default_dry_time`
 
-To print the configured table at runtime:
+Для вывода настроенной таблицы во время выполнения:
 
 ```yaml
 MMU_HEATER DRYING_DATA=1
 ```
 
-You are free to extend the supplied default table if you use other filament types.
+Вы можете расширить предоставленную таблицу по умолчанию, если используете другие типы филаментов.
 
 <br>
 
-## ![#f03c15](resources/f03c15.png) ![#c5f015](resources/c5f015.png) ![#1589F0](resources/1589F0.png) MMU_HEATER Command
+## ![#f03c15](resources/f03c15.png) ![#c5f015](resources/c5f015.png) ![#1589F0](resources/1589F0.png) Команда MMU_HEATER
 
-The `MMU_HEATER` command controls heater(s) and manages drying cycles.
+Команда `MMU_HEATER` управляет нагревателем(ями) и управляет циклами сушки.
 
-Execute without arguments to display the current status.
+Выполните без аргументов для отображения текущего статуса.
 <br><br>
 
 
-### Syntax and Parameters
+### Синтаксис и параметры
 
 ```text
 > MMU_HEATER HELP=1 
 
-MMU_HEATER: Control MMU heater(s) and filament drying cycle
-└ STOP            = [0|1] Turn off heater and drying cycle
-└ DRYING_DATA     = [0|1] Dump configured drying data for filament types
-└ DRY             = [0|1] Disable/enable filament heater for filament drying cycle
-└ TIMER           = #(mins) Force drying time
-└ TEMP            = #(degrees) Force temperature
-└ HUMIDITY        = % Terminate drying when humidty goal is reached
-└ GATES           = x,y Gates to control ONLY IF MMU has per-gate heaters/dryers
-└ ROTATE          = [0|1] Rotate spool (requires eSpooler and explicit GATES)
-└ ROTATE_INTERVAL = #(mins) How often to rotate spools when drying (requires eSpooler)
-└ VENT_INTERVAL   = #(mins) How often to call 'vent' macro in drying cycle
-└ (no parameters for status report)
+MMU_HEATER: Управление нагревателем(ями) MMU и циклом сушки филамента
+└ STOP            = [0|1] Выключить нагреватель и цикл сушки
+└ DRYING_DATA     = [0|1] Вывести настроенные данные сушки для типов филаментов
+└ DRY             = [0|1] Отключить/включить нагреватель филамента для цикла сушки
+└ TIMER           = #(мин) Принудительное время сушки
+└ TEMP            = #(градусы) Принудительная температура
+└ HUMIDITY        = % Завершить сушку при достижении цели влажности
+└ GATES           = x,y Гейты для управления ТОЛЬКО ЕСЛИ MMU имеет нагреватели/сушилки на гейт
+└ ROTATE          = [0|1] Вращать катушку (требует eSpooler и явные GATES)
+└ ROTATE_INTERVAL = #(мин) Как часто вращать катушки при сушке (требует eSpooler)
+└ VENT_INTERVAL   = #(мин) Как часто вызывать макрос 'vent' в цикле сушки
+└ (без параметров для отчёта о статусе)
 ```
 
-More details:
-- **STOP** – Stop drying and turn off heater(s). In per-gate mode, `GATES=` cancels only those gates.
-- **DRY** – Start a drying cycle. Most other parameters are to qualify this
-- **TEMP** – Override automatic temperature for a cycle, or set raw heater temperature (no managed cycle).
-- **TIMER** – Override automatic filament drying time.
-- **HUMIDITY** – End the drying cycle early once humidity <= target (overrides `heater_default_humidity`)
-- **GATES** – In per-gate mode selects which gates to control (dry or stop). Required for `ROTATE=1`.
-- **ROTATE** – Enable periodic eSpooler rotation during drying (if eSpooler is fitted). `GATES` must be specified.
-- **ROTATE_INTERVAL** – Override the configured `heater_rotate_interval` timer for this drying cycle
-- **VENT_INTERVAL** – Override the configured `heater_vent_interval` timer for this drying cycle.
+Подробнее:
+- **STOP** — Остановить сушку и выключить нагреватель(и). В режиме на гейт, `GATES=` отменяет только эти гейты.
+- **DRY** — Запустить цикл сушки. Большинство других параметров уточняют это
+- **TEMP** — Переопределить автоматическую температуру для цикла или установить сырую температуру нагревателя (без управляемого цикла).
+- **TIMER** — Переопределить автоматическое время сушки филамента.
+- **HUMIDITY** — Завершить цикл сушки досрочно, как только влажность <= цель (переопределяет `heater_default_humidity`)
+- **GATES** — В режиме на гейт выбирает, какие гейты управлять (сушить или остановить). Требуется для `ROTATE=1`.
+- **ROTATE** — Включить периодическое вращение eSpooler во время сушки (если eSpooler установлен). `GATES` должны быть указаны.
+- **ROTATE_INTERVAL** — Переопределить настроенный таймер `heater_rotate_interval` для этого цикла сушки
+- **VENT_INTERVAL** — Переопределить настроенный таймер `heater_vent_interval` для этого цикла сушки.
 
-### Status report
+### Отчёт о статусе
 
-Calling `MMU_HEATER` with no parameters prints a status report (drying state, temps/humidity, per-gate state in per-gate mode, venting/rotation state when applicable). E.g.
+Вызов `MMU_HEATER` без параметров выводит отчёт о статусе (состояние сушки, температуры/влажность, состояние на гейт в режиме на гейт, состояние вентиляции/вращения при применимости). Например:
 ```
 > MMU_HEATER
 Not in drying cycle and heater is off
 ```
-or if in single heater drying cycle:
+или если в цикле сушки с одним нагревателем:
 ```
 > MMU_HEATER
 MMU is in filament drying cycle:
@@ -186,7 +186,7 @@ Venting operational (running macro _MMU_VENT every 15 minutes, next in 11 minute
 Spool rotation enabled (every 5 minutes, next in <1 minute)
 ```
 
-with per-gate heaters, additional status will be reported, for example:
+с нагревателями на гейт, будет выведен дополнительный статус, например:
 ```
 ...
 Per-gate dryer mode (max concurrent heaters: 3). Humidity target 25.5%
@@ -200,136 +200,136 @@ Gate 8: (queued waiting for heater slot, ABS target 65.0°C)
 
 <br>
 
-## ![#f03c15](resources/f03c15.png) ![#c5f015](resources/c5f015.png) ![#1589F0](resources/1589F0.png) Single-Heater Mode Operation
+## ![#f03c15](resources/f03c15.png) ![#c5f015](resources/c5f015.png) ![#1589F0](resources/1589F0.png) Работа в режиме одного нагревателя
 
-Single-heater mode is used when `filament_heater` + `environment_sensor` are configured (and per-gate lists are not). This is the most common setup for MMU designs with a shared heated enclosure.
+Режим одного нагревателя используется, когда настроены `filament_heater` + `environment_sensor` (и списки на гейт не заданы). Это самая распространённая настройка для конструкций MMU с общим нагреваемым корпусом.
 
-### Simple heater control
+### Простое управление нагревателем
 
 ```yaml
 MMU_HEATER TEMP=50
 ```
 
-- This simply sets the heater temperature and if in a drying cycle it adjusts that currently in use.
-- CAUTION: If not in a drying cycle there is no automatic off, so use `MMU_HEATER TEMP=0`, `MMU_HEATER STOP=0` or other heater controls to switch off.
+- Это просто устанавливает температуру нагревателя и, если в цикле сушки, корректирует текущую.
+- ВНИМАНИЕ: Если не в цикле сушки, нет автоматического отключения, поэтому используйте `MMU_HEATER TEMP=0`, `MMU_HEATER STOP=0` или другие управления нагревателем для выключения.
 
-### Start a drying cycle
+### Запуск цикла сушки
 
 ```yaml
 MMU_HEATER DRY=1
 ```
 
-- If `TEMP` is not specified, the manager selects a recommended temperature/time from `drying_data` based on current gate materials.
-  - This is the **lowest safe temp** across selected materials, and **longest time** across selected materials in gates that are **not empty**.
-- If a gate is empty then filament data is ignored
-- If a gate doesn't have a filament type defined in the [gate map](Tool-and-Gate-Maps#---gate-map) then the default `heater_default_dry_temp` and `heater_default_dry_time` will be assumed.
+- Если `TEMP` не указан, менеджер выбирает рекомендуемую температуру/время из `drying_data` на основе текущих материалов гейтов.
+  - Это **наименьшая безопасная температура** среди выбранных материалов и **наибольшее время** среди выбранных материалов в гейтах, которые **не пусты**.
+- Если гейт пуст, данные филамента игнорируются
+- Если гейт не имеет типа филамента, определённого в [карте гейтов](Tool-and-Gate-Maps#---карта-гейтов), то будут использованы значения по умолчанию `heater_default_dry_temp` и `heater_default_dry_time`.
 
-Override defaults:
+Переопределение значений по умолчанию:
 
 ```yaml
 MMU_HEATER DRY=1 TEMP=50 TIMER=240 HUMIDITY=12
 ```
 
-### Stop a drying cycle
+### Остановка цикла сушки
 
 ```yaml
 MMU_HEATER STOP=1
 ```
 
-### Early termination (humidity)
+### Досрочное завершение (влажность)
 
-If the configured environment sensor supports humidity, drying will end early once `humidity <= HUMIDITY`.
+Если настроенный сенсор окружения поддерживает влажность, сушка завершится досрочно, как только `humidity <= HUMIDITY`.
 
 <br>
 
-## ![#f03c15](resources/f03c15.png) ![#c5f015](resources/c5f015.png) ![#1589F0](resources/1589F0.png) Per-Gate Heater Mode Operation
+## ![#f03c15](resources/f03c15.png) ![#c5f015](resources/c5f015.png) ![#1589F0](resources/1589F0.png) Работа в режиме нагревателей на гейт
 
-Per-gate mode is used when the MMU has a heater and senser per gate with separate spool enclosures. In this case both `filament_heaters` and `environment_sensors` lists must be configured in `mmu_hardware.cfg`.
+Режим на гейт используется, когда MMU имеет нагреватель и сенсор на гейт с отдельными корпусами катушек. В этом случае оба списка `filament_heaters` и `environment_sensors` должны быть настроены в `mmu_hardware.cfg`.
 
-### Start a per-gate drying cycle
+### Запуск цикла сушки на гейт
 
 ```yaml
 MMU_HEATER DRY=1 GATES=0,2,3
 ```
 
-- Each gate uses its own recommended temperature/time from `drying_data` unless overridden.
-- If `TEMP` is specified, it overrides temperatures for all selected gates.
-- Each gate monitors humidity from its own environment sensor (if available).
-- If `GATES` parameters is not supplied, the manager defaults to **all non-empty gates**.
+- Каждый гейт использует свою рекомендуемую температуру/время из `drying_data`, если не переопределено.
+- Если указан `TEMP`, он переопределяет температуры для всех выбранных гейтов.
+- Каждый гейт контролирует влажность от своего сенсора окружения (если доступен).
+- Если параметр `GATES` не предоставлен, менеджер по умолчанию использует **все непустые гейты**.
 
 > [!NOTE]  
-> - When using `ROTATE=1`, you must explicitly supply `GATES=` because spool rotation is only possible if the filament tip is removed from the MMU (`MMU_EJECT`) and secured to the spool. The gate will therefore be marked empty and hence the need for the `GATES` specifcation.
+> - При использовании `ROTATE=1` вы должны явно предоставить `GATES=`, потому что вращение катушки возможно только если кончик филамента удалён из MMU (`MMU_EJECT`) и закреплён на катушке. Гейт будет помечен как пустой, отсюда необходимость указания `GATES`.
 
 <br>
 
-### Power Management Queue
+### Очередь управления питанием
 
-If `max_concurrent_heaters` is less than the number of gates being dried, the manager:
+Если `max_concurrent_heaters` меньше количества гейтов, которые сушатся, менеджер:
 
-- Starts drying on up to `max_concurrent_heaters` gates
-- Queues remaining gates
-- Starts the next queued gate when an active gate completes
+- Запускает сушку на количестве гейтов до `max_concurrent_heaters`
+- Ставит оставшиеся гейты в очередь
+- Запускает следующий гейт из очереди, когда активный гейт завершает
 
-This means the **total wall-clock time** may be longer than a single-gate timer.
+Это означает, что **общее реальное время** может быть дольше, чем таймер одного гейта.
 
 <br>
 
-### Per-Gate Cancellation
+### Отмена на гейт
 
-To cancel only specific gates during an active per-gate cycle:
+Для отмены только конкретных гейтов во время активного цикла на гейт:
 
 ```yaml
 MMU_HEATER STOP=1 GATES=1,3
 ```
 
-- Active gates: heater turned off immediately and marked done
-- Queued gates: removed from queue and marked done
+- Активные гейты: нагреватель выключен немедленно и помечены как завершённые
+- Гейты в очереди: удалены из очереди и помечены как завершённые
 
-If all selected gates are completed/cancelled, the overall cycle ends automatically.
+Если все выбранные гейты завершены/отменены, общий цикл завершается автоматически.
 
 <br>
 
-### Raw Per-Gate Heater Control
+### Прямое управление нагревателем на гейт
 
-To directly set per-gate heater targets (not a managed drying cycle):
+Для прямой установки целей нагревателя на гейт (не управляемый цикл сушки):
 
 ```yaml
 MMU_HEATER TEMP=45 GATES=0,1
 ```
 
-Behavior when a managed cycle is running:
-- If a gate is **queued**, only the target is updated; the heater is not turned on until the gate becomes active.
-- If a gate is **active**, the heater is updated immediately.
-- If a gate is not part of the current cycle, it is set immediately.
+Поведение при работающем управляемом цикле:
+- Если гейт **в очереди**, обновляется только цель; нагреватель не включается, пока гейт не станет активным.
+- Если гейт **активен**, нагреватель обновляется немедленно.
+- Если гейт не является частью текущего цикла, он устанавливается немедленно.
 
 <br>
 
-## ![#f03c15](resources/f03c15.png) ![#c5f015](resources/c5f015.png) ![#1589F0](resources/1589F0.png) Venting Macro
+## ![#f03c15](resources/f03c15.png) ![#c5f015](resources/c5f015.png) ![#1589F0](resources/1589F0.png) Макрос вентиляции
 
-Venting is optional and runs **only during a drying cycle**. The purpose is to allow warm humid air to be flushed from the enclosure thus decreasing drying time. Many MMU's have a passive vent system but some employ a servo actuated vent and perhaps even an extraction fan. The use of a user defined macro allows complete flexibility for your particular setup.
+Вентиляция опциональна и работает **только во время цикла сушки**. Цель — позволить тёплому влажному воздуху выводиться из корпуса, тем самым сокращая время сушки. Многие MMU имеют пассивную систему вентиляции, но некоторые используют сервоприводную вентиляцию и, возможно, даже вытяжной вентилятор. Использование пользовательского макроса обеспечивает полную гибкость для вашей конкретной настройки.
 
-The vent macro should both open and close the vent, however it is only called once. It is not recommended to wait (M400) inside of the macro but instead queue a delayed vent close macro. The supplied example `_MMU_VENT` is a great template and demonstrates how this can be accomplished.
+Макрос вентиляции должен как открывать, так и закрывать вентиляцию, однако он вызывается только один раз. Не рекомендуется ждать (M400) внутри макроса, вместо этого поставьте в очередь отложенный макрос закрытия вентиляции. Предоставленный пример `_MMU_VENT` — отличный шаблон и демонстрирует, как это можно выполнить.
 
-Venting functional is enabled by setting:
+Функциональность вентиляции включается установкой:
 
 - `heater_vent_macro`
 - `heater_vent_interval > 0`
 
-Or override for a single run:
+Или переопределение для одного запуска:
 
 ```yaml
 MMU_HEATER DRY=1 VENT_INTERVAL=10
 ```
 
-Behavior:
-- Single-heater mode: macro runs with no args
-- Per-gate mode: macro runs with `GATES=<list of currently active gates>`
+Поведение:
+- Режим одного нагревателя: макрос запускается без аргументов
+- Режим на гейт: макрос запускается с `GATES=<список текущих активных гейтов>`
 
-### ![rgb](resources/rgb.png) Example Macro
+### ![rgb](resources/rgb.png) Пример макроса
 
-You can find this skeleton macro in `config/mmu/base/mmu_heater_vent.cfg`. It demonstrates how to use `delayed_gcode` to close the vent after some time period.
+Вы можете найти этот скелет макроса в `config/mmu/base/mmu_heater_vent.cfg`. Он демонстрирует, как использовать `delayed_gcode` для закрытия вентиляции через определённый период времени.
 <details>
-<summary><img src="resources/expand.svg" width="30%" alt="skeleton vent macro..."></summary>
+<summary><img src="resources/expand.svg" width="30%" alt="скелет макроса вентиляции..."></summary>
 <br>
 
 ```
@@ -370,57 +370,57 @@ gcode:
 
 <br>
 
-## ![#f03c15](resources/f03c15.png) ![#c5f015](resources/c5f015.png) ![#1589F0](resources/1589F0.png) Spool Rotation
+## ![#f03c15](resources/f03c15.png) ![#c5f015](resources/c5f015.png) ![#1589F0](resources/1589F0.png) Вращение катушек
 
-The manager can optionally rotate spools during drying if an **eSpooler** is fitted and the cycle is started with `ROTATE=1`.
+Менеджер может опционально вращать катушки во время сушки, если установлен **eSpooler** и цикл запущен с `ROTATE=1`.
 
-### Enabling rotation
+### Включение вращения
 
 ```yaml
 MMU_HEATER DRY=1 ROTATE=1 GATES=1,3
 ```
 
-Note:
-- `GATES=` must be explicitly provided when `ROTATE=1`
-- On start, the manager **warns** if any specified gates are not EMPTY (drying still proceeds). This is necessary because a loaded gate cannot rotate!
-- Every `heater_rotate_interval` minutes, the manager:
-  - re-checks the current gate status
-  - rotates only gates that are EMPTY at that moment (so you can unload a gate and secure filament end whist drying is active)
-  - spool rotation is a short burst in the rewind direction. The speed and duration are exactly the same as the [assist burst](Espooler-Support#-intelli-assist-trigger-based-assist-operation) but in the opposite direction and can be defined with these parameters in `mmu_parameters.cfg` (which default to their "assist" siblings:
+Примечание:
+- `GATES=` должны быть явно предоставлены при `ROTATE=1`
+- При запуске менеджер **предупреждает**, если какие-либо указанные гейты не EMPTY (сушка всё равно продолжается). Это необходимо, потому что загруженный гейт не может вращаться!
+- Каждые `heater_rotate_interval` минут менеджер:
+  - перепроверяет текущий статус гейта
+  - вращает только гейты, которые EMPTY в этот момент (так что вы можете выгрузить гейт и закрепить конец филамента, пока сушка активна)
+  - вращение катушки — это короткий импульс в направлении перемотки. Скорость и длительность точно такие же, как [импульс помощи](Espooler-Support#-intelli-assist-trigger-based-assist-operation), но в противоположном направлении и могут быть определены этими параметрами в `mmu_parameters.cfg` (которые по умолчанию соответствуют своим «помощным» аналогам):
 ```yml
 espooler_rotate_burst_power: 80
 espooler_rotate_burst_duration: 0.5
 ```
 
 > [!IMPORTANT]  
-> Filament must be removed from the MMU inlet and fastened to the spool. Rotation is only possible when the gate is EMPTY!
+> Филамент должен быть удалён из входа MMU и закреплён на катушке. Вращение возможно только когда гейт EMPTY!
 
 <br>
 
-## ![#f03c15](resources/f03c15.png) ![#c5f015](resources/c5f015.png) ![#1589F0](resources/1589F0.png) Printer Variables
+## ![#f03c15](resources/f03c15.png) ![#c5f015](resources/c5f015.png) ![#1589F0](resources/1589F0.png) Переменные принтера
 
-The environment manager exposes the follow printer variable for UI / clients:
+Менеджер окружения предоставляет следующую переменную принтера для UI / клиентов:
 ```yml
-    drying_state : [{string}] List of state for each gate (active|queued|complete|cancelled|'')
+    drying_state : [{string}] Список состояний для каждого гейта (active|queued|complete|cancelled|'')
 ```
 
 <br>
 
-## ![#f03c15](resources/f03c15.png) ![#c5f015](resources/c5f015.png) ![#1589F0](resources/1589F0.png) Troubleshooting
+## ![#f03c15](resources/f03c15.png) ![#c5f015](resources/c5f015.png) ![#1589F0](resources/1589F0.png) Диагностика
 
-### Humidity is always missing / None
-- The environment sensor may not support humidity, or humidity chip is not supported.
-- Drying will still run using time, but humidity early-termination will not occur.
+### Влажность всегда отсутствует / None
+- Сенсор окружения может не поддерживать влажность, или чип влажности не поддерживается.
+- Сушка всё равно будет работать по времени, но досрочное завершение по влажности не произойдёт.
 
-### Venting does not run
-- `heater_vent_macro` is blank or not available, or `heater_vent_interval` is `0`.
-- If venting is enabled, check console and `mmu.log` for macro errors.
+### Вентиляция не работает
+- `heater_vent_macro` пуст или недоступен, или `heater_vent_interval` равен `0`.
+- Если вентиляция включена, проверьте консоль и `mmu.log` на ошибки макросов.
 
-### Drying takes longer than expected in per-gate mode
-- Gates may be queued due to `max_concurrent_heaters`.
-- Total time = sum of per-gate timers when fully serialized by the queue.
+### Сушка занимает больше времени, чем ожидалось, в режиме на гейт
+- Гейты могут быть в очереди из-за `max_concurrent_heaters`.
+- Общее время = сумма таймеров на гейт при полной сериализации очередью.
 
-### Rotation does not occur
-- eSpooler not fitted or enabled, or
-- `ROTATE=1` not specified, or
-- gates were not EMPTY at rotation tick (rotation can only occure on "EMPTY" gates with filament secured to the spool).
+### Вращение не происходит
+- eSpooler не установлен или не включён, или
+- `ROTATE=1` не указан, или
+- гейты не были EMPTY при тике вращения (вращение возможно только на «EMPTY» гейтах с филаментом, закреплённым на катушке).

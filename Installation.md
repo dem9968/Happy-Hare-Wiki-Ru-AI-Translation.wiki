@@ -1,85 +1,85 @@
-#### Page Sections:
+#### Разделы страницы:
 
-- [Cloning Happy Hare Repo](#---cloning-happy-hare-repo)
-- [Running Installer](#---running-installer)
-- [Creating Base Klipper Config](#---creating-base-klipper-config)
-- [Pause/Resume/Cancel_Print Macros](#---pauseresumecancel_print-macros)
-- [Upgrading](#---upgrading)
+- [Клонирование репозитория Happy Hare](#---клонирование-репозитория-happy-hare)
+- [Запуск установщика](#---запуск-установщика)
+- [Создание базовой конфигурации Klipper](#---создание-базовой-конфигурации-klipper)
+- [Макросы Pause/Resume/Cancel_Print](#---макросы-pauseresumecancel_print)
+- [Обновление](#---обновление)
 
-This section deals with installing Happy Hare to the host computer (most commonly the Raspberry Pi). Basically, the installation proceeds as with any other git based software, indeed like Klipper itsself.
+В этом разделе рассматривается установка Happy Hare на хост-компьютер (чаще всего Raspberry Pi). По сути, установка проходит так же, как и любое другое ПО на основе git, действительно, как и сам Klipper.
 
-Happy Hare consists of a set of Klipper "extra" modules, a moonraker "component" and a set of macros and configuration files. To install you must first clone from Github and then install using the supplied install script. This install will both setup a base set of klipper configuration files as well as creating the symlinks necessary to link the cloned files into your Klipper/Moonraker installation.
+Happy Hare состоит из набора «дополнительных» модулей Klipper, «компонента» moonraker и набора макросов и файлов конфигурации. Для установки необходимо сначала склонировать репозиторий с Github, а затем установить с помощью поставляемого скрипта установки. Эта установка настроит базовый набор файлов конфигурации Klipper, а также создаст символические ссылки, необходимые для связывания склонированных файлов с вашей установкой Klipper/Moonraker.
 
-Once installed it will be added to Moonraker update-manager for easy updates like other Klipper plugins.
+После установки он будет добавлен в update-manager Moonraker для лёгкого обновления, как и другие плагины Klipper.
 
 <br>
 
-## ![#f03c15](resources/f03c15.png) ![#c5f015](resources/c5f015.png) ![#1589F0](resources/1589F0.png) Cloning Happy Hare Repo
+## ![#f03c15](resources/f03c15.png) ![#c5f015](resources/c5f015.png) ![#1589F0](resources/1589F0.png) Клонирование репозитория Happy Hare
 
-The first step is to clone the Happy Hare repository onto your Raspberry Pi. If you're unfamiliar with cloning, it just copies all the data in the git repository to your local computer. Since the Happy Hare git has all the necessay software, we use the `git clone` functionality to pull everything from github to the local computer (the rpi, in most cases of Klipper). So, go ahead and log into your rpi via ssh.
+Первый шаг — склонировать репозиторий Happy Hare на ваш Raspberry Pi. Если вы не знакомы с клонированием, это просто копирует все данные из git-репозитория на ваш локальный компьютер. Поскольку git Happy Hare содержит всё необходимое ПО, мы используем функциональность `git clone` для загрузки всего с github на локальный компьютер (в большинстве случаев Klipper — это rpi). Итак, войдите в ваш rpi через ssh.
 
-In power shell, and with Mainsail, this will look like this:  
+В PowerShell и с Mainsail это будет выглядеть так:  
 
 ```yaml
 ssh pi@mainsailos.local
 ```  
 
 > [!NOTE]  
-> You will notice in the following pictures the bash prompt is `pi@brokkr:~`. Yours won't look like that. It will be `pi@<hostname.:~` where the hostname is likely "mainsailos" or the ip address. No need to worry. I have more than one printer running Klipper, so I had to change the name to keep them separate.
+> Вы заметите, что на следующих картинках bash-приглашение выглядит как `pi@brokkr:~`. У вас оно не будет таким. Оно будет `pi@<hostname>:~`, где hostname, скорее всего, «mainsailos» или IP-адрес. Не беспокойтесь. У меня более одного принтера с Klipper, поэтому мне пришлось изменить имя, чтобы их различать.
 
-Alternatively, you can use your Klipper ip address, which will look something like this:  
+В качестве альтернативы можно использовать IP-адрес вашего Klipper, который будет выглядеть примерно так:  
 
 ```text
 ssh pi@192.168.0.256
 ```
 
-(You'll need to change the ip address.)  
+(Вам нужно будет изменить IP-адрес.)  
 
 <p align="left"><img src="Installation/powershell.png" width="80%"></p>
 
-From there, you're going to clone Happy Hare software to your rpi:  
+Оттуда вы склонируете ПО Happy Hare на ваш rpi:  
 
 ```yaml
 cd ~
 git clone https://github.com/moggieuk/Happy-Hare.git
 ```
 
-(it's ok to click the copy icon and right click in the ssh terminal to paste or just type it out if you want.)  
-Let that finish. It should only take a few seconds, and you'll now have your very own copy of Happy Hare stored on your rpi!
+(можно нажать иконку копирования и щёлкнуть правой кнопкой в ssh-терминале для вставки или просто ввести вручную.)  
+Пусть это завершится. Это займёт всего несколько секунд, и теперь у вас будет собственная копия Happy Hare, хранящаяся на вашем rpi!
 <p align="center"><img src="Installation/oh_yes.gif" width="110"></p>
 
-Now, you're going to change to the Happy Hare directory using the `cd` command (`cd` is Linux Geek for "change directory"):  
+Теперь перейдите в директорию Happy Hare с помощью команды `cd` (`cd` — это Linux-гиковское «change directory»):  
 
 ```yaml
 cd Happy-Hare
 ```
 
-Here is a picture of the previous steps successfully performed:
+Вот картинка успешно выполненных предыдущих шагов:
 <p align="left"><img src="Installation/console_cloning.png"></p>
 
 <br>
 
-## ![#f03c15](resources/f03c15.png) ![#c5f015](resources/c5f015.png) ![#1589F0](resources/1589F0.png) Running Installer
+## ![#f03c15](resources/f03c15.png) ![#c5f015](resources/c5f015.png) ![#1589F0](resources/1589F0.png) Запуск установщика
 
-The install does not ship a set of template config files, instead you can create your starting templates by running the installer in interactive mode. This will ask questions that will be used to generate and install the template config. See [next section](#---creating-base-klipper-config). Read this section to familiarize yourself with command line options and determine if you need to use `-c`, `-k` or `-r` flags.
+Установщик не поставляется с набором шаблонных файлов конфигурации — вместо этого вы можете создать начальные шаблоны, запустив установщик в интерактивном режиме. Он задаст вопросы, которые будут использованы для генерации и установки шаблонной конфигурации. См. [следующий раздел](#---создание-базовой-конфигурации-klipper). Прочитайте этот раздел, чтобы ознакомиться с опциями командной строки и определить, нужно ли использовать флаги `-c`, `-k` или `-r`.
 
-You'll be asked to run:
+Вам будет предложено выполнить:
 
 ```text
 cd ~/Happy-Hare
 ./install.sh -i
 ```
 
-The `-i` option will bring up an interactive installer to aid setting some confusing parameters. For popular external mcu boards it will also configure all the pins for you. If run without with the `-i` flag it defaults to updating the current installation which is sometimes necessary for significant version updates (see [here](Upgrade-Notice)). Note that if an existing install is found it will never be overwritten, it will be moved to a numbered backup folder with a `<file>.<date>` extension and current configuration defaults carried over. If you still choose not to install the new `mmu*.cfg` files automatically you can copy the templates and fill in all the tokens and blank parameters by hand. Frankly it is much easier to run through an initial install and use the generated config files as a starting point.
+Опция `-i` запустит интерактивный установщик для помощи в настройке некоторых сложных параметров. Для популярных внешних плат MCU он также настроит все пины за вас. Если запустить без флага `-i`, по умолчанию будет обновлена текущая установка, что иногда необходимо при значительных обновлениях версий (см. [здесь](Upgrade-Notice)). Обратите внимание, что если обнаружена существующая установка, она никогда не будет перезаписана — она будет перемещена в пронумерованную резервную папку с расширением `<file>.<date>`, а текущие настройки конфигурации будут перенесены. Если вы всё же решите не устанавливать новые файлы `mmu*.cfg` автоматически, вы можете скопировать шаблоны и заполнить все токены и пустые параметры вручную. Честно говоря, гораздо проще пройти первоначальную установку и использовать сгенерированные файлы конфигурации в качестве отправной точки.
 <br>
 
-Note that the installer will look for Klipper install and config in standard locations. If you have customized locations or multiple Klipper instances on the same rpi, or the installer fails to find Klipper you can use the `-k` and `-c` flags to override the Klipper home directory and Klipper config directory respectively. Also, if installing on Repetier-Server add the `-r` option. E.g.
+Обратите внимание, что установщик будет искать установку Klipper и конфигурацию в стандартных расположениях. Если у вас нестандартные расположения или несколько экземпляров Klipper на одном rpi, или установщик не смог найти Klipper, вы можете использовать флаги `-k` и `-c` для переопределения домашней директории Klipper и директории конфигурации Klipper соответственно. Также при установке на Repetier-Server добавьте опцию `-r`. Например:
 
 ```text
 ./install.sh -k /opt/klipper/LK5_Pro_ERCF -c /var/lib/Repetier-Server/database/klipper -m /opt/klipper/LK5_Pro_ERCF/moonraker -r LK5_Pro_ERCF -i
 ```
 
-If you have multiple Klipper instances installed with for example Kiauh. You can use the `-a` flag to specify the service name. E.g.
+Если у вас установлено несколько экземпляров Klipper, например, с Kiauh, вы можете использовать флаг `-a` для указания имени сервиса. Например:
 
 ```text
 ./install-sh -a klipper-two -k <klipper_home_dir> -c <klipper_config_dir>
@@ -88,147 +88,147 @@ If you have multiple Klipper instances installed with for example Kiauh. You can
 <br>
 
 > [!IMPORTANT]  
-> `mmu.cfg`, `mmu_hardware.cfg`, `mmu_macro_vars.cfg` & `mmu_parameters.cfg` (and other base config files) must all be referenced by your `printer.cfg` master config file with `mmu.cfg` and `mmu_hardware.cfg` listed first (the recommended way to achieve this is simply with `[include mmu/base/*.cfg]`). `mmu/optional/client_macros.cfg` should also explicitly be referenced if you don't already have working PAUSE / RESUME / CANCEL\_PRINT macros (but be sure to read the section beforehand regarding macro expectations and review the default macros). The install script can also include these optional config files for you.
+> `mmu.cfg`, `mmu_hardware.cfg`, `mmu_macro_vars.cfg` и `mmu_parameters.cfg` (и другие базовые файлы конфигурации) должны быть подключены в вашем главном файле конфигурации `printer.cfg`, причём `mmu.cfg` и `mmu_hardware.cfg` должны идти первыми (рекомендуемый способ — просто использовать `[include mmu/base/*.cfg]`). `mmu/optional/client_macros.cfg` также должен быть явно подключён, если у вас ещё нет рабочих макросов PAUSE / RESUME / CANCEL\_PRINT (но обязательно прочитайте раздел заранее о требованиях к макросам и просмотрите макросы по умолчанию). Скрипт установки также может подключить эти опциональные файлы конфигурации за вас.
 <br>
 
 > [!TIP]  
-> If you are concerned about running `install.sh -i` then run like this: `install.sh -i -c /tmp -k /tmp` This will build the `*.cfg` files for you but put then in /tmp rather than overwriting your active configuration. You can then refer to them, pulling out the bits you need to augment your existing install or simply see what answers to the various questions will do...
+> Если вы беспокоитесь о запуске `install.sh -i`, запустите так: `install.sh -i -c /tmp -k /tmp` Это создаст файлы `*.cfg` для вас, но поместит их в /tmp, а не перезапишет вашу активную конфигурацию. Затем вы можете обратиться к ним, взяв нужные части для дополнения вашей существующей установки или просто посмотреть, что сделают ответы на различные вопросы...
 
 ```text
 Usage: ./install.sh [-a <kiauh_alternate_klipper>] [-k <klipper_home_dir>] [-c <klipper_config_dir>] [-m <moonraker_home_dir>] [-b <branch>] [-r <repetier_server stub>] [-i] [-d] [-z]
 
--i for interactive install
--d for uninstall
--b to switch to specified feature branch (sticky)
--z skip github check (nullifies -b <branch>)
--r specify Repetier-Server <stub> to override printer.cfg and klipper.service names
--a <name> to specify alternative klipper-service-name when installed with Kiauh.
--c <dir> to specify location of non-default klipper config directory
--k <dir> to specify location of non-default klipper home directory
-(no flags for safe re-install / upgrade)
+-i для интерактивной установки
+-d для удаления
+-b для переключения на указанную feature-ветку (sticky)
+-z пропустить проверку github (аннулирует -b <branch>)
+-r указать Repetier-Server <stub> для переопределения имён printer.cfg и klipper.service
+-a <name> для указания альтернативного имени сервиса klipper при установке через Kiauh.
+-c <dir> для указания расположения нестандартной директории конфигурации klipper
+-k <dir> для указания расположения нестандартной домашней директории klipper
+(без флагов для безопасной переустановки / обновления)
 ```
 
 <br>
  
-## ![#f03c15](resources/f03c15.png) ![#c5f015](resources/c5f015.png) ![#1589F0](resources/1589F0.png) Creating Base Klipper Config
+## ![#f03c15](resources/f03c15.png) ![#c5f015](resources/c5f015.png) ![#1589F0](resources/1589F0.png) Создание базовой конфигурации Klipper
 
-### Running the installation script
+### Запуск скрипта установки
 
-Finally, you'll install Happy Hare using a bash script which contains all the commands necessary to install Happy Hare:  
+Наконец, вы установите Happy Hare с помощью bash-скрипта, содержащего все команды, необходимые для установки Happy Hare:  
 
 ```text
 ./install.sh -i
 ```  
 
 > [!NOTE]  
-> Here, we're using the `-i` switch (switch is more Linux Geek for "option") to activate an interactive install. This will help guide you through setting most basic options for your MMU. This is generally only needed for the first install. Upgrading can be done by `./install.sh` with no switches.
+> Здесь мы используем переключатель `-i` (переключатель — это более Linux-гиковское «опция») для активации интерактивной установки. Это поможет вам пройти через настройку большинства базовых опций для вашего MMU. Обычно это нужно только для первой установки. Обновление можно выполнить командой `./install.sh` без переключателей.
 
-You'll be asked a series of questions pertaining to your hardware and options.
+Вам будет задана серия вопросов, касающихся вашего оборудования и опций.
 
-### 1.  MMU /AFC Type
-Choose from the list (it grows every month!)
+### 1. Тип MMU /AFC
+Выберите из списка (он растёт каждый месяц!)
 
 <p align="left"><img src="Installation/installer_questions.png"></p>
 
-For this example, we're just going to run through a ERCF V2.O install, as that is the most popular option at the time of this writing.  
+Для этого примера мы пройдём установку ERCF V2.0, так как это самый популярный вариант на момент написания.  
 
-### 2. Number of Gates
+### 2. Количество гейтов
 
-Happy Hare installer then asks for the number of gates.  
+Затем установщик Happy Hare запрашивает количество гейтов.  
 
 <p align="left"><img src="Installation/questions_gates.png"></p>
 
-Enter the correct number of gates for your ERCF.  
+Введите правильное количество гейтов для вашего ERCF.  
 
-#### 3. Control Board
+#### 3. Контрольная плата
 
-Select the type of control board you have installed.  
+Выберите тип установленной контрольной платы.  
 
 <p align="left"><img src="Installation/questions_mcu.png"></p>
 
-#### 4. Control Board Address
+#### 4. Адрес контрольной платы
 
-Happy Hare will then attempt to figure out where your control board is. So far, this doesn't work for CAN BUS boards.
+Затем Happy Hare попытается определить, где находится ваша контрольная плата. Пока это не работает для плат CAN BUS.
 
 <p align="left"><img src="Installation/questions_mcu_address.png"></p>
 
 > [!NOTE]
-> The control board is defined in `mmu/base/mmu.cfg` and needs to be called `mmu` as it's referenced throughout the hardware configuration. You don't need to manually define it in `printer.cfg`.  
+> Контрольная плата определена в `mmu/base/mmu.cfg` и должна называться `mmu`, так как на неё есть ссылки throughout конфигурации оборудования. Вам не нужно определять её вручную в `printer.cfg`.  
 
-#### 5. Selector Touch Operation
+#### 5. Сенсорное управление селектором
 
-Decide whether or not to enable Selector Touch operation. This can help with recovery of an error, but is also a bit difficult to get set up properly. It's better to say "no" and get it working after you're more familiar with the ERCF and Happy Hare.  
+Решите, включать ли сенсорное управление селектором. Это может помочь при восстановлении после ошибки, но также довольно сложно правильно настроить. Лучше сказать «нет» и заставить всё работать, когда вы больше познакомитесь с ERCF и Happy Hare.  
 
 <p align="left"><img src="Installation/questions_touch.png"></p>
 
-#### 6. LED Options
+#### 6. Опции LED
 
-If you have neopixels installed on your ERCF, enable them here.  
+Если на вашем ERCF установлены neopixel, включите их здесь.  
 
 <p align="left"><img src="Installation/questions_led.png"></p>
 
-#### 7. Servo Options
+#### 7. Опции сервопривода
 
-Select your servo option from the list.
+Выберите опцию сервопривода из списка.
 
 <p align="left"><img src="Installation/questions_servo.png"></p>
 
-#### 8. Clog detection
+#### 8. Обнаружение засора
 
-If you have a reliable encoder, it's probably best to enable clog detection and set it to automatic. This acts like a smart filament sensor and will pause the print if something goes bad with the filament feed.  
+Если у вас надёжный энкодер, лучше всего включить обнаружение засора и установить его на автоматический режим. Это действует как умный сенсор филамента и приостановит печать, если что-то пойдёт не так с подачей филамента.  
 
 <p align="left"><img src="Installation/questions_clog.png"></p>
 
 #### 9. EndlessSpool
 
-Happy Hare has the capability to map multiple gates to one tool. This allows for "endless spool" operation. When one spool runs out, if you have the same material and color mapped to another gate, it will automatically switch to the other gate and resume printing. If you have an encoder and gate switches, this option is recommended for long prints.
+Happy Hare имеет возможность назначать несколько гейтов на один инструмент. Это позволяет работу «endless spool». Когда одна катушка заканчивается, если у вас тот же материал и цвет назначен на другой гейт, он автоматически переключится на другой гейт и возобновит печать. Если у вас есть энкодер и переключатели гейтов, эта опция рекомендуется для длительных печатей.
 
 <p align="left"><img src="Installation/questions_endless.png"></p>
 
-#### 10. Final step
+#### 10. Финальный шаг
 
-The last step asks to add the `[include mmu*]` lines to your printer.cfg. **On initial setup it is recommended to select yes.** In the image below, it was set to "no" because Happy Hare is already installed and wasn't needed.  
+Последний шаг просит добавить строки `[include mmu*]` в ваш printer.cfg. **При первоначальной настройке рекомендуется выбрать «да».** На картинке ниже было установлено «нет», потому что Happy Hare уже установлен и это не требовалось.  
 
 <p align="left"><img src="Installation/questions_include.png"></p>
 
-From here, Happy Hare will install itself with the options you've selected. You should have a nice little report that Happy Hare is ready:  
+С этого момента Happy Hare установится с выбранными вами опциями. Вы должны получить хороший отчёт о том, что Happy Hare готов:  
 
 <p align="left"><img src="Installation/happy_hare_ready.png"></p>
 
-Once this has been run successfully you will have outline configuration files installed. Happy Hare creates a hierarchy of files in the klipper config directory. To review the layout and purpose of each of these files read [Configuration Reference](Configuration-Reference)
+После успешного выполнения у вас будут установлены файлы конфигурации. Happy Hare создаёт иерархию файлов в директории конфигурации Klipper. Для обзора макета и назначения каждого из этих файлов прочитайте [Справочник конфигурации](Configuration-Reference)
 
-Now, you have Happy Hare installed on your rpi. Feels good, doesn't it?  
+Теперь Happy Hare установлен на вашем rpi. Приятное чувство, не так ли?  
 <p align="center"><img src="Installation/happy_cat.gif"></p>
 
 <br>
 
-## ![#f03c15](resources/f03c15.png) ![#c5f015](resources/c5f015.png) ![#1589F0](resources/1589F0.png) Pause/Resume/Cancel\_Print Macros
+## ![#f03c15](resources/f03c15.png) ![#c5f015](resources/c5f015.png) ![#1589F0](resources/1589F0.png) Макросы Pause/Resume/Cancel\_Print
 
-It is recommended that you use the PAUSE/RESUME/CANCEL\_PRINT macros aka "client macros" that are supplied with Happy Hare at least when setting up. The reason is that they are reasonably full featured and integrate with the "sequence" macros you will learn about later that control toolhead movement during a toolchange. These macros can be used by ensuring that this appears in your `printer.cfg` config after the `[include mmu/base/*.cfg]`:
+Рекомендуется использовать макросы PAUSE/RESUME/CANCEL\_PRINT, также известные как «клиентские макросы», поставляемые с Happy Hare, по крайней мере при настройке. Причина в том, что они достаточно функциональны и интегрируются с «последовательными» макросами, о которых вы узнаете позже, управляющими перемещением тулхеда при смене инструмента. Эти макросы можно использовать, убедившись, что это присутствует в вашей конфигурации `printer.cfg` после `[include mmu/base/*.cfg]`:
 
 > [include mmu/optional/client\_macros.cfg]
 
-Regardless of whether you use your own or use the ones provided in `client_macros.cfg`, Happy Hare will automatically wrap anything defined so that it can inject the essential steps to control the MMU.
+Независимо от того, используете ли вы свои или предоставленные в `client_macros.cfg`, Happy Hare автоматически обернёт всё определённое, чтобы внедрить необходимые шаги для управления MMU.
 
-During a print, if Happy Hare detects a problem, it will record the print position, safely lift the nozzle up to `z_hop_height_error` at `z_hop_speed` (to prevent a blob). It will then call the user's PAUSE macro (which can be the example one supplied in `mmu_software.cfg`). As can be seen with the provided examples it is expected that pause will save it's starting position (GCODE\_SAVE\_STATE) and move the toolhead to a park area, often above a purge bucket, at fast speed.
+Во время печати, если Happy Hare обнаруживает проблему, он запишет позицию печати, безопасно поднимет сопло до `z_hop_height_error` при `z_hop_speed` (для предотвращения натекания). Затем он вызовет пользовательский макрос PAUSE (который может быть примером из `mmu_software.cfg`). Как видно из предоставленных примеров, ожидается, что пауза сохранит начальную позицию (GCODE\_SAVE\_STATE) и переместит тулхед в зону парковки, часто над ведром продувки, на высокой скорости.
 
-The user then addresses the issue and calls `RESUME` to continue with the print. More on that later in [Handling Errors](Handling-Errors).
+Затем пользователь устраняет проблему и вызывает `RESUME` для продолжения печати. Подробнее об этом позже в разделе [Обработка ошибок](Handling-Errors).
 
-The user's RESUME macro may do some purging or nozzle cleaning but is expected to return the toolhead to where it was left when the pause macro was called. At this point the Happy Hare wrapper takes over and is responsible for dropping the toolhead back down to the print and resumes printing.
+Пользовательский макрос RESUME может выполнить некоторую продувку или очистку сопла, но ожидается, что он вернёт тулхед туда, где он был при вызове макроса паузы. В этот point управление берёт обёртка Happy Hare, которая отвечает за опускание тулхеда обратно на печать и возобновление печати.
 
-Happy Hare will always return the toolhead to the correct position, but if you leave it in your park area will move it back very slowly. You can follow the above sequence to make this operation fast to prevent oozing from leaking on your print.
+Happy Hare всегда вернёт тулхед в правильную позицию, но если вы оставите его в зоне парковки, он переместит его обратно очень медленно. Вы можете следовать приведённой выше последовательности, чтобы сделать эту операцию быстрой и предотвратить подтёки на печать.
 
 <br>
 
-## ![#f03c15](resources/f03c15.png) ![#c5f015](resources/c5f015.png) ![#1589F0](resources/1589F0.png) Upgrading
+## ![#f03c15](resources/f03c15.png) ![#c5f015](resources/c5f015.png) ![#1589F0](resources/1589F0.png) Обновление
 
-Happy Hare is always being improved. You can update in the same way as you update Klipper through the update-manager facility in Moonraker when update is indicated. If you know an update is pending and it is not yet shown in update-manager (it can take 24h) you can force a refresh by clicking on the circular arrow.
+Happy Hare постоянно улучшается. Вы можете обновить его так же, как обновляете Klipper через facility update-manager в Moonraker, когда указано обновление. Если вы знаете, что обновление ожидается, и оно ещё не отображается в update-manager (это может занять 24 часа), вы можете принудительно обновить, нажав на круговую стрелку.
 
 <p align="center"><img src="Installation/update_manager.png" width="600"><p>
 
-Sometimes an update includes a major change and simply upgrading through update manager is not sufficient. When this occurs you should see an error message directing you to the [Upgrade Notice](Upgrade-Notice) page (read that now because it explains major/minor/point release conventions). You will then need to run the `install.sh` script as below.
+Иногда обновление включает значительные изменения, и простого обновления через update-manager недостаточно. Когда это происходит, вы должны увидеть сообщение об ошибке, направляющее вас на страницу [Уведомление об обновлении](Upgrade-Notice) (прочитайте её сейчас, потому что она объясняет соглашения о major/minor/point релизах). Затем вам нужно будет запустить скрипт `install.sh`, как описано ниже.
 
-Alternatively you can simply run the following. Note that you **must not add the `-i` option to update**. This will pull the very latest code from Github and upgrade any necessary configuration files. This is also a good option to run if you suspect you have broken something or you have upgraded Klipper and it has removed the Happy Hare added modules (Hint: If you see a "step pin not defined for..." it is highly lightly that klipper has lost the Happy Hare modules and it struggling to parse the config).
+В качестве альтернативы можно просто выполнить следующее. Обратите внимание, что вы **не должны добавлять опцию `-i` для обновления**. Это загрузит самый последний код с Github и обновит все необходимые файлы конфигурации. Это также хороший вариант, если вы подозреваете, что что-то сломали или обновили Klipper, и это удалило добавленные модули Happy Hare (Подсказка: Если вы видите «step pin not defined for...», весьма вероятно, что Klipper потерял модули Happy Hare и испытывает трудности с парсингом конфигурации).
 
 ```yaml
 cd ~/Happy-Hare
@@ -236,7 +236,7 @@ cd ~/Happy-Hare
 ```
 
 > [!TIP]  
-> Don't be shy about running this. If there is nothing to update the script will do nothing and it will always backup your entire config in a directory [see config file structure](Configuration-Reference#---location-of-configuration-files) in a parallel directory with name with date stamp, similar to `mmu-20240422_102329`. The new `mmu` directory will be rebuilt extracting all the previous configuration but with updated templates. Note that an additional backup directory is created each time you run the installer uniquely date stamped.
+> Не стесняйтесь запускать это. Если нечего обновлять, скрипт ничего не сделает и всегда создаст резервную копию всей вашей конфигурации в директории [см. структуру файлов конфигурации](Configuration-Reference#---расположение-файлов-конфигурации) в параллельной директории с именем с датой, например `mmu-20240422_102329`. Новая директория `mmu` будет перестроена с извлечением всей предыдущей конфигурации, но с обновлёнными шаблонами. Обратите внимание, что дополнительная директория резервной копии создаётся каждый раз при запуске установщика с уникальной датой.
 
 > [!IMPORTANT]  
-> If you have Klipper installed in a non-default location (i.e. you used the `-c`,`-k` or `-r` flags) you will need to add these flags again to the above, otherwise the upgrade will look in the default location and likely not find/upgrade what you expect.
+> Если Klipper установлен в нестандартном расположении (т.е. вы использовали флаги `-c`, `-k` или `-r`), вам нужно будет добавить эти флаги снова к вышеуказанному, иначе обновление будет искать в расположении по умолчанию и, вероятно, не найдёт/не обновит то, что вы ожидаете.

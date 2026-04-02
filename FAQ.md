@@ -1,23 +1,23 @@
-This is a new section that is under construction.
+Это новый раздел, находящийся в разработке.
 
-## ![#f03c15](resources/f03c15.png) ![#c5f015](resources/c5f015.png) ![#1589F0](resources/1589F0.png) Hardware
+## ![#f03c15](resources/f03c15.png) ![#c5f015](resources/c5f015.png) ![#1589F0](resources/1589F0.png) Оборудование
 
-## ![#f03c15](resources/f03c15.png) ![#c5f015](resources/c5f015.png) ![#1589F0](resources/1589F0.png) Calibration
+## ![#f03c15](resources/f03c15.png) ![#c5f015](resources/c5f015.png) ![#1589F0](resources/1589F0.png) Калибровка
 
-## ![#f03c15](resources/f03c15.png) ![#c5f015](resources/c5f015.png) ![#1589F0](resources/1589F0.png) Slicer
+## ![#f03c15](resources/f03c15.png) ![#c5f015](resources/c5f015.png) ![#1589F0](resources/1589F0.png) Слайсер
 
-### Invalid speed in 'G1 F-2147483648' (or similar)
+### Invalid speed in 'G1 F-2147483648' (или подобное)
 
-This is a divide by zero bug in popular slicers like superslicer, meaning somewhere you have two inverse settings that together equal zero and superslicer. It occurs when you try to completely turn of slicer tip forming. The workaround is to set the offending value to a near-zero number. E.g.
+Это баг деления на ноль в популярных слайсерах, таких как SuperSlicer. Это означает, что где-то у вас есть два обратных параметра, которые вместе дают ноль. Это происходит при попытке полностью отключить формирование кончика в слайсере. Обходной путь — установить offending значение на близкое к нулю. Например:
 
 <img src="FAQ/error_2147483648.jpg" width=50%>
 
 
-## ![#f03c15](resources/f03c15.png) ![#c5f015](resources/c5f015.png) ![#1589F0](resources/1589F0.png) Loading Problems
+## ![#f03c15](resources/f03c15.png) ![#c5f015](resources/c5f015.png) ![#1589F0](resources/1589F0.png) Проблемы загрузки
 
-## ![#f03c15](resources/f03c15.png) ![#c5f015](resources/c5f015.png) ![#1589F0](resources/1589F0.png) Unloading Problems
+## ![#f03c15](resources/f03c15.png) ![#c5f015](resources/c5f015.png) ![#1589F0](resources/1589F0.png) Проблемы выгрузки
 
-### "Filament seems to be stuck in extruder error" (but it's not really stuck)
+### "Filament seems to be stuck in extruder error" (но на самом деле не застрял)
 
-This is a surprisingly common question if you have an encoder but no toolhead sensor and is a result of a config error... Although it might seem confusing, think about what Happy Hare is doing to unload the extruder... if moves the filament and looks at the encoder for movement.  If it doesn't see any then it has to conclude the filament is stuck.<br>
-It almost always happens because the preceeding "tip forming" move is erroneously ejecting the filament clear out of the extruder.  If tip forming is configured to be done by the slicer, review what you have asked it to do - it should only form tip and NOT eject filament.  If using standalone tip forming or tip cutting - make sure slicer is not doing anything and make sure the forming/cutting macro is not ejecting filament.
+Это удивительно распространённый вопрос, если у вас есть энкодер, но нет сенсора тулхеда, и является результатом ошибки конфигурации... Хотя это может показаться запутанным, подумайте, что делает Happy Hare для выгрузки экструдера... он перемещает филамент и смотрит на энкодер на предмет движения. Если он не видит движения, то вынужден заключить, что филамент застрял.<br>
+Это почти всегда происходит потому, что предшествующий ход «формирования кончика» ошибочно полностью выталкивает филамент из экструдера. Если формирование кончика настроено на выполнение слайсером, проверьте, что вы ему задали — он должен только формировать кончик и НЕ выталкивать филамент. Если используется автономное формирование кончика или резка — убедитесь, что слайсер ничего не делает и что макрос формирования/резки не выталкивает филамент.

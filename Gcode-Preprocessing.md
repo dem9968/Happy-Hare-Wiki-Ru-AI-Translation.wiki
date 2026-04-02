@@ -1,67 +1,67 @@
-#### Page Sections:
+#### Разделы страницы:
 
-- [Supported Placeholders](#---supported-placeholders)
-  - [!referenced_tools!](#placeholder-referenced_tools)
-  - [!total_toolchanges!](#placeholder-total_toolchanges)
-  - [!filament_names!](#placeholder-filament_names)
-  - [!materials!](#placeholder-materials)
-  - [!colors!](#placeholder-colors)
-  - [!temperatures!](#placeholder-temperatures)
-  - [!purge_volumes!](#placeholder-purge_volumes)
-- [Next Toolhead Position](#---next-toolhead-position)
+- [Поддерживаемые плейсхолдеры](#---поддерживаемые-плейсхолдеры)
+  - [!referenced_tools!](#плейсхолдер-referenced_tools)
+  - [!total_toolchanges!](#плейсхолдер-total_toolchanges)
+  - [!filament_names!](#плейсхолдер-filament_names)
+  - [!materials!](#плейсхолдер-materials)
+  - [!colors!](#плейсхолдер-colors)
+  - [!temperatures!](#плейсхолдер-temperatures)
+  - [!purge_volumes!](#плейсхолдер-purge_volumes)
+- [Позиция следующего тулхеда](#---позиция-следующего-тулхеда)
 
 
-Happy Hare now provides a moonraker gcode preprocesser that parses uploaded gcode files prior to storage and can insert useful metadata that can then be passed into your `START_PRINT` macro to provide useful functionality.
+Happy Hare теперь предоставляет препроцессор gcode moonraker, который анализирует загруженные файлы gcode перед хранением и может вставить полезные метаданные, которые затем можно передать в ваш макрос `START_PRINT` для предоставления полезной функциональности.
 
-This support is added to Moonraker configuration during installation but can be added manually by inserting the following lines into your `moonraker.conf` file and restarting Moonraker. Setting `enable_file_preprocessor: False` will disable this functionality.
+Эта поддержка добавляется в конфигурацию Moonraker во время установки, но может быть добавлена вручную путём вставки следующих строк в ваш файл `moonraker.conf` и перезапуска Moonraker. Установка `enable_file_preprocessor: False` отключит эту функциональность.
 
 ```yaml
 [mmu_server]
 enable_file_preprocessor: True
 ```
 
-The functionality is similar to the "placeholder" substitution that many slicers do.  For example if you use `{first_layer_bed_temperature}` in PrusaSlicer, it will substitute this placeholder with the actual bed temperature for the first layer.  When used in conjunction with a call to your `START_PRINT` macro you can pass parameters to use at print time. E.g. by defining your "start" G-Code as:
+Функциональность аналогична подстановке «плейсхолдеров», которую выполняют многие слайсеры. Например, если вы используете `{first_layer_bed_temperature}` в PrusaSlicer, он заменит этот плейсхолдер фактической температурой стола для первого слоя. При использовании в сочетании с вызовом вашего макроса `START_PRINT` вы можете передать параметры для использования во время печати. Например, определив ваш G-код «start» как:
 
 ```text
 START_PRINT INITIAL_BED_TEMP={first_layer_bed_temperature} ....
 ```
 
-Your `START_PRINT` macro thus gets the initial bed temperatures passed as an integer parameter.
+Ваш макрос `START_PRINT` таким образом получает начальную температуру стола, переданную как целочисленный параметр.
 
 <br>
 
-The Happy Hare pre-processor implements similar functionality but runs when the file is uploaded to Moonraker. To distinguish from Slicer added tokens, this pre-processor delimits placeholders with `!` marks. Note that this does not duplicate all the Slicer placeholders but provides an extensible mechanism to implement anything missing in the slicer.
+Препроцессор Happy Hare реализует аналогичную функциональность, но выполняется при загрузке файла в Moonraker. Чтобы отличить от плейсхолдеров, добавленных слайсером, этот препроцессор ограничивает плейсхолдеры знаками `!`. Обратите внимание, что это не дублирует все плейсхолдеры слайсера, но предоставляет расширяемый механизм для реализации всего недостающего в слайсере.
 
 > [!IMPORTANT]  
-> The preprocessing is quite efficient but for very large gcode files could exceed the moonraker default of 20 seconds resulting in a moonraker error. To address this, set:<br>
+> Препроцессинг довольно эффективен, но для очень больших файлов gcode может превысить стандартный лимит moonraker в 20 секунд, что приведёт к ошибке moonraker. Для решения этого установите:<br>
 > ```yml
 > [file_manager]
 > default_metadata_parser_timeout: 120
 > ```
-> (with other options in the file_manager section)
+> (с другими опциями в разделе file_manager)
 
 > [!NOTE]  
-> The `{referenced_tools}` placeholder has been submitted as a PR for PrusaSlicer (over 3 years ago!) but it has not yet been incorporated, so you can use `!referenced_tools!` instead!
+> Плейсхолдер `{referenced_tools}` был отправлен как PR для PrusaSlicer (более 3 лет назад!), но он ещё не был включён, поэтому вы можете использовать `!referenced_tools!` вместо него!
 
 <br>
 
-## ![#f03c15](resources/f03c15.png) ![#c5f015](resources/c5f015.png) ![#1589F0](resources/1589F0.png) Supported Placeholders
+## ![#f03c15](resources/f03c15.png) ![#c5f015](resources/c5f015.png) ![#1589F0](resources/1589F0.png) Поддерживаемые плейсхолдеры
 
-### Placeholder: `!referenced_tools!`
+### Плейсхолдер: `!referenced_tools!`
 
-This placeholder is substituted with a comma separated list of tools used in a print.  If there are no toolchanges (non MMU print) it will be an empty string. E.g. `0,2,5,6` means that T0, T2, T5 and T6 are used in the print.
+Этот плейсхолдер заменяется списком инструментов, используемых в печати, разделённым запятыми. Если нет смен инструментов (не MMU печать), это будет пустая строка. Например, `0,2,5,6` означает, что T0, T2, T5 и T6 используются в печати.
 
-__Why is this useful?__
+__Почему это полезно?__
 <br>
-When combined with the `MMU_CHECK_GATE TOOLS=` functionality and placed in your `START_PRINT` macro it allows for up-front verification that all required tools are present before commencing the print!
+В сочетании с функциональностью `MMU_CHECK_GATE TOOLS=` и размещённое в вашем макросе `START_PRINT`, это позволяет предварительную проверку наличия всех необходимых инструментов перед началом печати!
 
-To implement incorporate into your start g-code on your Slicer:
+Для реализации добавьте в ваш start g-код на слайсере:
 
 ```yaml
-START_PRINT REFERENCED_TOOLS=!referenced_tools! INITIAL_TOOL={initial_tool} ...the other parameters...
+START_PRINT REFERENCED_TOOLS=!referenced_tools! INITIAL_TOOL={initial_tool} ...другие параметры...
 ```
 
-Then in you print start macro add logic similar to:
+Затем в вашем макросе начала печати добавьте логику, похожую на:
 
 ```jinja
 [gcode_macro START_PRINT]
@@ -78,44 +78,44 @@ gcode:
         {% set REFERENCED_TOOLS = INITIAL_TOOL %}
     {% endif %}
 
-    ; other logic..
+    ; другая логика..
 
     MMU_CHECK_GATE TOOLS={REFERENCED_TOOLS}
 
-    ; other logic..
+    ; другая логика..
 
-    MMU_CHANGE_TOOL STANDALONE=1 TOOL={INITIAL_TOOL}    # Optional: load initial tool
+    MMU_CHANGE_TOOL STANDALONE=1 TOOL={INITIAL_TOOL}    # Опционально: загрузить начальный инструмент
 ```
 
 > [!NOTE]  
 >
-> - `MMU_CHECK_GATE TOOLS=` with empty string will be ignored by Happy Hare.<br>
-> - Any tool that was loaded prior to calling `MMU_CHECK_GATE` will be automatically restored at the end of the checking procedure.<br>
-> - In the gcode snippet above we also pass in the slicer placeholder {initial_tool} because single color prints have no tool changes and thus `REFERENCED_TOOLS` (which counts `Tx` commands) will be empty. This code will ensure that `REFERENCED_TOOLS` will always contain the initial tool.
+> - `MMU_CHECK_GATE TOOLS=` с пустой строкой будет проигнорировано Happy Hare.<br>
+> - Любой инструмент, который был загружен до вызова `MMU_CHECK_GATE`, будет автоматически восстановлен в конце процедуры проверки.<br>
+> - В приведённом фрагменте gcode мы также передаём плейсхолдер слайсера {initial_tool}, потому что одноцветные печати не имеют смен инструментов и, таким образом, `REFERENCED_TOOLS` (который считает команды `Tx`) будет пустым. Этот код гарантирует, что `REFERENCED_TOOLS` всегда будет содержать начальный инструмент.
 
-### Placeholder: `!total_toolchanges!`
+### Плейсхолдер: `!total_toolchanges!`
 
-This placeholder is substituted with a count of the number of toolchanges in a print (excluding the initial tool). Whilst some slicers support `{total_toolchanges}` as a placeholder using `!total_toolchanges!` will always work. If passed in to Happy Hare during print start as recommended, a countdown of changes will be maintained.
+Этот плейсхолдер заменяется количеством смен инструментов в печати (исключая начальный инструмент). Хотя некоторые слайсеры поддерживают `{total_toolchanges}` как плейсхолдер, использование `!total_toolchanges!` будет работать всегда. Если передано в Happy Hare при начале печати, как рекомендуется, будет поддерживаться обратный отсчёт смен.
 
-### Placeholder: `!filament_names!`
+### Плейсхолдер: `!filament_names!`
 
-This placeholder is substituted with a comma separated list of filament names assigned to each extruder in the slicer. This is just informational and is persisted in the `slicer_tool_map` by the default Happy Hare startup macros.
+Этот плейсхолдер заменяется списком имён филаментов, назначенных каждому экструдеру в слайсере, разделённым запятыми. Это просто информационно и сохраняется в `slicer_tool_map` макросами запуска Happy Hare по умолчанию.
 
-### Placeholder: `!materials!`
+### Плейсхолдер: `!materials!`
 
-This placeholder is substituted with a comma separated list of filament material type assigned to each extruder in the slicer. This is just informational and is persisted in the `slicer_tool_map` by the default Happy Hare startup macros. Note that is is used is the optional filament automap feature.
+Этот плейсхолдер заменяется списком типов материалов филамента, назначенных каждому экструдеру в слайсере, разделённым запятыми. Это просто информационно и сохраняется в `slicer_tool_map` макросами запуска Happy Hare по умолчанию. Обратите внимание, что это используется в опциональной функции автомаппинга филаментов.
 
-### Placeholder: `!colors!`
+### Плейсхолдер: `!colors!`
 
-This placeholder is substituted with a comma separated list of extruder colors as defined in the slicer. This could be used to setup the filament colors in the MMU gate map.  Although the colors defined in the slicer have nothing to do with the actual filaments loaded in the MMU it might be convenient (if not using spoolman) to transfer over the colors from the slicer gcode file, light LEDs on the MMU and perform a visual match on the whether the correct filaments are loaded
+Этот плейсхолдер заменяется списком цветов экструдеров, определённых в слайсере, разделённым запятыми. Это можно использовать для настройки цветов филаментов в карте гейтов MMU. Хотя цвета, определённые в слайсере, не имеют ничего общего с фактическими филаментами, загруженными в MMU, может быть удобно (если не используется spoolman) перенести цвета из файла gcode слайсера, зажечь LED на MMU и выполнить визуальное совпадение правильности загруженных филаментов
 
-To implement incorporate into your start g-code on your Slicer:
+Для реализации добавьте в ваш start g-код на слайсере:
 
 ```yaml
-START_PRINT COLORS=!colors! ...the other parameters...
+START_PRINT COLORS=!colors! ...другие параметры...
 ```
 
-Then in you print start macro add logic similar to:
+Затем в вашем макросе начала печати добавьте логику, похожую на:
 
 ```jinja
 [gcode_macro START_PRINT]
@@ -127,43 +127,45 @@ gcode:
 
     {% for color in colors %}
         {% set tool = loop.index0 %}
-        {% set gate = ttg_map[tool] %}                  # Make sure map to correct gate in case of TTG map
-        MMU_GATE_MAP GATE={gate} COLOR={color}          # Register the filament color against correct gate in gate map
+        {% set gate = ttg_map[tool] %}                  # Убедитесь, что маппинг на правильный гейт в случае карты TTG
+        MMU_GATE_MAP GATE={gate} COLOR={color}          # Зарегистрировать цвет филамента против правильного гейта в карте гейтов
     {% endfor %}
 ```
 
-To see the colors displayed you need to enable LED support and use the `filament_color` effect. E.g. to display both on exit led and the color of current filament on the status led:
+Чтобы увидеть отображение цветов, вам нужно включить поддержку LED и использовать эффект `filament_color`. Например, для отображения как на exit led, так и цвета текущего филамента на status led:
 
 ```text
 MMU_LED EXIT_EFFECT=filament_color STATUS_EFFECT=filament_color
 ```
 
-Note that this is used as an example only because the default [recommended](Slicer-Setup) `MMU_START_SETUP` macro will store the slicer colors in the "slicer tool map" and the slicer defined colors can simply be displayed by setting the led effect to `slicer_color` :-)  But using the above as a guide you can do other creative things with slicer defined colors.
+Обратите внимание, что это приведено только как пример, потому что макрос `MMU_START_SETUP` по умолчанию [рекомендуемый](Slicer-Setup) сохранит цвета слайсера в «карте инструментов слайсера», и цвета, определённые слайсером, можно просто отобразить, установив эффект led на `slicer_color` :-) Но используя вышеприведённое как руководство, вы можете делать другие креативные вещи с цветами, определёнными слайсером.
 
 > [!NOTE]  
-> Filament colors are available in RGB float from to directly drive other leds by accessing the printer variables: `printer.mmu.gate_color_rbg` (filament colors in the gate map) and `printer.mmu.slicer_color_rgb` (filament colors defined by slicer).  These contains a list of truples contains the 0-1.0 value for each of the R,G,B pixels.  See [led doc](Led-Support) for more details.
+> Цвета филаментов доступны в формате RGB float для прямого управления другими led через переменные принтера: `printer.mmu.gate_color_rgb` (цвета филаментов в карте гейтов) и `printer.mmu.slicer_color_rgb` (цвета филаментов, определённые слайсером). Они содержат список кортежей, содержащих значение 0-1.0 для каждого из R, G, B пикселей. См. [документацию по led](Led-Support) для подробностей.
 
-### Placeholder: `!temperatures!`
+### Плейсхолдер: `!temperatures!`
 
-This placeholder is substituted with a comma separated list of filament temperatures as defined in the slicer. It is used by Happy Hare to set the default temperature for that filament if a filament is changed out of a print (in print the slicer is in full control).
+Этот плейсхолдер заменяется списком температур филаментов, определённых в слайсере, разделённым запятыми. Он используется Happy Hare для установки температуры по умолчанию для этого филамента, если филамент меняется вне печати (при печати слайсер полностью контролирует).
 
-### Placeholder: `!purge_volumes!`
+### Плейсхолдер: `!purge_volumes!`
 
-This placeholder is substituted with a comma separated list of NxN purge volumes (see [Purging](Tip-Forming-and-Purging)) used when changing from tool X to tool Y.
+Этот плейсхолдер заменяется списком объёмов продувки NxN (см. [Продувка](Tip-Forming-and-Purging)), используемых при смене с инструмента X на инструмент Y.
 
 <br>
 
-## ![#f03c15](resources/f03c15.png) ![#c5f015](resources/c5f015.png) ![#1589F0](resources/1589F0.png) Next Toolhead Position
-Happy Hare responds to the normal `Tx` toolhead selection commands but, in order to support advanced toolhead positioning after a toolchange, it can replace these references to a form:
+## ![#f03c15](resources/f03c15.png) ![#c5f015](resources/c5f015.png) ![#1589F0](resources/1589F0.png) Позиция следующего тулхеда
+
+Happy Hare реагирует на обычные команды выбора тулхеда `Tx`, но для поддержки продвинутого позиционирования тулхеда после смены инструмента он может заменить эти ссылки на форму:
 
 ```text
 MMU_CHANGE_TOOL TOOL=2 NEXT_POS="26.456,156.4363" ; T2
 
 ```
-This option is controlled by this option in the `[mmu_server]` section of `moonraker.conf`:
+
+Эта опция управляется следующей опцией в разделе `[mmu_server]` файла `moonraker.conf`:
 
 ```yaml
 enable_toolchange_next_pos: True
 ```
 
-Note that it is harmless to always enable this option but it must be enabled to allow the ["return to next position"](Toolchange-Movement#---return-to-print-movement) functionality after a toolchange.
+Обратите внимание, что всегда включать эту опцию безвредно, но она должна быть включена для разрешения функциональности [«возврат к следующей позиции»](Toolchange-Movement#---возврат-к-позиции-печати) после смены инструмента.

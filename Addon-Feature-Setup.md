@@ -1,105 +1,105 @@
-#### Page Sections:
+#### Разделы страницы:
 
-- [EREC](#---erec-filament-cutter)
-- [Blobifer](#---blobifier)
+- [EREC](#---erec-резак-филамента)
+- [Blobifier](#---blobifier)
 - [DC eSpooler](#---dc-espooler)
-- [Eject Buttons](#---eject-buttons)
+- [Кнопки извлечения](#---кнопки-извлечения)
 
-This directory contains possible addons for your MMU setup that have support shipped with Happy Hare
+Эта директория содержит возможные дополнения для вашей настройки MMU, поддержка которых поставляется с Happy Hare
 
 <br>
 
-## ![#f03c15](resources/f03c15.png) ![#c5f015](resources/c5f015.png) ![#1589F0](resources/1589F0.png) EREC Filament Cutter
+## ![#f03c15](resources/f03c15.png) ![#c5f015](resources/c5f015.png) ![#1589F0](resources/1589F0.png) EREC резак филамента
 
-An addon used to control filament cutting at the MMU rather than the toolhead
+Дополнение, используемое для управления резкой филамента на MMU, а не на тулхеде
 <img src="Addon-Feature-Setup/erec_logo.png" width=60%>
 
-### Compatibility
+### Совместимость
 
-**MMU:** ERCFv2 (but many variants exist and this will work with any servo controlled MMU filament cutter)<br>
-**Printer:** _Any_
+**MMU:** ERCFv2 (но существует множество вариантов, и это будет работать с любым резаком филамента MMU, управляемым сервоприводом)<br>
+**Принтер:** _Любой_
 
 ### Github
 
 https://github.com/kevinakasam/ERCF_Filament_Cutter
 
-### Config
+### Конфигурация
 
-1. Add `[include mmu/addons/mmu_erec_cutter.cfg]` to your `printer.cfg`
-1. Edit `mmu_erec_cutter.cfg` and `mmu_erec_cutter_hw.cfg` to work with your setup
-1. In `mmu_macro_vars.cfg` set `variable_user_post_unload_extension : "EREC_CUTTER_ACTION"`
+1. Добавьте `[include mmu/addons/mmu_erec_cutter.cfg]` в ваш `printer.cfg`
+1. Отредактируйте `mmu_erec_cutter.cfg` и `mmu_erec_cutter_hw.cfg` для работы с вашей настройкой
+1. В `mmu_macro_vars.cfg` установите `variable_user_post_unload_extension : "EREC_CUTTER_ACTION"`
 
 <hr>
 <br>
 
 ## ![#f03c15](resources/f03c15.png) ![#c5f015](resources/c5f015.png) ![#1589F0](resources/1589F0.png) Blobifier
 
-An addon used to create purge blobs instead of using a wipe tower
+Дополнение, используемое для создания капель продувки вместо использования башни протирки
 <img src="Addon-Feature-Setup/blobifier.png" width=60%>
 
-### Compatibility
+### Совместимость
 
-**MMU:** _Any_<br>
-**Printer:** Voron v2, others in the works
+**MMU:** _Любой_<br>
+**Принтер:** Voron v2, другие в разработке
 
 ### Github
 
 https://github.com/Dendrowen/Blobifier
 
-### Config
+### Конфигурация
 
-1. Add `[include mmu/addons/blobifier.cfg]` to your `printer.cfg`
-1. Edit `blobifier.cfg` and `blobifier_hw.cfg` to work with your setup
-1. Set `purge_macro: "BLOBIFIER"` in `mmu_parameters.cfg`
-1. Optionally set `variable_user_post_form_tip_extension : "BLOBIFIER_PARK"` in `mmu_macro_vars.cfg` to park the nozzle on the tray during a swap. Note that it is always recommended that you at least z-hop on toolchange so that the toolhead is immediately lifted off the print. Read [Toolchange Movement](Toolchange-Movement) for more details.  NOTE: this method has been superceeded and understanding the "parking" configuration in `mmu_macro_vars.cfg` is the better method.
+1. Добавьте `[include mmu/addons/blobifier.cfg]` в ваш `printer.cfg`
+1. Отредактируйте `blobifier.cfg` и `blobifier_hw.cfg` для работы с вашей настройкой
+1. Установите `purge_macro: "BLOBIFIER"` в `mmu_parameters.cfg`
+1. Опционально установите `variable_user_post_form_tip_extension : "BLOBIFIER_PARK"` в `mmu_macro_vars.cfg` для парковки сопла на поддоне во время замены. Обратите внимание, что всегда рекомендуется хотя бы z-hop при смене инструмента, чтобы тулхед немедленно поднимался над печатью. Прочитайте [Перемещение при смене инструмента](Toolchange-Movement) для подробностей. ПРИМЕЧАНИЕ: этот метод был превзойдён, и понимание конфигурации «парковки» в `mmu_macro_vars.cfg` — лучший метод.
 
 <hr>
 <br>
 
 ## ![#f03c15](resources/f03c15.png) ![#c5f015](resources/c5f015.png) ![#1589F0](resources/1589F0.png) DC eSpooler
 
-An addon used to control a DC motor based eSpooler that is active when the MMU is unloaded
+Дополнение, используемое для управления eSpooler на базе DC-двигателя, который активен, когда MMU выгружен
 
-### Compatibility
+### Совместимость
 
-**MMU:** _Any_<br>
-**Printer:** _Any_
+**MMU:** _Любой_<br>
+**Принтер:** _Любой_
 
 ### Github
 
-n/a
+н/д
 
-### Config
+### Конфигурация
 
-1. Add `[include mmu/addons/dc_espooler.cfg]` to your `printer.cfg`
-1. Set `espooler_start_macro: MMU_ESPOOLER_START` in `mmu_parameters.cfg` to start eSpooler movement
-1. Set `espooler_stopt_macro: MMU_ESPOOLER_STOP` in `mmu_parameters.cfg` to stop eSspooler movement
-1. Update the `mmu/addon/dc_espooler_hw.cfg` for your configuration.
+1. Добавьте `[include mmu/addons/dc_espooler.cfg]` в ваш `printer.cfg`
+1. Установите `espooler_start_macro: MMU_ESPOOLER_START` в `mmu_parameters.cfg` для запуска движения eSpooler
+1. Установите `espooler_stop_macro: MMU_ESPOOLER_STOP` в `mmu_parameters.cfg` для остановки движения eSpooler
+1. Обновите `mmu/addon/dc_espooler_hw.cfg` для вашей конфигурации.
 
 <hr>
 <br>
 
-## ![#f03c15](resources/f03c15.png) ![#c5f015](resources/c5f015.png) ![#1589F0](resources/1589F0.png) Eject Buttons
+## ![#f03c15](resources/f03c15.png) ![#c5f015](resources/c5f015.png) ![#1589F0](resources/1589F0.png) Кнопки извлечения
 
-If the MMU is equipped with a per-gate eject button (like QuattroBox) this addon is used for control
+Если MMU оснащён кнопкой извлечения на гейт (как QuattroBox), это дополнение используется для управления
 
-### Compatibility
+### Совместимость
 
-**MMU:** _Any_ (if buttons fitted)<br>
-**Printer:** _Any_
+**MMU:** _Любой_ (если кнопки установлены)<br>
+**Принтер:** _Любой_
 
 ### Github
 
-n/a
+н/д
 
-### Config
+### Конфигурация
 
-1. Add `[include mmu/addons/mmu_eject_buttons.cfg]` to your `printer.cfg`
-1. Ensure the eject button pins are defined:
-  1. Add `EJECT_BUTTON_x` aliases to `mmu.cfg` or define pins directly in `mmu_eject_buttons_hw.cfg`
+1. Добавьте `[include mmu/addons/mmu_eject_buttons.cfg]` в ваш `printer.cfg`
+1. Убедитесь, что пины кнопок извлечения определены:
+  1. Добавьте псевдонимы `EJECT_BUTTON_x` в `mmu.cfg` или определите пины напрямую в `mmu_eject_buttons_hw.cfg`
 
 <hr>
 <br>
 
 > [!IMPORTANT] 
-> For all add-on extensions, ensure that you always use the "cfg" files from Happy Hare and not those sourced elsewhere so you have the most recent changes and fixes.
+> Для всех дополнений убедитесь, что вы всегда используете файлы «cfg» от Happy Hare, а не полученные из других источников, чтобы иметь последние изменения и исправления.

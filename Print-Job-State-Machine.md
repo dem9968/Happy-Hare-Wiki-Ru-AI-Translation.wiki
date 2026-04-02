@@ -1,16 +1,16 @@
-Happy Hare keeps track of the current print state in a similar way to the klipper `print_stats` module. It is subtly difference and can even work when streaming a job for Octoprint (although some special precautions must be taken). The current state is available via the printer variable `printer.mmu.print_job_state`. This can be useful in your own custom gcode macros but also ensures that Happy Hare restores things like temperatures, stepper motor current and idle_timeout at the right time.
+Happy Hare отслеживает текущее состояние печати аналогично модулю Klipper `print_stats`. Есть тонкие отличия, и он может работать даже при потоковой передаче задания для Octoprint (хотя необходимо принять некоторые специальные меры предосторожности). Текущее состояние доступно через переменную принтера `printer.mmu.print_job_state`. Это может быть полезно в ваших пользовательских макросах gcode, а также гарантирует, что Happy Hare восстановит такие вещи, как температуры, ток шаговых двигателей и idle_timeout в нужное время.
 
-It is a good idea to familiarize yourself with this to aid debugging and state recovery even if you are not using in your own macros.
+Хорошая идея — ознакомиться с этим для помощи в отладке и восстановлении состояния, даже если вы не используете это в своих макросах.
 
-## ![#f03c15](resources/f03c15.png) ![#c5f015](resources/c5f015.png) ![#1589F0](resources/1589F0.png) Job State Transitions
+## ![#f03c15](resources/f03c15.png) ![#c5f015](resources/c5f015.png) ![#1589F0](resources/1589F0.png) Переходы состояний задания
 
 > [!IMPORTANT]
-> Users printing from the "virtual SD-card" via Mainsail or Fluidd don't have any extras steps to take but if streaming a job (e.g. from Octoprint) the user is responsible to add `_MMU_PRINT_START` to their print_start macro or sequence and `_MMU_PRINT_END` to their end_print macro or sequence. The addition of those commands on "virtual sd-card print" will not cause harm but they are but are unnecessary and will be ignored (hence the underscore naming). Also note that the `print_start_detection` setting can be used to disable the automatic behavior and act like a job streamed from Octoprint.
+> Пользователям, печатающим с «виртуальной SD-карты» через Mainsail или Fluidd, не нужно предпринимать дополнительных шагов, но при потоковой передаче задания (например, из Octoprint) пользователь обязан добавить `_MMU_PRINT_START` в свой макрос print_start или последовательность и `_MMU_PRINT_END` в свой макрос end_print или последовательность. Добавление этих команд при печати с «виртуальной SD-карты» не нанесёт вреда, но они не нужны и будут проигнорированы (отсюда подчёркивание в названии). Также обратите внимание, что настройка `print_start_detection` может быть использована для отключения автоматического поведения и работы как задание, потоковое передаваемое из Octoprint.
 
 ```mermaid
 stateDiagram-v2
     initialized --> started: (print_start)
-    note left of initialized: reset
+    note left of initialized: сброс
     standby --> started: (print_start)
     note left of standby: idle_timeout
     ready --> started: (print_start)
@@ -18,7 +18,7 @@ stateDiagram-v2
     printing --> complete: (print_complete))
     printing --> error: (print_error)
     printing --> cancelled: CANCEL_PRINT
-    printing --> PAUSE: mmu error or MMU_PAUSE
+    printing --> PAUSE: ошибка mmu или MMU_PAUSE
     state PAUSE {
         direction LR
         pause_locked --> paused: (MMU_UNLOCK)
@@ -26,18 +26,17 @@ stateDiagram-v2
     PAUSE --> printing: RESUME
 ```
 
-### State machine transitions in detail...
+### Переходы машины состояний подробно...
 
-MMU starts in `initialized` state. On printing it will briefly enter `started` (until _MMU_PRINT_START is complete) then transition to `printing`. On job completion (at end of _MMU_PRINT_END) or job error the state will transition to `complete` or `error` respectively.  If the print is explicitly cancelled the `CANCEL_PRINT` interception transitions to `cancelled`. If `idle_timeout` is experience the state will transition back to `standby`. `ready` is a resting state similar to `standby` an just means that the printer is not yet idle.
+MMU запускается в состоянии `initialized`. При печати он кратко перейдёт в `started` (до завершения _MMU_PRINT_START), затем перейдёт в `printing`. По завершении задания (в конце _MMU_PRINT_END) или при ошибке задания состояние перейдёт в `complete` или `error` соответственно. Если печать явно отменена, перехват `CANCEL_PRINT` переведёт в `cancelled`. Если произойдёт `idle_timeout`, состояние перейдёт обратно в `standby`. `ready` — это состояние отдыха, аналогичное `standby`, и просто означает, что принтер ещё не простаивает.
 
-While printing, if an mmu error occurs (or the user explicitly calls `MMU_PAUSE`) the state will transition to `pause_locked`.  If the user is quick to respond (before extruder temp drops) the print can be resumed with `RESUME` command.  The `MMU_UNLOCK` is optional and will restore temperatures allowing for direct MMU interaction and thus can be considered a half-step towards resuming (must still run `RESUME` to continue printing).
+Во время печати, если возникает ошибка mmu (или пользователь явно вызывает `MMU_PAUSE`), состояние перейдёт в `pause_locked`. Если пользователь быстро отреагирует (до падения температуры экструдера), печать можно возобновить командой `RESUME`. `MMU_UNLOCK` опционален и восстановит температуры, позволяя прямое взаимодействие с MMU, и поэтому может рассматриваться как полушаг к возобновлению (всё ещё необходимо выполнить `RESUME` для продолжения печати).
 
 > [!NOTE]
 >
-> - `MMU_PAUSE` outside of a print will have no effect unless `MMU_PAUSE FORCE_IN_PRINT=1` is specified to mimick the behavior (like z-hop move and running PAUSE macro, etc).
-> - Directly calling `PAUSE` will stop the job but will have no effect on the MMU (i.e. it does not put the MMU into the `pause_locked` state, only MMU_PAUSE does that.
-> - When entering `pause_locked` Happy Hare will always remember the toolhead position and, if configured, perform a z-hop, but will also run the user PAUSE macro
-> - When `RESUME` is called the user RESUME macro will be called, finally followed by Happy Hare restoring the original toolhead position.
-> - Outside of a print the toolhead is never moved by Happy Hare (only user's PAUSE/RESUME macros).
-> - `MMU_PRINT_END STATE=xxx` if called directly can accept states `complete|error|cancelled|standby|ready` although typically would only be called with `complete|error`
-
+> - `MMU_PAUSE` вне печати не будет иметь эффекта, если не указано `MMU_PAUSE FORCE_IN_PRINT=1` для имитации поведения (например, перемещение z-hop и запуск макроса PAUSE и т.д.).
+> - Прямой вызов `PAUSE` остановит задание, но не повлияет на MMU (т.е. не переводит MMU в состояние `pause_locked`, это делает только MMU_PAUSE).
+> - При входе в `pause_locked` Happy Hare всегда запомнит позицию тулхеда и, если настроено, выполнит z-hop, но также запустит пользовательский макрос PAUSE.
+> - При вызове `RESUME` будет вызван пользовательский макрос RESUME, и наконец Happy Hare восстановит исходную позицию тулхеда.
+> - Вне печати тулхед никогда не перемещается Happy Hare (только пользовательскими макросами PAUSE/RESUME).
+> - `MMU_PRINT_END STATE=xxx` при прямом вызове может принимать состояния `complete|error|cancelled|standby|ready`, хотя обычно вызывается только с `complete|error`

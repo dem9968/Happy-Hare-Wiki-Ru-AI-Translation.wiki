@@ -1,19 +1,19 @@
-#### Page Sections:
+#### Разделы страницы:
 
-- [Macro Based Sequences](Custom-Load-Unload-Sequences#---_mmu_load_sequence--_mmu_unload_sequence)
-- [Available Macro "step" Functions](Custom-Load-Unload-Sequences#---internal-step-macro-reference)
+- [Последовательности на основе макросов](Custom-Load-Unload-Sequences#---_mmu_load_sequence--_mmu_unload_sequence)
+- [Доступные функции макросов «шаг»](Custom-Load-Unload-Sequences#---справочник-внутренних-макросов-шагов)
 
-Happy Hare provides built in functionality for filament loading and unloading customized through `mmu_parameters.cfg`. In advanced circumstances and to support esoteric MMU designs it is possible to override the default behavior with user-supplied macros. By default these macros are not called, however, if `gcode_load_sequence: 1` or `gcode_unload_sequence: 1` are enabled they will be.  The two default macros in `mmu_sequence.cfg` (copied here) will/should provide exactly the same logic as the internal logic using a set of provided "modular" loading/unloading functions. They are a good starting point to copy for your own experiments.
+Happy Hare предоставляет встроенную функциональность для загрузки и выгрузки филамента, настраиваемую через `mmu_parameters.cfg`. В продвинутых обстоятельствах и для поддержки экзотических конструкций MMU можно переопределить поведение по умолчанию с помощью пользовательских макросов. По умолчанию эти макросы не вызываются, однако, если включены `gcode_load_sequence: 1` или `gcode_unload_sequence: 1`, они будут вызываться. Два макроса по умолчанию в `mmu_sequence.cfg` (скопированы здесь) будут/должны обеспечивать точно такую же логику, как внутренняя логика, используя набор предоставленных «модульных» функций загрузки/выгрузки. Они являются хорошей отправной точкой для копирования в ваших собственных экспериментах.
 
 <br>
 
-## ![#f03c15](resources/f03c15.png) ![#c5f015](resources/c5f015.png) ![#1589F0](resources/1589F0.png) _MMU_LOAD_SEQUENCE & _MMU_UNLOAD_SEQUENCE
-**Defined in `mmu_sequence.cfg`**
+## ![#f03c15](resources/f03c15.png) ![#c5f015](resources/c5f015.png) ![#1589F0](resources/1589F0.png) _MMU_LOAD_SEQUENCE и _MMU_UNLOAD_SEQUENCE
+**Определены в `mmu_sequence.cfg`**
 
 > [!WARNING]  
-> This is EXPERIMENTAL functionality and as such is subject to change (with only a mild apology :-)
+> Это ЭКСПЕРИМЕНТАЛЬНАЯ функциональность и, как таковая, может быть изменена (с лишь лёгким извинением :-)
 
-`mmu_sequence.cfg` contains futher examples for alternative MMU setups, but before experimenting it is essential to understand the state machine for filament position.  These states are as follows and the loading/unloading sequence must be capable of completing the load/unload sequence for any starting state.
+`mmu_sequence.cfg` содержит дополнительные примеры для альтернативных настроек MMU, но перед экспериментами необходимо понять машину состояний для позиции филамента. Эти состояния следующие, и последовательность загрузки/выгрузки должна быть способна завершить последовательность загрузки/выгрузки для любого начального состояния.
 
 ```mermaid
 graph TD;
@@ -32,7 +32,7 @@ graph TD;
     IN_EXTRUDER --> LOADED
 ```
 
-In additon to these states the macros are passed some additional information and hints about the context.  An important one is `FILAMENT_POS` which represents the position of the filament in mm either from "point 0" in the gate (load direction) or from the nozzle (unload direction).  Here are the default macros with additional information:
+В дополнение к этим состояниям макросам передаётся некоторая дополнительная информация и подсказки о контексте. Важная из них — `FILAMENT_POS`, которая представляет позицию филамента в мм либо от «точки 0» в гейте (направление загрузки), либо от сопла (направление выгрузки). Вот макросы по умолчанию с дополнительной информацией:
 
 ```jinja
 ###########################################################################
@@ -151,23 +151,23 @@ gcode:
 ```
 
 > [!NOTE]  
-> Additional examples can be found at the end of `mmu_sequence.cfg`
+> Дополнительные примеры можно найти в конце `mmu_sequence.cfg`
 
 <br>
 
-## ![#f03c15](resources/f03c15.png) ![#c5f015](resources/c5f015.png) ![#1589F0](resources/1589F0.png) Internal "step" Macro Reference
+## ![#f03c15](resources/f03c15.png) ![#c5f015](resources/c5f015.png) ![#1589F0](resources/1589F0.png) Справочник внутренних макросов «шагов»
 
-The following are internal pre-defined macros that can be called from within you own `_MMU_LOAD_SEQUENCE` and `MMU_UNLOAD_SEQUENCE` callbacks. You can use these to the extent they provide the functionaly you need to reduce the complexity of your own macros.
+Ниже приведены внутренние предопределённые макросы, которые можно вызывать из ваших собственных обратных вызовов `_MMU_LOAD_SEQUENCE` и `MMU_UNLOAD_SEQUENCE`. Вы можете использовать их в той мере, в какой они предоставляют необходимую вам функциональность, чтобы снизить сложность ваших собственных макросов.
 
-  | Macro | &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;Description&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; | Parameters |
+  | Макрос | &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;Описание&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; | Параметры |
   | ----- | ----------- | ---------- |
-  | `_MMU_STEP_LOAD_GATE` | User composable loading step: Move filament from gate to start of bowden using gate sensor or encoder | |
-  | `_MMU_STEP_LOAD_BOWDEN` | User composable loading step: Smart loading of bowden | `LENGTH=..` |
-  | `_MMU_STEP_HOME_EXTRUDER` | User composable loading step: Extruder collision detection | |
-  | `_MMU_STEP_LOAD_TOOLHEAD` | User composable loading step: Toolhead loading | `EXTRUDER_ONLY=[0\|1]` |
-  | `_MMU_STEP_UNLOAD_TOOLHEAD` | User composable unloading step: Toolhead unloading | `EXTRUDER_ONLY=[0\|1]` <br> `PARK_POS=..` |
-  | `_MMU_STEP_UNLOAD_BOWDEN` | User composable unloading step: Smart unloading of bowden | `FULL=[0\|1]` <br> `LENGTH=..` |
-  | `_MMU_STEP_UNLOAD_GATE` | User composable unloading step: Move filament from start of bowden and park in the gate using gate sensor or encoder | `FULL=[0\|1]` |
-  | `_MMU_STEP_SET_FILAMENT` | User composable loading step: Set filament position state | `STATE=[0..8]` The filament position (see states below) <br> `SILENT=[0\|1] <br> States: <br> UNKNOWN = -1 <br> UNLOADED = 0 <br> HOMED_GATE = 1 <br> START_BOWDEN = 2 <br> IN_BOWDEN = 3 <br> END_BOWDEN = 4 <br> HOMED_ENTRY = 5 <br> HOMED_EXTRUDER = 6 <br> EXTRUDER_ENTRY = 7 <br> HOMED_TS = 8 <br> IN_EXTRUDER (past TS) = 9 <br> LOADED = 10 |
-  | `_MMU_STEP_MOVE` | User composable loading step: Generic move | `MOVE=..[100]` Length of gear move in mm <br>`SPEED=..` (defaults to speed defined to type of motor/homing combination) Stepper move speed <br>`ACCEL=..` (defaults to min accel defined on steppers employed in move) Motor acceleration <br>`MOTOR=[gear\|extruder\|gear+extruder\|extruder+gear]` (default: gear) The motor or motor combination to employ. gear+extruder commands the gear stepper and links extruder to movement, extruder+gear commands the extruder stepper and links gear to movement |
-  | `_MMU_STEP_HOMING_MOVE` | User composable loading step: Generic homing move | `MOVE=..[100]` Length of gear move in mm <br>`SPEED=..` (defaults to speed defined to type of motor/homing combination) Stepper move speed <br>`ACCEL=..` Motor accelaration (defaults to min accel defined on steppers employed in homing move) <br>`MOTOR=[gear\|extruder\|gear+extruder\|extruder+gear]` (default: gear) The motor or motor combination to employ. gear+extruder commands the gear stepper and links extruder to movement, extruder+gear commands the extruder stepper and links gear to movement. This is important for homing because the endstop must be on the commanded stepper <br>`ENDSTOP=..` Symbolic name of endstop to home to as defined in mmu_hardware.cfg. Must be defined on the primary stepper <br>`STOP_ON_ENDSTOP=[1\|-1]` (default 1) The direction of homing move. 1 is in the normal direction with endstop firing, -1 is in the reverse direction waiting for endstop to release. Note that virtual (touch) endstops can only be homed in a forward direction |
+  | `_MMU_STEP_LOAD_GATE` | Пользовательский компонуемый шаг загрузки: Перемещение филамента из гейта к началу боудена с использованием сенсора гейта или энкодера | |
+  | `_MMU_STEP_LOAD_BOWDEN` | Пользовательский компонуемый шаг загрузки: Умная загрузка боудена | `LENGTH=..` |
+  | `_MMU_STEP_HOME_EXTRUDER` | Пользовательский компонуемый шаг загрузки: Обнаружение столкновения с экструдером | |
+  | `_MMU_STEP_LOAD_TOOLHEAD` | Пользовательский компонуемый шаг загрузки: Загрузка тулхеда | `EXTRUDER_ONLY=[0\|1]` |
+  | `_MMU_STEP_UNLOAD_TOOLHEAD` | Пользовательский компонуемый шаг выгрузки: Выгрузка тулхеда | `EXTRUDER_ONLY=[0\|1]` <br> `PARK_POS=..` |
+  | `_MMU_STEP_UNLOAD_BOWDEN` | Пользовательский компонуемый шаг выгрузки: Умная выгрузка боудена | `FULL=[0\|1]` <br> `LENGTH=..` |
+  | `_MMU_STEP_UNLOAD_GATE` | Пользовательский компонуемый шаг выгрузки: Перемещение филамента от начала боудена и парковка в гейте с использованием сенсора гейта или энкодера | `FULL=[0\|1]` |
+  | `_MMU_STEP_SET_FILAMENT` | Пользовательский компонуемый шаг загрузки: Установка состояния позиции филамента | `STATE=[0..8]` Позиция филамента (см. состояния ниже) <br> `SILENT=[0\|1] <br> Состояния: <br> UNKNOWN = -1 <br> UNLOADED = 0 <br> HOMED_GATE = 1 <br> START_BOWDEN = 2 <br> IN_BOWDEN = 3 <br> END_BOWDEN = 4 <br> HOMED_ENTRY = 5 <br> HOMED_EXTRUDER = 6 <br> EXTRUDER_ENTRY = 7 <br> HOMED_TS = 8 <br> IN_EXTRUDER (past TS) = 9 <br> LOADED = 10 |
+  | `_MMU_STEP_MOVE` | Пользовательский компонуемый шаг загрузки: Общее перемещение | `MOVE=..[100]` Длина перемещения шестерни в мм <br>`SPEED=..` (по умолчанию — скорость, определённая для типа комбинации мотор/хоуминг) Скорость перемещения шагового двигателя <br>`ACCEL=..` (по умолчанию — минимальное ускорение, определённое на шаговых двигателях, используемых в перемещении) Ускорение двигателя <br>`MOTOR=[gear\|extruder\|gear+extruder\|extruder+gear]` (по умолчанию: gear) Используемый мотор или комбинация моторов. gear+extruder командует шаговым двигателем шестерни и связывает экструдер с перемещением, extruder+gear командует шаговым двигателем экструдера и связывает шестерню с перемещением |
+  | `_MMU_STEP_HOMING_MOVE` | Пользовательский компонуемый шаг загрузки: Общее перемещение хоуминга | `MOVE=..[100]` Длина перемещения шестерни в мм <br>`SPEED=..` (по умолчанию — скорость, определённая для типа комбинации мотор/хоуминг) Скорость перемещения шагового двигателя <br>`ACCEL=..` Ускорение двигателя (по умолчанию — минимальное ускорение, определённое на шаговых двигателях, используемых в перемещении хоуминга) <br>`MOTOR=[gear\|extruder\|gear+extruder\|extruder+gear]` (по умолчанию: gear) Используемый мотор или комбинация моторов. gear+extruder командует шаговым двигателем шестерни и связывает экструдер с перемещением, extruder+gear командует шаговым двигателем экструдера и связывает шестерню с перемещением. Это важно для хоуминга, потому что концевик должен быть на управляемом шаговом двигателе <br>`ENDSTOP=..` Символическое имя концевика для хоуминга, как определено в mmu_hardware.cfg. Должен быть определён на основном шаговом двигателе <br>`STOP_ON_ENDSTOP=[1\|-1]` (по умолчанию 1) Направление перемещения хоуминга. 1 — в нормальном направлении при срабатывании концевика, -1 — в обратном направлении, ожидая отпускания концевика. Обратите внимание, что виртуальные (touch) концевики могут выполнять хоуминг только в прямом направлении |

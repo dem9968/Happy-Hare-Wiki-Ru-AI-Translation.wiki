@@ -1,24 +1,24 @@
-## ![#f03c15](resources/f03c15.png) ![#c5f015](resources/c5f015.png) ![#1589F0](resources/1589F0.png) Macro Configuration (mmu\_macro\_vars.cfg)
+## ![#f03c15](resources/f03c15.png) ![#c5f015](resources/c5f015.png) ![#1589F0](resources/1589F0.png) Настройка макросов (mmu\_macro\_vars.cfg)
 
-This is where you'll likely spend most of your time tuning the MMU after the initial setup is done.  It allows for configuration of all the supplied default macros in one place.
+Здесь вы, вероятно, проведёте большую часть своего времени, настраивая MMU после завершения первоначальной настройки. Это позволяет настроить все поставляемые макросы по умолчанию в одном месте.
 
-You will need to consult the [Configuring mmu\_macro\_var.cfg](Configuring-mmu_macro_vars.cfg) reference page for full details, but essentially the file is broken up into sections where each section contains the configuration for the respective macro. These include:
+Вам нужно будет обратиться к справочной странице [Настройка mmu\_macro\_var.cfg](Configuring-mmu_macro_vars.cfg) для получения полной информации, но по сути файл разбит на разделы, где каждый раздел содержит конфигурацию для соответствующего макроса. К ним относятся:
 
-| Section | Macro Filename | Description |
+| Раздел | Имя файла макроса | Описание |
 | ------- | -------------- | ----------- |
-| \_MMU\_SOFTWARE\_VARS | `base/mmu_software.cfg` | Controls the behavior of the print start and finalization |
-| \_MMU\_STATE\_VARS | `base/mmu_state.cfg` | Customization of behavior when state changes |
-| \_MMU\_LED\_VARS | `base/mmu_leds.cfg` | Configuration of LED actions |
-| \_MMU\_SEQUENCE\_VARS | `base/mmu_sequence.cfg` | Control the movement of the toolhead during a tool change |
-| \_MMU\_CUT\_TIP\_VARS | `base/mmu_cut_tip.cfg` | Controls the tip cutting procedure |
-| \_MMU\_FORM\_TIP\_VARS | `base/mmu_form_tip.cfg` | Control Happy Hare's implementation of tip forming |
-| \_MMU\_CLIENT\_VARS | `optional/client_macros.cfg` | Customization of Happy Hare's pause, resume and cancel\_print macros |
+| \_MMU\_SOFTWARE\_VARS | `base/mmu_software.cfg` | Управляет поведением начала печати и финализации |
+| \_MMU\_STATE\_VARS | `base/mmu_state.cfg` | Кастомизация поведения при изменении состояния |
+| \_MMU\_LED\_VARS | `base/mmu_leds.cfg` | Настройка действий LED |
+| \_MMU\_SEQUENCE\_VARS | `base/mmu_sequence.cfg` | Управление перемещением тулхеда при смене инструмента |
+| \_MMU\_CUT\_TIP\_VARS | `base/mmu_cut_tip.cfg` | Управляет процедурой резки кончика |
+| \_MMU\_FORM\_TIP\_VARS | `base/mmu_form_tip.cfg` | Управляет реализацией Happy Hare формирования кончика |
+| \_MMU\_CLIENT\_VARS | `optional/client_macros.cfg` | Кастомизация макросов pause, resume и cancel\_print от Happy Hare |
 
 <br>
 
-### More essential config setup:
+### Дополнительная настройка конфигурации:
 
-- [Hardware Configuration](Hardware-Configuration)
-  - [Endstops, Movement and Homing](Movement-and-Homing)
-- [Happy Hare Parameters](Happy-Hare-Parameters)
-- Macro Configuration
+- [Настройка оборудования](Hardware-Configuration)
+  - [Концевики, перемещение и хоуминг](Movement-and-Homing)
+- [Параметры Happy Hare](Happy-Hare-Parameters)
+- Настройка макросов
